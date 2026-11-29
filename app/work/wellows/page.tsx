@@ -209,27 +209,37 @@ export default function WellowsCaseStudy() {
 
       <section className={styles.section} aria-label="The problem">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>The problem</p>
+          <p className={styles.eyebrow}>01 / Commercial Context &amp; The Problem</p>
           <h2 className={styles.sectionTitle}>
-            The prototype worked in demos. It was not ready for production.
+            The Commercial Blind Spot: Invisibility in Conversational AI Search
           </h2>
           <div className={styles.prose}>
             <p>
-              Wellows had a strong product hypothesis: brands are losing visibility inside LLM
-              ecosystems and do not know it. The prototype proved demand, but the system behind it
-              was still a set of disconnected scripts.
+              As enterprise buyers and consumers rapidly shifted their decision-making from traditional search engine result
+              pages to conversational AI engines (ChatGPT, Perplexity, Google Gemini, and Claude), brands encountered a critical
+              commercial problem: <strong>they were disappearing from high-intent purchase recommendations without knowing it</strong>.
             </p>
             <p>
-              Citation monitoring, technical auditing, and content drafting each ran manually. None
-              shared data, so content was written without the visibility findings that should have
-              informed it. There was no orchestration, cost control, observability,
-              or failure isolation. A rate limit or API timeout could break the pipeline silently.
+              Traditional SEO intelligence platforms only measure blue-link rankings on legacy SERPs.
+              When an enterprise software buyer asks an LLM: <em>&ldquo;What are the top 3 compliance solutions for fintechs in 2026?&rdquo;</em>,
+              brands had no programmatic way to know if they were being recommended, omitted, or hallucinated against competitors.
             </p>
             <p>
-              The work was to turn the demo into a product architecture where measurement and
-              remediation share one spine: agents with clear responsibilities, a shared retrieval
-              layer that grounds both the audit and the content written against it, async
-              processing, typed APIs, and production operating controls.
+              Marketing agencies attempted to bridge this gap through manual audit spreadsheets—having junior analysts copy-paste hundreds
+              of prompts into multiple chatbots weekly. This manual approach was commercially unviable: it cost agencies dozens of billable
+              hours per client each month, provided zero historical trend tracking, and could not generate verified remediation advice.
+            </p>
+            <p>
+              Wellows had a strong product hypothesis: brands need automated visibility intelligence and automated remediation. The early
+              prototype proved market interest, but the underlying system was a fragile collection of disconnected scripts. Citation monitoring,
+              technical auditing, and content drafting each ran manually with no shared context, no rate-limit defenses, and no operational
+              cost controls.
+            </p>
+            <p>
+              <strong>Uzair&apos;s Architectural Mandate:</strong> As Solutions Architect, I was tasked with taking this ungrounded prototype
+              and engineering an enterprise-grade production platform where monitoring and remediation share one architectural spine:
+              three isolated agents with clear responsibilities, a shared vector retrieval layer, async task execution, typed API contracts,
+              and strict token cost ceilings.
             </p>
           </div>
         </div>
@@ -418,6 +428,11 @@ export default function WellowsCaseStudy() {
                 <p className={styles.outcomeNote}>{outcome.note}</p>
               </article>
             ))}
+          </div>
+
+          <div style={{ marginTop: "2.5rem", padding: "1.25rem 1.5rem", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(212, 170, 103, 0.2)", borderRadius: "8px", fontSize: "0.85rem", color: "#8e959b", lineHeight: "1.6" }}>
+            <strong style={{ color: "#d4aa67", display: "block", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.75rem" }}>Evidence &amp; Boundary Disclosure</strong>
+            As an independent solutions architecture engagement, commercial business outcomes (such as specific client ARR or customer acquisition cost reductions) remain the confidential property of the venture studio and are not claimed as verified primary portfolio metrics. Achieved outcomes are documented and verified strictly by technical system milestones: multi-agent runtime stability, asynchronous queue throughput, and zero-cascade failure isolation under live load.
           </div>
         </div>
       </section>

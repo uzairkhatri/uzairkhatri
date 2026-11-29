@@ -160,7 +160,7 @@ export default function Contact() {
       ? "Share the role title (e.g., Principal AI Architect / Staff Backend), team scope, location/remote model, and timeline..."
       : projectStage === "$250 Pre-Mortem"
       ? "Describe the one technical problem or bottleneck you want scoped for the $250 Pre-Mortem..."
-      : "What are you building, what is breaking or scaling, and what outcome do you need?";
+      : "Describe your business problem: what is the operational bottleneck, what have you tried, and what outcome do you need?";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -284,14 +284,14 @@ export default function Contact() {
                 >
                   <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
                 </svg>
-                <span>05 // CONTACT &middot; SCHEDULE A CONVERSATION</span>
+                <span>05 // BUSINESS PROBLEM INQUIRY &middot; SCHEDULE A CONVERSATION</span>
               </div>
               <h2 className={styles.heading} id="contact-title">
-                Have an AI or backend system that needs to scale?
+                Don&apos;t bring me a technology requirement. Bring me a business problem.
               </h2>
               <p className={styles.subtitle}>
-                Whether you are moving from prototype to production, auditing a
-                live runtime, or hiring for a senior architecture role.
+                Whether you are tackling operational cost drag, software scaling bottlenecks,
+                or evaluating an AI prototype for production readiness.
               </p>
             </div>
 
@@ -328,7 +328,7 @@ export default function Contact() {
                       <div className={styles.hostMeta}>
                         <strong className={styles.hostName}>Uzair Khatri</strong>
                         <span className={styles.hostRole}>
-                          Principal AI Systems Architect
+                          AI Solutions Architect &amp; Technology Advisor
                         </span>
                       </div>
                     </div>
@@ -357,9 +357,8 @@ export default function Contact() {
                   </h3>
                   <p className={styles.callDesc}>
                     A focused 30-minute conversation for founders, CTOs, and
-                    hiring leaders to discuss your system context, surface the
-                    primary bottleneck or role scope, and agree on a practical
-                    next step (verbal call — no written deliverable).
+                    business leaders to discuss your operational context, surface the
+                    primary bottleneck, and agree on a practical next step (verbal call — no written deliverable).
                   </p>
 
                   {/* 30-Min Discovery Call Flow Preview */}
@@ -437,10 +436,10 @@ export default function Contact() {
               <div className={styles.formPanel}>
                 <div className={styles.formHeader}>
                   <span className={styles.formKicker}>
-                    PREFER ASYNC? // CLIENT, AUDIT &amp; HIRING INQUIRIES
+                    PREFER ASYNC? // PROBLEM, AUDIT &amp; HIRING INQUIRIES
                   </span>
                   <h3 className={styles.formHeading}>
-                    Send your context or role details for a direct response.
+                    Describe your business challenge for an objective architectural assessment.
                   </h3>
                 </div>
 

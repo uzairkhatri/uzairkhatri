@@ -1,0 +1,129 @@
+import type { Metadata } from "next";
+import styles from "./library.module.css";
+import SubPageNav from "@/components/SubPageNav";
+import Footer from "@/components/Footer";
+import { withBasePath } from "@/components/siteLinks";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = {
+  title: "The Problem Library | Business Problem Diagnosis & Technology Architecture",
+  description:
+    "An indexable catalog of real business problems, operational bottlenecks, and technology trade-offs by Uzair Khatri. Practical diagnostic answers for founders, CTOs, and operations leaders.",
+  alternates: {
+    canonical: "https://uzairkhatri.com/library/",
+  },
+  openGraph: {
+    title: "The Problem Library — Uzair Khatri",
+    description:
+      "Don't bring me a technology requirement. Bring me a business problem. Practical architectural breakdowns of operational costs, scaling bottlenecks, and production AI.",
+    url: "https://uzairkhatri.com/library/",
+    images: [{ url: "https://uzairkhatri.com/linkedin-featured/services.png?v=20260921", width: 1734, height: 907 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Problem Library — Uzair Khatri",
+    description:
+      "Don't bring me a technology requirement. Bring me a business problem. Practical architectural breakdowns of operational bottlenecks and technology solutions.",
+    images: ["https://uzairkhatri.com/linkedin-featured/services.png?v=20260921"],
+  },
+};
+
+const articles = [
+  {
+    slug: "reduce-operational-costs",
+    series: "What Would Uzair Do?",
+    category: "Cost & Efficiency",
+    readTime: "7 min read",
+    title: "How to Reduce Operational Costs Without Reducing the Workforce",
+    excerpt:
+      "When tech overhead balloons, gutting headcount cuts revenue-generating capacity while leaving underlying system inefficiencies intact. How to audit redundant SaaS tiers, re-architect synchronous database bottlenecks, and deploy targeted automation to protect your margins.",
+    primaryProblem: "High software overhead and operational drag threatening gross margins.",
+  },
+  {
+    slug: "growth-outpaces-software",
+    series: "What Would Uzair Do?",
+    category: "Scalability & Concurrency",
+    readTime: "8 min read",
+    title: "What to Do When Business Growth Outpaces Existing Software",
+    excerpt:
+      "The software that brought a business to its first $5M will quietly break at $15M: database row contention, webhook timeouts, race conditions, and synchronous processing queues. A practical architectural triage for founders and engineering leaders before replatforming.",
+    primaryProblem: "System crashes, degraded response times, and concurrency failures during peak sales bursts.",
+  },
+  {
+    slug: "evaluating-ai-prototype-production-readiness",
+    series: "What Would Uzair Do?",
+    category: "Executive Decision",
+    readTime: "9 min read",
+    title: "How to Decide Whether an AI Prototype Is Ready for Production",
+    excerpt:
+      "Moving an AI proof-of-concept into live enterprise operations requires an executive decision framework: evaluating compounding error probability, deterministic fallback boundaries, unit economics per invocation, and operational blast radiuses.",
+    primaryProblem: "Uncertainty whether an impressive generative AI demo will survive customer-facing traffic.",
+  },
+];
+
+export default function ProblemLibraryPage() {
+  return (
+    <div className={styles.page}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://uzairkhatri.com/" },
+          { name: "The Problem Library", url: "https://uzairkhatri.com/library/" },
+        ]}
+      />
+
+      <SubPageNav backHref={withBasePath("/")} backLabel="Home" />
+
+      <header className={styles.hubHero}>
+        <div className={styles.hubHeroInner}>
+          <div className={styles.hubEyebrow}>Signature Editorial Collection</div>
+          <h1 className={styles.hubTitle}>
+            The Problem <span>Library.</span>
+          </h1>
+          <p className={styles.hubSubtitle}>
+            A searchable collection of real business challenges, operational bottlenecks, and technology trade-offs.
+            Written for founders, CEOs, CTOs, and operations leaders who need independent diagnostic judgment rather
+            than generic technology sales pitches.
+          </p>
+
+          <div className={styles.editorialSignature}>
+            <span>
+              <strong>Signature Principle:</strong> &ldquo;Don&apos;t bring me a technology requirement. Bring me a business problem.&rdquo;
+            </span>
+            <span>·</span>
+            <span>
+              <strong>Series:</strong> What Would Uzair Do?
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <section className={styles.articlesSection} aria-label="Problem Library Articles">
+        <div className={styles.articlesGrid}>
+          {articles.map((article) => (
+            <a
+              key={article.slug}
+              href={withBasePath(`/library/${article.slug}/`)}
+              className={styles.articleCard}
+            >
+              <div className={styles.cardMeta}>
+                <span className={styles.cardCategory}>{article.category}</span>
+                <span>·</span>
+                <span>{article.series}</span>
+                <span>·</span>
+                <span>{article.readTime}</span>
+              </div>
+              <h2 className={styles.cardTitle}>{article.title}</h2>
+              <p className={styles.cardExcerpt}>{article.excerpt}</p>
+              <div className={styles.cardFooter}>
+                <span>Read Diagnosis &amp; Solutions</span>
+                <span aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

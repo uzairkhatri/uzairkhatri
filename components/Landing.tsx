@@ -59,7 +59,7 @@ export default function Landing() {
               <span className={styles.brandTextWrap}>
                 <span className={styles.brandName}>UZAIR KHATRI</span>
                 <span className={styles.brandDivider} aria-hidden="true">/</span>
-                <span className={styles.brandRole}>AI SYSTEMS ARCHITECT</span>
+                <span className={styles.brandRole}>AI SOLUTIONS ARCHITECT &amp; ADVISOR</span>
               </span>
             </a>
 
@@ -72,6 +72,9 @@ export default function Landing() {
               </a>
               <a href={withBasePath("/case-studies/")} className={styles.navLink}>
                 Case Studies
+              </a>
+              <a href={withBasePath("/library/")} className={styles.navLink}>
+                Library
               </a>
               <a href={withBasePath("/insights/")} className={styles.navLink}>
                 Insights
@@ -186,6 +189,9 @@ export default function Landing() {
             <a href={withBasePath("/case-studies/")} onClick={() => setMobileMenuOpen(false)}>
               Case Studies
             </a>
+            <a href={withBasePath("/library/")} onClick={() => setMobileMenuOpen(false)}>
+              Problem Library
+            </a>
             <a href={withBasePath("/insights/")} onClick={() => setMobileMenuOpen(false)}>
               Insights
             </a>
@@ -233,36 +239,36 @@ export default function Landing() {
             <div className={styles.badgeWrap}>
               <span className={styles.availBadge}>
                 <span className={styles.availDot} aria-hidden="true" />
-                OPEN TO SENIOR ROLES &amp; CONSULTING
+                AI SOLUTIONS ARCHITECT &amp; TECHNOLOGY ADVISOR
               </span>
             </div>
 
             {/* Single Semantic Editorial H1 */}
             <h1 className={styles.h1}>
-              I Build AI Systems That{" "}
+              Don&apos;t Bring Me a Technology Requirement.{" "}
               <span className={styles.h1Line2}>
-                Work <span className={styles.goldEmphasis}>Beyond the Demo.</span>
+                Bring Me a <span className={styles.goldEmphasis}>Business Problem.</span>
               </span>
             </h1>
 
-            {/* Production-Focused Value Proposition */}
+            {/* Problem-Led Value Proposition */}
             <p className={styles.mainDesc}>
-              I design, build, and scale production AI systems and reliable backend platforms—from AI agents and RAG to distributed services and cloud infrastructure.
+              I help founders, CTOs, and operations leaders identify and solve high-value business challenges through intelligent systems architecture, resilient automation, and production-grade AI.
             </p>
 
             {/* 14+ Years Experience Statement with Left Gold Rule */}
             <p className={styles.experienceStmt}>
-              <strong className={styles.goldAccentText}>14+ years</strong> of hands-on software engineering and solutions architecture.
+              <strong className={styles.goldAccentText}>14+ years</strong> of software engineering, distributed systems, and solutions architecture.
             </p>
 
             {/* Audience-Aware CTAs */}
             <div className={styles.ctaGroup} aria-label="Primary actions">
-              <a href={withBasePath("/audit/")} className={styles.btnPrimary}>
-                <span>Discuss a Project</span>
+              <a href={withBasePath("/#contact")} className={styles.btnPrimary}>
+                <span>Tell Me Your Business Problem</span>
                 <span className={styles.btnArrow} aria-hidden="true">&rarr;</span>
               </a>
-              <a href={withBasePath("/#experience")} className={styles.btnSecondary}>
-                View My Experience
+              <a href={withBasePath("/library/")} className={styles.btnSecondary}>
+                The Problem Library
               </a>
             </div>
 
@@ -276,9 +282,9 @@ export default function Landing() {
                 </svg>
               </div>
               <div className={styles.techStrip}>
-                <span className={styles.techGroup}>PYTHON &middot; JAVA &middot; AWS</span>
+                <span className={styles.techGroup}>SYSTEMS ARCHITECTURE &middot; AI ADVISORY &middot; AWS</span>
                 <span className={styles.techPipe} aria-hidden="true">|</span>
-                <span className={styles.techGroup}>AI AGENTS &middot; RAG &middot; DISTRIBUTED SYSTEMS</span>
+                <span className={styles.techGroup}>MULTI-AGENT RUNTIMES &middot; RAG &middot; DISTRIBUTED PLATFORMS</span>
               </div>
             </div>
           </div>
