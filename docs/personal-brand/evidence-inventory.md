@@ -1,72 +1,64 @@
 # Evidence Inventory & Technical Proof Register
 
-**Document ID**: PB-EVID-01  
+**Document ID**: PB-EVID-01 (v2.0 — Post-Audit Correction)  
 **Target Entity**: Uzair Khatri (AI Solutions Architect & Technology Advisor)  
 **Verification Date**: 2026-11-29  
+**Status**: Gate G1 Baseline  
 
 ---
 
-## 1. Primary Production Architecture Evidence
+## 1. Case Study Deliverables & Verification Status
 
-### Case Study 1: Wellows — Multi-Agent AI Workflow Architecture
-- **Route**: `https://uzairkhatri.com/work/wellows/`
-- **Domain**: AI Content Intelligence, LLM Brand Visibility & Automated Remediation.
-- **Architectural Proof Points**:
-  - **Multi-Agent Runtime**: Implemented 3 specialized agents using LangGraph for citation monitoring, technical auditing, and content remediation. Isolated failure modes prevent single-agent crashes from cascading.
-  - **Vector Retrieval Spine**: Qdrant vector store with chunked ingestion pipelines; unified corpus used for both audit and remediation.
-  - **API Surface**: Typed FastAPI serialization layer isolating internal graph state from external frontend consumers.
-  - **Infrastructure**: AWS-native execution using SQS async job queues, ECS containerized agent tasks, and CloudWatch distributed metrics.
-- **Permissible Public Claims**: Real-time LLM citation tracking across ChatGPT, Gemini, Perplexity, and Google AI; multi-agent isolation; vector-grounded content drafting.
+> [!IMPORTANT]
+> **Deliverable Accounting Standard**: Existing technical write-ups in the repository (`/work/wellows/`, `/work/savyour/`, etc.) serve as architectural evidence, but they do **NOT** count as completed deliverables for this 30-day initiative. The approved master plan commits to **two new or substantially improved, business-outcome-focused case studies** (Current Progress: **0 / 2** completed deliverables).
 
-### Case Study 2: Savyour — High-Throughput Fintech SaaS Ledger
-- **Route**: `https://uzairkhatri.com/work/savyour/`
-- **Domain**: High-Concurrency Fintech Cash-Back & Affiliate Wallet Platform.
-- **Architectural Proof Points**:
-  - **Webhook Ingestion Barrier**: HMAC-SHA256 partner signature verification with sliding TTL Redis `SETNX` idempotency keys absorbing erratic merchant retry bursts across 100+ partner networks.
-  - **Financial Ledger**: Strict double-entry accounting ledger with immutable credit/debit audit logs, atomic PostgreSQL transactions, and advisory row-level locking preventing race condition balance drift.
-  - **Caching Architecture**: Hierarchical Redis caching with namespace-level invalidation and probabilistic early expiration (XFetch) preventing cache stampedes during shopping campaign surges.
-  - **Async Payout Outbox**: Transactional outbox pattern using Celery/RabbitMQ with exponential jitter retries and dead-letter queue escalation for 1-Link banking gateway integration.
-- **Permissible Public Claims**: Double-entry ledger reconciliation, distributed webhook idempotency, and high-concurrency wallet balance protection.
+### Technical Case 1: Wellows — Multi-Agent AI Workflow Architecture
+- **Current Route**: `https://uzairkhatri.com/work/wellows/`
+- **Current Status**: Technical architecture documented. **Scheduled for substantial business-outcome improvement in Days 4–7.**
+- **Verified Technical Proof**:
+  - LangGraph 3-agent orchestration (citation monitoring, technical audit, content remediation).
+  - Qdrant vector retrieval spine with chunked ingestion pipelines.
+  - Typed FastAPI serialization layer.
+  - AWS-native SQS/ECS/CloudWatch infrastructure with Bedrock LLM failover.
+- **Required Improvement for Deliverable Acceptance**:
+  - Elevate from code-level documentation to a **business problem-and-outcome case study**: What commercial risk did citation blindness pose to brand valuation? How does automated remediation protect customer acquisition costs?
 
-### Case Study 3: ClassFlow — Live Tutoring Marketplace
-- **Route**: `https://uzairkhatri.com/work/classflow/`
-- **Domain**: EdTech Workflow & Automated Instructor Dispatch.
-- **Architectural Proof Points**:
-  - **Concurrency Safety**: Redis Redlock distributed mutex pattern (45-second lease time with atomic checkout release) preventing double-booking during peak enrollment spikes.
-  - **Real-Time State Machine**: FastAPI WebSockets with Redis Pub/Sub streaming session lifecycle events (check-in, late grace periods, automated handoffs) with low latency.
-  - **Financial Infrastructure**: Stripe Connect Custom automated split payouts with deferred escrow release.
+### Technical Case 2: Savyour — High-Throughput Fintech SaaS Ledger
+- **Current Route**: `https://uzairkhatri.com/work/savyour/`
+- **Current Status**: Technical architecture documented. **Scheduled for substantial business-outcome improvement in Days 11–14.**
+- **Verified Technical Proof**:
+  - HMAC-SHA256 partner signature verification with sliding TTL Redis `SETNX` idempotency keys across 100+ affiliate networks.
+  - Immutable double-entry bookkeeping ledger on PostgreSQL with row-level advisory locks.
+  - Two-tier hierarchical Redis caching with probabilistic early expiration (XFetch).
+  - Transactional outbox engine with Celery/RabbitMQ for banking gateway dispatch.
+- **Required Improvement for Deliverable Acceptance**:
+  - Frame the commercial problem: Mitigating reconciliation discrepancies, preventing duplicate cash-back drain during high-velocity shopping festival campaigns, and ensuring financial audit compliance.
 
-### Case Study 4: EFU Life — Enterprise Document Workflow Architecture
-- **Route**: `https://uzairkhatri.com/work/efu-life/`
-- **Domain**: Enterprise Life Insurance Workflow & Core Document Modernization.
-- **Architectural Proof Points**:
-  - **Document Capture & Ingestion**: Automated OCR ingestion with structured metadata indexing.
-  - **Case Routing & Multi-Tier Approvals**: Digital workflow queues replacing paper handoffs.
-  - **Enterprise Security**: Active Directory / LDAP access integration with document audit trails.
-- **Strict Compliance Rule**: Do NOT make exaggerated percentage claims (e.g. "80% reduction"). Frame strictly as automated document capture, multi-tier digital routing, and auditable enterprise compliance.
+### Secondary Reference Case: ClassFlow — Live Tutoring Marketplace
+- **Current Route**: `https://uzairkhatri.com/work/classflow/`
+- **Verified Technical Proof**: Redis Redlock distributed mutex pattern for booking concurrency safety; FastAPI WebSockets with Redis Pub/Sub; Stripe Connect Custom automated split payouts.
+
+### Secondary Reference Case: EFU Life — Enterprise Document Modernization
+- **Current Route**: `https://uzairkhatri.com/work/efu-life/`
+- **Verified Technical Proof**: Automated OCR ingestion, structured content indexing, digital underwriting routing, Active Directory / LDAP governance. Cleaned of unverified percentage claims.
 
 ---
 
-## 2. Open-Source Contributions & Runnable Code Evidence
+## 2. Claims Accuracy & Corrective Actions
 
-1. **OpenTelemetry Python Contrib Contribution**:
-   - **PR Link**: [open-telemetry/opentelemetry-python-contrib#5111](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5111)
-   - **Scope**: Fixes Psycopg2 database instrumentation to maintain active traces when custom `cursor_factory` instances are passed per cursor. Includes unit tests, CLA signing, and documentation.
-   - **Status**: Under maintainer review.
-
-2. **Public GitHub Reference Repositories**:
-   - `production-rag-reference`: Provider-independent FastAPI reference architecture for measurable RAG (BM25 + Cohere rerank + eval gates).
-   - `high-throughput-event-platform`: Event streaming architecture with Kafka, Redis Redlock, and OpenTelemetry.
-   - `production-ai-readiness`: Deterministic CLI auditing AI repositories for evals, cost leaks, and guardrails.
-   - `fastapi-ai-team`: Multi-agent engineering team with structured state transitions.
+| Target URL / Item | Current Claim / Title | Independent Audit Finding | Approved Corrective Action | Target Implementation Phase |
+| :--- | :--- | :--- | :--- | :---: |
+| `/insights/production-ai-architecture/` | *"Why 80% of AI Demos Never Survive Production"* | **Misleading Attribution**: The 80% failure rate is an informal industry trope. RAND Corporation (2024) examines general AI project failures, and Gartner (July 2024) predicts 30% of GenAI projects will be abandoned post-PoC by end of 2025. Neither supports "80% of demos fail". | **Replace Headline with Approved Title**: *"Why AI Projects Work in Demos but Fail in Production"*. Preserve existing URL to retain search equity. Ground text in accurately cited research. | Days 4–7 (`feat/problem-library-foundation` branch) |
+| Problem Library Article #3 | *"Why AI projects work in demos but fail in production"* | **Potential Cannibalization Risk**: Proposed Problem Library title matches existing insights URL theme. | **Intent Separation**: The existing article serves as an engineering diagnostic on runtime failure modes (rate limits, context bloat). The new Problem Library article #3 will serve as an executive decision framework focusing on the business economics of PoCs vs production infrastructure. | Days 4–7 Scaffolding |
+| Professional Experience | *"14+ Years Distributed Systems Experience"* | **Verified Fact**: Accurately reflects continuous software architecture, core banking, and fintech engineering roles from 2012 to 2026. | None required; maintain consistent public phrasing across LinkedIn and website. | Ongoing |
 
 ---
 
-## 3. Claims Verification Ledger
+## 3. Public GitHub Proof Repositories
 
-| Claim / Headline | Current Status | Verification Source / Action Required |
-| :--- | :---: | :--- |
-| "Why 80% of AI Demos Never Survive Production" (`/insights/production-ai-architecture/`) | Flagged for attribution | Cite RAND Corporation 2024 ("Why AI Projects Fail") and Gartner ("30% GenAI abandoned after PoC") in the article body to ground the 80% industry benchmark in verified research. |
-| "14+ Years Distributed Systems Experience" | Verified | Matches professional timeline across enterprise core banking/insurance, fintech, and AI systems. |
-| "Double-Entry Ledger Architecture" | Verified | Savyour implementation code verified with PostgreSQL transaction isolation and Redis locks. |
-| "Multi-Agent LangGraph Systems" | Verified | Wellows architecture verified with isolated agent responsibilities and shared Qdrant retrieval. |
+| Repository | Public Technical Evidence | Alignment with Positioning |
+| :--- | :--- | :--- |
+| `production-rag-reference` | Hybrid BM25 + dense retrieval, explicit reranking, grounded citations, Recall@5 and MRR evaluation gates in CI. | Concrete proof of Production RAG expertise for enterprise knowledge bases. |
+| `high-throughput-event-platform` | Kafka streaming, Redis Redlock idempotency, bounded retries, DLQs, PostgreSQL projections, OpenTelemetry tracing. | Concrete proof of high-concurrency SaaS architecture. |
+| `production-ai-readiness` | Deterministic CLI auditing AI repositories for evals, cost leaks, and guardrails. | Runnable proof for the Production AI Pre-Mortem Audit ($250 service). |
+| `fastapi-ai-team` | Multi-agent engineering team with structured state transitions. | Concrete proof of LangGraph / agentic orchestration capabilities. |
