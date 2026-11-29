@@ -95,7 +95,7 @@ export default function AiAgentGuardrailsArticle() {
 
           <h2>The Three-Tier Guardrail Architecture</h2>
           <p>
-            In production systems like Wellows, we enforce guardrails across three distinct architectural
+            In production multi-agent systems, we enforce guardrails across three distinct architectural
             perimeters:
           </p>
 

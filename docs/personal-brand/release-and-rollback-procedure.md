@@ -13,12 +13,8 @@
 Before any production deployment is authorized, all of the following conditions must be satisfied:
 - [ ] **Gate G2 Explicit Owner Approval:** The owner has reviewed PR #25, content drafts, and responsive artifacts.
 - [ ] **Case Study Anonymization Sign-off:** The owner has confirmed the anonymized case study title and copy (*"AI Search Visibility Platform"*).
-- [ ] **Cloudflare Pre-Release Snapshot:** Record the currently active Cloudflare deployment ID prior to running `wrangler deploy`:
-  ```bash
-  npx wrangler deployments list
-  # Note active deployment ID: [PRE_RELEASE_DEPLOYMENT_ID]
-  ```
-- [ ] **Staging Verification:** Confirm that Article #3 (`/library/evaluating-ai-prototype-production-readiness/`) carries `robots: noindex, nofollow` and is excluded from `sitemap.xml` until its scheduled Days 11–14 release.
+- [ ] **Cloudflare Pre-Release Baseline:** Note current active deployment state in Cloudflare Dashboard (Workers & Pages -> `uzairkhatri-portfolio` -> Deployments) or run `npx wrangler deployments list` (if `CLOUDFLARE_API_TOKEN` is configured locally).
+- [ ] **Staging Verification:** Confirm that Article #3 (`evaluating-ai-prototype-production-readiness`) is staged in `docs/personal-brand/staged-articles/` and completely excluded from `app/`, `out/`, and `sitemap.xml` until its scheduled Days 11–14 release.
 - [ ] **Clean Working Tree:** All changes committed on branch `feat/problem-library-foundation`.
 - [ ] **Automated Regression Suite:** 100% passing (`npm test`).
 - [ ] **TypeScript Check:** 0 compilation errors (`npx tsc --noEmit`).
@@ -81,15 +77,28 @@ curl -I https://uzairkhatri.com/library/growth-outpaces-software/
 # Verify Calendly 302 redirect remains intact
 curl -I https://uzairkhatri.com/book
 
-# Verify staged Article 3 carries noindex header/meta
-curl -s https://uzairkhatri.com/library/evaluating-ai-prototype-production-readiness/ | grep -i "noindex"
+# Verify Article 3 is NOT reachable in production (HTTP 404 expected)
+curl -s -o /dev/null -w "%{http_code}\n" https://uzairkhatri.com/library/evaluating-ai-prototype-production-readiness/
 ```
 
-### Contact Form Live Verification Protocol:
-To verify end-to-end form dispatch without skewing genuine commercial analytics:
-1. Submit a test payload with name: `Internal QA Test`, email: `test-verify@uzairkhatri.com`, stage: `Idea / MVP`, message: `TEST-G2-VERIFY: Authorized pre-release delivery check`.
-2. Confirm the API returns `{ success: true, referenceId: "INQ-..." }`.
-3. Filter out `test-verify@uzairkhatri.com` in GA4 reporting to prevent contaminating genuine lead counts.
+### Contact Form Live Verification Protocol (Zero GA4 Contamination):
+To verify end-to-end form dispatch without skewing genuine commercial analytics or polluting lead counts:
+
+**Path 1: Client-Side Testing with Built-in Privacy Opt-Out (Recommended)**
+1. Open the form in a browser using the testing opt-out parameter:  
+   `https://uzairkhatri.com/?analytics=off#contact` (or `?test=true`).
+2. This URL parameter immediately instructs `components/analytics.ts` to set `window["ga-disable-G-1LXS5Z6GJ6"] = true` and `isAnalyticsAllowed() === false`.
+3. Submit test inquiry: name `QA Test`, email `test-verify@uzairkhatri.com`, stage `Idea / MVP`, message `TEST: Authorized post-release verification`.
+4. Result: Edge email dispatch executes normally, but **zero `generate_lead` events are emitted to GA4**.
+
+**Path 2: Direct Worker API Invocations (Bypasses Browser Analytics Entirely)**
+Run an edge API test directly via curl:
+```bash
+curl -s -X POST https://uzairkhatri.com/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"QA Smoke Test","email":"test-verify@uzairkhatri.com","stage":"Idea / MVP","message":"TEST: Authorized edge verification"}'
+```
+Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-..."}`. Zero client analytics code is touched.
 
 ---
 
@@ -97,16 +106,25 @@ To verify end-to-end form dispatch without skewing genuine commercial analytics:
 
 ### Scenario A: Cloudflare Edge Routing or Worker Runtime Failure
 *Symptom: Live domain returns HTTP 500, edge asset errors, or Worker execution timeouts.*
-- **Action (Targeted Instant Cloudflare Rollback):**
-  Do not guess the rollback version. Restore the exact pre-release deployment recorded in Step 1:
+
+- **Primary Action (Cloudflare Dashboard — Zero CLI/Token Dependencies):**
+  1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages**.
+  2. Select **`uzairkhatri-portfolio`**.
+  3. Click **Deployments** to view deployment history.
+  4. Locate the pre-release deployment (commit `353d8a9`).
+  5. Click the three dots (`...`) on that deployment row and select **Rollback**.
+  6. Confirm the rollback modal.  
+  *Result: Cloudflare instantly restores the previous known-good deployment globally across all edge nodes in ~15 seconds with zero local rebuild required.*
+
+- **Secondary Action (Wrangler CLI with Token):**
+  If `CLOUDFLARE_API_TOKEN` is exported in the terminal session:
   ```bash
-  # View deployments to confirm ID
+  # List recent deployments to find the previous deployment ID
   npx wrangler deployments list
 
-  # Instant rollback to the recorded pre-release deployment
+  # Execute instant CLI rollback
   npx wrangler rollback [PRE_RELEASE_DEPLOYMENT_ID]
   ```
-  *Result: Cloudflare instantly restores the previous worker bundle and static assets globally across all edge nodes in ~15 seconds, requiring zero local rebuild.*
 
 ### Scenario B: Code Rollback on Git `main`
 *Symptom: Unexpected browser rendering defect or functional regression discovered post-deployment.*

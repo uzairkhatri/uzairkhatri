@@ -334,7 +334,7 @@ export function ArchitectGuaranteeCard() {
         <span className={styles.architectRole}>Direct Engineer Review</span>
         <h4 className={styles.architectName}>Uzair Khatri &bull; AI Production Architect</h4>
         <p className={styles.architectBio}>
-          Every architecture triage is personally audited and recorded by me. Shipped production systems for enterprise life insurers, Savyour, and Wellows. Zero junior sales reps or outsourced contractors.
+          Every architecture triage is personally audited and recorded by me. Shipped production systems for enterprise life insurers, Savyour, and venture-backed multi-agent AI search platforms. Zero junior sales reps or outsourced contractors.
         </p>
       </div>
     </div>
@@ -346,7 +346,7 @@ export function ArchitectureProofShowcase() {
 
   const proofDetails: Record<string, { client: string; desc: string; stack: string[] }> = {
     wellows: {
-      client: "Wellows — Multi-Agent AI Search Visibility",
+      client: "AI Search Visibility Platform — Multi-Agent Architecture",
       desc: "LangGraph StateGraph router orchestrating 3 specialized agents with isolated error queues and LlamaGuard prompt safety.",
       stack: ["LangGraph", "FastAPI", "Qdrant", "Claude 3.5 Sonnet", "GPT-4o"],
     },
@@ -380,7 +380,7 @@ export function ArchitectureProofShowcase() {
           className={`${styles.proofTabBtn} ${selectedProof === "wellows" ? styles.proofTabBtnActive : ""}`}
           onClick={() => setSelectedProof("wellows")}
         >
-          Wellows // Multi-Agent AI
+          AI Search // Multi-Agent AI
         </button>
         <button
           type="button"

@@ -7,13 +7,12 @@ test("The Problem Library hub and articles are structured, canonical, and intern
   const libraryRoot = path.join(__dirname, "..", "app", "library");
   assert.equal(existsSync(path.join(libraryRoot, "page.tsx")), true, "Hub page /library/page.tsx must exist");
 
-  const expectedArticles = [
+  const expectedPublishedArticles = [
     "reduce-operational-costs",
-    "growth-outpaces-software",
-    "evaluating-ai-prototype-production-readiness"
+    "growth-outpaces-software"
   ];
 
-  for (const slug of expectedArticles) {
+  for (const slug of expectedPublishedArticles) {
     const articlePath = path.join(libraryRoot, slug, "page.tsx");
     assert.equal(existsSync(articlePath), true, `Article page ${slug}/page.tsx must exist`);
 
@@ -24,4 +23,25 @@ test("The Problem Library hub and articles are structured, canonical, and intern
     assert.match(code, /What Would Uzair Do\?/, `${slug} must cite signature series What Would Uzair Do?`);
     assert.match(code, /Tell Me Your Business Problem|Explore The Architecture Pre-Mortem/, `${slug} must provide a clear next step CTA`);
   }
+
+  // Verify Article #3 is staged out of production route tree
+  assert.equal(
+    existsSync(path.join(libraryRoot, "evaluating-ai-prototype-production-readiness")),
+    false,
+    "Article 3 must not exist under app/library/ in production route tree"
+  );
+
+  const stagedPath = path.join(
+    __dirname,
+    "..",
+    "docs",
+    "personal-brand",
+    "staged-articles",
+    "evaluating-ai-prototype-production-readiness.tsx"
+  );
+  assert.equal(
+    existsSync(stagedPath),
+    true,
+    "Article 3 must be preserved in docs/personal-brand/staged-articles/ for Days 11-14 rollout"
+  );
 });

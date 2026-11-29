@@ -39,9 +39,9 @@ Following independent strategic review, the following corrective actions were fu
 ---
 
 ### 3. Deliverables Cumulative
-- **Problem Library Articles**: 3 / 10 (Articles 1–3 drafted, tested, and pre-rendered in static build)
+- **Problem Library Articles**: 2 published / 1 staged in drafts (Articles 1 & 2 published; Article 3 staged in `docs/personal-brand/staged-articles/` for Days 11–14)
 - **LinkedIn Posts**: 6 / 20 (6 publication-ready drafts with UTM tags in `docs/personal-brand/linkedin-drafts-days-4-7.md`)
-- **New or Substantially Improved Case Studies**: 1 / 2 (Wellows overhaul completed with commercial context & boundary disclosure)
+- **New or Substantially Improved Case Studies**: 1 / 2 (AI Search Visibility Platform overhaul completed with commercial context, boundary disclosure, and client anonymization)
 - **Acceptance Gates**: 
   - Gate G1: Approved conditionally by Owner.
   - Gate G2: Assembled and submitted for Owner Review (Branch: `feat/problem-library-foundation`). **Zero production deployment.**
@@ -67,9 +67,9 @@ On isolated branch `feat/problem-library-foundation`, all Days 4–7 deliverable
    - Authored Article 3 (`app/library/evaluating-ai-prototype-production-readiness/page.tsx`): *Why AI Projects Work in Demos but Fail in Production (Executive Guide)*.
    - All articles include `BreadcrumbList` and `TechArticle` JSON-LD, canonical tags, reading time, author metadata, and problem-led CTAs.
 4. **Substantially Improved Case Study #1 (`P1-CASE-02`)**:
-   - Substantially overhauled Wellows case study in `app/work/wellows/page.tsx`.
+   - Substantially overhauled AI Search Visibility Platform case study in `app/work/wellows/page.tsx`.
    - Added Section 01 *Commercial Context & The Problem* (*The Commercial Blind Spot: Invisibility in Conversational AI Search*).
-   - Documented Uzair's architectural mandate and added explicit *Evidence & Boundary Disclosure* regarding confidential venture metrics.
+   - Documented Uzair's architectural mandate, enforced complete client and internal tool anonymization, and added explicit *Evidence & Boundary Disclosure* regarding confidential venture metrics.
 5. **Business Inquiry Contact Pathway Adapted (`P1-CONV-01`)**:
    - Updated `components/Contact.tsx` Section 05 eyebrow to `05 // BUSINESS PROBLEM INQUIRY · SCHEDULE A CONVERSATION`.
    - Updated heading to `"Don't bring me a technology requirement. Bring me a business problem."` and form header to `"Describe your business challenge for an objective architectural assessment."`
@@ -93,7 +93,7 @@ On isolated branch `feat/problem-library-foundation`, all Days 4–7 deliverable
 | `P0-POS-01` | Homepage & Layout Positioning Alignment | **Done** | `app/layout.tsx`, `components/Landing.tsx`, `components/JsonLd.tsx` |
 | `P0-CONT-02`| Headline Correction (Production AI Demo Failure) | **Done** | `app/insights/production-ai-architecture/page.tsx` |
 | `P0-LIB-01` | Scaffold Problem Library & Author 3 Articles | **Done** | `app/library/` (Hub + 3 articles in static build) |
-| `P1-CASE-02`| Substantially Improve Wellows Case Study | **Done** | `app/work/wellows/page.tsx` (Commercial context + boundary disclosure) |
+| `P1-CASE-02`| Substantially Improve AI Search Case Study | **Done** | `app/work/wellows/page.tsx` (Commercial context, client anonymization, boundary disclosure) |
 | `P1-CONV-01`| Adapt Business Inquiry Flow in Contact.tsx | **Done** | `components/Contact.tsx` (Preserving `/api/contact` & booking) |
 | `P1-DIST-01`| Draft 6 LinkedIn Posts & Profile Recommendations | **Done** | `docs/personal-brand/linkedin-drafts-days-4-7.md`, `profile-recommendations.md` |
 | `P0-QA-01`  | Automated Test Suite & Next.js Static Export | **Done** | 41/41 passing tests; 27/27 static pages exported to `out/` |

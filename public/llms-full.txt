@@ -39,12 +39,12 @@ Uzair Khatri (Uzair Iqbal) is a Principal AI Systems Architect and Senior Full-S
 
 ## Detailed Case Studies & Production Proof
 
-### Case Study 1: Wellows — Multi-Agent LLM Search Visibility Platform
+### Case Study 1: AI Search Visibility Platform — Multi-Agent Architecture
 - **URL**: https://uzairkhatri.com/work/wellows/
 - **Role**: Solutions Architect
 - **Challenge**: Single-query prototype scripts degraded under concurrent load, with unguarded token spend and ungrounded model outputs across AI search surfaces.
 - **Architecture**:
-  - Partitioned workflow into three specialized agents: **Citation Intelligence**, **OPTA**, and **KIVA** under a LangGraph supervisor.
+  - Partitioned workflow into three specialized agents: **Citation Intelligence**, **Audit Agent**, and **Remediation Agent** under a LangGraph supervisor.
   - Shared Qdrant retrieval layer grounding both analysis and remediation content against the same brand corpus.
   - AWS SQS FIFO and dead-letter queues (DLQ) decoupling ingress requests from long-running jobs so failed tasks remain preserved for inspection and retry.
   - AWS Bedrock failover to Claude 3.5 Sonnet on OpenAI HTTP 429 rate-limits.

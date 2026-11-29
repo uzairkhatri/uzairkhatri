@@ -156,7 +156,7 @@ const outcomes = [
   },
 ];
 
-export default function WellowsCaseStudy() {
+export default function AiSearchVisibilityCaseStudy() {
   return (
     <div className={styles.page}>
       <BreadcrumbJsonLd

@@ -5,10 +5,10 @@ const { test } = require("node:test");
 
 test("Rendered static HTML contains valid canonicals, unique titles, proper schema, and clean typography", () => {
   const outDir = path.join(__dirname, "..", "out");
-  if (!existsSync(outDir)) {
-    // If build hasn't run yet, skip static HTML assertions
-    return;
-  }
+  assert.ok(
+    existsSync(outDir),
+    "Production build directory 'out/' must exist. Execute 'npm run build' before running regression suite."
+  );
 
   const testPages = [
     { rel: "index.html", expectedCanonical: "https://uzairkhatri.com/" },
@@ -20,7 +20,10 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
 
   for (const page of testPages) {
     const filePath = path.join(outDir, page.rel);
-    if (!existsSync(filePath)) continue;
+    assert.ok(
+      existsSync(filePath),
+      `Rendered static page '${page.rel}' must exist in out/ directory`
+    );
 
     const html = readFileSync(filePath, "utf8");
 
@@ -56,16 +59,35 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
       /<script[^>]*type="application\/ld\+json"[^>]*>/i,
       `${page.rel} must contain application/ld+json script tags`
     );
-  }
 
-  // 5. Check Homepage WebSite and Person structured data alignment
-  const homeHtmlPath = path.join(outDir, "index.html");
-  if (existsSync(homeHtmlPath)) {
-    const homeHtml = readFileSync(homeHtmlPath, "utf8");
-    assert.match(
-      homeHtml,
-      /AI Solutions Architect &amp; Technology Advisor|AI Solutions Architect & Technology Advisor/i,
-      "Homepage must reflect approved positioning in rendered output"
+    // 5. Strict client confidentiality check in rendered output
+    assert.doesNotMatch(
+      html,
+      /Visit wellows\.com|Wellows \/\/ Multi-Agent|KIVA Writer|OPTA Auditor/i,
+      `${page.rel} must not contain unanonymized client or tool names`
     );
   }
+
+  // 6. Strict check: Unpublished Article #3 must be completely excluded from production out/
+  const article3OutPath = path.join(
+    outDir,
+    "library",
+    "evaluating-ai-prototype-production-readiness",
+    "index.html"
+  );
+  assert.equal(
+    existsSync(article3OutPath),
+    false,
+    "Unpublished Article #3 must NOT exist in production out/ bundle; it is staged for Days 11-14"
+  );
+
+  // 7. Check Homepage WebSite and Person structured data alignment
+  const homeHtmlPath = path.join(outDir, "index.html");
+  assert.ok(existsSync(homeHtmlPath), "Homepage index.html must exist");
+  const homeHtml = readFileSync(homeHtmlPath, "utf8");
+  assert.match(
+    homeHtml,
+    /AI Solutions Architect &amp; Technology Advisor|AI Solutions Architect & Technology Advisor/i,
+    "Homepage must reflect approved positioning in rendered output"
+  );
 });

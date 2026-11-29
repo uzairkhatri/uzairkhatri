@@ -77,6 +77,20 @@ Organize the Featured section with 3 high-impact cards:
    - Description: `Objective architectural reviews, fixed-scope technical audits, and advisory for growing engineering organizations.`
    - Link: `https://uzairkhatri.com/?utm_source=linkedin&utm_medium=profile&utm_campaign=featured_home`
 
+### D. Experience Section & Search Snippet Anonymization (Client Confidentiality Action)
+**Issue Identified from Live Bing Search Snippet:**
+Bing currently surfaces the snippet:
+> *"At Wellows, I led AI architecture and helped take an AI content intelligence platform into production. Multi-agent workflows, RAG..."*
+
+To enforce strict client confidentiality and protect non-public commercial agreements, update this role entry in LinkedIn Experience:
+- **Company Name / Header:** Confidential Venture Studio / AI Search Technology Venture (or Stealth AI Platform)
+- **Role Title:** AI Solutions Architect
+- **Updated Role Description:**
+```text
+Led production AI architecture for an enterprise LLM search visibility platform. Designed multi-agent workflows (LangGraph), citation monitoring across major conversational LLMs, and grounded vector retrieval pipelines with automated Bedrock failover and deterministic guardrails.
+```
+*Note: Once updated, search engines will naturally refresh their cached snippets upon subsequent crawls, eliminating third-party brand exposure.*
+
 ---
 
 ## 2. GitHub Profile Optimization (`github.com/uzairkhatri`)
@@ -109,6 +123,7 @@ I design and scale production AI systems, eliminate operational drag, and advise
 ## 3. Social / Search Consistency Checklist
 - [ ] Update LinkedIn Headline.
 - [ ] Update LinkedIn About Section.
+- [ ] Update LinkedIn Experience Role (Anonymize venture studio role to remove client name).
 - [ ] Configure LinkedIn Featured Cards (3 links with UTM tags).
 - [ ] Update GitHub Bio & Profile README.
 - [ ] Ensure all public profiles link to `https://uzairkhatri.com` with canonical HTTPS (no `www` redirect latency).

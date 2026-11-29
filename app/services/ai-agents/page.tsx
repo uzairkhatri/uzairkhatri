@@ -40,10 +40,10 @@ export default function AIAgentsServicePage() {
         eyebrow="Agentic AI Workflows & Runtimes"
         title={<>Multi-agent systems designed for <em>unforgiving production.</em></>}
         intro="I architect stateful, error-isolated multi-agent workflows using LangGraph, structured memory contracts, deterministic guardrails, and asynchronous task execution that survive model rate-limits, context bloat, and hallucinations."
-        proof="Solutions Architect on the Wellows LLM search visibility platform (KIVA, OPTA, Citation Intelligence) with shared vector retrieval and automated multi-agent remediation pipelines."
+        proof="Solutions Architect on an enterprise LLM search visibility platform (Remediation Agent, Technical Auditor, Citation Intelligence) with shared vector retrieval and automated multi-agent remediation pipelines."
         primaryLabel="Discuss Agent Architecture"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Read Wellows Case Study"
+        secondaryLabel="Read Architecture Case Study"
         secondaryHref={withBasePath("/work/wellows/")}
         stats={[
           { value: "3+", label: "Isolated agents coordinated in production clusters" },

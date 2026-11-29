@@ -17,7 +17,7 @@ const PRODUCTION_PROJECTS: ProductionProject[] = [
   {
     category: "Production AI Platform",
     categoryTag: "AI & RAG ARCHITECTURE",
-    title: "Wellows",
+    title: "AI Search Platform",
     clientContext: "Multi-Agent Search Visibility & Citation Engine",
     problem:
       "Single-query prototype scripts degraded under concurrent load, with unguarded token spend and ungrounded model outputs across search surfaces.",

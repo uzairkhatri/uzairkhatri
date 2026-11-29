@@ -57,7 +57,7 @@
 | **Screen Page Views** | 523 | ~1.44 pages per session. |
 | **Total Engagement** | 4,224 seconds | ~12.9 seconds per active user overall. |
 | **Suspected Automated Traffic** | Concentrated in US cloud data centers | **Quality Audit Finding**: A significant portion of US desktop traffic is concentrated in data center regions: Council Bluffs (Google), Boardman (AWS), Moses Lake (Azure), Ashburn (AWS Hub), Boydton (Microsoft), and Flint Hill. These likely represent automated crawlers, uptime checkers, or headless scrapers with low dwell times (~5-8s). |
-| **Potentially Engaged Human Traffic** | Pakistan (Karachi, Sialkot), New York, Dublin, Amsterdam | Higher dwell times (159 views across 16 Karachi desktop users; ~82s on Russian translation view; 20-23s on Wellows and EFU Life case studies). |
+| **Potentially Engaged Human Traffic** | Pakistan (Karachi, Sialkot), New York, Dublin, Amsterdam | Higher dwell times (159 views across 16 Karachi desktop users; ~82s on Russian translation view; 20-23s on AI Search Visibility and EFU Life case studies). |
 
 ---
 
@@ -65,8 +65,8 @@
 
 | Deliverable Type | Master Plan Commitment | Verified Completed | Current Status |
 | :--- | :---: | :---: | :---: |
-| **Problem Library Articles** | 10 | 3 | Articles 1–3 implemented & verified in static build (PR #25) |
+| **Problem Library Articles** | 10 | 2 | Articles 1 & 2 published; Article #3 staged in drafts for Days 11–14 (PR #25) |
 | **LinkedIn Distribution Posts** | 20 | 6 | Posts 1–6 complete with UTM tags in `docs/personal-brand/` (PR #25) |
-| **New / Substantially Improved Case Studies** | 2 (optional 3rd) | 1 | Wellows overhaul complete with commercial context & boundary disclosure (PR #25) |
+| **New / Substantially Improved Case Studies** | 2 (optional 3rd) | 1 | AI Search Visibility Platform overhaul complete with commercial context, boundary disclosure, and client anonymization (PR #25) |
 | **Acceptance Gates** | 5 | 1 | **Gate G1 Approved**; **Gate G2 in Review** (Branch pushed, PR #25 open; release held) |
-| **Automated Regression Tests** | — | 41 / 41 passing | 100% passing rate (`npm test`), zero TypeScript errors |
+| **Automated Regression Tests** | — | 43 / 43 passing | 100% passing rate (`npm test`), zero TypeScript errors |

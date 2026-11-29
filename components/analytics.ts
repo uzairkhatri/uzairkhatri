@@ -18,8 +18,11 @@ export function isAnalyticsAllowed() {
       !["uzairkhatri.com", "www.uzairkhatri.com"].includes(window.location.hostname)) return false;
   if (window["ga-disable-G-1LXS5Z6GJ6"]) return false;
   try {
-    return new URLSearchParams(window.location.search).get("analytics") !== "off" &&
-      window.localStorage.getItem(OPT_OUT_KEY) !== "true";
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("analytics") === "off" || params.get("test") === "true" || params.get("optout") === "true") {
+      return false;
+    }
+    return window.localStorage.getItem(OPT_OUT_KEY) !== "true";
   } catch {
     // Fail closed when the browser cannot read a saved testing preference.
     return false;
@@ -28,10 +31,12 @@ export function isAnalyticsAllowed() {
 
 export function initializeAnalytics() {
   if (typeof window === "undefined") return false;
-  const preference = new URLSearchParams(window.location.search).get("analytics");
+  const params = new URLSearchParams(window.location.search);
+  const preference = params.get("analytics");
+  const isTest = params.get("test") === "true" || params.get("optout") === "true";
   try {
-    if (preference === "off") window.localStorage.setItem(OPT_OUT_KEY, "true");
-    if (preference === "on") window.localStorage.removeItem(OPT_OUT_KEY);
+    if (preference === "off" || isTest) window.localStorage.setItem(OPT_OUT_KEY, "true");
+    if (preference === "on" && !isTest) window.localStorage.removeItem(OPT_OUT_KEY);
   } catch {
     window["ga-disable-G-1LXS5Z6GJ6"] = true;
     return false;

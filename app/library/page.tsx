@@ -49,16 +49,6 @@ const articles = [
       "The software that brought a business to its first $5M will quietly break at $15M: database row contention, webhook timeouts, race conditions, and synchronous processing queues. A practical architectural triage for founders and engineering leaders before replatforming.",
     primaryProblem: "System crashes, degraded response times, and concurrency failures during peak sales bursts.",
   },
-  {
-    slug: "evaluating-ai-prototype-production-readiness",
-    series: "What Would Uzair Do?",
-    category: "Executive Decision",
-    readTime: "9 min read",
-    title: "How to Decide Whether an AI Prototype Is Ready for Production",
-    excerpt:
-      "Moving an AI proof-of-concept into live enterprise operations requires an executive decision framework: evaluating compounding error probability, deterministic fallback boundaries, unit economics per invocation, and operational blast radiuses.",
-    primaryProblem: "Uncertainty whether an impressive generative AI demo will survive customer-facing traffic.",
-  },
 ];
 
 export default function ProblemLibraryPage() {
