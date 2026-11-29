@@ -65,8 +65,8 @@
 
 | Deliverable Type | Master Plan Commitment | Verified Completed | Current Status |
 | :--- | :---: | :---: | :---: |
-| **Problem Library Articles** | 10 | 0 | 3 drafts in progress on `feat/problem-library-foundation` |
-| **LinkedIn Distribution Posts** | 20 | 0 | 6 post drafts in progress on `feat/problem-library-foundation` |
-| **New / Substantially Improved Case Studies** | 2 (optional 3rd) | 0 | 0/2 completed; Wellows overhaul in progress |
-| **Acceptance Gates** | 5 | 1 | **Gate G1 Conditionally Approved**; Days 4–7 execution active |
-| **Critical P0 Defects** | — | 1 resolved (Master plan restored); 1 monitored (Indexing latency) | Branch-based implementation active |
+| **Problem Library Articles** | 10 | 3 | Articles 1–3 implemented & verified in static build (PR #25) |
+| **LinkedIn Distribution Posts** | 20 | 6 | Posts 1–6 complete with UTM tags in `docs/personal-brand/` (PR #25) |
+| **New / Substantially Improved Case Studies** | 2 (optional 3rd) | 1 | Wellows overhaul complete with commercial context & boundary disclosure (PR #25) |
+| **Acceptance Gates** | 5 | 1 | **Gate G1 Approved**; **Gate G2 in Review** (Branch pushed, PR #25 open; release held) |
+| **Automated Regression Tests** | — | 41 / 41 passing | 100% passing rate (`npm test`), zero TypeScript errors |
