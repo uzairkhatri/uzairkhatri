@@ -10,22 +10,22 @@ import Footer from "@/components/Footer";
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "Wellows Case Study — Multi-Agent AI Workflow Architecture",
+  title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
   description:
-    "How Uzair Khatri designed the production AI services and multi-agent workflow architecture for Wellows, an LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI, then closing gaps through automated content and technical remediation.",
+    "How Uzair Khatri designed the production AI services and multi-agent workflow architecture for an enterprise LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/wellows/",
   },
   openGraph: {
-    title: "Wellows Case Study — Multi-Agent AI Workflow Architecture",
-    description: "An LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
+    title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
     url: "https://uzairkhatri.com/work/wellows/",
-    images: [{ url: ogImage, width: 1734, height: 907, alt: "Wellows Architecture Case Study" }],
+    images: [{ url: ogImage, width: 1734, height: 907, alt: "AI Search Visibility Architecture Case Study" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wellows Case Study — Multi-Agent AI Workflow Architecture",
-    description: "An LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
+    title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
     images: [ogImage],
   },
 };
@@ -163,14 +163,16 @@ export default function WellowsCaseStudy() {
         items={[
           { name: "Home", url: "https://uzairkhatri.com/" },
           { name: "Selected Work", url: "https://uzairkhatri.com/#work" },
-          { name: "Wellows Case Study", url: "https://uzairkhatri.com/work/wellows/" },
+          { name: "AI Search Visibility Case Study", url: "https://uzairkhatri.com/work/wellows/" },
         ]}
       />
       <TechArticleJsonLd
-        title="Wellows Case Study — Multi-Agent AI Workflow Architecture"
-        description="How Uzair Khatri designed the production AI services and multi-agent workflow architecture for Wellows, an LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI, then closing gaps through automated content and technical remediation."
+        title="AI Search Visibility Platform — Multi-Agent Architecture Case Study"
+        description="How Uzair Khatri designed the production AI services and multi-agent workflow architecture for an enterprise LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI."
         url="https://uzairkhatri.com/work/wellows/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
+        datePublished="2026-11-29"
+        dateModified="2026-11-29"
       />
       <SubPageNav />
 
@@ -183,11 +185,11 @@ export default function WellowsCaseStudy() {
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
-              Wellows <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>Multi-Agent AI Workflow Architecture</span>
+              AI Search Visibility Platform <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>Multi-Agent AI Workflow Architecture</span>
             </h1>
-            <p className={styles.heroSub}>LLM Search Visibility Platform</p>
+            <p className={styles.heroSub}>Enterprise LLM Citation &amp; Remediation Platform</p>
             <p className={styles.heroDesc}>
-              How I designed the production architecture for a platform that measures whether a brand
+              How I designed the production architecture for an enterprise platform that measures whether a brand
               shows up in AI answers across ChatGPT, Gemini, Perplexity, and Google AI, then closes
               the gaps it finds through automated content generation and technical page remediation.
               Prototype to live business system in eleven weeks.
@@ -198,9 +200,9 @@ export default function WellowsCaseStudy() {
               <span><strong>Grounded</strong> vector retrieval</span>
             </div>
             <p className={styles.heroLive}>
-              <a href="https://wellows.com" target="_blank" rel="noreferrer">
-                View the live platform &rarr;
-              </a>
+              <span className={styles.tag} style={{ borderColor: "rgba(212, 170, 103, 0.4)", color: "#d4aa67" }}>
+                Production Venture Deployment
+              </span>
             </p>
           </div>
           <ProjectVisual type="wellows" variant="hero" />
@@ -230,7 +232,7 @@ export default function WellowsCaseStudy() {
               hours per client each month, provided zero historical trend tracking, and could not generate verified remediation advice.
             </p>
             <p>
-              Wellows had a strong product hypothesis: brands need automated visibility intelligence and automated remediation. The early
+              The venture had a clear commercial hypothesis: brands need automated visibility intelligence and automated remediation. The early
               prototype proved market interest, but the underlying system was a fragile collection of disconnected scripts. Citation monitoring,
               technical auditing, and content drafting each ran manually with no shared context, no rate-limit defenses, and no operational
               cost controls.

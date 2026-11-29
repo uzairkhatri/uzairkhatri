@@ -150,8 +150,8 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": "https://uzairkhatri.com/#website",
   "url": "https://uzairkhatri.com",
-  "name": "Uzair Khatri | AI Production Architect",
-  "description": "Portfolio and architecture case studies of Uzair Khatri — AI Systems Architect, Full-Stack Web Developer, and SaaS Engineer.",
+  "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
+  "description": "Portfolio and architecture case studies of Uzair Khatri — AI Solutions Architect & Technology Advisor.",
   "publisher": {
     "@id": "https://uzairkhatri.com/#person"
   }
@@ -195,11 +195,15 @@ export function TechArticleJsonLd({
   description,
   url,
   image,
+  datePublished = "2026-11-29",
+  dateModified = "2026-11-29",
 }: {
   title: string;
   description: string;
   url: string;
   image?: string;
+  datePublished?: string;
+  dateModified?: string;
 }) {
   const schema = {
     "@context": "https://schema.org",
@@ -207,6 +211,8 @@ export function TechArticleJsonLd({
     "headline": title,
     "description": description,
     "url": url,
+    "datePublished": datePublished,
+    "dateModified": dateModified,
     "image": image || "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921",
     "author": {
       "@type": "Person",
@@ -233,7 +239,7 @@ const profilePageSchema = {
   "@type": "ProfilePage",
   "@id": "https://uzairkhatri.com/#profilepage",
   "url": "https://uzairkhatri.com",
-  "name": "Uzair Khatri | AI Production Architect & SaaS Engineer",
+  "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
   "isPartOf": {
     "@id": "https://uzairkhatri.com/#website"
   },

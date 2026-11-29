@@ -49,8 +49,8 @@ Where I Help Businesses:
 • Scalable Backend Systems: Decoupling relational bottlenecks, untangling legacy monoliths, and architecting distributed systems built to endure rapid business growth.
 
 Selected Architectural Impact:
-• Architected enterprise AI search, multi-agent workflows, and document intelligence systems at Wellows, reducing manual synthesis overhead across complex corpuses.
-• Designed and scaled high-concurrency fintech and backend services at EFU Life and corporate client environments, maintaining strict fault tolerance and data integrity.
+• Architected conversational AI search intelligence platforms, multi-agent workflows, and vector retrieval pipelines for venture-backed AI products.
+• Engineered high-concurrency transactional backend systems, distributed locks, and resilient core microservices for high-volume enterprise and fintech platforms.
 • Created The Problem Library (uzairkhatri.com/library/)—a public knowledge base documenting real-world architecture patterns for solving software scaling and AI reliability bottlenecks.
 
 Whether you are evaluating an AI prototype for production readiness, diagnosing a persistent system bottleneck, or seeking an objective architectural review:
@@ -70,7 +70,7 @@ Organize the Featured section with 3 high-impact cards:
    - Link: `https://uzairkhatri.com/library/?utm_source=linkedin&utm_medium=profile&utm_campaign=featured_library`
 2. **Card 2: Production AI Failure Analysis**
    - Title: `Why AI Projects Work in Demos but Fail in Production`
-   - Description: `A deep-dive architectural post-mortem analyzing why 80% of enterprise AI prototypes stumble on non-deterministic failure modes.`
+   - Description: `A deep-dive architectural post-mortem analyzing why enterprise AI prototypes stumble on non-deterministic failure modes and how to engineer resilient production runtimes.`
    - Link: `https://uzairkhatri.com/insights/production-ai-architecture/?utm_source=linkedin&utm_medium=profile&utm_campaign=featured_demo_fail`
 3. **Card 3: Architecture Audit & Advisory**
    - Title: `Uzair Khatri — AI Solutions Architecture & Technical Advisory`
