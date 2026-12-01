@@ -9,7 +9,9 @@ test("The Problem Library hub and articles are structured, canonical, and intern
 
   const expectedPublishedArticles = [
     "reduce-operational-costs",
-    "growth-outpaces-software"
+    "growth-outpaces-software",
+    "evaluating-ai-prototype-production-readiness",
+    "ai-or-conventional-automation"
   ];
 
   for (const slug of expectedPublishedArticles) {
@@ -24,36 +26,16 @@ test("The Problem Library hub and articles are structured, canonical, and intern
     assert.match(code, /Tell Me Your Business Problem|Explore The Architecture Pre-Mortem/, `${slug} must provide a clear next step CTA`);
   }
 
-  // Verify Article #3 is staged out of production route tree
-  assert.equal(
-    existsSync(path.join(libraryRoot, "evaluating-ai-prototype-production-readiness")),
-    false,
-    "Article 3 must not exist under app/library/ in production route tree"
-  );
 
-  const stagedPath = path.join(
-    __dirname,
-    "..",
-    "docs",
-    "personal-brand",
-    "staged-articles",
-    "evaluating-ai-prototype-production-readiness.tsx"
-  );
-  assert.equal(
-    existsSync(stagedPath),
-    true,
-    "Article 3 must be preserved in docs/personal-brand/staged-articles/ for Days 11-14 rollout"
-  );
 });
 
 test("Public discovery resources link to the released Problem Library articles only", () => {
   const root = path.join(__dirname, "..", "public");
   for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml"]) {
     const contents = readFileSync(path.join(root, file), "utf8");
-    for (const slug of ["", "reduce-operational-costs/", "growth-outpaces-software/"]) {
+    for (const slug of ["", "reduce-operational-costs/", "growth-outpaces-software/", "evaluating-ai-prototype-production-readiness/", "ai-or-conventional-automation/"]) {
       assert.ok(contents.includes("https://uzairkhatri.com/library/" + slug), file + " must link to " + slug);
     }
-    assert.ok(!contents.includes("/library/evaluating-ai-prototype-production-readiness/"), file + " must not advertise staged article");
   }
   assert.match(readFileSync(path.join(root, "robots.txt"), "utf8"), /User-agent: OAI-SearchBot\s+Allow: \//);
 });
