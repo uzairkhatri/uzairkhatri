@@ -46,7 +46,7 @@ const articles = [
     readTime: "8 min read",
     title: "What to Do When Business Growth Outpaces Existing Software",
     excerpt:
-      "The software that brought a business to its first $5M will quietly break at $15M: database row contention, webhook timeouts, race conditions, and synchronous processing queues. A practical architectural triage for founders and engineering leaders before replatforming.",
+      "As a business grows, software can struggle with database contention, webhook timeouts, race conditions, and synchronous processing. A practical architectural triage for founders and engineering leaders before replatforming.",
     primaryProblem: "System crashes, degraded response times, and concurrency failures during peak sales bursts.",
   },
 ];
@@ -70,7 +70,7 @@ export default function ProblemLibraryPage() {
             The Problem <span>Library.</span>
           </h1>
           <p className={styles.hubSubtitle}>
-            A searchable collection of real business challenges, operational bottlenecks, and technology trade-offs.
+            A collection of real business challenges, operational bottlenecks, and technology trade-offs.
             Written for founders, CEOs, CTOs, and operations leaders who need independent diagnostic judgment rather
             than generic technology sales pitches.
           </p>
