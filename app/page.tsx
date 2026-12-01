@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "https://uzairkhatri.com/" } };
 import Landing from "@/components/Landing";
 import DualPathways from "@/components/DualPathways";
 import Contact from "@/components/Contact";

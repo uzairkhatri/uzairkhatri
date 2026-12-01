@@ -101,3 +101,50 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
     "Homepage must reflect approved positioning in rendered output"
   );
 });
+
+test("Every sitemap URL has a self-canonical, indexable static document and is reachable from home", () => {
+  const root = path.join(__dirname, "..", "out");
+  const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.ok(urls.length > 0);
+  const documents = new Map();
+  const titles = new Set();
+  const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map(m => [m[1].toLowerCase(), m[2]]));
+  for (const url of urls) {
+    const u = new URL(url);
+    assert.equal(u.origin, "https://uzairkhatri.com");
+    const html = readFileSync(path.join(root, u.pathname.slice(1), "index.html"), "utf8");
+    const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+    assert.ok(head, url + " missing head");
+    const canonicals = [...head.matchAll(/<link\b[^>]*>/gi)].map(m => attrs(m[0])).filter(a => a.rel === "canonical");
+    assert.deepEqual(canonicals.map(a => a.href), [url], url + " canonical mismatch");
+    for (const m of head.matchAll(/<meta\b[^>]*>/gi)) {
+      const a = attrs(m[0]);
+      if (/^(robots|googlebot)$/i.test(a.name || "")) assert.doesNotMatch(a.content || "", /\b(noindex|none)\b/i, url);
+      assert.notEqual((a["http-equiv"] || "").toLowerCase(), "refresh", url + " redirects");
+    }
+    const title = head.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+    assert.ok(title, url + " missing title");
+    assert.ok(!titles.has(title), url + " duplicate title");
+    titles.add(title);
+    assert.match(html, /<h1\b/i, url + " missing server-rendered heading");
+    documents.set(url, html);
+  }
+  const seen = new Set();
+  const queue = ["https://uzairkhatri.com/"];
+  while (queue.length) {
+    const url = queue.shift();
+    if (seen.has(url) || !documents.has(url)) continue;
+    seen.add(url);
+    for (const m of documents.get(url).matchAll(/<a\b[^>]*>/gi)) {
+      const href = attrs(m[0]).href;
+      if (!href) continue;
+      try {
+        const target = new URL(href, url);
+        target.hash = ""; target.search = "";
+        if (documents.has(target.href) && !seen.has(target.href)) queue.push(target.href);
+      } catch {}
+    }
+  }
+  assert.deepEqual(urls.filter(url => !seen.has(url)), [], "Sitemap pages must be reachable through HTML links");
+});
