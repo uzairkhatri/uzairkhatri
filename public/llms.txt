@@ -47,6 +47,8 @@ Business-first architectural guidance for founders, CTOs and operations leaders.
 
 - [How to Decide Whether an AI Prototype Is Ready for Production](https://uzairkhatri.com/library/evaluating-ai-prototype-production-readiness/): Assess AI release risk.
 - [Should You Use AI or Conventional Automation?](https://uzairkhatri.com/library/ai-or-conventional-automation/): Compare automation approaches.
+- [Why Software Teams Take Too Long to Deliver Features](https://uzairkhatri.com/library/why-software-delivery-slows-down/): Identify queues and architectural constraints before adding headcount.
+- [Turning Business Data Into Better Decisions](https://uzairkhatri.com/library/turning-business-data-into-decisions/): Define trustworthy metrics and connect them to measurable actions.
 
 ## Ways We Can Work Together
 
