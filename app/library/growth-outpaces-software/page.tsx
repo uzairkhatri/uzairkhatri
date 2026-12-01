@@ -65,7 +65,7 @@ export default function GrowthOutpacesSoftwareArticle() {
             derailing the roadmap with a risky, multi-year full rebuild.
           </p>
           <div className={styles.articleAuthorBar}>
-            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect</span>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect &amp; Technology Advisor</span>
             <span>·</span>
             <span>8 min read</span>
             <span>·</span>
