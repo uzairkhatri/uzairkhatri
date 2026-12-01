@@ -68,7 +68,7 @@ export default function EvaluatingAiPrototypeReadinessArticle() {
             <span>·</span>
             <span>9 min read</span>
             <span>·</span>
-            <span>Dec 2026</span>
+            <time dateTime="2026-12-01">Published Dec 1, 2026</time>
           </div>
         </div>
       </header>
@@ -226,7 +226,7 @@ export default function EvaluatingAiPrototypeReadinessArticle() {
             <a href={withBasePath("/audit/")}>Production Architecture Pre-Mortem</a>.
           </p>
 
-          <h2>What production agent work taught me</h2><p>On an AI search platform I helped architect, we migrated agent workflows to LangGraph and introduced validation, hallucination detection and clarification paths. Streaming a plausible answer was not sufficient evidence that the workflow had completed correctly.</p><p>Evaluate each transition separately: retrieval evidence, tool authorization, output validation and recovery. A confidence score is not a calibrated probability unless tested against representative outcomes. Below a validated threshold, abstain, clarify or route to review rather than silently proceeding.</p>
+          <h2>What production agent work taught me</h2><p>I owned the architecture of a production AI search platform and designed LangGraph-routed agents with isolated state and independent retry logic. We introduced validation, hallucination detection and clarification paths. An LLM evaluator gate at 0.85 confidence supported automated extraction and classification, replacing manual workflow review. Profiling slow paths, queueing blocking work and simplifying service calls reduced API latency from 800ms to 120ms. Streaming a plausible answer was not sufficient evidence that the workflow had completed correctly.</p><p>Evaluate each transition separately: retrieval evidence, tool authorization, output validation and recovery. A confidence score is not a calibrated probability unless tested against representative outcomes. Below a validated threshold, abstain, clarify or route to review rather than silently proceeding.</p>
 <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Need an Objective Pre-Launch Architecture Review?</h3>
             <p className={styles.inquiryCtaDesc}>
