@@ -92,9 +92,9 @@ The contribution includes focused regression coverage, package-level validation,
 
 | Product | System | Engineering focus |
 | :--- | :--- | :--- |
-| [Wellows](https://uzairkhatri.com/work/wellows/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | AI search visibility platform | Multi-agent workflows, retrieval, citation scoring, and production observability |
+| [AI Search Visibility Platform](https://uzairkhatri.com/work/wellows/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | AI search visibility platform | Multi-agent workflows, retrieval, citation scoring, and production observability |
 | [Savyour](https://uzairkhatri.com/work/savyour/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Fintech and merchant platform | Distributed services, ledger workflows, partner APIs, and settlement processing |
-| [EFU Life](https://uzairkhatri.com/work/efu-life/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Regulated insurance workflows | Auditable workflow services, enterprise integration, and access controls |
+| [Enterprise Insurer](https://uzairkhatri.com/work/efu-life/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Regulated insurance workflows | Auditable workflow services, enterprise integration, and access controls |
 | [ClassFlow](https://uzairkhatri.com/work/classflow/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Live marketplace SaaS | Concurrency control, Redis coordination, matching, and payment workflows |
 
 Detailed outcomes and architecture metrics are available in the [case studies](https://uzairkhatri.com/case-studies/?utm_source=github&utm_medium=profile&utm_campaign=experience_table).

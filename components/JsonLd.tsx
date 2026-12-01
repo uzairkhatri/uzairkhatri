@@ -4,7 +4,7 @@ const personSchema = {
   "@id": "https://uzairkhatri.com/#person",
   "name": "Uzair Khatri",
   "alternateName": ["uzairkhatri", "Uzair Iqbal", "Uzair Iqbal Khatri"],
-  "jobTitle": "Principal AI Systems Architect & Full-Stack SaaS Engineer",
+  "jobTitle": "AI Solutions Architect & Technology Advisor",
   "url": "https://uzairkhatri.com",
   "image": "https://uzairkhatri.com/img/profile/hero-portrait.png",
   "email": "mailto:hello@uzairkhatri.com",
@@ -14,8 +14,10 @@ const personSchema = {
     "https://dev.to/uzairkhatri"
   ],
   "knowsAbout": [
-    "AI Services",
-    "Artificial Intelligence Architecture",
+    "AI Solutions Architecture",
+    "Technology Advisory",
+    "Business Problem Diagnosis",
+    "Architecture Pre-Mortems",
     "Agentic AI Workflows",
     "LangGraph StateGraph Orchestration",
     "Web Development",
@@ -28,14 +30,14 @@ const personSchema = {
     "Amazon Web Services (AWS)",
     "PostgreSQL & Database Scaling"
   ],
-  "description": "Uzair Khatri is an AI Systems Architect and SaaS Engineer specializing in enterprise AI services, multi-agent workflows, full-stack web development, and cloud-native backends."
+  "description": "Uzair Khatri is an AI Solutions Architect & Technology Advisor who helps businesses solve valuable operational and growth problems through intelligent systems architecture, resilient automation, and production-grade AI."
 };
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://uzairkhatri.com/#service",
-  "name": "Uzair Khatri — AI Systems Architecture & SaaS Engineering",
+  "name": "Uzair Khatri — AI Solutions Architecture & Technology Advisory",
   "url": "https://uzairkhatri.com",
   "image": "https://uzairkhatri.com/img/profile/hero-portrait.png",
   "email": "hello@uzairkhatri.com",
@@ -148,8 +150,8 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": "https://uzairkhatri.com/#website",
   "url": "https://uzairkhatri.com",
-  "name": "Uzair Khatri | AI Production Architect",
-  "description": "Portfolio and architecture case studies of Uzair Khatri — AI Systems Architect, Full-Stack Web Developer, and SaaS Engineer.",
+  "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
+  "description": "Portfolio and architecture case studies of Uzair Khatri — AI Solutions Architect & Technology Advisor.",
   "publisher": {
     "@id": "https://uzairkhatri.com/#person"
   }
@@ -193,11 +195,15 @@ export function TechArticleJsonLd({
   description,
   url,
   image,
+  datePublished = "2026-11-29",
+  dateModified = "2026-11-29",
 }: {
   title: string;
   description: string;
   url: string;
   image?: string;
+  datePublished?: string;
+  dateModified?: string;
 }) {
   const schema = {
     "@context": "https://schema.org",
@@ -205,6 +211,8 @@ export function TechArticleJsonLd({
     "headline": title,
     "description": description,
     "url": url,
+    "datePublished": datePublished,
+    "dateModified": dateModified,
     "image": image || "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921",
     "author": {
       "@type": "Person",
@@ -231,7 +239,7 @@ const profilePageSchema = {
   "@type": "ProfilePage",
   "@id": "https://uzairkhatri.com/#profilepage",
   "url": "https://uzairkhatri.com",
-  "name": "Uzair Khatri | AI Production Architect & SaaS Engineer",
+  "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
   "isPartOf": {
     "@id": "https://uzairkhatri.com/#website"
   },

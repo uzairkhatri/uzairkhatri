@@ -26,7 +26,7 @@
 
 ## Selected Work & Case Studies
 
-- **Wellows (Production AI Platform)**: Co-engineered multi-agent search visibility & citation remediation engine using LangGraph state machines, shared Qdrant retrieval, and AWS SQS/DLQ queues with Bedrock failover.
+- **AI Search Visibility Platform (Production AI)**: Co-engineered multi-agent search visibility & citation remediation engine using LangGraph state machines, shared Qdrant retrieval, and AWS SQS/DLQ queues with Bedrock failover.
   - Link: https://uzairkhatri.com/work/wellows/
 - **Savyour (Fintech & Distributed Backend)**: Architected distributed mutex locking with Redis Redlock, idempotent HMAC webhook ingestion, Bloom deduplication, and PostgreSQL double-entry transaction ledger.
   - Link: https://uzairkhatri.com/work/savyour/

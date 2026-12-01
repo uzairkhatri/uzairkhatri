@@ -12,7 +12,7 @@
 > [!IMPORTANT]
 > **Deliverable Accounting Standard**: Existing technical write-ups in the repository (`/work/wellows/`, `/work/savyour/`, etc.) serve as architectural evidence, but they do **NOT** count as completed deliverables for this 30-day initiative. The approved master plan commits to **two new or substantially improved, business-outcome-focused case studies** (Current Progress: **0 / 2** completed deliverables).
 
-### Technical Case 1: Wellows — Multi-Agent AI Workflow Architecture
+### Technical Case 1: AI Search Visibility Platform (Anonymized) — Multi-Agent AI Workflow Architecture
 - **Current Route**: `https://uzairkhatri.com/work/wellows/`
 - **Current Status**: Technical architecture documented. **Scheduled for substantial business-outcome improvement in Days 4–7.**
 - **Verified Technical Proof**:
@@ -38,7 +38,7 @@
 - **Current Route**: `https://uzairkhatri.com/work/classflow/`
 - **Verified Technical Proof**: Redis Redlock distributed mutex pattern for booking concurrency safety; FastAPI WebSockets with Redis Pub/Sub; Stripe Connect Custom automated split payouts.
 
-### Secondary Reference Case: EFU Life — Enterprise Document Modernization
+### Secondary Reference Case: Enterprise Insurer — Enterprise Document Modernization
 - **Current Route**: `https://uzairkhatri.com/work/efu-life/`
 - **Verified Technical Proof**: Automated OCR ingestion, structured content indexing, digital underwriting routing, Active Directory / LDAP governance. Cleaned of unverified percentage claims.
 

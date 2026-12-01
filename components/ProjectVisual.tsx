@@ -15,7 +15,7 @@ type ProjectVisualProps = {
 
 const visualData = {
   wellows: {
-    brand: "Wellows",
+    brand: "AI Search Platform",
     title: "Orchestration Pipeline & Guardrails",
     metric: "3 agents active",
     tabs: ["LangGraph Routing", "LlamaGuard", "LLM Evaluation Loop"]
@@ -45,8 +45,8 @@ const nodeDescriptions: Record<string, string> = {
   "w-ingest": "FastAPI entry point throttling incoming search visibility requests and managing token headers.",
   "w-guard": "LlamaGuard safety model validating prompt injection safety before agent workflow allocation.",
   "w-router": "LangGraph StateGraph router managing state context, task distribution, and agent handoffs.",
-  "w-kiva": "Writing assistant drafting remediation content grounded in retrieved brand context.",
-  "w-opta": "Audit agent crawling search surfaces and resolving technical citation anomalies.",
+  "w-kiva": "Remediation agent drafting grounded content to address missing brand citations.",
+  "w-opta": "Technical audit agent analyzing structured data, crawlability, and citation consistency.",
   "w-citation": "Compliance monitoring agent tracking brand visibility and sentiment variations across LLMs.",
   "w-vector": "Shared Qdrant vector cluster containing cached competitor crawls with semantic vector retrieval.",
   "w-llm": "Primary LLM node (GPT-4o) running structured JSON parsers for citation audit outputs.",
@@ -227,14 +227,14 @@ export default function ProjectVisual({ type, variant = "card", activeLogIndex =
 
       <motion.g initial={{ opacity: 0, scale: 0.93 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring" as const, stiffness: 280, damping: 18, delay: 3 * 0.025 }} whileHover={{ y: -3 }} className={nodeClass("w-kiva")} onMouseEnter={() => setHoveredNode("w-kiva")} onMouseLeave={() => setHoveredNode(null)}>
         <rect x="330" y="30" width="110" height="40" rx="6" />
-        <text x="385" y="48" className={styles.nodeTitle}>KIVA Agent</text>
-        <text x="385" y="60" className={styles.nodeSub}>Writing Assistant</text>
+        <text x="385" y="48" className={styles.nodeTitle}>Remediation</text>
+        <text x="385" y="60" className={styles.nodeSub}>Grounded Writer</text>
       </motion.g>
 
       <motion.g initial={{ opacity: 0, scale: 0.93 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring" as const, stiffness: 280, damping: 18, delay: 4 * 0.025 }} whileHover={{ y: -3 }} className={nodeClass("w-opta")} onMouseEnter={() => setHoveredNode("w-opta")} onMouseLeave={() => setHoveredNode(null)}>
         <rect x="330" y="110" width="110" height="40" rx="6" />
-        <text x="385" y="128" className={styles.nodeTitle}>OPTA Agent</text>
-        <text x="385" y="140" className={styles.nodeSub}>Technical Extractor</text>
+        <text x="385" y="128" className={styles.nodeTitle}>Audit Agent</text>
+        <text x="385" y="140" className={styles.nodeSub}>Technical Auditor</text>
       </motion.g>
 
       <motion.g initial={{ opacity: 0, scale: 0.93 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring" as const, stiffness: 280, damping: 18, delay: 5 * 0.025 }} whileHover={{ y: -3 }} className={nodeClass("w-citation")} onMouseEnter={() => setHoveredNode("w-citation")} onMouseLeave={() => setHoveredNode(null)}>

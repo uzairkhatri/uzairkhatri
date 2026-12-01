@@ -10,22 +10,22 @@ import Footer from "@/components/Footer";
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "Wellows Case Study — Multi-Agent AI Workflow Architecture",
+  title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
   description:
-    "How Uzair Khatri designed the production AI services and multi-agent workflow architecture for Wellows, an LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI, then closing gaps through automated content and technical remediation.",
+    "How Uzair Khatri designed the production AI services and multi-agent workflow architecture for an enterprise LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/wellows/",
   },
   openGraph: {
-    title: "Wellows Case Study — Multi-Agent AI Workflow Architecture",
-    description: "An LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
+    title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
     url: "https://uzairkhatri.com/work/wellows/",
-    images: [{ url: ogImage, width: 1734, height: 907, alt: "Wellows Architecture Case Study" }],
+    images: [{ url: ogImage, width: 1734, height: 907, alt: "AI Search Visibility Architecture Case Study" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wellows Case Study — Multi-Agent AI Workflow Architecture",
-    description: "An LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
+    title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
     images: [ogImage],
   },
 };
@@ -55,7 +55,7 @@ const decisions = [
     problem:
       "Measuring a visibility gap is only half the product. Drafting content to close that gap without the brand corpus and citation findings produced output that contradicted the platform's own analysis.",
     decision:
-      "Pointed KIVA at the same Qdrant store the monitoring agents query, so every draft is grounded in the crawl artifacts and citation history that identified the gap in the first place.",
+      "Connected the content drafting agent to the same Qdrant store the monitoring agents query, so every draft is grounded in the crawl artifacts and citation history that identified the gap in the first place.",
     tradeoff:
       "Remediation inherits the retrieval layer's freshness constraints, but measurement and fix stay consistent and one ingestion pipeline serves both.",
   },
@@ -93,7 +93,7 @@ const constraints = [
   {
     label: "Failure Isolation",
     title: "Strict State Isolation",
-    text: "A transient timeout or parsing exception in the content drafting agent (KIVA) is isolated from corrupting memory or interrupting ongoing technical audits (OPTA).",
+    text: "A transient timeout or parsing exception in the content drafting agent is isolated from corrupting memory or interrupting ongoing technical audits.",
   },
 ];
 
@@ -126,8 +126,8 @@ const failureModes = [
 
 const timeline = [
   ["Week 1-2", "Architecture clarity session. Mapped product goals, user flows, constraints, and the three agent contracts before implementation."],
-  ["Week 3-4", "Built KIVA: the writing assistant drafting remediation content against retrieved brand context, plus the vector ingestion pipeline, OpenAI integration, and production output schema."],
-  ["Week 5-6", "Built OPTA: technical audit agent, crawler integration, remediation output format, and LangGraph orchestration wiring."],
+  ["Week 3-4", "Built the writing assistant drafting remediation content against retrieved brand context, plus the vector ingestion pipeline, OpenAI integration, and production output schema."],
+  ["Week 5-6", "Built the technical audit agent, crawler integration, remediation output format, and LangGraph orchestration wiring."],
   ["Week 7-8", "Built Citation Intelligence: multi-LLM monitoring across ChatGPT, Gemini, and Perplexity with sentiment diff logic."],
   ["Week 9-10", "Production hardening: retry logic, cost controls, observability dashboards, load testing, and FastAPI contract finalization."],
   ["Week 11", "Handoff: architecture documentation, agent operating playbooks, team onboarding, and verified test suites."],
@@ -137,7 +137,7 @@ const outcomes = [
   {
     value: "3",
     label: "Production AI agents shipped",
-    note: "KIVA, OPTA, and Citation Intelligence, each with defined responsibilities and independent failure paths.",
+    note: "Content drafting, technical auditing, and citation monitoring, each with defined responsibilities and independent failure paths.",
   },
   {
     value: "Automated",
@@ -156,21 +156,23 @@ const outcomes = [
   },
 ];
 
-export default function WellowsCaseStudy() {
+export default function AiSearchVisibilityCaseStudy() {
   return (
     <div className={styles.page}>
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://uzairkhatri.com/" },
           { name: "Selected Work", url: "https://uzairkhatri.com/#work" },
-          { name: "Wellows Case Study", url: "https://uzairkhatri.com/work/wellows/" },
+          { name: "AI Search Visibility Case Study", url: "https://uzairkhatri.com/work/wellows/" },
         ]}
       />
       <TechArticleJsonLd
-        title="Wellows Case Study — Multi-Agent AI Workflow Architecture"
-        description="How Uzair Khatri designed the production AI services and multi-agent workflow architecture for Wellows, an LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI, then closing gaps through automated content and technical remediation."
+        title="AI Search Visibility Platform — Multi-Agent Architecture Case Study"
+        description="How Uzair Khatri designed the production AI services and multi-agent workflow architecture for an enterprise LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI."
         url="https://uzairkhatri.com/work/wellows/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
+        datePublished="2026-11-29"
+        dateModified="2026-11-29"
       />
       <SubPageNav />
 
@@ -183,11 +185,11 @@ export default function WellowsCaseStudy() {
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
-              Wellows <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>Multi-Agent AI Workflow Architecture</span>
+              AI Search Visibility Platform <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>Multi-Agent AI Workflow Architecture</span>
             </h1>
-            <p className={styles.heroSub}>LLM Search Visibility Platform</p>
+            <p className={styles.heroSub}>Enterprise LLM Citation &amp; Remediation Platform</p>
             <p className={styles.heroDesc}>
-              How I designed the production architecture for a platform that measures whether a brand
+              How I designed the production architecture for an enterprise platform that measures whether a brand
               shows up in AI answers across ChatGPT, Gemini, Perplexity, and Google AI, then closes
               the gaps it finds through automated content generation and technical page remediation.
               Prototype to live business system in eleven weeks.
@@ -198,9 +200,9 @@ export default function WellowsCaseStudy() {
               <span><strong>Grounded</strong> vector retrieval</span>
             </div>
             <p className={styles.heroLive}>
-              <a href="https://wellows.com" target="_blank" rel="noreferrer">
-                View the live platform &rarr;
-              </a>
+              <span className={styles.tag} style={{ borderColor: "rgba(212, 170, 103, 0.4)", color: "#d4aa67" }}>
+                Production Venture Deployment
+              </span>
             </p>
           </div>
           <ProjectVisual type="wellows" variant="hero" />
@@ -209,27 +211,37 @@ export default function WellowsCaseStudy() {
 
       <section className={styles.section} aria-label="The problem">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>The problem</p>
+          <p className={styles.eyebrow}>01 / Commercial Context &amp; The Problem</p>
           <h2 className={styles.sectionTitle}>
-            The prototype worked in demos. It was not ready for production.
+            The Commercial Blind Spot: Invisibility in Conversational AI Search
           </h2>
           <div className={styles.prose}>
             <p>
-              Wellows had a strong product hypothesis: brands are losing visibility inside LLM
-              ecosystems and do not know it. The prototype proved demand, but the system behind it
-              was still a set of disconnected scripts.
+              As enterprise buyers and consumers rapidly shifted their decision-making from traditional search engine result
+              pages to conversational AI engines (ChatGPT, Perplexity, Google Gemini, and Claude), brands encountered a critical
+              commercial problem: <strong>they were disappearing from high-intent purchase recommendations without knowing it</strong>.
             </p>
             <p>
-              Citation monitoring, technical auditing, and content drafting each ran manually. None
-              shared data, so content was written without the visibility findings that should have
-              informed it. There was no orchestration, cost control, observability,
-              or failure isolation. A rate limit or API timeout could break the pipeline silently.
+              Traditional SEO intelligence platforms only measure blue-link rankings on legacy SERPs.
+              When an enterprise software buyer asks an LLM: <em>&ldquo;What are the top 3 compliance solutions for fintechs in 2026?&rdquo;</em>,
+              brands had no programmatic way to know if they were being recommended, omitted, or hallucinated against competitors.
             </p>
             <p>
-              The work was to turn the demo into a product architecture where measurement and
-              remediation share one spine: agents with clear responsibilities, a shared retrieval
-              layer that grounds both the audit and the content written against it, async
-              processing, typed APIs, and production operating controls.
+              Marketing agencies attempted to bridge this gap through manual audit spreadsheets—having junior analysts copy-paste hundreds
+              of prompts into multiple chatbots weekly. This manual approach was commercially unviable: it cost agencies dozens of billable
+              hours per client each month, provided zero historical trend tracking, and could not generate verified remediation advice.
+            </p>
+            <p>
+              The venture had a clear commercial hypothesis: brands need automated visibility intelligence and automated remediation. The early
+              prototype proved market interest, but the underlying system was a fragile collection of disconnected scripts. Citation monitoring,
+              technical auditing, and content drafting each ran manually with no shared context, no rate-limit defenses, and no operational
+              cost controls.
+            </p>
+            <p>
+              <strong>Uzair&apos;s Architectural Mandate:</strong> As Solutions Architect, I was tasked with taking this ungrounded prototype
+              and engineering an enterprise-grade production platform where monitoring and remediation share one architectural spine:
+              three isolated agents with clear responsibilities, a shared vector retrieval layer, async task execution, typed API contracts,
+              and strict token cost ceilings.
             </p>
           </div>
         </div>
@@ -309,11 +321,11 @@ export default function WellowsCaseStudy() {
                 <div className={styles.diagramArrow} aria-hidden="true" />
                 <div className={styles.diagramAgents}>
                   <div className={`${styles.diagramNode} ${styles.diagramAgent}`}>
-                    <strong>KIVA</strong>
+                    <strong>Content drafting</strong>
                     <span>Writing assistant drafting grounded remediation content</span>
                   </div>
                   <div className={`${styles.diagramNode} ${styles.diagramAgent}`}>
-                    <strong>OPTA</strong>
+                    <strong>Technical auditing</strong>
                     <span>Technical audits and remediation workflows</span>
                   </div>
                   <div className={`${styles.diagramNode} ${styles.diagramAgent}`}>
@@ -348,9 +360,7 @@ export default function WellowsCaseStudy() {
               </div>
             </div>
             <p className={styles.diagramNote}>
-              No single point of failure. Each agent operates independently with isolated retry
-              logic. A timeout in Citation Intelligence does not block KIVA from completing its
-              task.
+              Agent-level retry isolation is designed to limit cascading failures. Shared infrastructure and dependencies still require monitoring and recovery controls.
             </p>
           </div>
         </div>
@@ -418,6 +428,11 @@ export default function WellowsCaseStudy() {
                 <p className={styles.outcomeNote}>{outcome.note}</p>
               </article>
             ))}
+          </div>
+
+          <div style={{ marginTop: "2.5rem", padding: "1.25rem 1.5rem", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(212, 170, 103, 0.2)", borderRadius: "8px", fontSize: "0.85rem", color: "#8e959b", lineHeight: "1.6" }}>
+            <strong style={{ color: "#d4aa67", display: "block", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.75rem" }}>Evidence &amp; Boundary Disclosure</strong>
+            As an independent solutions architecture engagement, commercial business outcomes (such as specific client ARR or customer acquisition cost reductions) remain the confidential property of the venture studio and are not claimed as verified primary portfolio metrics. Achieved outcomes are documented and verified strictly by technical system milestones: multi-agent runtime stability, asynchronous queue throughput, and agent-level failure isolation.
           </div>
         </div>
       </section>

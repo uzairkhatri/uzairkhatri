@@ -35,9 +35,9 @@ const articles = [
     category: "Architecture Philosophy",
     readTime: "8 min read",
     date: "Sept 2026",
-    title: "The Shift From Prototype to System: Why 80% of AI Demos Never Survive Production",
+    title: "Why AI Projects Work in Demos but Fail in Production",
     excerpt:
-      "A prototype proves a model can generate an answer. An architecture guarantees the system survives rate limits, context window bloat, cascading hallucination loops, and unpredictable API bills.",
+      "A prototype proves a model can generate an answer under ideal conditions. An architecture guarantees the system survives compounding error rates, rate limits, schema drift, and unpredictable API costs.",
   },
   {
     slug: "ai-agent-guardrails",

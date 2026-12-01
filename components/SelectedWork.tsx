@@ -59,17 +59,15 @@ type Project = {
 const projects: Project[] = [
   {
     number: "01",
-    name: "Wellows",
+    name: "AI Search Visibility Platform",
     category: "Production AI Platform",
     categoryTag: "AI & RAG ARCHITECTURE",
     subtitle: "Multi-Agent Search Visibility & Citation Remediation Engine",
     role: "Solutions Architect",
     year: "2024",
     statusLabel: "SHIPPED TO PRODUCTION",
-    codeSlug: "WELLOWS-PROD",
+    codeSlug: "AI-VISIBILITY-PROD",
     caseStudyUrl: "/work/wellows/",
-    liveUrl: "https://wellows.com",
-    liveLabel: "Visit wellows.com",
     problem:
       "Single-query prototype scripts degraded under concurrent enterprise load, with unguarded token spend and ungrounded model outputs across AI search surfaces.",
     contribution:
@@ -150,8 +148,8 @@ const projects: Project[] = [
       },
       {
         id: "w-kiva",
-        title: "KIVA Writer",
-        sub: "Remediation Agent",
+        title: "Remediation Agent",
+        sub: "Grounded Writer",
         x: 105,
         y: 124,
         w: 162,
@@ -162,8 +160,8 @@ const projects: Project[] = [
       },
       {
         id: "w-opta",
-        title: "OPTA Auditor",
-        sub: "Technical SEO Agent",
+        title: "Audit Agent",
+        sub: "Technical Auditor",
         x: 295,
         y: 124,
         w: 162,
