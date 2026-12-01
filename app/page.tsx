@@ -8,12 +8,10 @@ import StickyNav from "@/components/StickyNav";
 import ScrollReveal from "@/components/ScrollReveal";
 import BookingModal from "@/components/BookingModal";
 import MobileActionBar from "@/components/MobileActionBar";
-import { FaqJsonLd } from "@/components/JsonLd";
 
 export default function Home() {
   return (
     <main>
-      <FaqJsonLd />
       <ScrollReveal />
       <StickyNav />
       <Landing />
