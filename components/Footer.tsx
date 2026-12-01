@@ -6,6 +6,7 @@ const navLinks = [
   { label: "Insights", href: withBasePath("/insights/") },
   { label: "Services", href: withBasePath("/services/ai-systems/") },
   { label: "Case Studies", href: withBasePath("/case-studies/") },
+  { label: "Strategy Call", href: withBasePath("/strategy-call/") },
   { label: "Playbook", href: withBasePath("/ai-playbook/") },
   { label: "Work", href: withBasePath("/#work") },
   { label: "About", href: withBasePath("/#about") },
