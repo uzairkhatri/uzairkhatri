@@ -4,7 +4,7 @@ const personSchema = {
   "@id": "https://uzairkhatri.com/#person",
   "name": "Uzair Khatri",
   "alternateName": ["uzairkhatri", "Uzair Iqbal", "Uzair Iqbal Khatri"],
-  "jobTitle": "AI Solutions Architect",
+  "jobTitle": "AI Solutions Architect & Technology Advisor",
   "url": "https://uzairkhatri.com",
   "image": "https://uzairkhatri.com/img/profile/hero-portrait.png",
   "email": "mailto:hello@uzairkhatri.com",
@@ -30,7 +30,7 @@ const personSchema = {
     "Amazon Web Services (AWS)",
     "PostgreSQL & Database Scaling"
   ],
-  "description": "Uzair Khatri is an AI Solutions Architect who helps businesses solve valuable operational and growth problems through intelligent systems architecture, resilient automation, and production-grade AI."
+  "description": "Uzair Khatri is an AI Solutions Architect & Technology Advisor who helps businesses solve valuable operational and growth problems through intelligent systems architecture, resilient automation, and production-grade AI."
 };
 
 const serviceSchema = {
@@ -150,8 +150,8 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": "https://uzairkhatri.com/#website",
   "url": "https://uzairkhatri.com",
-  "name": "Uzair Khatri — AI Solutions Architect",
-  "description": "Portfolio and architecture case studies of Uzair Khatri — AI Solutions Architect.",
+  "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
+  "description": "Portfolio and architecture case studies of Uzair Khatri — AI Solutions Architect & Technology Advisor.",
   "publisher": {
     "@id": "https://uzairkhatri.com/#person"
   }
@@ -239,7 +239,7 @@ const profilePageSchema = {
   "@type": "ProfilePage",
   "@id": "https://uzairkhatri.com/#profilepage",
   "url": "https://uzairkhatri.com",
-  "name": "Uzair Khatri — AI Solutions Architect",
+  "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
   "isPartOf": {
     "@id": "https://uzairkhatri.com/#website"
   },
