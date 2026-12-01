@@ -23,8 +23,8 @@ const DIAGRAMS: Record<ProjectVisualType, Stage[]> = {
       { title: "LangGraph Router", sub: "State Orchestrator" },
     ]},
     { label: "Agents", nodes: [
-      { title: "KIVA Agent", sub: "Writing Assistant" },
-      { title: "OPTA Agent", sub: "Technical Extractor" },
+      { title: "Remediation Agent", sub: "Grounded Writer" },
+      { title: "Audit Agent", sub: "Technical Auditor" },
       { title: "Citation Intel", sub: "LLM Brand Monitor" },
     ]},
     { label: "Retrieval & Models", nodes: [
