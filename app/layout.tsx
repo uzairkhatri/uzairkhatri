@@ -6,9 +6,6 @@ import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://uzairkhatri.com"),
-  alternates: {
-    canonical: "https://uzairkhatri.com",
-  },
   title: {
     default: "Uzair Khatri — AI Solutions Architect & Technology Advisor",
     template: "%s | Uzair Khatri",
