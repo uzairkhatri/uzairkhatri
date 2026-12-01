@@ -17,6 +17,8 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
     { rel: path.join("library", "growth-outpaces-software", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/growth-outpaces-software/" },
     { rel: path.join("library", "evaluating-ai-prototype-production-readiness", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/evaluating-ai-prototype-production-readiness/" },
     { rel: path.join("library", "ai-or-conventional-automation", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/ai-or-conventional-automation/" },
+    { rel: path.join("library", "why-software-delivery-slows-down", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/why-software-delivery-slows-down/" },
+    { rel: path.join("library", "turning-business-data-into-decisions", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/turning-business-data-into-decisions/" },
     { rel: path.join("work", "wellows", "index.html"), expectedCanonical: "https://uzairkhatri.com/work/wellows/" },
   ];
 
@@ -79,7 +81,7 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
 
   // 6. Released articles must be indexable and linked from the library hub.
   const hubHtml = readFileSync(path.join(outDir, "library", "index.html"), "utf8");
-  for (const slug of ["evaluating-ai-prototype-production-readiness", "ai-or-conventional-automation"]) {
+  for (const slug of ["evaluating-ai-prototype-production-readiness", "ai-or-conventional-automation", "why-software-delivery-slows-down", "turning-business-data-into-decisions"]) {
     const html = readFileSync(path.join(outDir, "library", slug, "index.html"), "utf8");
     assert.doesNotMatch(html, /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i);
     assert.ok(hubHtml.includes(`/library/${slug}/`), `Hub must link to ${slug}`);
