@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import styles from "../library.module.css";
+import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import { withBasePath } from "@/components/siteLinks";
