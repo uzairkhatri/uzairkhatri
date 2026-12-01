@@ -64,7 +64,7 @@ export default function ReduceOperationalCostsArticle() {
             system inefficiencies intact. Here is how a systems architect diagnoses and reduces technical overhead.
           </p>
           <div className={styles.articleAuthorBar}>
-            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect</span>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect &amp; Technology Advisor</span>
             <span>·</span>
             <span>7 min read</span>
             <span>·</span>
