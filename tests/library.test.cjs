@@ -29,7 +29,7 @@ test("The Problem Library hub and articles are structured, canonical, and intern
     assert.match(code, /TechArticleJsonLd/, `${slug} must include TechArticleJsonLd`);
     assert.match(code, /canonicalUrl = "https:\/\/uzairkhatri\.com\/library\/[^"]+\/"/, `${slug} must define canonical URL with trailing slash`);
     assert.match(code, /What Would Uzair Do\?/, `${slug} must cite signature series What Would Uzair Do?`);
-    assert.match(code, /Tell Me Your Business Problem|Explore The Architecture Pre-Mortem/, `${slug} must provide a clear next step CTA`);
+    assert.match(code, /Tell Me Your Business Problem|Explore The Architecture Pre-Mortem|Discuss an Architecture Problem/, `${slug} must provide a clear next step CTA`);
   }
 
 
