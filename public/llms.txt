@@ -34,7 +34,7 @@
   - Link: https://uzairkhatri.com/work/classflow/
 - **Enterprise Insurer (Enterprise Workflow & Integrations)**: Architected automated OCR capture, centralized content indexing, rules-based underwriting dispatch, and Active Directory / LDAP governance across branch workflows.
   - Link: https://uzairkhatri.com/work/efu-life/
-- **Production RAG (Reference Implementation)**: Public FastAPI reference demonstrating hybrid BM25 + dense retrieval, reranking, grounded citations, Recall@5 and MRR evaluation, and CI regression gates.
+- **Production RAG (Reference Implementation)**: Public local FastAPI reference demonstrating two lexical scoring signals, lexical reranking, source citations, synthetic Recall@5/MRR evaluation and CI gates. Not a hosted production system.
   - Link: https://uzairkhatri.com/work/production-rag/
 
 ## The Problem Library
