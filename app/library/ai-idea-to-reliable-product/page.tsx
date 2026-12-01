@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import styles from "@/app/library/library.module.css";
+import SubPageNav from "@/components/SubPageNav";
+import Footer from "@/components/Footer";
+import { withBasePath } from "@/components/siteLinks";
+import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
+
+const ogImage = "https://uzairkhatri.com/linkedin-featured/services.png?v=20260921";
+const canonicalUrl = "https://uzairkhatri.com/library/ai-idea-to-reliable-product/";
+
+export const metadata: Metadata = {
+  title: "How to Turn an AI Idea Into a Reliable Product",
+  description:
+    "Move from an idea to an evaluated, operable product through explicit release gates.",
+  alternates: {
+    canonical: canonicalUrl,
+  },
+  openGraph: {
+    title: "How to Turn an AI Idea Into a Reliable Product — Uzair Khatri",
+    description:
+      "Move from an idea to an evaluated, operable product through explicit release gates.",
+    url: canonicalUrl,
+    images: [{ url: ogImage, width: 1734, height: 907 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How to Turn an AI Idea Into a Reliable Product — Uzair Khatri",
+    description:
+      "Move from an idea to an evaluated, operable product through explicit release gates.",
+    images: [ogImage],
+  },
+};
+
+export default function LibraryArticle() {return <div className={styles.page}>
+<BreadcrumbJsonLd items={[{name:"Home",url:"https://uzairkhatri.com/"},{name:"The Problem Library",url:"https://uzairkhatri.com/library/"},{name:"How to Turn an AI Idea Into a Reliable Product",url:canonicalUrl}]} />
+<TechArticleJsonLd title="How to Turn an AI Idea Into a Reliable Product" description="Move from an idea to an evaluated, operable product through explicit release gates." url={canonicalUrl} image={ogImage} datePublished="2026-12-01" dateModified="2026-12-01" />
+<SubPageNav backHref={withBasePath("/library/")} backLabel="Problem Library" />
+<header className={styles.articleHero}><div className={styles.articleHeroInner}><span className={styles.seriesTag}>What Would Uzair Do? · Issue #10</span><h1 className={styles.articleTitle}>How to Turn an AI Idea Into a Reliable Product</h1><p className={styles.articleLead}>Move from an idea to an evaluated, operable product through explicit release gates.</p><div className={styles.articleAuthorBar}>By Uzair Khatri · AI Solutions Architect &amp; Technology Advisor</div></div></header>
+<article className={styles.articleContent}><div className={styles.articleInner}><h2>Define the product outcome</h2><p>Identify the user, the task and the acceptable failure boundary. Write representative success and failure examples before selecting a model or architecture.</p>
+<h2>Build a narrow vertical slice</h2><p>Connect the minimum data and tools needed for one workflow. Validate outputs and distinguish model suggestions from authorized actions. Establish a conventional baseline.</p>
+<h2>Evaluate before expanding</h2><p>Use representative held-out cases where feasible, including ambiguous inputs and missing data. Measure task success, latency, cost and unsafe actions separately. Set thresholds according to consequence rather than a universal accuracy target.</p>
+<h2>Design for operations</h2><p>Assign ownership, version prompts and models, record privacy-safe traces, establish budgets and fallback behavior, and test rollback. Begin with a limited release and expand only when observed results meet the gates.</p>
+<h2>Make learning continuous</h2><p>Review exceptions with product and engineering owners. Update evaluations when new failure patterns emerge. Reliability is an ongoing operational responsibility, not a one-time demo milestone.</p>
+<p>Read the related <a href={withBasePath("/library/evaluating-ai-prototype-production-readiness/")}>business decision framework</a>.</p><div className={styles.inquiryCtaBox}><h3 className={styles.inquiryCtaTitle}>What is holding your business back?</h3><p className={styles.inquiryCtaDesc}>Start with the business problem, not a technology requirement.</p><a className={styles.inquiryCtaBtn} href={withBasePath("/#contact")}>Tell Me Your Business Problem</a></div></div></article><Footer /></div>;}

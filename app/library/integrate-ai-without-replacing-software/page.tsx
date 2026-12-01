@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import styles from "@/app/library/library.module.css";
+import SubPageNav from "@/components/SubPageNav";
+import Footer from "@/components/Footer";
+import { withBasePath } from "@/components/siteLinks";
+import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
+
+const ogImage = "https://uzairkhatri.com/linkedin-featured/services.png?v=20260921";
+const canonicalUrl = "https://uzairkhatri.com/library/integrate-ai-without-replacing-software/";
+
+export const metadata: Metadata = {
+  title: "How to Integrate AI Without Replacing Existing Software",
+  description:
+    "Add AI capabilities around existing systems without surrendering their authority.",
+  alternates: {
+    canonical: canonicalUrl,
+  },
+  openGraph: {
+    title: "How to Integrate AI Without Replacing Existing Software — Uzair Khatri",
+    description:
+      "Add AI capabilities around existing systems without surrendering their authority.",
+    url: canonicalUrl,
+    images: [{ url: ogImage, width: 1734, height: 907 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How to Integrate AI Without Replacing Existing Software — Uzair Khatri",
+    description:
+      "Add AI capabilities around existing systems without surrendering their authority.",
+    images: [ogImage],
+  },
+};
+
+export default function LibraryArticle() {return <div className={styles.page}>
+<BreadcrumbJsonLd items={[{name:"Home",url:"https://uzairkhatri.com/"},{name:"The Problem Library",url:"https://uzairkhatri.com/library/"},{name:"How to Integrate AI Without Replacing Existing Software",url:canonicalUrl}]} />
+<TechArticleJsonLd title="How to Integrate AI Without Replacing Existing Software" description="Add AI capabilities around existing systems without surrendering their authority." url={canonicalUrl} image={ogImage} datePublished="2026-12-01" dateModified="2026-12-01" />
+<SubPageNav backHref={withBasePath("/library/")} backLabel="Problem Library" />
+<header className={styles.articleHero}><div className={styles.articleHeroInner}><span className={styles.seriesTag}>What Would Uzair Do? · Issue #08</span><h1 className={styles.articleTitle}>How to Integrate AI Without Replacing Existing Software</h1><p className={styles.articleLead}>Add AI capabilities around existing systems without surrendering their authority.</p><div className={styles.articleAuthorBar}>By Uzair Khatri · AI Solutions Architect &amp; Technology Advisor</div></div></header>
+<article className={styles.articleContent}><div className={styles.articleInner}><h2>Keep the system of record</h2><p>Map existing APIs, data ownership and authorization boundaries. Start with read-only access to approved fields rather than duplicating sensitive records into a new platform.</p>
+<h2>Use an explicit integration boundary</h2><p>Place interpretation behind a service interface with validated structured outputs. Keep financial calculations, permissions and state transitions in existing deterministic services.</p>
+<h2>Handle failures deliberately</h2><p>Set timeouts, retry limits and idempotency keys where writes are permitted. Route uncertain cases to review and preserve a conventional fallback. Record trace identifiers without unnecessarily logging sensitive payloads.</p>
+<h2>Release incrementally</h2><p>For example, a support assistant can first propose a response using approved knowledge, then allow staff to review it before sending. Compare quality and handling time against the existing workflow before expanding permissions.</p>
+<p>Read the related <a href={withBasePath("/library/evaluating-ai-prototype-production-readiness/")}>business decision framework</a>.</p><div className={styles.inquiryCtaBox}><h3 className={styles.inquiryCtaTitle}>What is holding your business back?</h3><p className={styles.inquiryCtaDesc}>Start with the business problem, not a technology requirement.</p><a className={styles.inquiryCtaBtn} href={withBasePath("/#contact")}>Tell Me Your Business Problem</a></div></div></article><Footer /></div>;}

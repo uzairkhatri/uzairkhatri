@@ -19,6 +19,10 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
     { rel: path.join("library", "ai-or-conventional-automation", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/ai-or-conventional-automation/" },
     { rel: path.join("library", "why-software-delivery-slows-down", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/why-software-delivery-slows-down/" },
     { rel: path.join("library", "turning-business-data-into-decisions", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/turning-business-data-into-decisions/" },
+    { rel: path.join("library", "first-10000-ai-investment", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/first-10000-ai-investment/" },
+    { rel: path.join("library", "integrate-ai-without-replacing-software", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/integrate-ai-without-replacing-software/" },
+    { rel: path.join("library", "technology-costs-growing-faster-than-business", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/technology-costs-growing-faster-than-business/" },
+    { rel: path.join("library", "ai-idea-to-reliable-product", "index.html"), expectedCanonical: "https://uzairkhatri.com/library/ai-idea-to-reliable-product/" },
     { rel: path.join("work", "wellows", "index.html"), expectedCanonical: "https://uzairkhatri.com/work/wellows/" },
   ];
 
@@ -81,7 +85,7 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
 
   // 6. Released articles must be indexable and linked from the library hub.
   const hubHtml = readFileSync(path.join(outDir, "library", "index.html"), "utf8");
-  for (const slug of ["evaluating-ai-prototype-production-readiness", "ai-or-conventional-automation", "why-software-delivery-slows-down", "turning-business-data-into-decisions"]) {
+  for (const slug of ["evaluating-ai-prototype-production-readiness", "ai-or-conventional-automation", "why-software-delivery-slows-down", "turning-business-data-into-decisions", "first-10000-ai-investment", "integrate-ai-without-replacing-software", "technology-costs-growing-faster-than-business", "ai-idea-to-reliable-product"]) {
     const html = readFileSync(path.join(outDir, "library", slug, "index.html"), "utf8");
     assert.doesNotMatch(html, /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i);
     assert.ok(hubHtml.includes(`/library/${slug}/`), `Hub must link to ${slug}`);
