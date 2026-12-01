@@ -49,6 +49,8 @@ const articles = [
       "As a business grows, software can struggle with database contention, webhook timeouts, race conditions, and synchronous processing. A practical architectural triage for founders and engineering leaders before replatforming.",
     primaryProblem: "System crashes, degraded response times, and concurrency failures during peak sales bursts.",
   },
+  {slug: "evaluating-ai-prototype-production-readiness", series: "What Would Uzair Do?", category: "Production AI", readTime: "9 min read", title: "How to Decide Whether an AI Prototype Is Ready for Production", excerpt: "Evaluate reliability, operating costs and safe release boundaries before launch.", primaryProblem: "Deciding whether an AI prototype is ready for customers."},
+  {slug: "ai-or-conventional-automation", series: "What Would Uzair Do?", category: "Automation", readTime: "3 min read", title: "Should You Use AI or Conventional Automation?", excerpt: "Compare rules, integrations and AI using risk and cost per correct outcome.", primaryProblem: "Choosing the right automation approach."}
 ];
 
 export default function ProblemLibraryPage() {

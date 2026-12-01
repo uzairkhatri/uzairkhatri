@@ -45,6 +45,9 @@ Business-first architectural guidance for founders, CTOs and operations leaders.
 - [Reduce Operational Costs Without Reducing the Workforce](https://uzairkhatri.com/library/reduce-operational-costs/): software spend, workflow automation, database efficiency and cost measurement.
 - [What to Do When Business Growth Outpaces Existing Software](https://uzairkhatri.com/library/growth-outpaces-software/): diagnose contention, asynchronous workflows, caching and incremental modernization.
 
+- [How to Decide Whether an AI Prototype Is Ready for Production](https://uzairkhatri.com/library/evaluating-ai-prototype-production-readiness/): Assess AI release risk.
+- [Should You Use AI or Conventional Automation?](https://uzairkhatri.com/library/ai-or-conventional-automation/): Compare automation approaches.
+
 ## Ways We Can Work Together
 
 - **30-Minute Architecture Discovery Call (Free · 30 Min)**: Initial conversation to understand your system architecture, identify critical bottlenecks or failure risks, and agree on an appropriate next step (verbal call, no written deliverable). Booking: https://calendly.com/uz-khatri/30min
