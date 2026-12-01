@@ -50,7 +50,9 @@ const articles = [
     primaryProblem: "System crashes, degraded response times, and concurrency failures during peak sales bursts.",
   },
   {slug: "evaluating-ai-prototype-production-readiness", series: "What Would Uzair Do?", category: "Production AI", readTime: "9 min read", title: "How to Decide Whether an AI Prototype Is Ready for Production", excerpt: "Evaluate reliability, operating costs and safe release boundaries before launch.", primaryProblem: "Deciding whether an AI prototype is ready for customers."},
-  {slug: "ai-or-conventional-automation", series: "What Would Uzair Do?", category: "Automation", readTime: "3 min read", title: "Should You Use AI or Conventional Automation?", excerpt: "Compare rules, integrations and AI using risk and cost per correct outcome.", primaryProblem: "Choosing the right automation approach."}
+  {slug: "ai-or-conventional-automation", series: "What Would Uzair Do?", category: "Automation", readTime: "3 min read", title: "Should You Use AI or Conventional Automation?", excerpt: "Compare rules, integrations and AI using risk and cost per correct outcome.", primaryProblem: "Choosing the right automation approach."},
+  {slug: "why-software-delivery-slows-down", series: "What Would Uzair Do?", category: "Delivery & Architecture", readTime: "3 min read", title: "Why Software Teams Take Too Long to Deliver Features", excerpt: "Identify queues and architectural constraints before adding headcount.", primaryProblem: "Identify queues and architectural constraints before adding headcount."},
+  {slug: "turning-business-data-into-decisions", series: "What Would Uzair Do?", category: "Data & Decisions", readTime: "3 min read", title: "Turning Business Data Into Better Decisions", excerpt: "Define trustworthy metrics and connect them to measurable actions.", primaryProblem: "Define trustworthy metrics and connect them to measurable actions."},
 ];
 
 export default function ProblemLibraryPage() {
