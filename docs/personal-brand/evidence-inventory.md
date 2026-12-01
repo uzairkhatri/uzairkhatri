@@ -58,7 +58,7 @@
 
 | Repository | Public Technical Evidence | Alignment with Positioning |
 | :--- | :--- | :--- |
-| `production-rag-reference` | Hybrid BM25 + dense retrieval, explicit reranking, grounded citations, Recall@5 and MRR evaluation gates in CI. | Concrete proof of Production RAG expertise for enterprise knowledge bases. |
+| `production-rag-reference` | Local reference: token overlap and token-frequency cosine similarity, lexical reranking, citations and synthetic Recall@5/MRR CI gates; no dense embeddings or hosted deployment. | Runnable demonstration of retrieval evaluation patterns, not customer production evidence. |
 | `high-throughput-event-platform` | Kafka streaming, Redis Redlock idempotency, bounded retries, DLQs, PostgreSQL projections, OpenTelemetry tracing. | Concrete proof of high-concurrency SaaS architecture. |
 | `production-ai-readiness` | Deterministic CLI auditing AI repositories for evals, cost leaks, and guardrails. | Runnable proof for the Production AI Pre-Mortem Audit ($250 service). |
 | `fastapi-ai-team` | Multi-agent engineering team with structured state transitions. | Concrete proof of LangGraph / agentic orchestration capabilities. |
