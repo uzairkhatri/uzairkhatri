@@ -1,6 +1,6 @@
-# Uzair Khatri — AI Systems Architect & Full-Stack SaaS Engineer
+# Uzair Khatri — AI Solutions Architect & Technology Advisor
 
-> Principal AI Systems Architect and SaaS Engineer specializing in enterprise AI services, autonomous AI workflows, multi-agent runtimes, scalable SaaS applications, and high-performance web development.
+> AI Solutions Architect and Technology Advisor helping businesses diagnose operational bottlenecks, build reliable AI systems, and scale software.
 
 - Website: https://uzairkhatri.com
 - Full Documentation: https://uzairkhatri.com/llms-full.txt
@@ -36,6 +36,14 @@
   - Link: https://uzairkhatri.com/work/efu-life/
 - **Production RAG (Reference Implementation)**: Public FastAPI reference demonstrating hybrid BM25 + dense retrieval, reranking, grounded citations, Recall@5 and MRR evaluation, and CI regression gates.
   - Link: https://uzairkhatri.com/work/production-rag/
+
+## The Problem Library
+
+Business-first architectural guidance for founders, CTOs and operations leaders.
+
+- [The Problem Library](https://uzairkhatri.com/library/): practical diagnoses of business and technology bottlenecks.
+- [Reduce Operational Costs Without Reducing the Workforce](https://uzairkhatri.com/library/reduce-operational-costs/): software spend, workflow automation, database efficiency and cost measurement.
+- [What to Do When Business Growth Outpaces Existing Software](https://uzairkhatri.com/library/growth-outpaces-software/): diagnose contention, asynchronous workflows, caching and incremental modernization.
 
 ## Ways We Can Work Together
 
