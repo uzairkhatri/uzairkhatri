@@ -57,3 +57,15 @@ test("Public discovery resources link to the released Problem Library articles o
   }
   assert.match(readFileSync(path.join(root, "robots.txt"), "utf8"), /User-agent: OAI-SearchBot\s+Allow: \//);
 });
+
+ test("RAG case study distinguishes the local reference from a hosted production system", () => {
+  const root = path.join(__dirname, "..");
+  const page = readFileSync(path.join(root, "app", "work", "production-rag", "page.tsx"), "utf8");
+  assert.match(page, /not a deployed customer system/);
+  assert.match(page, /not independently held-out benchmarks/);
+  assert.match(page, /Strict 100% abstention still fails/);
+  assert.doesNotMatch(page, /Combine lexical and semantic signals/);
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    assert.doesNotMatch(readFileSync(path.join(root, "public", file), "utf8"), /hybrid BM25 \+ dense/i);
+  }
+});
