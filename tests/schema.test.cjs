@@ -36,6 +36,10 @@ test("JsonLd schemas are valid Schema.org entities with no placeholder data", ()
   assert.equal(service.telephone, undefined, "telephone must be stripped if placeholder");
   assert.equal(service.email, "hello@uzairkhatri.com");
   assert.ok(service.hasOfferCatalog);
+  assert.equal(person.jobTitle, "AI Solutions Architect & Technology Advisor");
+  for (const key of ["geo", "openingHoursSpecification", "priceRange"]) assert.equal(service[key], undefined);
+  const home = readFileSync(path.join(__dirname, "..", "app", "page.tsx"), "utf8");
+  assert.doesNotMatch(home, /<FaqJsonLd/);
 
   // Validate faqSchema
   const faqMatch = code.match(/const faqSchema = ({[\s\S]*?});\n\nconst websiteSchema/);
