@@ -15,28 +15,7 @@ export const metadata: Metadata = {
   },
   description:
     "Uzair Khatri is an AI Solutions Architect & Technology Advisor who helps businesses identify and solve valuable operational and growth problems through intelligent software architecture, multi-agent systems, and resilient engineering.",
-  keywords: [
-    "AI services",
-    "web development",
-    "SaaS application",
-    "AI workflow",
-    "AI Systems Architect",
-    "AI Production Architect",
-    "Agentic AI",
-    "LangGraph Orchestration",
-    "Multi-Agent Systems",
-    "Full-Stack Next.js Developer",
-    "SaaS Architecture",
-    "FastAPI",
-    "AWS",
-    "Redis Redlock",
-    "Stripe Connect",
-    "RAG Architecture",
-    "Uzair Khatri",
-    "uzairkhatri",
-    "Uzair Iqbal"
-  ],
-  authors: [{ name: "Uzair Khatri (Uzair Iqbal)" }],
+  authors: [{ name: "Uzair Khatri" }],
   creator: "Uzair Khatri",
   icons: {
     icon: [

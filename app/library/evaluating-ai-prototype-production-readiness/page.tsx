@@ -226,7 +226,8 @@ export default function EvaluatingAiPrototypeReadinessArticle() {
             <a href={withBasePath("/audit/")}>Production Architecture Pre-Mortem</a>.
           </p>
 
-          <div className={styles.inquiryCtaBox}>
+          <h2>What production agent work taught me</h2><p>On an AI search platform I helped architect, we migrated agent workflows to LangGraph and introduced validation, hallucination detection and clarification paths. Streaming a plausible answer was not sufficient evidence that the workflow had completed correctly.</p><p>Evaluate each transition separately: retrieval evidence, tool authorization, output validation and recovery. A confidence score is not a calibrated probability unless tested against representative outcomes. Below a validated threshold, abstain, clarify or route to review rather than silently proceeding.</p>
+<div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Need an Objective Pre-Launch Architecture Review?</h3>
             <p className={styles.inquiryCtaDesc}>
               Before deploying an AI system to live customers, ensure your operational risk, token economics, and error boundaries

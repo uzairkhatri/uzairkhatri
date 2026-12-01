@@ -165,7 +165,7 @@ export default function ReduceOperationalCostsArticle() {
             <strong>The Action:</strong> Inspect slow query logs, implement compound indexing, and introduce hierarchical Redis
             caching for read-heavy tables. In fintech environments—such as the high-concurrency systems documented in our{" "}
             <a href={withBasePath("/work/savyour/")}>Savyour case study</a>—implementing structured caching and query tuning
-            regularly cuts primary database CPU load in half while dramatically improving response times for end users.
+            can reduce primary database CPU load and response times; measure the effect under representative traffic.
           </p>
 
           <h2>4. Conventional Automation vs. Generative AI</h2>
@@ -202,7 +202,7 @@ export default function ReduceOperationalCostsArticle() {
             intermediate Redis caching layer. Order status updates are matched and reflected on customer self-service portals in real-time.
           </p>
           <p>
-            <strong>The Business Outcome:</strong> Routine status inquiries are eliminated from the support queue, allowing existing
+            <strong>The Business Outcome:</strong> Routine status inquiries may be reduced in the support queue, allowing existing
             team members to focus on high-touch enterprise accounts and complex customer escalations without requiring additional
             salary overhead.
           </p>
@@ -228,14 +228,15 @@ export default function ReduceOperationalCostsArticle() {
             <a href={withBasePath("/services/ai-systems/")}>Production AI Systems</a> services for structured technical evaluations.
           </p>
 
-          <div className={styles.inquiryCtaBox}>
+          <h2>What I learned from operating cashback software</h2><p>Working on a cashback platform made the distinction between infrastructure savings and financial correctness concrete. Partner integrations, reward status and customer balances are connected business operations, not interchangeable requests. I would start with cost attribution by workflow and protect reconciliation before tuning throughput.</p><p>Separate repeated reads from financial writes. Measure database CPU, query latency and cache hit rate under comparable load; then track reconciliation exceptions alongside cost per completed reward. A cache that makes a balance stale is not automatically a saving.</p>
+<div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Facing Operational Drag or Runaway Software Costs?</h3>
             <p className={styles.inquiryCtaDesc}>
               Before you make cuts or purchase another expensive enterprise software platform, let&apos;s diagnose the root bottleneck.
               Tell me about your business challenge, and I will provide an objective architectural assessment.
             </p>
             <a href={withBasePath("/#contact")} className={styles.inquiryCtaBtn}>
-              <span>Tell Me Your Business Problem</span>
+              <span>Discuss an Architecture Problem</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
