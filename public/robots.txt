@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 
 # Dedicated allowances for AI search crawlers & answer engines
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
