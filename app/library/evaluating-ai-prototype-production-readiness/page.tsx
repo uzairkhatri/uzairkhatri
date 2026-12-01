@@ -64,7 +64,7 @@ export default function EvaluatingAiPrototypeReadinessArticle() {
             hallucinations in critical business paths, or operational failure requires an objective executive decision framework.
           </p>
           <div className={styles.articleAuthorBar}>
-            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect</span>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect &amp; Technology Advisor</span>
             <span>·</span>
             <span>9 min read</span>
             <span>·</span>
