@@ -69,7 +69,7 @@ export default function GrowthOutpacesSoftwareArticle() {
             <span>·</span>
             <span>8 min read</span>
             <span>·</span>
-            <span>Nov 2026</span>
+            <time dateTime="2026-11-29">Published Nov 29, 2026</time><span>·</span><time dateTime="2026-12-01">Updated Dec 1, 2026</time>
           </div>
         </div>
       </header>
@@ -157,7 +157,7 @@ export default function GrowthOutpacesSoftwareArticle() {
           <p>
             <strong>The Fix:</strong> Deploy a distributed lock pattern using an in-memory datastore (such as Redis with atomic token
             leases). Before an allocation begins, the system acquires a temporary exclusive lock. If a duplicate concurrent request arrives,
-            it is safely queued or returned with an informative status message, protecting data integrity.
+            it can be queued or returned with an informative status message. Because a lease can expire while a worker is paused, enforce fencing at the protected resource and database-level invariants for critical writes, as discussed in the experience section below.
           </p>
 
           <h3>Pattern C: Hierarchical Caching &amp; Dedicated Read Replicas</h3>
@@ -220,7 +220,7 @@ export default function GrowthOutpacesSoftwareArticle() {
             <a href={withBasePath("/audit/")}>Production Architecture Pre-Mortem</a> for fixed-scope architectural evaluations.
           </p>
 
-          <h2>Experience from a multi-partner rewards platform</h2><p>My work on Savyour included cashback integrations and platform architecture. Partner events and consumer-facing reward balances have different consistency requirements. This is why I prefer identifying ownership boundaries before deciding whether to split a service.</p><p>A Redis lease can expire while its holder is paused. Use a unique ownership token and atomic compare-and-delete on release; where stale writers matter, enforce monotonically increasing fencing tokens at the protected resource. A database uniqueness constraint, transaction and idempotency key remain necessary for financial correctness. A lease alone does not guarantee it.</p>
+          <h2>Experience from a multi-partner rewards platform</h2><p>At Savyour, a cashback platform serving over one million customers, I led backend architecture and split the monolith into 12 domain services. Average feature delivery dropped from three weeks to five days. Partner events and consumer-facing reward balances have different consistency requirements. This is why I prefer identifying ownership boundaries before deciding whether to split a service.</p><p>A Redis lease can expire while its holder is paused. Use a unique ownership token and atomic compare-and-delete on release; where stale writers matter, enforce monotonically increasing fencing tokens at the protected resource. A database uniqueness constraint, transaction and idempotency key remain necessary for financial correctness. A lease alone does not guarantee it.</p>
 <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Are Scaling Outages Threatening Your Growth?</h3>
             <p className={styles.inquiryCtaDesc}>
