@@ -10,11 +10,11 @@ export const metadata: Metadata = {
     canonical: "https://uzairkhatri.com",
   },
   title: {
-    default: "Uzair Khatri — AI Solutions Architect",
+    default: "Uzair Khatri — AI Solutions Architect & Technology Advisor",
     template: "%s | Uzair Khatri",
   },
   description:
-    "Uzair Khatri is an AI Solutions Architect who helps businesses identify and solve valuable operational and growth problems through intelligent software architecture, multi-agent systems, and resilient engineering.",
+    "Uzair Khatri is an AI Solutions Architect & Technology Advisor who helps businesses identify and solve valuable operational and growth problems through intelligent software architecture, multi-agent systems, and resilient engineering.",
   authors: [{ name: "Uzair Khatri" }],
   creator: "Uzair Khatri",
   icons: {
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://uzairkhatri.com",
-    siteName: "Uzair Khatri — AI Solutions Architect",
-    title: "Uzair Khatri — AI Solutions Architect",
+    siteName: "Uzair Khatri — AI Solutions Architect & Technology Advisor",
+    title: "Uzair Khatri — AI Solutions Architect & Technology Advisor",
     description:
       "Enterprise AI architecture, multi-agent AI workflows, resilient SaaS systems, and technology advisory by Uzair Khatri. Don't bring me a technology requirement. Bring me a business problem.",
     images: [
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
         url: "/img/og-image.png",
         width: 1200,
         height: 627,
-        alt: "Uzair Khatri — AI Solutions Architect",
+        alt: "Uzair Khatri — AI Solutions Architect & Technology Advisor",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Uzair Khatri — AI Solutions Architect",
+    title: "Uzair Khatri — AI Solutions Architect & Technology Advisor",
     description:
       "Enterprise AI architecture, multi-agent workflows, scalable systems, and technology advisory. Don't bring me a technology requirement. Bring me a business problem.",
     images: ["/img/og-image.png"],
