@@ -81,8 +81,8 @@ Uzair Khatri (Uzair Iqbal) is a Principal AI Systems Architect and Senior Full-S
 - **GitHub**: https://github.com/uzairkhatri/production-rag-reference
 - **Role**: Architect & Author
 - **Architecture**:
-  - FastAPI service with decoupled retriever, embedder, reranker, and generator boundaries.
-  - Hybrid BM25 + dense vector retrieval with explicit reranking, grounded citations, Recall@5/MRR evaluation, and CI quality regression gates.
+  - Local FastAPI reference with explicit retriever, reranker and generator boundaries; deterministic excerpt generation by default.
+  - Two lexical scoring signals (token overlap and token-frequency cosine similarity), lexical reranking, source citations and synthetic Recall@5/MRR regression gates. No dense embeddings or vector database in the current reference. The original synthetic suite reports Recall@5 0.9444 and MRR 0.9167 for answerable questions, and 5/6 unsupported questions rejected after the limited value-evidence guard. These are repository-reported fixture results, not production accuracy. Local reference lacks authentication, tenant isolation, rate limits and durable storage.
 
 ---
 
