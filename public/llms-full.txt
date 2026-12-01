@@ -86,6 +86,14 @@ Uzair Khatri (Uzair Iqbal) is a Principal AI Systems Architect and Senior Full-S
 
 ---
 
+## The Problem Library
+
+Business-first architectural guidance for founders, CTOs and operations leaders.
+
+- [The Problem Library](https://uzairkhatri.com/library/): practical diagnoses of business and technology bottlenecks.
+- [Reduce Operational Costs Without Reducing the Workforce](https://uzairkhatri.com/library/reduce-operational-costs/): software spend, workflow automation, database efficiency and cost measurement.
+- [What to Do When Business Growth Outpaces Existing Software](https://uzairkhatri.com/library/growth-outpaces-software/): diagnose contention, asynchronous workflows, caching and incremental modernization.
+
 ## Frequently Asked Questions (FAQ)
 
 **Q: Who is Uzair Khatri?**

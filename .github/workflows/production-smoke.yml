@@ -1,0 +1,57 @@
+name: Production public smoke check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-smoke.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'public/**'
+      - 'worker/**'
+      - '.github/workflows/production-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check published pages and canonical sitemap
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://uzairkhatri.com
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          for route in / /library/ /library/reduce-operational-costs/ /library/growth-outpaces-software/; do
+            code="$(curl --silent --show-error --connect-timeout 10 --max-time 25 --retry 2 --output "$tmp/page" --write-out '%{http_code}' "$base$route")"
+            echo "$route: HTTP $code"
+            test "$code" = 200
+            if [[ "$route" == /library/* ]]; then
+              grep -Fq 'What Would Uzair Do?' "$tmp/page" || grep -Fq 'What Would Uzair Do' "$tmp/page"
+            fi
+          done
+          curl --fail --silent --show-error --max-time 25 "$base/sitemap.xml" > "$tmp/sitemap.xml"
+          python - "$tmp/sitemap.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = {n.text for n in ET.parse(sys.argv[1]).findall('s:url/s:loc', ns)}
+          base = 'https://uzairkhatri.com'
+          expected = {base + path for path in ('/library/', '/library/reduce-operational-costs/', '/library/growth-outpaces-software/')}
+          assert expected <= urls, 'Missing published sitemap URLs'
+          print(f'Sitemap: {len(urls)} distinct URLs; all three released library URLs present')
+          PY
+          curl --fail --silent --show-error --max-time 25 "$base/robots.txt" > "$tmp/robots.txt"
+          grep -Fq 'Sitemap: https://uzairkhatri.com/sitemap.xml' "$tmp/robots.txt"
+          code="$(curl --silent --show-error --max-time 25 --output /dev/null --write-out '%{http_code}' "$base/book")"
+          echo "/book: HTTP $code"
+          [[ "$code" =~ ^(301|302|303|307|308)$ ]]
+          echo 'Public read-only checks passed. No form submission or external booking was made.'

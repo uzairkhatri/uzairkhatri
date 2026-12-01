@@ -45,3 +45,15 @@ test("The Problem Library hub and articles are structured, canonical, and intern
     "Article 3 must be preserved in docs/personal-brand/staged-articles/ for Days 11-14 rollout"
   );
 });
+
+test("Public discovery resources link to the released Problem Library articles only", () => {
+  const root = path.join(__dirname, "..", "public");
+  for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml"]) {
+    const contents = readFileSync(path.join(root, file), "utf8");
+    for (const slug of ["", "reduce-operational-costs/", "growth-outpaces-software/"]) {
+      assert.ok(contents.includes("https://uzairkhatri.com/library/" + slug), file + " must link to " + slug);
+    }
+    assert.ok(!contents.includes("/library/evaluating-ai-prototype-production-readiness/"), file + " must not advertise staged article");
+  }
+  assert.match(readFileSync(path.join(root, "robots.txt"), "utf8"), /User-agent: OAI-SearchBot\s+Allow: \//);
+});
