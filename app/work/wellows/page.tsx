@@ -55,7 +55,7 @@ const decisions = [
     problem:
       "Measuring a visibility gap is only half the product. Drafting content to close that gap without the brand corpus and citation findings produced output that contradicted the platform's own analysis.",
     decision:
-      "Pointed KIVA at the same Qdrant store the monitoring agents query, so every draft is grounded in the crawl artifacts and citation history that identified the gap in the first place.",
+      "Connected the content drafting agent to the same Qdrant store the monitoring agents query, so every draft is grounded in the crawl artifacts and citation history that identified the gap in the first place.",
     tradeoff:
       "Remediation inherits the retrieval layer's freshness constraints, but measurement and fix stay consistent and one ingestion pipeline serves both.",
   },
@@ -93,7 +93,7 @@ const constraints = [
   {
     label: "Failure Isolation",
     title: "Strict State Isolation",
-    text: "A transient timeout or parsing exception in the content drafting agent (KIVA) is isolated from corrupting memory or interrupting ongoing technical audits (OPTA).",
+    text: "A transient timeout or parsing exception in the content drafting agent is isolated from corrupting memory or interrupting ongoing technical audits.",
   },
 ];
 
@@ -126,8 +126,8 @@ const failureModes = [
 
 const timeline = [
   ["Week 1-2", "Architecture clarity session. Mapped product goals, user flows, constraints, and the three agent contracts before implementation."],
-  ["Week 3-4", "Built KIVA: the writing assistant drafting remediation content against retrieved brand context, plus the vector ingestion pipeline, OpenAI integration, and production output schema."],
-  ["Week 5-6", "Built OPTA: technical audit agent, crawler integration, remediation output format, and LangGraph orchestration wiring."],
+  ["Week 3-4", "Built the writing assistant drafting remediation content against retrieved brand context, plus the vector ingestion pipeline, OpenAI integration, and production output schema."],
+  ["Week 5-6", "Built the technical audit agent, crawler integration, remediation output format, and LangGraph orchestration wiring."],
   ["Week 7-8", "Built Citation Intelligence: multi-LLM monitoring across ChatGPT, Gemini, and Perplexity with sentiment diff logic."],
   ["Week 9-10", "Production hardening: retry logic, cost controls, observability dashboards, load testing, and FastAPI contract finalization."],
   ["Week 11", "Handoff: architecture documentation, agent operating playbooks, team onboarding, and verified test suites."],
@@ -137,7 +137,7 @@ const outcomes = [
   {
     value: "3",
     label: "Production AI agents shipped",
-    note: "KIVA, OPTA, and Citation Intelligence, each with defined responsibilities and independent failure paths.",
+    note: "Content drafting, technical auditing, and citation monitoring, each with defined responsibilities and independent failure paths.",
   },
   {
     value: "Automated",
@@ -321,11 +321,11 @@ export default function AiSearchVisibilityCaseStudy() {
                 <div className={styles.diagramArrow} aria-hidden="true" />
                 <div className={styles.diagramAgents}>
                   <div className={`${styles.diagramNode} ${styles.diagramAgent}`}>
-                    <strong>KIVA</strong>
+                    <strong>Content drafting</strong>
                     <span>Writing assistant drafting grounded remediation content</span>
                   </div>
                   <div className={`${styles.diagramNode} ${styles.diagramAgent}`}>
-                    <strong>OPTA</strong>
+                    <strong>Technical auditing</strong>
                     <span>Technical audits and remediation workflows</span>
                   </div>
                   <div className={`${styles.diagramNode} ${styles.diagramAgent}`}>
@@ -360,9 +360,7 @@ export default function AiSearchVisibilityCaseStudy() {
               </div>
             </div>
             <p className={styles.diagramNote}>
-              No single point of failure. Each agent operates independently with isolated retry
-              logic. A timeout in Citation Intelligence does not block KIVA from completing its
-              task.
+              Agent-level retry isolation is designed to limit cascading failures. Shared infrastructure and dependencies still require monitoring and recovery controls.
             </p>
           </div>
         </div>
@@ -434,7 +432,7 @@ export default function AiSearchVisibilityCaseStudy() {
 
           <div style={{ marginTop: "2.5rem", padding: "1.25rem 1.5rem", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(212, 170, 103, 0.2)", borderRadius: "8px", fontSize: "0.85rem", color: "#8e959b", lineHeight: "1.6" }}>
             <strong style={{ color: "#d4aa67", display: "block", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.75rem" }}>Evidence &amp; Boundary Disclosure</strong>
-            As an independent solutions architecture engagement, commercial business outcomes (such as specific client ARR or customer acquisition cost reductions) remain the confidential property of the venture studio and are not claimed as verified primary portfolio metrics. Achieved outcomes are documented and verified strictly by technical system milestones: multi-agent runtime stability, asynchronous queue throughput, and zero-cascade failure isolation under live load.
+            As an independent solutions architecture engagement, commercial business outcomes (such as specific client ARR or customer acquisition cost reductions) remain the confidential property of the venture studio and are not claimed as verified primary portfolio metrics. Achieved outcomes are documented and verified strictly by technical system milestones: multi-agent runtime stability, asynchronous queue throughput, and agent-level failure isolation.
           </div>
         </div>
       </section>
