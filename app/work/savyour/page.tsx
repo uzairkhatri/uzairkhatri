@@ -12,7 +12,7 @@ const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20
 export const metadata: Metadata = {
   title: "Savyour Case Study — High-Throughput Fintech SaaS Ledger",
   description:
-    "How Uzair Khatri architected high-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's 100+ partner cashback platform.",
+    "How Uzair Khatri architected high-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's cashback platform.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/savyour/",
   },
@@ -35,7 +35,7 @@ const decisions = [
   {
     title: "Idempotent Webhook Processing via HMAC & Redis Keys",
     problem:
-      "100+ affiliate networks and merchant partners dispatch webhook notifications with unpredictable retry behaviors, out-of-order deliveries, and duplicate payloads that threatened wallet double-crediting.",
+      "Affiliate networks and merchant partners dispatch webhook notifications with unpredictable retry behaviors, out-of-order deliveries, and duplicate payloads that threatened wallet double-crediting.",
     decision:
       "Engineered an ingestion barrier verifying HMAC-SHA256 partner signatures and enforcing deterministic idempotency keys via Redis atomic operations (SETNX with sliding TTL windows sized to merchant retry envelopes) before entering async task queues.",
     tradeoff:
@@ -53,11 +53,11 @@ const decisions = [
   {
     title: "Two-Tier Hierarchical Redis Invalidation Architecture",
     problem:
-      "Shopping festival surges caused millions of concurrent database queries against brand commission tables, partnership tiers, and user balance caches, threatening database saturation.",
+      "Shopping festival surges can increase database queries against brand commission tables, partnership tiers, and user balance caches, threatening database saturation.",
     decision:
       "Designed a hierarchical Redis caching architecture with namespace-level invalidation triggered via admin partner updates and probabilistic early expiration (XFetch) to prevent cache stampedes.",
     tradeoff:
-      "Cache eviction patterns require exact key hygiene across microservices, but achieved high cache hit efficiency during peak campaigns.",
+      "Cache eviction patterns require exact key hygiene across microservices, and is intended to reduce repeated database reads during peak campaigns.",
   },
   {
     title: "Decoupled Asynchronous Payout Outbox Engine",
@@ -116,23 +116,23 @@ const failureModes = [
 ];
 
 const timeline = [
-  ["Week 1-2", "Financial architecture and risk discovery. Audited affiliate webhook endpoints, mapped double-credit vulnerabilities, and designed the immutable ledger schema."],
-  ["Week 3-4", "Built the idempotent ingestion gateway: HMAC validation, Redis atomic deduplication locks, and high-throughput SQS ingestion buffers."],
-  ["Week 5-6", "Engineered double-entry ledger backend: PostgreSQL ACID transaction boundaries, debit/credit audit logging, and automated balancing triggers."],
-  ["Week 7-8", "Designed hierarchical Redis caching layers: brand commission caches, user balance projections, and cache stampede protection."],
-  ["Week 9-10", "Built payout outbox engine: asynchronous 1-Link bank gateway adapters, retry state machines, and dead-letter reconciliation playbooks."],
-  ["Week 11-12", "Load testing with high-concurrency webhook burst simulations, chaos engineering on database failover, and verified staged cutover."],
-  ["Week 13-14", "Telemetry dashboards, automated discrepancy alarms, security penetration testing, and engineering team handoff."],
+  ["Workstream 1", "Financial architecture and risk discovery. Audited affiliate webhook endpoints, mapped double-credit vulnerabilities, and designed the immutable ledger schema."],
+  ["Workstream 2", "Built the idempotent ingestion gateway: HMAC validation, Redis atomic deduplication locks, and high-throughput SQS ingestion buffers."],
+  ["Workstream 3", "Engineered double-entry ledger backend: PostgreSQL ACID transaction boundaries, debit/credit audit logging, and automated balancing triggers."],
+  ["Workstream 4", "Designed hierarchical Redis caching layers: brand commission caches, user balance projections, and cache stampede protection."],
+  ["Workstream 5", "Built payout outbox engine: asynchronous 1-Link bank gateway adapters, retry state machines, and dead-letter reconciliation playbooks."],
+  ["Workstream 6", "Load testing with high-concurrency webhook burst simulations, chaos engineering on database failover, and verified staged cutover."],
+  ["Workstream 7", "Telemetry dashboards, automated discrepancy alarms, security penetration testing, and engineering team handoff."],
 ];
 
 const outcomes = [
   {
-    value: "100+",
+    value: "Multi-partner",
     label: "Integrated brand partners",
-    note: "Supported across Daraz, Foodpanda, local retailers, and international affiliate networks without ingestion failures.",
+    note: "Supported across Daraz, Foodpanda, local retailers, and international affiliate networks through a shared ingestion workflow.",
   },
   {
-    value: "High-Hit",
+    value: "Cached",
     label: "Cache architecture efficiency",
     note: "Multi-tier Redis caching absorbs read spikes on brand tiers and commission rates during major shopping campaigns.",
   },
@@ -144,7 +144,7 @@ const outcomes = [
   {
     value: "Reconciled",
     label: "Double-entry ledger balances",
-    note: "Paired credit and debit journal entries with atomic database transactions prevent unrecorded balance mutations.",
+    note: "Paired credit and debit journal entries with atomic database transactions support detection and prevention of unrecorded balance mutations.",
   },
 ];
 
@@ -160,7 +160,7 @@ export default function SavyourCaseStudy() {
       />
       <TechArticleJsonLd
         title="Savyour Case Study — High-Throughput Fintech SaaS Ledger"
-        description="How Uzair Khatri architected high-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's 100+ partner cashback platform."
+        description="How Uzair Khatri architected high-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's cashback platform."
         url="https://uzairkhatri.com/work/savyour/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
       />
@@ -171,7 +171,7 @@ export default function SavyourCaseStudy() {
           <div className={styles.heroCopy}>
             <div className={styles.heroMeta}>
               <span className={styles.tag}>Fintech / Rewards</span>
-              <span className={styles.tag}>14-week delivery</span>
+              
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
@@ -180,11 +180,10 @@ export default function SavyourCaseStudy() {
             <p className={styles.heroSub}>Enterprise Cashback &amp; Affiliate Ecosystem</p>
             <p className={styles.heroDesc}>
               How I architected high-throughput webhook ingestion, double-entry financial ledgers,
-              and hierarchical Redis caching for a consumer rewards platform serving 100+ brand partners
-              and millions of monthly transactions.
+              and hierarchical Redis caching for a consumer rewards platform serving merchant partners and consumer wallets.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>100+</strong> brand partners</span>
+              <span><strong>Multi-partner</strong> rewards platform</span>
               <span><strong>Double-Entry</strong> immutable ledger</span>
               <span><strong>Idempotent</strong> webhook ingestion</span>
             </div>
@@ -201,9 +200,8 @@ export default function SavyourCaseStudy() {
           </h2>
           <div className={styles.prose}>
             <p>
-              Savyour operates at the intersection of hundreds of affiliate networks and consumer wallets.
-              When a major shopping festival launched, merchant partners hammered the backend with hundreds
-              of thousands of status updates, purchase confirmations, and order cancellations.
+              Savyour operates at the intersection of affiliate networks and consumer wallets.
+              When a major shopping festival launched, merchant partners could generate bursts of status updates, purchase confirmations, and order cancellations.
             </p>
             <p>
               A single duplicate webhook processing bug would credit real money to a user&apos;s wallet twice.
@@ -218,7 +216,9 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.sectionDark} aria-label="Operating constraints">
+      <section className={styles.section} aria-label="Commercial context and evidence">
+<div className={styles.sectionInner}><p className={styles.eyebrow}>Commercial context</p><h2 className={styles.sectionTitle}>Protecting cashback economics and customer trust.</h2><div className={styles.prose}><p>For a rewards business, duplicate credits can create direct financial exposure, while delayed or unexplained balances can increase support workload and undermine customer confidence. The architectural priority is to make each reward traceable from partner notification through settlement.</p><p>Business acceptance should be measured through duplicate-credit incidents, reconciliation exceptions, payout completion time and balance-read latency. These are proposed measurement criteria, not reported historical results.</p><p>This account describes architectural patterns and responsibilities documented in the existing portfolio. Detailed transaction volumes, financial savings, delivery dates and client audit results are not independently verified for publication.</p></div></div></section>
+<section className={styles.sectionDark} aria-label="Operating constraints">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Operating constraints</p>
           <h2 className={styles.sectionTitleLight}>
@@ -281,7 +281,7 @@ export default function SavyourCaseStudy() {
             <div className={styles.diagramBody}>
               <div className={styles.diagramRow}>
                 <div className={styles.diagramNode}>
-                  <strong>100+ Partner Webhooks</strong>
+                  <strong>Partner Webhooks</strong>
                   <span>Affiliate networks &amp; merchants</span>
                 </div>
                 <div className={styles.diagramArrow} aria-hidden="true" />
@@ -342,11 +342,10 @@ export default function SavyourCaseStudy() {
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Failure modes & defenses</p>
           <h2 className={styles.sectionTitle}>
-            How financial edge cases and ingestion failures are neutralized.
+            How architectural controls address financial edge cases.
           </h2>
           <p className={styles.sectionDesc}>
-            Financial ledgers cannot rely on optimistic assumptions. These are the worst-case failure
-            scenarios pressure-tested during implementation and the concrete defenses engineered into the backend.
+            Financial ledgers cannot rely on optimistic assumptions. These scenarios illustrate the risks addressed by the architectural controls.
           </p>
           <div className={styles.failureGrid}>
             {failureModes.map((f) => (
@@ -372,7 +371,7 @@ export default function SavyourCaseStudy() {
       <section className={styles.sectionDark} aria-label="Build timeline">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Build timeline</p>
-          <h2 className={styles.sectionTitleLight}>Fourteen weeks to enterprise financial stability.</h2>
+          <h2 className={styles.sectionTitleLight}>Implementation workstreams.</h2>
           <div className={styles.timeline}>
             {timeline.map(([period, text]) => (
               <div className={styles.timelineItem} key={period}>
@@ -387,10 +386,9 @@ export default function SavyourCaseStudy() {
       <section className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
-          <h2 className={styles.sectionTitle}>Hard metrics from real consumer scale.</h2>
+          <h2 className={styles.sectionTitle}>Business objectives and architectural controls.</h2>
           <p className={styles.sectionDesc}>
-            Mitigated duplicate payout race conditions while maintaining responsive balance reads
-            during peak nationwide retail promotions.
+            The architecture addresses duplicate-credit exposure, reconciliation effort and balance-read performance. Quantified improvements are not presented because supporting measurements are not available for public verification.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (
