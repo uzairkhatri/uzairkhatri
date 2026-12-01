@@ -47,7 +47,7 @@ export default function GrowthOutpacesSoftwareArticle() {
         url={canonicalUrl}
         image={ogImage}
         datePublished="2026-11-29"
-        dateModified="2026-11-29"
+        dateModified="2026-12-01"
       />
 
       <SubPageNav backHref={withBasePath("/library/")} backLabel="Problem Library" />
