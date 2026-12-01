@@ -41,22 +41,10 @@ const serviceSchema = {
   "url": "https://uzairkhatri.com",
   "image": "https://uzairkhatri.com/img/profile/hero-portrait.png",
   "email": "hello@uzairkhatri.com",
-  "priceRange": "$$$$",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Karachi",
     "addressCountry": "PK"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "24.8607",
-    "longitude": "67.0011"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "opens": "09:00",
-    "closes": "18:00"
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -91,7 +79,7 @@ const serviceSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "Production Architecture Pre-Mortem ($250)",
-          "description": "Fixed-scope review of one agreed technical problem with 3–5 pages of prioritized findings, recommended remediation approaches, and a 30-minute walkthrough within 48 hours of scope acceptance and receipt of complete materials."
+          "description": "Fixed-scope review of one agreed technical problem with 3–5 pages of prioritized findings, recommended remediation approaches, and a 30-minute walkthrough within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability."
         }
       }
     ]
