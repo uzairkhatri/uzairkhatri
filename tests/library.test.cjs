@@ -13,7 +13,11 @@ test("The Problem Library hub and articles are structured, canonical, and intern
     "evaluating-ai-prototype-production-readiness",
     "ai-or-conventional-automation",
     "why-software-delivery-slows-down",
-    "turning-business-data-into-decisions"
+    "turning-business-data-into-decisions",
+    "first-10000-ai-investment",
+    "integrate-ai-without-replacing-software",
+    "technology-costs-growing-faster-than-business",
+    "ai-idea-to-reliable-product"
   ];
 
   for (const slug of expectedPublishedArticles) {
@@ -35,7 +39,7 @@ test("Public discovery resources link to the released Problem Library articles o
   const root = path.join(__dirname, "..", "public");
   for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml"]) {
     const contents = readFileSync(path.join(root, file), "utf8");
-    for (const slug of ["", "reduce-operational-costs/", "growth-outpaces-software/", "evaluating-ai-prototype-production-readiness/", "ai-or-conventional-automation/", "why-software-delivery-slows-down/", "turning-business-data-into-decisions/"]) {
+    for (const slug of ["", "reduce-operational-costs/", "growth-outpaces-software/", "evaluating-ai-prototype-production-readiness/", "ai-or-conventional-automation/", "why-software-delivery-slows-down/", "turning-business-data-into-decisions/", "first-10000-ai-investment/", "integrate-ai-without-replacing-software/", "technology-costs-growing-faster-than-business/", "ai-idea-to-reliable-product/"]) {
       assert.ok(contents.includes("https://uzairkhatri.com/library/" + slug), file + " must link to " + slug);
     }
   }
