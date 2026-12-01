@@ -57,3 +57,12 @@ test("Public discovery resources link to the released Problem Library articles o
     assert.doesNotMatch(readFileSync(path.join(root, "public", file), "utf8"), /hybrid BM25 \+ dense/i);
   }
 });
+
+ test("AI discovery files preserve the AI investment article title and public positioning", () => {
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    const content = readFileSync(path.join(__dirname, "..", "public", file), "utf8");
+    assert.ok(content.includes("First $10,000 on AI?](https://uzairkhatri.com/library/first-10000-ai-investment/)"));
+    assert.ok(content.includes("AI Solutions Architect & Technology Advisor"));
+    assert.equal(content.split("https://uzairkhatri.com/library/turning-business-data-into-decisions/").length - 1, 1);
+  }
+});

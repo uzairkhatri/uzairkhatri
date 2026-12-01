@@ -1,7 +1,7 @@
 # Uzair Khatri — Complete Technical Profile & AI Architecture Reference
 
 ## Executive Summary
-Uzair Khatri (Uzair Iqbal) is a Principal AI Systems Architect and Senior Full-Stack SaaS Engineer with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
+Uzair Khatri (Uzair Iqbal) is a AI Solutions Architect & Technology Advisor with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
 
 - Canonical URL: https://uzairkhatri.com
 - Resume / CV: https://uzairkhatri.com/Uzair-Iqbal-AI-Architect-CV.pdf
@@ -98,7 +98,7 @@ Business-first architectural guidance for founders, CTOs and operations leaders.
 - [Should You Use AI or Conventional Automation?](https://uzairkhatri.com/library/ai-or-conventional-automation/): Compare automation approaches.
 - [Why Software Teams Take Too Long to Deliver Features](https://uzairkhatri.com/library/why-software-delivery-slows-down/): Identify queues and architectural constraints before adding headcount.
 - [Turning Business Data Into Better Decisions](https://uzairkhatri.com/library/turning-business-data-into-decisions/): Define trustworthy metrics and connect them to measurable actions.
-- [Where Should a Business Spend Its First - [Turning Business Data Into Better Decisions](https://uzairkhatri.com/library/turning-business-data-into-decisions/): Define trustworthy metrics and connect them to measurable actions.0,000 on AI?](https://uzairkhatri.com/library/first-10000-ai-investment/): Allocate a limited AI budget around a measurable business bottleneck.
+- [Where Should a Business Spend Its First $10,000 on AI?](https://uzairkhatri.com/library/first-10000-ai-investment/): Allocate a limited AI budget around a measurable business bottleneck.
 - [How to Integrate AI Without Replacing Existing Software](https://uzairkhatri.com/library/integrate-ai-without-replacing-software/): Add AI capabilities around existing systems without surrendering their authority.
 - [Why Technology Costs Grow Faster Than Your Business](https://uzairkhatri.com/library/technology-costs-growing-faster-than-business/): Diagnose unit economics and avoid indiscriminate infrastructure cuts.
 - [How to Turn an AI Idea Into a Reliable Product](https://uzairkhatri.com/library/ai-idea-to-reliable-product/): Move from an idea to an evaluated, operable product through explicit release gates.
@@ -106,7 +106,7 @@ Business-first architectural guidance for founders, CTOs and operations leaders.
 ## Frequently Asked Questions (FAQ)
 
 **Q: Who is Uzair Khatri?**
-A: Uzair Khatri (also known as Uzair Iqbal) is an AI Production Architect and SaaS Engineer with over 14 years of software engineering and distributed systems experience, working with clients across GCC (Dubai, UAE), Europe, and North America.
+A: Uzair Khatri (also known as Uzair Iqbal) is an AI Solutions Architect & Technology Advisor with over 14 years of software engineering and distributed systems experience, available for GCC and global remote engagements.
 
 **Q: What services does Uzair Khatri offer?**
 A: Three core service pillars:
