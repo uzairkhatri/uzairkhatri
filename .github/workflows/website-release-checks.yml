@@ -1,0 +1,40 @@
+name: Website release checks
+
+on:
+  pull_request:
+    branches:
+      - main
+      - feat/problem-library-foundation
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout proposed changes
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build static website
+        run: npm run build
+      - name: Type check
+        run: npx --no-install tsc --noEmit
+      - name: Run regression tests against fresh build
+        run: npm test

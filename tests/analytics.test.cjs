@@ -120,6 +120,18 @@ test("testing opt-out persists across pages, and an explicit on URL restores it 
   assert.equal(setup("http://localhost:3000/?analytics=on").api.initializeAnalytics(), false);
 });
 
+test("QA query aliases disable analytics and persist without emitting lead events", () => {
+  for (const query of ["test=true", "optout=true", "analytics=on&test=true"]) {
+    const state = setup("https://uzairkhatri.com/?" + query);
+    assert.equal(state.api.initializeAnalytics(), false);
+    assert.equal(state.api.isAnalyticsAllowed(), false);
+    assert.equal(state.win["ga-disable-G-1LXS5Z6GJ6"], true);
+    state.api.trackLeadSubmission("Idea / MVP");
+    const next = setup("https://uzairkhatri.com/", { storage: state.storage });
+    assert.equal(next.api.initializeAnalytics(), false);
+  }
+});
+
 test("blocked storage and existing GA disable preference fail closed", () => {
   const blocked = setup(undefined, { blockStorage: true });
   assert.equal(blocked.api.initializeAnalytics(), false);

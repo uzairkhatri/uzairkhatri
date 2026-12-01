@@ -5,16 +5,17 @@
 **Target Release:** Days 8–10 Foundation Deployment (Pending Gate G2 Approval)  
 **Branch:** `feat/problem-library-foundation`  
 **Pull Request:** [#25](https://github.com/uzairkhatri/uzairkhatri/pull/25)  
-**Baseline Production Commit (Known-Good):** `353d8a9`  
+**Baseline Git reference (verify against the active Worker before release):** `353d8a9`  
 
 ---
 
 ## 1. Pre-Deployment Verification Gate
 Before any production deployment is authorized, all of the following conditions must be satisfied:
 - [ ] **Gate G2 Explicit Owner Approval:** The owner has reviewed PR #25, content drafts, and responsive artifacts.
-- [ ] **Case Study Anonymization Sign-off:** The owner has confirmed the anonymized case study title and copy (*"AI Search Visibility Platform"*).
-- [ ] **Cloudflare Pre-Release Baseline:** Note current active deployment state in Cloudflare Dashboard (Workers & Pages -> `uzairkhatri-portfolio` -> Deployments) or run `npx wrangler deployments list` (if `CLOUDFLARE_API_TOKEN` is configured locally).
+- [ ] **Case Study Anonymization Sign-off:** The owner has approved the case study for publication. The legacy canonical URL identifies the client; neutral display copy is not full anonymization. Hold the revised case study if authorization is absent.
+- [ ] **Cloudflare Pre-Release Baseline:** Record the actual pre-release Git SHA, active deployment ID, and active Worker version ID(s) with traffic allocation. Verify the rollback candidate in Cloudflare Dashboard or with `npx wrangler deployments list` and `npx wrangler versions list`. Do not infer the live version from a Git commit. If traffic is split, establish a verified rollback plan before release.
 - [ ] **Staging Verification:** Confirm that Article #3 (`evaluating-ai-prototype-production-readiness`) is staged in `docs/personal-brand/staged-articles/` and completely excluded from `app/`, `out/`, and `sitemap.xml` until its scheduled Days 11–14 release.
+- [ ] **Publication Metadata:** Set the approved articles' visible publication dates, structured-data dates and sitemap lastmod to actual publication dates; update changed existing pages' lastmod accurately.
 - [ ] **Clean Working Tree:** All changes committed on branch `feat/problem-library-foundation`.
 - [ ] **Automated Regression Suite:** 100% passing (`npm test`).
 - [ ] **TypeScript Check:** 0 compilation errors (`npx tsc --noEmit`).
@@ -89,7 +90,7 @@ To verify end-to-end form dispatch without skewing genuine commercial analytics 
    `https://uzairkhatri.com/?analytics=off#contact` (or `?test=true`).
 2. This URL parameter immediately instructs `components/analytics.ts` to set `window["ga-disable-G-1LXS5Z6GJ6"] = true` and `isAnalyticsAllowed() === false`.
 3. Submit test inquiry: name `QA Test`, email `test-verify@uzairkhatri.com`, stage `Idea / MVP`, message `TEST: Authorized post-release verification`.
-4. Result: Edge email dispatch executes normally, but **zero `generate_lead` events are emitted to GA4**.
+4. Verify the opt-out is active and no `generate_lead` event is emitted. Confirm actual email receipt using the returned inquiry reference; an API success response alone is not delivery proof.
 
 **Path 2: Direct Worker API Invocations (Bypasses Browser Analytics Entirely)**
 Run an edge API test directly via curl:
@@ -98,7 +99,7 @@ curl -s -X POST https://uzairkhatri.com/api/contact \
   -H "Content-Type: application/json" \
   -d '{"name":"QA Smoke Test","email":"test-verify@uzairkhatri.com","stage":"Idea / MVP","message":"TEST: Authorized edge verification"}'
 ```
-Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-..."}`. Zero client analytics code is touched.
+Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-..."}`. Zero client analytics code is touched. Confirm actual receipt of the corresponding test email.
 
 ---
 
@@ -111,19 +112,19 @@ Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-
   1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages**.
   2. Select **`uzairkhatri-portfolio`**.
   3. Click **Deployments** to view deployment history.
-  4. Locate the pre-release deployment (commit `353d8a9`).
+  4. Locate the recorded pre-release Worker version and verify it is the intended rollback target.
   5. Click the three dots (`...`) on that deployment row and select **Rollback**.
   6. Confirm the rollback modal.  
-  *Result: Cloudflare instantly restores the previous known-good deployment globally across all edge nodes in ~15 seconds with zero local rebuild required.*
+  *Result: Cloudflare creates a deployment targeting the selected version. Verify propagation, static asset compatibility and live smoke tests; rollback does not revert connected resource state.*
 
 - **Secondary Action (Wrangler CLI with Token):**
   If `CLOUDFLARE_API_TOKEN` is exported in the terminal session:
   ```bash
-  # List recent deployments to find the previous deployment ID
+  # Find the previously recorded Worker version ID (not deployment ID)
   npx wrangler deployments list
 
-  # Execute instant CLI rollback
-  npx wrangler rollback [PRE_RELEASE_DEPLOYMENT_ID]
+  # Execute targeted CLI rollback
+  npx wrangler rollback <PRE_RELEASE_VERSION_ID>
   ```
 
 ### Scenario B: Code Rollback on Git `main`
@@ -131,9 +132,9 @@ Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-
 - **If Fast-Forward Merge was used:**
   ```bash
   git checkout main
-  # Revert the commits back to the known-good baseline commit 353d8a9
-  git revert --no-commit 353d8a9..HEAD
-  git commit -m "revert(brand): rollback to known-good baseline 353d8a9"
+  # Verify the range contains only the release commits; never revert unrelated work.
+  git revert --no-commit <PRE_RELEASE_GIT_SHA>..HEAD
+  git commit -m "revert(brand): rollback approved release"
   npm run build
   npx wrangler deploy
   git push origin main
@@ -154,7 +155,7 @@ Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-
   - Original 19 URLs have identical canonical tags, routes, and OpenGraph metadata.
   - If required, restore the 19-URL sitemap with:
     ```bash
-    git checkout 353d8a9 -- public/sitemap.xml
+    git checkout <PRE_RELEASE_GIT_SHA> -- public/sitemap.xml
     npm run build
     npx wrangler deploy
     ```

@@ -68,6 +68,13 @@ test("Rendered static HTML contains valid canonicals, unique titles, proper sche
     );
   }
 
+  const caseStudyHtml = readFileSync(path.join(outDir, "work", "wellows", "index.html"), "utf8");
+  assert.doesNotMatch(
+    caseStudyHtml,
+    /\b(?:KIVA|OPTA)\b/,
+    "Case study must use descriptive agent labels, not proprietary display names"
+  );
+
   // 6. Strict check: Unpublished Article #3 must be completely excluded from production out/
   const article3OutPath = path.join(
     outDir,
