@@ -65,7 +65,7 @@ export default function GrowthOutpacesSoftwareArticle() {
             derailing the roadmap with a risky, multi-year full rebuild.
           </p>
           <div className={styles.articleAuthorBar}>
-            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect &amp; Technology Advisor</span>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect</span>
             <span>·</span>
             <span>8 min read</span>
             <span>·</span>
@@ -196,7 +196,7 @@ export default function GrowthOutpacesSoftwareArticle() {
           </ul>
           <p>
             <strong>The Business Outcome:</strong> Webhook ingestion safely absorbs sudden traffic spikes without database lock starvation,
-            and balance discrepancies are completely eliminated.
+            and the design aims to reduce balance discrepancies, subject to reconciliation and failure testing.
           </p>
 
           <h2>5. What to Measure to Confirm System Health</h2>
@@ -220,14 +220,15 @@ export default function GrowthOutpacesSoftwareArticle() {
             <a href={withBasePath("/audit/")}>Production Architecture Pre-Mortem</a> for fixed-scope architectural evaluations.
           </p>
 
-          <div className={styles.inquiryCtaBox}>
+          <h2>Experience from a multi-partner rewards platform</h2><p>My work on Savyour included cashback integrations and platform architecture. Partner events and consumer-facing reward balances have different consistency requirements. This is why I prefer identifying ownership boundaries before deciding whether to split a service.</p><p>A Redis lease can expire while its holder is paused. Use a unique ownership token and atomic compare-and-delete on release; where stale writers matter, enforce monotonically increasing fencing tokens at the protected resource. A database uniqueness constraint, transaction and idempotency key remain necessary for financial correctness. A lease alone does not guarantee it.</p>
+<div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Are Scaling Outages Threatening Your Growth?</h3>
             <p className={styles.inquiryCtaDesc}>
               Before you lose customer trust or commit to an unmanageable full rebuild, let&apos;s identify the exact architectural
               bottleneck. Tell me what is failing under load, and I will outline a targeted decoupling plan.
             </p>
             <a href={withBasePath("/#contact")} className={styles.inquiryCtaBtn}>
-              <span>Tell Me Your Business Problem</span>
+              <span>Discuss an Architecture Problem</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
