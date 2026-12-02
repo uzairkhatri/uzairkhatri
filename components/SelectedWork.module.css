@@ -814,3 +814,11 @@
     animation: none !important;
   }
 }
+
+@media (max-width: 960px) {
+  .showcaseGrid { grid-template-columns: minmax(0, 1fr); }
+  .selectorCol { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .sectionFooterBtn { white-space: normal; text-align: center; }
+}
