@@ -110,7 +110,7 @@ Confirm response payload: `{"success":true,"dispatched":true,"referenceId":"INQ-
 
 - **Primary Action (Cloudflare Dashboard — Zero CLI/Token Dependencies):**
   1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages**.
-  2. Select **`uzairkhatri-portfolio`**.
+  2. Select **`uzairkhatri`** (matches `name` in `wrangler.jsonc`).
   3. Click **Deployments** to view deployment history.
   4. Locate the recorded pre-release Worker version and verify it is the intended rollback target.
   5. Click the three dots (`...`) on that deployment row and select **Rollback**.

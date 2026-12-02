@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test tests/analytics.test.cjs tests/sitemap.test.cjs tests/schema.test.cjs tests/worker.test.cjs tests/selected-work-links.test.cjs tests/library.test.cjs tests/html-render.test.cjs",
+    "test": "node --test tests/analytics.test.cjs tests/sitemap.test.cjs tests/schema.test.cjs tests/worker.test.cjs tests/selected-work-links.test.cjs tests/library.test.cjs tests/html-render.test.cjs tests/indexnow.test.cjs tests/seo-regression.test.cjs",
     "test:analytics": "node --test tests/analytics.test.cjs",
     "test:sitemap": "node --test tests/sitemap.test.cjs",
     "test:schema": "node --test tests/schema.test.cjs",
-    "test:worker": "node --test tests/worker.test.cjs"
+    "test:worker": "node --test tests/worker.test.cjs",
+    "indexnow:dry": "node scripts/ping-indexnow.mjs --dry-run"
   },
   "dependencies": {
     "framer-motion": "^12.40.0",

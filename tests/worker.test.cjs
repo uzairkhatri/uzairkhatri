@@ -383,3 +383,33 @@ test("Worker: Returns 502 when mail transport resolves without confirming a mess
   assert.equal(data.stack, undefined);
 });
 
+test("Worker: Safely formats optional lead attribution into owner dispatch emails without logging PII", async () => {
+  const { env, sentEmails } = createMockEnv();
+  const res = await worker.fetch(
+    new Request("https://uzairkhatri.com/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "Sam Founder",
+        email: "sam@startup.io",
+        stage: "$250 Pre-Mortem",
+        message: "Need help diagnosing latency bottleneck.",
+        attribution: {
+          landingPath: "/library/growth-outpaces-software/",
+          currentPath: "/",
+          utmSource: "github",
+          utmMedium: "readme",
+          utmCampaign: "rag_proof",
+          referrerHost: "github.com",
+        },
+      }),
+    }),
+    env
+  );
+  assert.equal(res.status, 200);
+  assert.equal(sentEmails.length, 1);
+  assert.match(sentEmails[0].text, /Landing: \/library\/growth-outpaces-software\//);
+  assert.match(sentEmails[0].text, /UTM: github \/ readme \/ rag_proof/);
+  assert.match(sentEmails[0].html, /Ref: github\.com/);
+});
+

@@ -326,3 +326,26 @@ test("Calendly scheduled message validator rejects untrusted origins, wrong sour
   assert.equal(validateCalendlyScheduledMessage({ ...validMsg, data: { event: "calendly.event_scheduled", payload: {} } }, trustedWin).valid, false);
   assert.equal(validateCalendlyScheduledMessage({ ...validMsg, data: "calendly.event_scheduled" }, trustedWin).valid, false);
 });
+
+test("First-touch UTM attribution persists across navigation and duplicate conversion submissions are suppressed", () => {
+  const { load, win, events } = setup("https://uzairkhatri.com/library/reduce-operational-costs/?utm_source=devto&utm_medium=article&utm_campaign=launch_01");
+  const api = load("analytics.ts");
+  assert.equal(api.initializeAnalytics(), true);
+
+  const attr = api.getAttributionContext();
+  assert.equal(attr.landingPath, "/library/reduce-operational-costs/");
+  assert.equal(attr.utmSource, "devto");
+  assert.equal(attr.utmMedium, "article");
+  assert.equal(attr.utmCampaign, "launch_01");
+
+  // Simulate SPA/page navigation to contact without UTM params
+  win.location = new URL("https://uzairkhatri.com/#contact");
+  api.trackLeadSubmission("In Production", "api_contact", "INQ-1234ABCD");
+  api.trackLeadSubmission("In Production", "api_contact", "INQ-1234ABCD"); // Duplicate referenceId must not emit again
+
+  const leadEvents = events().filter((e) => e[1] === "generate_lead");
+  assert.equal(leadEvents.length, 1);
+  assert.equal(leadEvents[0][2].landing_path, "/library/reduce-operational-costs/");
+  assert.equal(leadEvents[0][2].utm_source, "devto");
+  assert.equal(leadEvents[0][2].utm_campaign, "launch_01");
+});

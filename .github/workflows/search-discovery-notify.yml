@@ -1,0 +1,50 @@
+name: Search engine discovery notification
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Notification scope (changed or all)"
+        required: true
+        default: "changed"
+        type: choice
+        options:
+          - changed
+          - all
+      dry_run:
+        description: "Verify HTTP 200 without submitting to IndexNow"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify IndexNow key and submit verified HTTP 200 URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error "https://uzairkhatri.com/85a92cfb19d44e83bf65882b7d29ae70.txt" > /dev/null
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="$FLAGS --dry-run"
+          fi
+          if [ "${{ inputs.mode }}" = "changed" ]; then
+            FLAGS="$FLAGS --changed-since HEAD~1"
+          fi
+          node scripts/ping-indexnow.mjs $FLAGS

@@ -29,6 +29,38 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
+interface RawAttribution {
+  landingPath?: unknown;
+  currentPath?: unknown;
+  utmSource?: unknown;
+  utmMedium?: unknown;
+  utmCampaign?: unknown;
+  referrerHost?: unknown;
+}
+
+function formatAttributionSummary(raw: unknown): string {
+  if (!raw || typeof raw !== "object") return "Direct / Unspecified";
+  const attr = raw as RawAttribution;
+  const clean = (v: unknown, max = 100) =>
+    typeof v === "string" ? v.replace(/[\r\n\t]/g, " ").trim().slice(0, max) : "";
+
+  const landing = clean(attr.landingPath, 160);
+  const current = clean(attr.currentPath, 160);
+  const source = clean(attr.utmSource, 80);
+  const medium = clean(attr.utmMedium, 80);
+  const campaign = clean(attr.utmCampaign, 80);
+  const referrer = clean(attr.referrerHost, 100);
+
+  const parts: string[] = [];
+  if (landing) parts.push(`Landing: ${landing}`);
+  if (current && current !== landing) parts.push(`Page: ${current}`);
+  if (source || medium || campaign) {
+    parts.push(`UTM: ${[source || "-", medium || "-", campaign || "-"].join(" / ")}`);
+  }
+  if (referrer) parts.push(`Ref: ${referrer}`);
+  return parts.length > 0 ? parts.join(" | ") : "Direct / Unspecified";
+}
+
 function jsonResponse(payload: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(payload), {
     status,
@@ -139,6 +171,7 @@ export default {
           repoOrDiagram?: string;
           message?: string;
           _gotcha?: string;
+          attribution?: unknown;
         }>(request);
 
         if (!body) {
@@ -174,6 +207,7 @@ export default {
 
         const nowFormatted = new Date().toUTCString();
         const referenceId = generatePublicRef("AUD");
+        const attributionSummary = formatAttributionSummary(body.attribution);
 
         const html = `<!DOCTYPE html>
 <html lang="en">
@@ -234,6 +268,10 @@ export default {
                   <td width="140" style="padding: 7px 0; font-size: 12px; color: #8e9594; text-transform: uppercase; font-family: 'SF Mono', monospace; font-weight: 700;">Received</td>
                   <td style="padding: 7px 0; font-size: 13px; color: #8e9594; font-family: 'SF Mono', monospace;">${nowFormatted}</td>
                 </tr>
+                <tr>
+                  <td width="140" style="padding: 7px 0; font-size: 12px; color: #8e9594; text-transform: uppercase; font-family: 'SF Mono', monospace; font-weight: 700;">Attribution</td>
+                  <td style="padding: 7px 0; font-size: 12px; color: #b6c2c0; font-family: 'SF Mono', monospace;">${escapeHtml(attributionSummary)}</td>
+                </tr>
               </table>
             </td>
           </tr>
@@ -277,6 +315,7 @@ Stage:         ${stage}
 Stack:         ${stack || "N/A"}
 Primary Fire:  ${bottleneck || "N/A"}
 Repo / Link:   ${repoOrDiagram || "N/A"}
+Attribution:   ${attributionSummary}
 Timestamp:     ${nowFormatted}
 
 DETAILS
@@ -315,6 +354,7 @@ Quick Reply: mailto:${email}?subject=${encodeURIComponent(`Re: AI Architecture P
           message?: string;
           stage?: string;
           _gotcha?: string;
+          attribution?: unknown;
         }>(request);
 
         if (!body) {
@@ -355,6 +395,7 @@ Quick Reply: mailto:${email}?subject=${encodeURIComponent(`Re: AI Architecture P
 
         const nowFormatted = new Date().toUTCString();
         const referenceId = generatePublicRef("INQ");
+        const attributionSummary = formatAttributionSummary(body.attribution);
 
         // High-contrast, executive branded HTML email
         const html = `<!DOCTYPE html>
@@ -413,6 +454,10 @@ Quick Reply: mailto:${email}?subject=${encodeURIComponent(`Re: AI Architecture P
                   <td width="130" style="padding: 9px 0; font-size: 12px; color: #8e9594; text-transform: uppercase; font-family: 'SF Mono', Consolas, monospace; font-weight: 700; letter-spacing: 0.06em;">Received</td>
                   <td style="padding: 9px 0; font-size: 13px; color: #8e9594; font-family: 'SF Mono', Consolas, monospace;">${nowFormatted}</td>
                 </tr>
+                <tr>
+                  <td width="130" style="padding: 9px 0; font-size: 12px; color: #8e9594; text-transform: uppercase; font-family: 'SF Mono', Consolas, monospace; font-weight: 700; letter-spacing: 0.06em;">Attribution</td>
+                  <td style="padding: 9px 0; font-size: 12px; color: #b6c2c0; font-family: 'SF Mono', Consolas, monospace;">${escapeHtml(attributionSummary)}</td>
+                </tr>
               </table>
             </td>
           </tr>
@@ -467,6 +512,7 @@ Reference:     ${referenceId}
 Name:          ${name}
 Email:         ${email}
 Project Stage: ${stage}
+Attribution:   ${attributionSummary}
 Timestamp:     ${nowFormatted}
 
 PROJECT SCOPE & CONTEXT
