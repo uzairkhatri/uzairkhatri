@@ -2,6 +2,19 @@ import { BASE_PATH, BOOKING_URL } from "./siteLinks";
 
 export const MEASUREMENT_ID = "G-1LXS5Z6GJ6";
 const OPT_OUT_KEY = "portfolio-analytics-disabled";
+const ATTRIBUTION_KEY = "portfolio-attribution-v1";
+const DEDUPE_STORAGE_KEY = "portfolio-conv-dedupe-v1";
+
+export interface AttributionContext {
+  landingPath: string;
+  currentPath: string;
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
+  utmContent: string;
+  utmTerm: string;
+  referrerHost: string;
+}
 
 declare global {
   interface Window {
@@ -9,7 +22,96 @@ declare global {
     gtag?: (...args: any[]) => void;
     "ga-disable-G-1LXS5Z6GJ6"?: boolean;
     portfolioAnalyticsInitialized?: boolean;
+    portfolioAttributionMemory?: AttributionContext;
+    portfolioConvDedupe?: Record<string, number>;
   }
+}
+
+function sanitizeParam(value: string | null | undefined, maxLen = 80): string {
+  if (!value) return "";
+  return value.replace(/[\r\n\t]/g, " ").trim().slice(0, maxLen);
+}
+
+function getSafeReferrerHost(): string {
+  if (typeof document === "undefined" || !document.referrer) return "";
+  try {
+    const refUrl = new URL(document.referrer);
+    if (["uzairkhatri.com", "www.uzairkhatri.com"].includes(refUrl.hostname)) return "";
+    return sanitizeParam(refUrl.hostname, 100);
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Captures and persists first-touch non-PII session attribution (pathname, UTM tags, referrer host).
+ */
+export function captureAttribution(): AttributionContext | null {
+  if (typeof window === "undefined") return null;
+  const params = new URLSearchParams(window.location.search);
+  const currentPath = sanitizeParam(window.location.pathname || "/", 160) || "/";
+
+  let existing: Partial<AttributionContext> | null = window.portfolioAttributionMemory || null;
+  if (!existing) {
+    try {
+      const raw = window.sessionStorage?.getItem(ATTRIBUTION_KEY);
+      if (raw) existing = JSON.parse(raw);
+    } catch {
+      existing = null;
+    }
+  }
+
+  const incomingUtmSource = sanitizeParam(params.get("utm_source"), 80);
+  const incomingUtmMedium = sanitizeParam(params.get("utm_medium"), 80);
+  const incomingUtmCampaign = sanitizeParam(params.get("utm_campaign"), 80);
+  const incomingUtmContent = sanitizeParam(params.get("utm_content"), 80);
+  const incomingUtmTerm = sanitizeParam(params.get("utm_term"), 80);
+
+  const hasIncomingUtm = Boolean(incomingUtmSource || incomingUtmMedium || incomingUtmCampaign);
+  const context: AttributionContext = {
+    landingPath: sanitizeParam(existing?.landingPath, 160) || currentPath,
+    currentPath,
+    utmSource: hasIncomingUtm ? incomingUtmSource : sanitizeParam(existing?.utmSource, 80),
+    utmMedium: hasIncomingUtm ? incomingUtmMedium : sanitizeParam(existing?.utmMedium, 80),
+    utmCampaign: hasIncomingUtm ? incomingUtmCampaign : sanitizeParam(existing?.utmCampaign, 80),
+    utmContent: hasIncomingUtm ? incomingUtmContent : sanitizeParam(existing?.utmContent, 80),
+    utmTerm: hasIncomingUtm ? incomingUtmTerm : sanitizeParam(existing?.utmTerm, 80),
+    referrerHost: sanitizeParam(existing?.referrerHost, 100) || getSafeReferrerHost(),
+  };
+
+  window.portfolioAttributionMemory = context;
+  try {
+    window.sessionStorage?.setItem(ATTRIBUTION_KEY, JSON.stringify(context));
+  } catch {
+    // Fallback to in-memory window storage when sessionStorage is restricted.
+  }
+  return context;
+}
+
+export function getAttributionContext(): AttributionContext | null {
+  return captureAttribution();
+}
+
+function shouldDeduplicateConversion(dedupeKey: string, ttlMs = 30 * 60 * 1000): boolean {
+  if (typeof window === "undefined") return false;
+  const now = Date.now();
+  const mem = (window.portfolioConvDedupe = window.portfolioConvDedupe || {});
+  if (mem[dedupeKey] && now - mem[dedupeKey] < ttlMs) return true;
+
+  try {
+    const raw = window.sessionStorage?.getItem(DEDUPE_STORAGE_KEY);
+    const stored: Record<string, number> = raw ? JSON.parse(raw) : {};
+    if (stored[dedupeKey] && now - stored[dedupeKey] < ttlMs) {
+      mem[dedupeKey] = stored[dedupeKey];
+      return true;
+    }
+    stored[dedupeKey] = now;
+    window.sessionStorage?.setItem(DEDUPE_STORAGE_KEY, JSON.stringify(stored));
+  } catch {
+    // Continue with in-memory dedupe when sessionStorage is unavailable.
+  }
+  mem[dedupeKey] = now;
+  return false;
 }
 
 export function isAnalyticsAllowed() {
@@ -31,6 +133,7 @@ export function isAnalyticsAllowed() {
 
 export function initializeAnalytics() {
   if (typeof window === "undefined") return false;
+  captureAttribution();
   const params = new URLSearchParams(window.location.search);
   const preference = params.get("analytics");
   const isTest = params.get("test") === "true" || params.get("optout") === "true";
@@ -65,23 +168,41 @@ export function trackEvent(eventName: string, params?: Record<string, any>) {
   }
 }
 
-export function trackLeadSubmission(stage: string, method: string = "contact_form") {
+function buildAttributionEventFields(): Record<string, string> {
+  const attr = getAttributionContext();
+  if (!attr) return {};
+  const fields: Record<string, string> = { landing_path: attr.landingPath };
+  if (attr.utmSource) fields.utm_source = attr.utmSource;
+  if (attr.utmMedium) fields.utm_medium = attr.utmMedium;
+  if (attr.utmCampaign) fields.utm_campaign = attr.utmCampaign;
+  return fields;
+}
+
+export function trackLeadSubmission(stage: string, method: string = "contact_form", referenceId?: string) {
+  if (!isAnalyticsAllowed()) return;
+  const dedupeKey = referenceId ? `lead:${referenceId}` : `lead:${stage}:${method}`;
+  if (shouldDeduplicateConversion(dedupeKey, referenceId ? 24 * 60 * 60 * 1000 : 15 * 1000)) return;
   trackEvent("generate_lead", {
     event_category: "Conversion",
     event_label: stage,
     lead_type: stage,
     method,
     value: 1,
+    ...buildAttributionEventFields(),
   });
 }
 
-export function trackAuditSubmission(stack: string, bottleneck: string) {
+export function trackAuditSubmission(stack: string, bottleneck: string, referenceId?: string) {
+  if (!isAnalyticsAllowed()) return;
+  const dedupeKey = referenceId ? `audit:${referenceId}` : `audit:${stack}:${bottleneck}`;
+  if (shouldDeduplicateConversion(dedupeKey, referenceId ? 24 * 60 * 60 * 1000 : 15 * 1000)) return;
   trackEvent("audit_request", {
     event_category: "Conversion",
     event_label: `${stack} - ${bottleneck}`,
     stack,
     bottleneck,
     value: 1,
+    ...buildAttributionEventFields(),
   });
 }
 

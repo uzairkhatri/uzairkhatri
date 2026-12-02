@@ -1,37 +1,20 @@
-# Prioritized Technical & Content Backlog
+# Personal Brand Execution Backlog (v3.1 — Reconciled Dec 2, 2026)
 
-**Document ID**: PB-BACKLOG-01 (v2.1 — Gate G1 Approved)  
-**Project**: uzairkhatri.com 30-Day Growth Initiative  
-**Date**: 2026-11-29  
-**Status**: Days 4–7 Implementation Active on `feat/problem-library-foundation`  
+LinkedIn items remain excluded (handled independently by owner).
 
----
-
-## 1. Priority P0 — Critical Governance & Search Indexing Tracking
-
-| ID | Title / Scope | Verified Finding & Hypothesis | Target Deliverable | Owner | Dependencies | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :---: |
-| `P0-GOV-01` | **Full Master Plan v3.0 Restoration** | Original 190-line v3.0 Master Plan was truncated in commit `c5755ea`. | **RESTORED in full** (190 lines, hash verified `A75894B8...`). Preserves daily register, acceptance gates, and analytics protocols. | Local Agent | Complete | **DONE** |
-| `P0-SEO-01` | **19-URL Indexing Progression Tracking** | 4 URLs indexed (`/`, `/case-studies/`, `/audit/`, `/insights/`); 3 discovered (`savyour`, `efu-life`, `production-rag`); 12 unknown. Inbound links exist in SSR HTML. Leading hypothesis is Google fresh-domain crawl latency (first crawl 2026-11-23). | Do **not** modify working navigation components. Track natural crawl progression via GSC URL Inspection API; verify edge headers and sitemap. | Local Agent | GSC API tracking | **In Progress** |
-
----
-
-## 2. Priority P1 — Positioning, Claims Accuracy, and Core Hub Infrastructure
-
-| ID | Title / Scope | Verified Finding & Root Cause Analysis | Target Deliverable | Owner | Dependencies | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :---: |
-| `P1-POS-01` | **Homepage Brand Positioning Alignment** | Update hero and meta to approved positioning: *"Uzair Khatri — AI Solutions Architect & Technology Advisor"* with signature message: *"Don't bring me a technology requirement. Bring me a business problem."* Primary CTA: *"Tell me your business problem."* | Update `app/layout.tsx`, `components/Hero.tsx`, `components/JsonLd.tsx`. | Local Agent | Branch `feat/problem-library-foundation` | **In Progress** |
-| `P1-CONT-01` | **Replace Misleading 80% Failure Headline** | Headline *"Why 80% of AI Demos Never Survive Production"* in `/insights/production-ai-architecture/` lacks direct academic attribution. | Replace headline across H1, title tag, OpenGraph, Twitter, and JSON-LD with approved title: **`"Why AI Projects Work in Demos but Fail in Production"`**. Preserve existing canonical URL. Contextualize RAND 2024 / Gartner findings accurately in body copy. | Local Agent | Branch `feat/problem-library-foundation` | **In Progress** |
-| `P1-ARCH-01` | **Problem Library Hub Scaffolding** | Master plan mandates dedicated Problem Library section to house 10 indexable business problem articles. | Scaffold `/library/` hub page reusing the clean design tokens and components of `/insights/` and `/case-studies/`. Set up JSON-LD collection schema. | Local Agent | Branch `feat/problem-library-foundation` | **In Progress** |
-| `P1-CONT-02` | **Days 4–7 Content Package (Unreduced Scope)** | Master plan commits to 3 complete article drafts and 6 distinct LinkedIn posts in Days 4–7. | Author full drafts for: <br>1. *How to reduce operational costs without reducing the workforce*<br>2. *What to do when business growth outpaces existing software*<br>3. *How to decide whether an AI prototype is ready for production*<br>+ 6 distinct LinkedIn post drafts. | Local Agent | P1-ARCH-01 | **In Progress** |
-| `P1-CASE-01` | **Substantial Case Study Improvement #1** | Deliverable requires 2 new or substantially improved business-outcome case studies (currently 0/2). | Substantially improve **AI Search Visibility Case Study** (`/work/wellows/`) to lead with commercial risk, brand citation valuation, automated remediation economics, and complete client anonymization. | Local Agent | Branch `feat/problem-library-foundation` | **In Progress** |
-| `P1-INQ-01` | **Business Problem Inquiry Pathway** | Adapt existing contact flow to support *"Tell me your business problem"* while preserving existing email dispatch and booking. | Update `components/Contact.tsx` copy and labels to emphasize business challenges. | Local Agent | Branch `feat/problem-library-foundation` | **In Progress** |
-
----
-
-## 3. Priority P2 — External Profile Alignment & Outreach
-
-| ID | Title / Scope | Target Deliverable | Owner | Dependencies | Status |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| `P2-DIST-01` | **LinkedIn Profile Positioning Audit** | Complete profile audit and draft headline/About updates emphasizing AI Solutions Architect & Technology Advisor. | Local Agent | Owner approval | **In Progress** |
-| `P2-DIST-02` | **GitHub Readme Backlinks & UTM Tracking** | Add standard UTM backlink footers to public GitHub reference repositories pointing back to case studies. | Local Agent | Owner authorization | **In Progress** |
+| Priority | Stream | Task | Owner | Status | PR / Verification |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **P0** | WS1 | Resubmit 30-URL `sitemap.xml` to Google Search Console | Agent | **Done** | Verified `lastSubmitted: 2026-12-02T08:12:43.266Z`, `204 OK`, `isPending: true`. |
+| **P0** | WS1 | Submit all 30 verified live URLs via IndexNow (`api.indexnow.org`) | Agent | **Done** | `IndexNow Response: 200 OK` (Dec 2, 2026). |
+| **P0** | WS1 | Manual GSC Request Indexing (Batches A–C in runbook) | Owner UI | **Ready for Owner** | See `docs/personal-brand/owner-setup-runbook.md` Section 1. |
+| **P0** | WS1 | Bing Webmaster Tools sitemap upload (`sitemap.xml`) | Owner UI | **Ready for Owner** | See `docs/personal-brand/owner-setup-runbook.md` Section 3. |
+| **P0** | WS4 | Mark GA4 Key Events (`generate_lead`, `audit_request`, `booking_scheduled`) | Owner UI | **Ready for Owner** | Admin API `403 SERVICE_DISABLED` on GCP; UI steps in runbook Section 2. |
+| **P1** | WS1 | Dynamic IndexNow CLI + post-deploy GitHub Actions workflow (`search-discovery-notify.yml`) | Agent | **In PR #1** | `feat/p1-discovery-attribution-monitoring` |
+| **P1** | WS1 | Full `out/` SEO regression suite (`tests/seo-regression.test.cjs`) + Windows CRLF `schema.test.cjs` fix | Agent | **In PR #1** | Passing locally (52/52 total tests). |
+| **P1** | WS4 | First-touch UTM & landing-path attribution + session conversion deduplication + worker email attribution | Agent | **In PR #1** | `components/analytics.ts`, `Contact.tsx`, `app/audit/page.tsx`, `worker/index.ts`. |
+| **P1** | WS5 | Master plan v3.1 reconciliation, 30-URL SEO/intent inventory, scorecard/backlog/runbook sync | Agent | **In PR #1** | `docs/personal-brand/*` |
+| **P1** | WS4 | Confirm Gmail inbox receipt of test inquiry `INQ-E2BEAF65` | Owner | **Awaiting Owner** | Transport returned `200 OK`; inbox UI access unavailable locally. |
+| **P2** | WS2 | Expand 4 `/services/*` pages (1,000+ words each, distinct intents, frameworks, GitHub proof links) | Agent | **Queued (PR #2)** | `feat/p2-content-intent-proof` |
+| **P2** | WS2 | Deepen Problem Library #4–#10 with frameworks; strip repetitive boilerplate & unverified claims; disambiguate CAD wording | Agent | **Queued (PR #2)** | `feat/p2-content-intent-proof` |
+| **P2** | WS2 | Align `/work/classflow/` & `/work/efu-life/` conservative confidentiality / unverified metric disclosures | Agent | **Queued (PR #2)** | Owner sign-off needed for `/work/ai-search-visibility/` 301 redirect. |
+| **P3** | WS3 | External authority & AI citation plan (GitHub READMEs, DEV/Hashnode/Medium canonicals, InfoQ/DZone/podcast pitches) | Agent | **Queued (PR #3)** | `feat/p3-external-authority-pack` |

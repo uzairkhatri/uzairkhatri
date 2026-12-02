@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
-import { trackAuditSubmission } from "@/components/analytics";
+import { getAttributionContext, trackAuditSubmission } from "@/components/analytics";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
 import styles from "./page.module.css";
 
@@ -907,6 +907,7 @@ export default function AuditPage() {
     const timeout = window.setTimeout(() => controller.abort(), 15000);
 
     try {
+      const attribution = getAttributionContext();
       const response = await fetch(withBasePath("/api/audit"), {
         method: "POST",
         signal: controller.signal,
@@ -919,7 +920,8 @@ export default function AuditPage() {
           stack: selectedStacks.join(", "),
           bottleneck: form.engagementType,
           message,
-          _gotcha: form._gotcha
+          _gotcha: form._gotcha,
+          attribution
         })
       });
 
@@ -938,7 +940,7 @@ export default function AuditPage() {
       }
 
       setDeliveryRef(confirmedRef);
-      trackAuditSubmission(selectedStacks.join(", "), form.engagementType);
+      trackAuditSubmission(selectedStacks.join(", "), form.engagementType, confirmedRef);
       setStatus("success");
       setSelectedStacks([]);
       setForm({

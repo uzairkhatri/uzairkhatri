@@ -188,3 +188,31 @@ Each day starts by reading the master plan, last execution log, open blockers an
 
 ## 12. Final decision
 At Day 30 distinguish completed execution from market outcomes. Compare qualified discovery and inquiries with the baseline, retain what shows useful signals, continue measuring delayed ranking outcomes, resolve outstanding blockers and approve any next-cycle expansion explicitly. Do not redesign merely because rankings are slow.
+
+
+---
+
+## 13. v3.1 Execution Addendum — Discovery, Attribution & Commercial Growth (Reconciled Dec 2, 2026)
+
+On December 2, 2026, authenticated Google Search Console (GSC), GA4, Cloudflare, and GitHub checks established that technical hygiene is largely complete (30/30 sitemap URLs return HTTP 200 without edge blocks), whereas discovery, indexation, authority, and conversion attribution are the binding constraints:
+
+- **Indexed Coverage:** 4 / 30 sitemap URLs (`13.3%`: `/`, `/audit/`, `/case-studies/`, `/insights/`, last crawled 2026-11-23); 7 URLs in `Discovered - currently not indexed`; 19 URLs in `URL is unknown to Google`.
+- **90-Day Search & Analytics Baseline:** 3 clicks / 19 impressions in GSC; 333 users / 372 sessions in GA4 (~12 organic sessions); `0` GA4 key events configured/recorded (`analyticsadmin.googleapis.com` disabled on GCP project).
+- **Updated Strategy:** Pivot immediately from repeated static SEO tweaks to five parallel execution streams.
+
+### Workstream Allocation (v3.1)
+
+| Workstream | Allocation | Primary Deliverable | Execution Cadence |
+| :--- | :---: | :--- | :--- |
+| **WS1: Search Discovery & Technical Automation** | 20% | GSC sitemap resubmission, dynamic IndexNow automation, Bing WMT check, daily monitoring | Immediate (P0/P1) |
+| **WS2: Commercial Landing & Problem Library Depth** | 25% | Expand 4 `/services/*` pages (1,000+ words each) & deepen Problem Library #4–#10 with frameworks & confidentiality alignment | Immediate 72h (P2) |
+| **WS3: External Authority & AI Citations (Non-LinkedIn)** | 20% | GitHub proof strengthening, DEV/Hashnode/Medium canonical syndication, contributor pitches, podcast/newsletter outreach | Weekly / Continuous (P3) |
+| **WS4: Conversion Telemetry & Lead Attribution** | 25% | First-touch UTM/landing-page attribution, session dedupe, GA4 Key Events (`generate_lead`, `audit_request`, `booking_scheduled`) | Immediate (P1) |
+| **WS5: Plan Reconciliation & Governance** | 10% | Full 30-URL SEO/intent inventory, consolidated backlog tracker, owner setup runbook | Continuous (P1) |
+
+### Phased Rollout Stages (v3.1)
+
+1. **Stage 1 — Immediate Discovery & Telemetry (Hours 0–24):** Resubmit `sitemap.xml` to GSC, submit live verified URLs via IndexNow, ship P1 automation + attribution + SEO regression tests (`feat/p1-discovery-attribution-monitoring`), and configure GA4 Key Events + manual top-URL GSC Request Indexing in Owner UI.
+2. **Stage 2 — Content Depth, Proof & Confidentiality Alignment (Hours 24–72):** Land P2 PR (`feat/p2-content-intent-proof`) upgrading all 4 service pages, rewriting thin Problem Library articles #4–#10 without unverified metrics or repetitive anecdotes, linking public GitHub repositories, and resolving `/work/classflow/` and `/work/efu-life/` disclosures.
+3. **Stage 3 — External Authority & Canonical Syndication (Days 3–14):** Execute P3 external authority outreach (`feat/p3-external-authority-pack`) across DEV Community, Hashnode, Medium (with `rel="canonical"`), technical newsletters/publications (InfoQ, DZone), and engineering podcasts.
+4. **Stage 4 — Daily Monitoring & Iteration (Ongoing):** Run `scripts/visibility-monitor.mjs`, track GSC index coverage progression (`4 -> 30`), monitor commercial non-branded query impressions, and review attribution-tagged inbound inquiries weekly.

@@ -19,7 +19,7 @@ test("JsonLd schemas are valid Schema.org entities with no placeholder data", ()
   assert.doesNotMatch(code, /https:\/\/github\.com\/UzairKhatri/, "GitHub username casing must be lowercase canonical");
 
   // Validate personSchema
-  const personMatch = code.match(/const personSchema = ({[\s\S]*?});\n\nconst serviceSchema/);
+  const personMatch = code.match(/const personSchema = ({[\s\S]*?});\r?\n\r?\nconst serviceSchema/);
   assert.ok(personMatch, "personSchema must exist");
   const person = eval(`(${personMatch[1]})`);
   assert.equal(person["@type"], "Person");
@@ -29,7 +29,7 @@ test("JsonLd schemas are valid Schema.org entities with no placeholder data", ()
   assert.ok(person.sameAs.includes("https://github.com/uzairkhatri"));
 
   // Validate serviceSchema
-  const serviceMatch = code.match(/const serviceSchema = ({[\s\S]*?});\n\nconst faqSchema/);
+  const serviceMatch = code.match(/const serviceSchema = ({[\s\S]*?});\r?\n\r?\nconst faqSchema/);
   assert.ok(serviceMatch, "serviceSchema must exist");
   const service = eval(`(${serviceMatch[1]})`);
   assert.equal(service["@type"], "ProfessionalService");
@@ -42,7 +42,7 @@ test("JsonLd schemas are valid Schema.org entities with no placeholder data", ()
   assert.doesNotMatch(home, /<FaqJsonLd/);
 
   // Validate faqSchema
-  const faqMatch = code.match(/const faqSchema = ({[\s\S]*?});\n\nconst websiteSchema/);
+  const faqMatch = code.match(/const faqSchema = ({[\s\S]*?});\r?\n\r?\nconst websiteSchema/);
   assert.ok(faqMatch, "faqSchema must exist");
   const faq = eval(`(${faqMatch[1]})`);
   assert.equal(faq["@type"], "FAQPage");

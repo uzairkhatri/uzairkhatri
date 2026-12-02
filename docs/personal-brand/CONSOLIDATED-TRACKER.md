@@ -1,0 +1,36 @@
+# Consolidated Personal Brand Execution Tracker (v3.1)
+
+**Snapshot Date:** December 2, 2026 | **Production Baseline:** `main` (`59bf1c1`, PR #37) | **Site Status:** 30/30 Sitemap URLs Live (`HTTP 200`)
+
+---
+
+## Live Search & Conversion KPI Baseline vs. Targets
+
+| KPI | Baseline (Dec 2, 2026) | 30-Day Target | Tracking Mechanism |
+| :--- | :---: | :---: | :--- |
+| **GSC Indexed Sitemap Pages** | `4 / 30` (`13.3%`) | `>= 25 / 30` (`>= 83%`) | `scripts/visibility-monitor.mjs` + GSC URL Inspection |
+| **Commercial Service Pages Indexed** | `0 / 4` (`Discovered - not indexed`) | `4 / 4` Indexed | PR #2 depth + GSC Request Indexing Batch A |
+| **Problem Library Articles Indexed** | `0 / 10` (`Unknown to Google`) | `>= 8 / 10` Indexed | PR #2 depth + IndexNow + GSC Batch B/C |
+| **GSC 90-Day Clicks / Impressions** | `3` clicks / `19` impressions | Measurable non-branded growth | Weekly GSC performance export |
+| **GA4 Key Events Recorded** | `0` (`generate_lead`, `audit_request`, `booking_scheduled`) | Active on real submissions | PR #1 attribution + Owner GA4 UI setup |
+| **Public Proof Repositories Linked** | Partial (`production-rag` only on work) | `4 / 4` service pages linked | PR #2 GitHub proof integration |
+
+---
+
+## Pull Request Queue (Small, Independent, Zero-Conflict Branches)
+
+| PR / Branch | Scope & Objective | Conflict Boundary | CI / Test Status | Approval Gate |
+| :--- | :--- | :--- | :--- | :--- |
+| **PR #1** (`feat/p1-discovery-attribution-monitoring`) | Dynamic IndexNow CLI + workflow, SEO regression test suite, CRLF test fix, first-touch UTM/landing attribution (`analytics.ts`, `Contact.tsx`, `audit/page.tsx`, `worker/index.ts`), `docs/personal-brand/*` v3.1 sync | `scripts/*`, `tests/*`, `components/analytics.ts`, `components/Contact.tsx`, `app/audit/page.tsx`, `worker/index.ts`, `.github/workflows/*`, `docs/personal-brand/*` (excl. P3 file) | Verified locally (`npx tsc --noEmit` + `52/52` tests passing) | Owner review + GitHub CI |
+| **PR #2** (`feat/p2-content-intent-proof`) | Expand all 4 `/services/*` commercial pages (1,000+ words each + OSS links), rewrite thin Problem Library #4–#10 with original frameworks, add `AuditVisuals.tsx` proof card, fix `/work/classflow/` & `/work/efu-life/` disclosures | `components/FeaturedLanding*`, `app/audit/AuditVisuals.tsx`, `app/services/*`, `app/library/*`, `app/work/*`, `public/llms*` | Pending implementation off `main` | Owner review + GitHub CI |
+| **PR #3** (`feat/p3-external-authority-pack`) | Non-LinkedIn authority & AI citation plan (`docs/personal-brand/external-authority-plan.md`): DEV/Hashnode/Medium canonical syndication, GitHub README upgrades, InfoQ/DZone & podcast pitches | `docs/personal-brand/external-authority-plan.md` only | Pending web verification & drafting off `main` | Owner review + GitHub CI |
+
+---
+
+## Pending Owner Actions (Required Outside Repo)
+
+1. Execute **GSC Request Indexing Batch A–C** ([`owner-setup-runbook.md`](file:///d:/xamp/htdocs/uzairkhatri/docs/personal-brand/owner-setup-runbook.md)).
+2. Mark `generate_lead`, `audit_request`, `booking_scheduled` as Key Events in **GA4 Admin UI** (`553870935`).
+3. Confirm Gmail inbox arrival of `INQ-E2BEAF65`.
+4. Approve neutral slug migration `/work/wellows/` &rarr; `/work/ai-search-visibility/` (+ 301 redirect) and clarify `/work/efu-life/` client permissions.
+5. Merge approved PRs and authorize production deploy (`npx wrangler deploy`).

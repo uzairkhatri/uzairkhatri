@@ -9,7 +9,7 @@ import {
   EMAIL_URL,
   withBasePath,
 } from "./siteLinks";
-import { trackLeadSubmission, trackRecruiterCta } from "./analytics";
+import { getAttributionContext, trackLeadSubmission, trackRecruiterCta } from "./analytics";
 
 interface ChannelCard {
   label: string;
@@ -195,6 +195,7 @@ export default function Contact() {
     const timeout = window.setTimeout(() => controller.abort(), 15000);
 
     try {
+      const attribution = getAttributionContext();
       const response = await fetch(endpoint, {
         method: "POST",
         signal: controller.signal,
@@ -208,6 +209,7 @@ export default function Contact() {
           message: formState.message.trim().slice(0, 3000),
           stage: projectStage,
           _gotcha: formState._gotcha,
+          attribution,
         }),
       });
 
@@ -221,7 +223,7 @@ export default function Contact() {
         referenceId
       ) {
         setDeliveryRef(referenceId);
-        trackLeadSubmission(projectStage, "api_contact");
+        trackLeadSubmission(projectStage, "api_contact", referenceId);
         setStatus("success");
         setFormState({ name: "", email: "", message: "", _gotcha: "" });
       } else {
