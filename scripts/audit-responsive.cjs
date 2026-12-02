@@ -23,7 +23,13 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
           for(const el of document.querySelectorAll('h1,h2,h3,p,a,button,input,textarea,select,table')) {
             const r=el.getBoundingClientRect(), s=getComputedStyle(el);
             if(!r.width || !r.height || s.visibility==='hidden' || el.closest('[aria-hidden="true"],[inert]')) continue;
-            if(r.left < -2 || r.right > w+2) out.push('Outside viewport: '+el.tagName+' '+(el.textContent||'').trim().slice(0,80));
+            // Only exempt content inside a genuinely bounded, user-scrollable region.
+            let contained = false;
+            for(let p=el.parentElement;p && p!==document.body;p=p.parentElement) {
+              const ps=getComputedStyle(p), pr=p.getBoundingClientRect();
+              if(['auto','scroll'].includes(ps.overflowX) && p.scrollWidth>p.clientWidth+2 && pr.left>=-2 && pr.right<=w+2) { contained=true; break; }
+            }
+            if(!contained && (r.left < -2 || r.right > w+2)) out.push('Outside viewport: '+el.tagName+' '+(el.textContent||'').trim().slice(0,80));
             if(el.scrollWidth > el.clientWidth+3 && ['H1','H2','H3','P','BUTTON'].includes(el.tagName) && s.display!=='inline') out.push('Internal overflow: '+el.tagName+' '+(el.textContent||'').trim().slice(0,80));
           }
           return [...new Set(out)];
@@ -35,6 +41,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
       await page.close();
     }
   } finally { await browser.close(); fs.writeFileSync('responsive-results/report.json',JSON.stringify(results,null,2)); }
+  for(const result of results.filter(r=>r.issues.length)) console.log(JSON.stringify(result));
   console.log(JSON.stringify({pages:paths.length,checks:results.length,flagged:results.filter(r=>r.issues.length).length}));
   if(results.some(r=>r.issues.length)) process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
