@@ -35,7 +35,7 @@ const decisions = [
   {
     title: "Dynamic Matchmaking Engine vs. Manual Dispatch",
     problem:
-      "Operational coordinators manually reviewed student requests, teacher subject strengths, timezone differences, and calendar slots, creating up to 4-hour booking turnaround times and frequent scheduling conflicts.",
+      "Operational coordinators manually reviewed student requests, teacher subject strengths, timezone differences, and calendar slots, creating multi-hour booking turnaround bottlenecks and scheduling conflicts.",
     decision:
       "Designed a real-time heuristic scoring pipeline evaluating 3-tier weighting (timezone offsets, historical completion ratings, and active instructor workload) resolving matches with low-latency execution.",
     tradeoff:
@@ -116,12 +116,12 @@ const failureModes = [
 ];
 
 const timeline = [
-  ["Week 1-2", "Architecture and operational discovery. Audited teacher scheduling workflows, identified race condition vectors, and formalized the state machine spec."],
-  ["Week 3-4", "Built the dynamic matchmaking algorithm: timezone resolution matrix, instructor scoring criteria, and fast ranking pipeline."],
-  ["Week 5-6", "Implemented distributed locking with Redis Redlock: atomic reservation holds, checkout lease management, and concurrency stress testing."],
-  ["Week 7-8", "Constructed real-time WebSocket state layer: live room heartbeats, session timers, and Redis Pub/Sub broadcast infrastructure."],
-  ["Week 9-10", "Engineered Stripe Connect payout engine: automated balance calculations, idempotent transfer dispatches, and audit trail logging."],
-  ["Week 11-12", "Load testing, failover drills, telemetry dashboards, team runbooks, and staged production rollout."],
+  ["Phase 01", "Architecture and operational discovery. Audited teacher scheduling workflows, identified race condition vectors, and formalized the state machine spec."],
+  ["Phase 02", "Built the dynamic matchmaking algorithm: timezone resolution matrix, instructor scoring criteria, and fast ranking pipeline."],
+  ["Phase 03", "Implemented distributed locking with Redis Redlock: atomic reservation holds, checkout lease management, and concurrency stress testing."],
+  ["Phase 04", "Constructed real-time WebSocket state layer: live room heartbeats, session timers, and Redis Pub/Sub broadcast infrastructure."],
+  ["Phase 05", "Engineered Stripe Connect payout engine: automated balance calculations, idempotent transfer dispatches, and audit trail logging."],
+  ["Phase 06", "Load testing, failover drills, telemetry dashboards, team runbooks, and staged production rollout."],
 ];
 
 const outcomes = [
@@ -170,7 +170,7 @@ export default function ClassFlowCaseStudy() {
           <div className={styles.heroCopy}>
             <div className={styles.heroMeta}>
               <span className={styles.tag}>Live Tutoring / EdTech SaaS</span>
-              <span className={styles.tag}>12-week delivery</span>
+              <span className={styles.tag}>End-to-End Platform Architecture</span>
               <span className={styles.tag}>Lead Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
@@ -199,9 +199,9 @@ export default function ClassFlowCaseStudy() {
           </h2>
           <div className={styles.prose}>
             <p>
-              ClassFlow was growing quickly, but every new hundred students required hiring more
-              operational staff to manually match instructors, verify calendars across 14 timezones,
-              and resolve double-booking collisions.
+              ClassFlow was growing rapidly, and growing enrollment required increasing
+              operational overhead to manually match instructors, reconcile cross-timezone calendars,
+              and prevent double-booking collisions.
             </p>
             <p>
               When popular teachers opened availability slots, registration surges routinely caused
@@ -330,8 +330,10 @@ export default function ClassFlowCaseStudy() {
               </div>
             </div>
             <p className={styles.diagramNote}>
-              Lock-safe by design. Any concurrent booking collision is caught at the Redis mutex layer
-              before touching the database or processing a credit card transaction.
+              Lock-safe by design. Concurrent booking collisions are intercepted at the Redis mutex layer
+              before persisting database reservations or charging payment intents. Architecture patterns and
+              execution stages are presented for evaluation; private client telemetry and production schedules are
+              omitted where independent public benchmarks are not available.
             </p>
           </div>
         </div>
@@ -370,8 +372,8 @@ export default function ClassFlowCaseStudy() {
 
       <section className={styles.sectionDark} aria-label="Build timeline">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrowLight}>Build timeline</p>
-          <h2 className={styles.sectionTitleLight}>Twelve weeks from whiteboard to full automation.</h2>
+          <p className={styles.eyebrowLight}>Delivery sequence</p>
+          <h2 className={styles.sectionTitleLight}>Six architectural phases from specification to production operation.</h2>
           <div className={styles.timeline}>
             {timeline.map(([period, text]) => (
               <div className={styles.timelineItem} key={period}>

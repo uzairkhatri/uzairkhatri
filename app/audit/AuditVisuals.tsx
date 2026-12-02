@@ -414,6 +414,18 @@ export function ArchitectureProofShowcase() {
         <div className={styles.proofVisualCanvas}>
           <ProjectVisual type={selectedProof} variant="hero" />
         </div>
+
+        <p style={{ marginTop: "1rem", fontSize: "0.84rem", color: "#9ba1a6", lineHeight: 1.55 }}>
+          Open-source diagnostic rubric &amp; evaluation checklists:{" "}
+          <a
+            href="https://github.com/uzairkhatri/production-ai-readiness"
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: "#d4aa67", textDecoration: "underline" }}
+          >
+            github.com/uzairkhatri/production-ai-readiness
+          </a>
+        </p>
       </div>
     </div>
   );

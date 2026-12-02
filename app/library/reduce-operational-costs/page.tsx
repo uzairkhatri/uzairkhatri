@@ -11,7 +11,7 @@ const canonicalUrl = "https://uzairkhatri.com/library/reduce-operational-costs/"
 export const metadata: Metadata = {
   title: "How to Reduce Operational Costs Without Reducing the Workforce",
   description:
-    "When technology costs grow faster than the business, gutting headcount cuts capacity while leaving architectural waste intact. How to audit software spend, streamline manual queues, and protect margins.",
+    "For SaaS and enterprise technology leaders: cut bloated software licensing, manual workflow queues, and backend bottlenecks without laying off staff.",
   alternates: {
     canonical: canonicalUrl,
   },
