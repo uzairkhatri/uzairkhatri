@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 export const KEY = "85a92cfb19d44e83bf65882b7d29ae70";
@@ -46,9 +46,9 @@ export function mapChangedFilesToUrls(changedFiles, allSitemapUrls) {
       continue;
     }
 
-    if (file === "public/sitemap.xml") {
-      // Sitemap file changed: caller may opt to merge with explicit URLs or handle separately
-      continue;
+    if (/^(components\/|app\/|public\/)/.test(file) || file === "next.config.js" || file === "next.config.mjs" || file === "next.config.ts") {
+      // Shared assets and layouts may affect every canonical page.
+      for (const url of allSitemapUrls) mapped.add(url);
     }
   }
 
@@ -68,12 +68,8 @@ export function buildIndexNowPayload(urlList) {
 }
 
 function getChangedFilesFromGit(baseRef) {
-  try {
-    const out = execSync(`git diff --name-only ${baseRef} HEAD`, { encoding: "utf8" });
-    return out.split(/\r?\n/).filter(Boolean);
-  } catch {
-    return [];
-  }
+  const out = execFileSync("git", ["diff", "--name-only", baseRef, "HEAD", "--"], { encoding: "utf8" });
+  return out.split(/\r?\n/).filter(Boolean);
 }
 
 async function verifyUrlsLive(urls) {
@@ -81,7 +77,7 @@ async function verifyUrlsLive(urls) {
   const failed = [];
   for (const url of urls) {
     try {
-      const res = await fetch(url, { method: "HEAD", redirect: "manual" });
+      const res = await fetch(url, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(10000) });
       if (res.status === 200) {
         verified.push(url);
       } else {
@@ -142,6 +138,7 @@ export async function runCli(argv = process.argv.slice(2)) {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(15000),
   });
   const bodyText = await res.text();
   console.log(`IndexNow Response: ${res.status} ${res.statusText}${bodyText ? " | " + bodyText : ""}`);
