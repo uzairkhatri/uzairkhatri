@@ -11,14 +11,14 @@ const canonicalUrl = "https://uzairkhatri.com/library/technology-costs-growing-f
 export const metadata: Metadata = {
   title: "Why Technology Costs Grow Faster Than Your Business",
   description:
-    "Diagnose unit economics and avoid indiscriminate infrastructure cuts.",
+    "Diagnose super-linear cloud and LLM API cost curves across retry storms, bloated prompts, database contention, and human exception handling.",
   alternates: {
     canonical: canonicalUrl,
   },
   openGraph: {
     title: "Why Technology Costs Grow Faster Than Your Business — Uzair Khatri",
     description:
-      "Diagnose unit economics and avoid indiscriminate infrastructure cuts.",
+      "Measure cost per verified customer outcome across compute, tokens, retries, and manual rework before making blind cuts.",
     url: canonicalUrl,
     images: [{ url: ogImage, width: 1734, height: 907 }],
   },
@@ -26,21 +26,147 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Why Technology Costs Grow Faster Than Your Business — Uzair Khatri",
     description:
-      "Diagnose unit economics and avoid indiscriminate infrastructure cuts.",
+      "Analyze per-outcome unit economics across infrastructure, LLM token spend, and exception queues.",
     images: [ogImage],
   },
 };
 
-export default function LibraryArticle() {return <div className={styles.page}>
-<BreadcrumbJsonLd items={[{name:"Home",url:"https://uzairkhatri.com/"},{name:"The Problem Library",url:"https://uzairkhatri.com/library/"},{name:"Why Technology Costs Grow Faster Than Your Business",url:canonicalUrl}]} />
-<TechArticleJsonLd title="Why Technology Costs Grow Faster Than Your Business" description="Diagnose unit economics and avoid indiscriminate infrastructure cuts." url={canonicalUrl} image={ogImage} datePublished="2026-12-01" dateModified="2026-12-01" />
-<SubPageNav backHref={withBasePath("/library/")} backLabel="Problem Library" />
-<header className={styles.articleHero}><div className={styles.articleHeroInner}><span className={styles.seriesTag}>What Would Uzair Do? · Issue #09</span><h1 className={styles.articleTitle}>Why Technology Costs Grow Faster Than Your Business</h1><p className={styles.articleLead}>Diagnose unit economics and avoid indiscriminate infrastructure cuts.</p><div className={styles.articleAuthorBar}>By Uzair Khatri · AI Solutions Architect &amp; Technology Advisor <span>·</span> <time dateTime="2026-12-01">Published Dec 1, 2026</time></div></div></header>
-<article className={styles.articleContent}><div className={styles.articleInner}><h2>Measure cost per business outcome</h2><p>Separate fixed commitments from usage-based spending. Track infrastructure, software licenses, support and rework against completed orders or another meaningful business unit.</p>
-<h2>Identify the cost driver</h2><p>Inspect workload volume, retries, idle capacity, storage retention and third-party charges. A rising bill alone does not establish waste; compare usage and service quality before changing capacity.</p>
-<h2>An illustrative unit-cost example</h2><p>If monthly technology spending rises from $10,000 to $15,000 while completed orders rise from 20,000 to 24,000, cost per order rises from $0.50 to $0.625, a 25% increase. These hypothetical figures illustrate the diagnosis, not client performance.</p>
-<h2>Prioritize reversible changes</h2><p>Remove verified unused resources, right-size based on measured demand and test caching or batching where appropriate. Preserve security, recovery and service-level requirements. Track unit cost and reliability together.</p>
-<p>Read the related <a href={withBasePath("/library/reduce-operational-costs/")}>business decision framework</a>.</p><h2>Measure the workload, not just the invoice</h2><p>In AI product engineering I worked with asynchronous queues, Redis and agent orchestration. The unit of useful output spans several components, so a cheaper individual model call does not necessarily reduce the cost of a completed workflow.</p><p>Attribute spend to a workflow using correlation IDs. Separate fixed capacity, variable usage, retry amplification and human exception handling. Compare cohorts with similar task complexity; a rising average could reflect a harder workload rather than inefficiency. Test bounded retries, caching of safe reusable results and queue concurrency limits. Track cost per correct completed task alongside latency and quality, not monthly cost alone.</p>
-<h2>Build a unit-cost breakdown</h2><p>Choose a business unit such as a fulfilled order, reconciled reward or correctly completed AI task. Attribute compute, storage, external API calls and manual exception handling to that unit. Separate fixed shared costs from marginal usage costs so growth does not get mistaken for inefficiency.</p><p>Investigate the largest cost driver using workload measurements. An expensive database may be serving avoidable report queries; an expensive AI pipeline may be repeating retrieval or generation after recoverable failures. Change one mechanism at a time, then compare cost per successful outcome alongside latency, correctness and failure rates. Include maintenance costs when judging whether a new component is worthwhile.</p>
-<h2>From my engineering experience</h2><p>On a production AI search platform, I reduced API latency from 800ms to 120ms by profiling slow paths, queueing blocking work and simplifying service calls. That is a latency result, not a measured cloud-cost saving. I would separately measure infrastructure spend and completed-task cost before claiming a financial benefit.</p>
-<div className={styles.inquiryCtaBox}><h3 className={styles.inquiryCtaTitle}>What is holding your business back?</h3><p className={styles.inquiryCtaDesc}>Start with the business problem, not a technology requirement.</p><a className={styles.inquiryCtaBtn} href={withBasePath("/#contact")}>Discuss an Architecture Problem</a></div></div></article><Footer /></div>;}
+export default function TechCostsGrowingArticle() {
+  return (
+    <div className={styles.page}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://uzairkhatri.com/" },
+          { name: "The Problem Library", url: "https://uzairkhatri.com/library/" },
+          { name: "Why Technology Costs Grow Faster Than Business", url: canonicalUrl },
+        ]}
+      />
+      <TechArticleJsonLd
+        title="Why Technology Costs Grow Faster Than Your Business"
+        description="Diagnose super-linear cloud and AI infrastructure unit costs per completed business outcome."
+        url={canonicalUrl}
+        image={ogImage}
+        datePublished="2026-12-01"
+        dateModified="2026-12-02"
+      />
+
+      <SubPageNav backHref={withBasePath("/library/")} backLabel="Problem Library" />
+
+      <header className={styles.articleHero}>
+        <div className={styles.articleHeroInner}>
+          <span className={styles.seriesTag}>What Would Uzair Do? · Issue #09</span>
+          <h1 className={styles.articleTitle}>Why Technology Costs Grow Faster Than Your Business</h1>
+          <p className={styles.articleLead}>
+            Healthy software infrastructure scales sub-linearly with customer growth. When cloud hosting, external APIs,
+            and AI model invoices climb faster than revenue, cutting server capacity blindly causes outages without
+            fixing the architectural leaks multiplying per-transaction spend.
+          </p>
+          <div className={styles.articleAuthorBar}>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect &amp; Technology Advisor</span>
+            <span>·</span>
+            <span>8 min read</span>
+            <span>·</span>
+            <time dateTime="2026-12-02">Updated Dec 2, 2026</time>
+          </div>
+        </div>
+      </header>
+
+      <article className={styles.articleContent}>
+        <div className={styles.articleInner}>
+          <h2>1. Measure Cost Per Completed Business Outcome, Not Monthly Invoices</h2>
+          <p>
+            A rising cloud or OpenAI/Anthropic bill alone does not distinguish healthy growth from waste. Compare monthly
+            spending directly against an operational business denominator—fulfilled orders, reconciled invoices, or
+            verified support resolutions. Separate fixed base infrastructure from marginal variable usage, retry
+            amplification, and downstream manual exception rework.
+          </p>
+          <p>
+            Suppose monthly technology spend increases from $10,000 to $15,000 (+50%) while completed orders rise only
+            from 20,000 to 24,000 (+20%). Your unit cost per order jumped from $0.50 to $0.625 (+25%). At modest volume
+            that variance stays hidden in general overhead; at 5x scale it silently erodes gross margin.
+          </p>
+
+          <h2>2. Five Architectural Multipliers Driving Super-Linear Spend</h2>
+          <ol>
+            <li>
+              <strong>Unbounded Context Windows &amp; Frontier-Only Routing:</strong> Sending 25k+ raw retrieval tokens
+              to expensive flagship reasoning models for routine classification or FAQ extraction multiplies token spend
+              compared to tiered routing paired with strict token budgets.
+            </li>
+            <li>
+              <strong>Silent Retry Storms Behind Timeouts:</strong> When slow queries or external API rate limits trigger
+              cascading worker retries without jitter or circuit breakers, each user action executes three to five times
+              behind the scenes while appearing &ldquo;working&rdquo; on aggregate success dashboards.
+            </li>
+            <li>
+              <strong>Analytical Queries Starving Transactional Databases:</strong> Running unindexed exports and heavy
+              BI joins against primary OLTP instances forces repeated RDS or cluster upsizing simply to keep login latency
+              acceptable.
+            </li>
+            <li>
+              <strong>Uncached Duplicate Computations:</strong> Repeatedly re-embedding static files, re-running identical
+              LLM prompts, or querying partner pricing feeds without stampede-safe Redis caching multiplies external charges.
+            </li>
+            <li>
+              <strong>Redundant SaaS Sprawl &amp; Unverified Observability Retention:</strong> Retaining debug-level verbose
+              payload logs or unused per-seat SaaS tiers across dozens of overlapping tools compounds fixed burn silently.
+            </li>
+          </ol>
+
+          <h2>3. A Structured FinOps Triage Sequence</h2>
+          <p>
+            Before negotiating cloud discounts or reducing reliability redundancy, isolate the top cost-driver workflow via
+            correlation IDs spanning API gateway, worker queues, database CPU, and LLM token usage:
+          </p>
+          <ul>
+            <li>Tag every model call and background job with tenant ID, workflow name, and retry attempt counter.</li>
+            <li>Profile top 5 slowest SQL queries and move heavy reporting projections onto read replicas or async batches.</li>
+            <li>Cap agent recursion loops and separate transient network retries from deterministic policy rejections.</li>
+            <li>Route deterministic or simple extraction tasks away from flagship frontier models—verifying output parity
+              using offline evaluations rather than guessing.</li>
+          </ul>
+
+          <h2>4. Protect Correctness While Lowering Unit Cost</h2>
+          <p>
+            Never optimize latency or API spend by dropping audit trails, deleting safety validation, or serving stale
+            financial balances from naive caches. True cost engineering lowers both dollar spend per completed unit{" "}
+            <em>and</em> operational incident rate by removing unnecessary duplicate work cleanly.
+          </p>
+
+          <h2>5. Establish Monthly Unit-Cost Reviews Alongside Product Planning</h2>
+          <p>
+            Treat cloud and AI unit economics as an engineering design invariant rather than an emergency quarterly procurement
+            panic. Review per-customer compute, storage retention, and token spend monthly right alongside latency and
+            feature adoption metrics. Before signing annual model commit contracts or provisioning larger clusters, verify
+            that existing queries, caches, and retry bounds are healthy—eliminating runaway waste first gives you honest
+            baseline numbers for capacity negotiation.
+          </p>
+          <p>
+            Sustainable growth aligns gross margins and infrastructure physics: serving twice as many customers should
+            make your platform more capital-efficient, not exponentially more expensive.
+          </p>
+
+          <p>
+            Related reading:{" "}
+            <a href={withBasePath("/library/reduce-operational-costs/")}>How to Reduce Operational Costs Without Layoffs</a>,{" "}
+            <a href={withBasePath("/library/first-10000-ai-investment/")}>Where to Spend Your First $10,000 on AI</a>, and{" "}
+            <a href={withBasePath("/services/ai-audit/")}>2-Week AI Architecture &amp; Cost Audit Sprint</a>.
+          </p>
+
+          <div className={styles.inquiryCtaBox}>
+            <h3 className={styles.inquiryCtaTitle}>Cloud or LLM bills rising faster than customer revenue?</h3>
+            <p className={styles.inquiryCtaDesc}>
+              Let&apos;s break down your workflow unit economics and pinpoint high-leverage cost reductions without hurting
+              system reliability.
+            </p>
+            <a className={styles.inquiryCtaBtn} href={withBasePath("/#contact")}>
+              Discuss an Architecture Problem &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <Footer />
+    </div>
+  );
+}

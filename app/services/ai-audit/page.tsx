@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import FeaturedLanding from "@/components/FeaturedLanding";
+import styles from "@/components/FeaturedLanding.module.css";
 import { BOOKING_URL, withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 const image = "https://uzairkhatri.com/linkedin-featured/services.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "Production AI & Architecture Diagnostic Review (Custom 2-Week Sprint)",
+  title: "AI Architecture & Cost Audit Sprint",
   description:
-    "A custom-scoped 2-week technical review for AI systems and SaaS platforms: isolating hallucination vectors, token cost leaks, rate-limit bottlenecks, and scale risks by Uzair Khatri.",
+    "A focused 2-week technical audit for AI systems and SaaS platforms: isolating hallucination vectors, token cost leaks, security gaps, and scale risks.",
   alternates: {
     canonical: "https://uzairkhatri.com/services/ai-audit/",
   },
   openGraph: {
-    title: "Production AI & Architecture Diagnostic Review | Uzair Khatri",
-    description: "Custom-scoped 2-week architectural sprint to isolate hallucination vectors, token cost leaks, and scale risks.",
+    title: "AI Architecture & Cost Audit Sprint | Uzair Khatri",
+    description: "Focused 2-week architectural audit to isolate hallucination vectors, token cost leaks, and scale risks.",
     url: "https://uzairkhatri.com/services/ai-audit/",
     images: [{ url: image, width: 1734, height: 907 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Production AI & Architecture Diagnostic Review | Uzair Khatri",
-    description: "Custom-scoped 2-week architectural sprint to isolate hallucination vectors, token cost leaks, and scale risks.",
+    title: "AI Architecture & Cost Audit Sprint | Uzair Khatri",
+    description: "Focused 2-week architectural audit to isolate hallucination vectors, token cost leaks, and scale risks.",
     images: ["https://uzairkhatri.com/img/og-image.png"],
   },
 };
@@ -33,75 +34,192 @@ export default function AIAuditServicePage() {
         items={[
           { name: "Home", url: "https://uzairkhatri.com/" },
           { name: "Services", url: "https://uzairkhatri.com/services/ai-systems/" },
-          { name: "AI Architecture Diagnostic", url: "https://uzairkhatri.com/services/ai-audit/" },
+          { name: "AI Architecture Audit", url: "https://uzairkhatri.com/services/ai-audit/" },
         ]}
       />
       <FeaturedLanding
-        eyebrow="Custom-Scoped 2-Week Deep Diagnostic (Implementation & Advisory)"
-        title={<>Find the failure points in your AI system <em>before your customers do.</em></>}
-        intro="A custom-scoped 2-week architectural engagement (Implementation & Advisory tier) for teams needing full-stack trace analysis and remediation diffs. Looking for a fixed-scope $250 review of one agreed technical problem instead? Request the $250 Pre-Mortem or start with a free 30-minute discovery call."
-        proof="14+ years across mission-critical enterprise systems, regulated insurance platforms (Enterprise Insurer), and high-throughput production AI applications."
-        primaryLabel="Book Discovery Call"
+        eyebrow="2-Week Rapid Architecture Diagnostic"
+        title={<>Eliminate hidden AI failure points <em>before your customers find them.</em></>}
+        intro="A surgical 14-day review of your LLM pipelines, vector retrieval, cloud billing, and concurrency boundaries. You leave with reproducible test cases, concrete code diffs, and a prioritized remediation plan—zero multi-month consulting lock-in."
+        proof="Backed by our open-source Production AI Readiness assessment suite and structured evaluation rubrics used prior to customer launch."
+        primaryLabel="Request Audit Scope"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Explore $250 Single-Problem Review"
+        secondaryLabel="Try Interactive AI Readiness Check"
         secondaryHref={withBasePath("/audit/")}
         stats={[
-          { value: "Custom Quote", label: "2-week multi-area sprint tailored to your codebase & traces" },
-          { value: "End-to-End", label: "Deep inspection of prompts, schemas, state graphs & infrastructure" },
-          { value: "Direct Handoff", label: "Prioritized risk scorecards, remediation diffs & team walkthrough" },
+          { value: "14 Days", label: "Fixed sprint from repository ingestion to executive readout" },
+          { value: "Code + Evals", label: "Concrete diffs & failure test scripts, not generic slides" },
+          { value: "Cost Clarity", label: "Per-workflow token & cloud unit-cost breakdown" },
         ]}
-        sectionEyebrow="Diagnostic Focus Areas"
-        sectionTitle="What the 2-week architecture review inspects and hardens."
-        sectionIntro="You receive an actionable architectural blueprint, prioritized risk scorecards, and concrete code diffs your team can implement immediately."
+        sectionEyebrow="Diagnostic Scope"
+        sectionTitle="Four structural areas stress-tested across your stack."
+        sectionIntro="We audit every failure plane between prompt inputs, retrieval filters, backend execution, and unit economics."
         cards={[
           {
-            eyebrow: "01 / Hallucination & Accuracy",
-            title: "Model Evaluation & Guardrails",
-            text: "Auditing prompt injection vectors, context leakage, schema drift, and implementing deterministic assertion layers to enforce strict Pydantic JSON output schemas.",
+            eyebrow: "01 / Security & Privacy",
+            title: "Prompt Injection & Data Boundary Audit",
+            text: "Testing tenant isolation in vector stores, pre-retrieval ACL checks, indirect document injection vectors, and tool authorization gaps.",
           },
           {
-            eyebrow: "02 / Cost & Latency",
-            title: "Token Optimization & Semantic Caching",
-            text: "Inspecting token usage patterns, trimming unnecessary conversation history, configuring Redis semantic caching, and reducing redundant LLM round-trips.",
+            eyebrow: "02 / FinOps & Unit Economics",
+            title: "Token Spend & Cloud Cost Attribution",
+            text: "Mapping per-workflow token burn, oversized context windows, retry amplification, and candidate caching or smaller-model routing wins.",
           },
           {
-            eyebrow: "03 / Availability & Fallbacks",
-            title: "Multi-Model Failover & Resiliency",
-            text: "Designing automatic multi-provider fallback routes (OpenAI to Claude 3.5 Sonnet via AWS Bedrock), circuit breakers, and exponential backoff retry queues.",
+            eyebrow: "03 / Resiliency & Concurrency",
+            title: "Model Failover & Blocking Path Review",
+            text: "Fixing synchronous request timeouts, provider HTTP 429 cascades, stale caches, and missing idempotency guarantees on write paths.",
           },
           {
-            eyebrow: "04 / State & Memory Leaks",
-            title: "Agent StateGraph & Session Safety",
-            text: "Uncovering memory leaks in LangChain/LangGraph runtimes, unhandled exceptions in asynchronous agent tools, and deadlocks in vector store lookups.",
+            eyebrow: "04 / Evaluation & Gates",
+            title: "Agent State & Regression Testing",
+            text: "Establishing golden test scenarios for ambiguous queries, missing evidence, and schema validation before code reaches customers.",
           },
         ]}
-        stepsEyebrow="2-Week Sprint Timeline"
-        stepsTitle="From code review to a hardened architecture roadmap."
+        stepsEyebrow="14-Day Sprint Cadence"
+        stepsTitle="What happens across all four audit phases."
         steps={[
-          {
-            number: "01",
-            title: "Codebase & Trace Ingestion (Days 1–3)",
-            text: "Connect observability traces (LangSmith, OpenTelemetry), inspect prompts, output schemas, vector pipelines, and API boundaries.",
-          },
-          {
-            number: "02",
-            title: "Synthetic Pressure Testing (Days 4–7)",
-            text: "Simulate rate-limit spikes, malformed user inputs, context window saturation, and concurrent database write races.",
-          },
-          {
-            number: "03",
-            title: "Remediation Blueprint & Code Diffs (Days 8–11)",
-            text: "Write the exact technical decisions, code diffs, fallback strategies, and cost-reduction architecture.",
-          },
-          {
-            number: "04",
-            title: "Executive Presentation & Handoff (Days 12–14)",
-            text: "Deliver the prioritized roadmap, lead the architecture review meeting with your engineering team, and hand over operational runbooks.",
-          },
+          { number: "01", title: "Repository & Trace Ingestion (Days 1–3)", text: "Review codebase, prompt pipelines, vector schemas, cloud spend, and production logs." },
+          { number: "02", title: "Adversarial & Scale Stress-Testing (Days 4–7)", text: "Exercise edge queries, ACL boundaries, concurrency spikes, and provider timeout behavior." },
+          { number: "03", title: "Code Diffs & Cost Roadmap (Days 8–11)", text: "Prepare prioritized engineering tickets, schema hardening diffs, and unit-cost projections." },
+          { number: "04", title: "Executive Briefing & Handoff (Days 12–14)", text: "Walk leadership and engineers through findings, trade-offs, and safe rollout gates." },
         ]}
-        closingTitle="Don’t wait for an outage or surprise API bill."
-        closingText="Let’s spend 30 minutes evaluating your current AI architecture and see if the 2-week diagnostic sprint is the right fit for your team."
-      />
+        closingTitle="Don't wait for an outage, cross-tenant leak, or surprise API bill."
+        closingText="Spend 30 minutes reviewing your current stack to confirm whether the 2-week diagnostic sprint fits your timeline."
+      >
+        <section className={styles.deepSection} aria-labelledby="audit-deliverables-rubric">
+          <div className={styles.container}>
+            <div className={`${styles.dossierFrame} ${styles.deepInner}`}>
+              <div className={styles.deepHeader}>
+                <p className={styles.eyebrow}>Audit Evaluation Framework</p>
+                <h2 id="audit-deliverables-rubric">What Every Audit Delivers—And Why Teams Request One Before Launch</h2>
+                <p>
+                  Whether preparing an AI feature for enterprise procurement or diagnosing rising token spend on an
+                  already-live product, teams rarely lack ideas—they need independent verification of failure risk.
+                </p>
+              </div>
+
+              <div className={styles.deepGrid}>
+                <article className={styles.deepCard}>
+                  <h3>Who Typically Commissions a 2-Week Sprint</h3>
+                  <p>
+                    Founders, CTOs, and VPs of Engineering bring this diagnostic in right before a major enterprise rollout
+                    or immediately after staging telemetry shows erratic answers or climbing cloud spend:
+                  </p>
+                  <ul>
+                    <li>AI SaaS products preparing for SOC 2 or enterprise tenant isolation reviews</li>
+                    <li>Teams migrating prototype LangChain/notebook flows into FastAPI &amp; worker queues</li>
+                    <li>Engineering orgs whose per-customer LLM bill threatens unit gross margins</li>
+                  </ul>
+                </article>
+
+                <article className={styles.deepCard}>
+                  <h3>Concrete Code &amp; Verification Outputs</h3>
+                  <p>
+                    You do not receive vague strategic slide decks. Every sprint concludes with artifacts your engineers can
+                    merge cleanly into CI:
+                  </p>
+                  <ul>
+                    <li>Annotated repository review pinpointing synchronous blocking paths and retry bugs</li>
+                    <li>Starter evaluation harness testing adversarial inputs, empty retrieval, and ACL rules</li>
+                    <li>Quantified cost-reduction roadmap ranked by engineering effort vs. unit-cost leverage</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div className={styles.comparisonWrap}>
+                <table className={styles.comparisonTable}>
+                  <thead>
+                    <tr>
+                      <th>Audit Dimension</th>
+                      <th>Common Hidden Defect Found</th>
+                      <th>Tangible Sprint Deliverable</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Retrieval &amp; Citation Integrity</strong></td>
+                      <td>Vector store returning chunks user lacks ACL rights to view</td>
+                      <td>Metadata filter spec + retrieval recall benchmark script</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Agent &amp; Tool Safety</strong></td>
+                      <td>Unbounded retries or direct database mutation without validation</td>
+                      <td>Schema validation layer + idempotency &amp; circuit-breaker diff</td>
+                    </tr>
+                    <tr>
+                      <td><strong>LLM Cost &amp; Latency</strong></td>
+                      <td>Frontier models handling simple classification or bloated prompts</td>
+                      <td>Tiered routing matrix + semantic cache strategy + TCO sheet</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Observability &amp; Release Gates</strong></td>
+                      <td>Zero correlation between user request, prompts, retrieval &amp; error</td>
+                      <td>OpenTelemetry span schema + CI golden evaluation suite</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className={styles.proofBanner}>
+                <div className={styles.proofBannerBody}>
+                  <p className={styles.eyebrow}>Open-Source Audit Rubric</p>
+                  <h3>Inspect the Production AI Readiness Repository on GitHub</h3>
+                  <p>
+                    Review the public evaluation checklist, scoring categories, and release gate criteria used across our
+                    advisory engagements before booking a conversation.
+                  </p>
+                </div>
+                <div className={styles.proofActions}>
+                  <a
+                    href="https://github.com/uzairkhatri/production-ai-readiness"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.proofLinkPrimary}
+                  >
+                    View production-ai-readiness on GitHub &rarr;
+                  </a>
+                  <a href={withBasePath("/audit/")} className={styles.proofLinkSecondary}>
+                    Run Online Assessment
+                  </a>
+                  <a href="https://github.com/uzairkhatri" target="_blank" rel="noreferrer" className={styles.proofLinkSecondary}>
+                    GitHub Profile
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <div className={styles.deepHeader} style={{ marginBottom: "1rem" }}>
+                  <p className={styles.eyebrow}>Related FinOps &amp; Readiness Guides</p>
+                  <h2>Further Reading Before Your Sprint</h2>
+                </div>
+                <div className={styles.faqList}>
+                  <div className={styles.faqItem}>
+                    <h3>How should we allocate our first $10,000 in AI engineering?</h3>
+                    <p>
+                      Avoid upfront custom model training and focus budget on evaluated workflow slices and baseline
+                      instrumentation. Read{" "}
+                      <a href={withBasePath("/library/first-10000-ai-investment/")} style={{ color: "#d4aa67" }}>
+                        Where to Spend Your First $10,000 on AI
+                      </a>.
+                    </p>
+                  </div>
+                  <div className={styles.faqItem}>
+                    <h3>Why are technology and API costs rising faster than revenue?</h3>
+                    <p>
+                      Break infrastructure, model tokens, retry amplification, and exception labor into cost per
+                      completed business outcome. See{" "}
+                      <a href={withBasePath("/library/technology-costs-growing-faster-than-business/")} style={{ color: "#d4aa67" }}>
+                        Why Technology Costs Grow Faster Than Your Business
+                      </a>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </FeaturedLanding>
     </>
   );
 }

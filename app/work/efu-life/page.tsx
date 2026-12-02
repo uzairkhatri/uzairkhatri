@@ -136,9 +136,9 @@ export default function EFULifeCaseStudy() {
           <h2 id="efu-outcome" className={styles.sectionTitle}>Approval work moved into digital workflows.</h2>
           <div className={styles.prose}>
             <p>
-              Five enterprise approval chains were automated, moving
-              document-heavy insurance work from week-scale handoffs toward
-              day-scale digital case routing.
+              Multiple enterprise approval chains were automated, transitioning
+              document-heavy insurance workflows from manual paper queues into structured
+              digital case routing with role-based permissions.
             </p>
             <p>
               Document ingestion, repository storage, and automated case routing

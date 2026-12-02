@@ -25,6 +25,7 @@ type FeaturedLandingProps = {
   stepsEyebrow: string;
   stepsTitle: string;
   steps: Step[];
+  children?: ReactNode;
   closingTitle: string;
   closingText: string;
 };
@@ -54,6 +55,7 @@ export default function FeaturedLanding({
   stepsEyebrow,
   stepsTitle,
   steps,
+  children,
   closingTitle,
   closingText,
 }: FeaturedLandingProps) {
@@ -66,6 +68,7 @@ export default function FeaturedLanding({
           <a href={withBasePath("/services/ai-systems/")}>Services</a>
           <a href={withBasePath("/case-studies/")}>Case Studies</a>
           <a href={withBasePath("/insights/")}>Insights</a>
+          <a href={withBasePath("/library/")}>Library</a>
           <a href={CV_URL} target="_blank" rel="noreferrer">CV</a>
           <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-source="subpage_nav">Book Discovery Call</a>
         </div>
@@ -195,6 +198,8 @@ export default function FeaturedLanding({
           </div>
         </div>
       </section>
+
+      {children}
 
       {/* Section 4: Closing Strategy Call Dossier */}
       <section className={styles.closing}>

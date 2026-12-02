@@ -1,107 +1,252 @@
 import type { Metadata } from "next";
 import FeaturedLanding from "@/components/FeaturedLanding";
+import styles from "@/components/FeaturedLanding.module.css";
 import { BOOKING_URL, withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 const image = "https://uzairkhatri.com/linkedin-featured/services.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "SaaS Architecture & Distributed Systems Engineering",
+  title: "SaaS & Distributed Backend Architecture",
   description:
-    "Production SaaS application architecture, Redis Redlock distributed locks, idempotent financial ledgers, Stripe Connect integrations, and scalable cloud microservices by Uzair Khatri.",
+    "High-concurrency SaaS backend engineering: idempotent webhook ingestion, distributed mutexes, transactional financial safety, and zero-downtime scaling.",
   alternates: {
     canonical: "https://uzairkhatri.com/services/saas-architecture/",
   },
   openGraph: {
     title: "Scalable SaaS Architecture Built for Data Safety",
-    description: "Multi-tenant backends, Redis Redlock concurrency mutexes, and automated Stripe financial ledgers.",
+    description: "Idempotent ingestion, distributed lock safety, ACID databases, and modular scaling.",
     url: "https://uzairkhatri.com/services/saas-architecture/",
     images: [{ url: image, width: 1734, height: 907 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Scalable SaaS Architecture Built for Data Safety",
-    description: "Multi-tenant backends, Redis Redlock concurrency mutexes, and automated Stripe financial ledgers.",
+    description: "Idempotent ingestion, distributed lock safety, ACID databases, and modular scaling.",
     images: [image],
   },
 };
 
-export default function SaasArchitectureServicePage() {
+export default function SaaSArchitectureServicePage() {
   return (
     <>
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://uzairkhatri.com/" },
           { name: "Services", url: "https://uzairkhatri.com/services/ai-systems/" },
-          { name: "SaaS & Systems Architecture", url: "https://uzairkhatri.com/services/saas-architecture/" },
+          { name: "SaaS & Distributed Systems", url: "https://uzairkhatri.com/services/saas-architecture/" },
         ]}
       />
       <FeaturedLanding
-        eyebrow="SaaS Platform & Distributed Systems"
-        title={<>Scalable SaaS backends built for <em>strict concurrency & data safety.</em></>}
-        intro="I architect multi-tenant SaaS platforms, distributed concurrency locks, idempotent financial transaction ledgers, and high-throughput cloud microservices that mitigate race conditions, double-spend vulnerabilities, and database lock contention."
-        proof="Architect of ClassFlow (Redis Redlock instructor matchmaking, Stripe Connect ledgers) and Savyour (100+ partner high-concurrency cashback ledger with cached balance retrieval)."
-        primaryLabel="Discuss SaaS Architecture"
+        eyebrow="High-Concurrency Distributed Backends"
+        title={<>Scalable SaaS architecture engineered for <em>zero data corruption.</em></>}
+        intro="When fast-growing platforms hit traffic spikes, premature microservices, naive distributed locks, and synchronous webhook handlers break first. I architect ACID-safe transactional backends, transactional outbox pipelines, and resilient event ingestion tailored to your real team topology."
+        proof="Backed by an open-source Go + PostgreSQL high-throughput event platform reference implementation alongside multi-tenant B2B and loyalty ledger architectures."
+        primaryLabel="Discuss Architecture Bottleneck"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Read ClassFlow Case Study"
-        secondaryHref={withBasePath("/work/classflow/")}
+        secondaryLabel="Read Savyour Case Study"
+        secondaryHref={withBasePath("/work/savyour/")}
         stats={[
-          { value: "Double-Entry", label: "Reconciled ledger integrity across concurrent transactions" },
-          { value: "Redlock", label: "Distributed mutex locking across concurrent booking surges" },
-          { value: "100+", label: "Affiliate & e-commerce partner webhook integrations" },
+          { value: "ACID + Keys", label: "Idempotent ledger writes preventing double-spend races" },
+          { value: "Outbox", label: "Atomic event publishing decoupled from HTTP latency" },
+          { value: "Incremental", label: "Strangler-fig evolution without risky big-bang rewrites" },
         ]}
-        sectionEyebrow="SaaS Engineering Deliverables"
-        sectionTitle="Mitigating race conditions, ledger drift, and scale bottlenecks."
-        sectionIntro="Every SaaS architecture I build prioritizes strict data integrity, fault-tolerant worker pipelines, and predictable operating costs."
+        sectionEyebrow="SaaS Infrastructure Capabilities"
+        sectionTitle="Preventing concurrency failure before scaling revenue volume."
+        sectionIntro="I design backend foundations that protect transactional correctness and deployment velocity under heavy burst concurrency."
         cards={[
           {
             eyebrow: "01 / Concurrency Safety",
-            title: "Redis Redlock & Distributed Mutexes",
-            text: "Preventing double-booking and concurrent state corruption across distributed instances with millisecond lease expiration, Redlock consensus, and auto-extending locks.",
+            title: "Database Fencing & Distributed Mutexes",
+            text: "Combining Redis lease fencing tokens with PostgreSQL uniqueness constraints and row-level locking so stale workers never corrupt balances or bookings.",
           },
           {
-            eyebrow: "02 / Financial Ledgers",
-            title: "Double-Entry Accounting & Stripe Connect",
-            text: "Idempotent webhook processing via HMAC keys, transactional outbox patterns, automated dispute workflows, and sub-cent payout balance reconciliation.",
+            eyebrow: "02 / Financial Integrity",
+            title: "Double-Entry Ledgers & Stripe Connect",
+            text: "Immutable audit trails, idempotent webhook ingestion, reconcilable payout ledgers, and clean separation between operational tables and analytics.",
           },
           {
-            eyebrow: "03 / Database Scaling",
-            title: "PostgreSQL Isolation & Query Optimization",
-            text: "Connection pooling via PgBouncer, read-replica routing, selective Redis cache warming, and staged expand-and-contract database migration strategies under live traffic.",
+            eyebrow: "03 / Throughput Engineering",
+            title: "PostgreSQL Isolation & Read/Write Split",
+            text: "Removing N+1 hot paths, connection pooling (PgBouncer), explicit index design, and stampede-protected hierarchical caching.",
           },
           {
-            eyebrow: "04 / Async Workers",
-            title: "Celery/SQS Background Job Pipelines",
-            text: "Decoupling long-running API tasks, exponential retry backoff with dead-letter queue monitoring, and queue prioritization during high-volume traffic spikes.",
+            eyebrow: "04 / Async Decoupling",
+            title: "Transactional Outbox & Worker Queues",
+            text: "Moving external partner calls, email dispatches, and PDF generation onto idempotent background queues with dead-letter visibility.",
           },
         ]}
-        stepsEyebrow="Architecture Engagement Path"
-        stepsTitle="From concurrency bottlenecks to an unbreakable SaaS backbone."
+        stepsEyebrow="Modernization Engagement"
+        stepsTitle="How we eliminate bottlenecks without halting feature delivery."
         steps={[
-          {
-            number: "01",
-            title: "Concurrency & Data Flow Audit",
-            text: "Inspect critical write paths, race condition hazards, and third-party webhook failure modes across your stack.",
-          },
-          {
-            number: "02",
-            title: "Distributed Locking & Ledger Architecture",
-            text: "Implement Redis Redlock mutexes, ACID database transaction boundaries, and idempotent webhook receivers.",
-          },
-          {
-            number: "03",
-            title: "Caching & Worker Decoupling",
-            text: "Configure hierarchical Redis caching, Celery/SQS asynchronous queue pipelines, and auto-scaling triggers.",
-          },
-          {
-            number: "04",
-            title: "Stress Testing & Operational Handoff",
-            text: "Execute high-concurrency load testing (k6/Locust), set up Datadog/CloudWatch alerts, and train your engineering team.",
-          },
+          { number: "01", title: "Queue & Contention Audit", text: "Trace lock waits, connection saturation, retry storms, and deployment coupling across services." },
+          { number: "02", title: "Boundary & Contract Design", text: "Define transactional ownership rules, idempotency keys, and read/write isolation barriers." },
+          { number: "03", title: "Incremental Extraction", text: "Carve out heavy bottlenecks behind clean APIs or workers while keeping live traffic running safely." },
+          { number: "04", title: "Stress Testing & Runbooks", text: "Validate webhook bursts, failover drills, SLO alerts, and engineering handoff." },
         ]}
-        closingTitle="Scaling your SaaS beyond the limits of basic MVC?"
-        closingText="In 30 minutes, let’s identify your highest concurrency risks and architect an unbreakable backend for your next stage of growth."
-      />
+        closingTitle="Outgrowing a fragile SaaS monolith or battling race conditions?"
+        closingText="Let's isolate where database contention, lock bugs, or coupled deployments are slowing your engineering team down."
+      >
+        <section className={styles.deepSection} aria-labelledby="saas-scaling-tradeoffs">
+          <div className={styles.container}>
+            <div className={`${styles.dossierFrame} ${styles.deepInner}`}>
+              <div className={styles.deepHeader}>
+                <p className={styles.eyebrow}>Pragmatic Scaling Judgment</p>
+                <h2 id="saas-scaling-tradeoffs">Fixing Scale Bottlenecks Without Premature Microservices</h2>
+                <p>
+                  Splitting a slow monolith into twelve network-coupled services turns local function delays into distributed
+                  outages unless ownership boundaries, schemas, and worker queues are resolved first.
+                </p>
+              </div>
+
+              <div className={styles.deepGrid}>
+                <article className={styles.deepCard}>
+                  <h3>Where High-Growth SaaS Backends Actually Break</h3>
+                  <p>
+                    Across marketplace, fintech, and B2B SaaS architectures, growth failures rarely come from programming
+                    language speed. They cluster around four preventable patterns:
+                  </p>
+                  <ul>
+                    <li>Synchronous third-party webhooks timing out client requests</li>
+                    <li>Shared report queries starving operational database CPU</li>
+                    <li>Uncoordinated retries causing duplicate charges or bookings</li>
+                    <li>Tightly coupled database tables forcing cross-team lockstep releases</li>
+                  </ul>
+                </article>
+
+                <article className={styles.deepCard}>
+                  <h3>Incremental Strangler-Fig Modernization</h3>
+                  <p>
+                    Instead of freezing product work for a risky six-month rewrite, architectural modernization targets
+                    the single worst contention boundary first:
+                  </p>
+                  <ul>
+                    <li>Introduce explicit idempotency keys on mutating webhooks</li>
+                    <li>Move reporting workloads onto asynchronous read projections</li>
+                    <li>Isolate bursty ingestion behind durable worker queues</li>
+                    <li>Establish modular domain schemas before extracting network services</li>
+                  </ul>
+                </article>
+
+                <article className={styles.deepCard}>
+                  <h3>Tenant Isolation &amp; Cache Stampede Protection</h3>
+                  <p>
+                    High-concurrency B2B SaaS and consumer loyalty systems suffer when cold caches trigger hundreds of
+                    identical database queries simultaneously, or when a noisy enterprise tenant saturates shared worker pools.
+                  </p>
+                  <ul>
+                    <li>Probabilistic early expiration &amp; single-flight cache locks</li>
+                    <li>Separate priority queues isolating bulk imports from interactive APIs</li>
+                    <li>Row-level security &amp; pooled connections preventing exhaustion</li>
+                  </ul>
+                </article>
+
+                <article className={styles.deepCard}>
+                  <h3>Observability, Ledger Reconciliation &amp; Failover</h3>
+                  <p>
+                    Financial and marketplace backends cannot rely solely on HTTP 200 metrics. Silent discrepancies between
+                    payment webhooks, partner settlement feeds, and customer wallets require continuous reconciliation checks.
+                  </p>
+                  <ul>
+                    <li>Append-only ledger tables preserving full transaction audit history</li>
+                    <li>Daily automated discrepancy sweeps flagging orphaned holds early</li>
+                    <li>Dead-letter replay tooling paired with structured trace logging</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div>
+                <div className={styles.deepHeader} style={{ marginBottom: "1rem" }}>
+                  <p className={styles.eyebrow}>Backend Trade-Off Matrix</p>
+                  <h2>Targeted Remedies by Bottleneck Symptom</h2>
+                </div>
+                <div className={styles.comparisonWrap}>
+                  <table className={styles.comparisonTable}>
+                    <thead>
+                      <tr>
+                        <th>Production Symptom</th>
+                        <th>Wrong Knee-Jerk Fix</th>
+                        <th>High-Leverage Architectural Fix</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Duplicate bookings / double charges</strong></td>
+                        <td>Client-side button disabling only</td>
+                        <td>Server idempotency keys + DB unique constraints + fencing tokens</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Database CPU spikes during traffic</strong></td>
+                        <td>Blindly doubling RDS instance size monthly</td>
+                        <td>Composite indexing, query profiling, read replica routing &amp; stampede-safe cache</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Feature releases taking weeks</strong></td>
+                        <td>Immediate split into many microservices</td>
+                        <td>Decouple shared tables behind explicit interfaces &amp; CI deployment queues</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className={styles.proofBanner}>
+                <div className={styles.proofBannerBody}>
+                  <p className={styles.eyebrow}>Verifiable Public Reference</p>
+                  <h3>Inspect the High-Throughput Event Platform on GitHub</h3>
+                  <p>
+                    Explore runnable Go + PostgreSQL event ingestion, transactional outbox delivery, idempotency guards,
+                    and load tests in the public repository alongside our Savyour and ClassFlow architectural case studies.
+                  </p>
+                </div>
+                <div className={styles.proofActions}>
+                  <a
+                    href="https://github.com/uzairkhatri/high-throughput-event-platform"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.proofLinkPrimary}
+                  >
+                    View high-throughput-event-platform on GitHub &rarr;
+                  </a>
+                  <a href={withBasePath("/work/classflow/")} className={styles.proofLinkSecondary}>
+                    ClassFlow Case Study
+                  </a>
+                  <a href="https://github.com/uzairkhatri" target="_blank" rel="noreferrer" className={styles.proofLinkSecondary}>
+                    GitHub Profile
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <div className={styles.deepHeader} style={{ marginBottom: "1rem" }}>
+                  <p className={styles.eyebrow}>Related Advisory Guides</p>
+                  <h2>SaaS Scaling &amp; Delivery Guides</h2>
+                </div>
+                <div className={styles.faqList}>
+                  <div className={styles.faqItem}>
+                    <h3>What should we inspect first when growth outpaces our app?</h3>
+                    <p>
+                      Follow our triage framework covering lock contention, retry storms, and queue backlogs:{" "}
+                      <a href={withBasePath("/library/growth-outpaces-software/")} style={{ color: "#d4aa67" }}>
+                        When Business Growth Outpaces Software
+                      </a>.
+                    </p>
+                  </div>
+                  <div className={styles.faqItem}>
+                    <h3>Why are engineering teams shipping slower despite hiring?</h3>
+                    <p>
+                      Measure approval, QA, and dependency wait queues before rewriting services. Read{" "}
+                      <a href={withBasePath("/library/why-software-delivery-slows-down/")} style={{ color: "#d4aa67" }}>
+                        Why Software Delivery Slows Down
+                      </a>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </FeaturedLanding>
     </>
   );
 }

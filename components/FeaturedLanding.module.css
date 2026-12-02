@@ -657,3 +657,220 @@
     width: 100%;
   }
 }
+
+
+/* Rich Deep-Dive Service Sections (Commercial Landing Expansion) */
+.deepSection {
+  padding: 1.5rem 0 2.5rem;
+  background: #0a0c0e;
+}
+
+.deepInner {
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.deepHeader {
+  max-width: 52rem;
+}
+
+.deepHeader h2 {
+  margin: 0.45rem 0 0.75rem;
+  font-family: var(--font-outfit), var(--font-inter), sans-serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.deepHeader p {
+  margin: 0;
+  color: #b4bcc7;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.deepGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.deepCard {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.deepCard h3 {
+  margin: 0;
+  font-family: var(--font-outfit), var(--font-inter), sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #f7f7f5;
+}
+
+.deepCard p {
+  margin: 0;
+  color: #a8b0bc;
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+
+.deepCard ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.15rem;
+  color: #c7ced8;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.comparisonWrap {
+  overflow-x: auto;
+  border: 1px solid rgba(212, 170, 103, 0.22);
+  border-radius: 10px;
+  background: rgba(10, 12, 14, 0.72);
+}
+
+.comparisonTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.comparisonTable th {
+  padding: 0.95rem 1.1rem;
+  background: rgba(212, 170, 103, 0.08);
+  color: #f5d69b;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(212, 170, 103, 0.22);
+}
+
+.comparisonTable td {
+  padding: 0.95rem 1.1rem;
+  color: #c7ced8;
+  line-height: 1.55;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  vertical-align: top;
+}
+
+.comparisonTable tr:last-child td {
+  border-bottom: none;
+}
+
+.comparisonTable td strong {
+  color: #ffffff;
+}
+
+.proofBanner {
+  background: linear-gradient(135deg, rgba(212, 170, 103, 0.1) 0%, rgba(18, 21, 25, 0.9) 100%);
+  border: 1px solid rgba(212, 170, 103, 0.34);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.proofBannerBody {
+  max-width: 44rem;
+}
+
+.proofBannerBody h3 {
+  margin: 0.3rem 0 0.45rem;
+  font-family: var(--font-outfit), var(--font-inter), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.proofBannerBody p {
+  margin: 0;
+  color: #b4bcc7;
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.proofActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.proofLinkPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #dfb97a;
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  background: linear-gradient(180deg, #dfb97a 0%, #c49a57 100%);
+  color: #0b0d0e !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.proofLinkSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(212, 170, 103, 0.38);
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: #f5d69b !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.faqList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.faqItem {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.faqItem h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.faqItem p {
+  margin: 0;
+  color: #a8b0bc;
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .deepGrid,
+  .faqList {
+    grid-template-columns: 1fr;
+  }
+}

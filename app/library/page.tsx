@@ -6,9 +6,9 @@ import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "The Problem Library | Business Problem Diagnosis & Technology Architecture",
+  title: "The Problem Library: Software & AI Strategy",
   description:
-    "An indexable catalog of real business problems, operational bottlenecks, and technology trade-offs by Uzair Khatri. Practical diagnostic answers for founders, CTOs, and operations leaders.",
+    "An indexable catalog of real business problems, operational bottlenecks, and technology trade-offs by Uzair Khatri for founders, CTOs, and operations leaders.",
   alternates: {
     canonical: "https://uzairkhatri.com/library/",
   },
@@ -49,14 +49,86 @@ const articles = [
       "As a business grows, software can struggle with database contention, webhook timeouts, race conditions, and synchronous processing. A practical architectural triage for founders and engineering leaders before replatforming.",
     primaryProblem: "System crashes, degraded response times, and concurrency failures during peak sales bursts.",
   },
-  {slug: "evaluating-ai-prototype-production-readiness", series: "What Would Uzair Do?", category: "Production AI", readTime: "9 min read", title: "How to Decide Whether an AI Prototype Is Ready for Production", excerpt: "Evaluate reliability, operating costs and safe release boundaries before launch.", primaryProblem: "Deciding whether an AI prototype is ready for customers."},
-  {slug: "ai-or-conventional-automation", series: "What Would Uzair Do?", category: "Automation", readTime: "3 min read", title: "Should You Use AI or Conventional Automation?", excerpt: "Compare rules, integrations and AI using risk and cost per correct outcome.", primaryProblem: "Choosing the right automation approach."},
-  {slug: "why-software-delivery-slows-down", series: "What Would Uzair Do?", category: "Delivery & Architecture", readTime: "3 min read", title: "Why Software Teams Take Too Long to Deliver Features", excerpt: "Identify queues and architectural constraints before adding headcount.", primaryProblem: "Identify queues and architectural constraints before adding headcount."},
-  {slug: "turning-business-data-into-decisions", series: "What Would Uzair Do?", category: "Data & Decisions", readTime: "3 min read", title: "Turning Business Data Into Better Decisions", excerpt: "Define trustworthy metrics and connect them to measurable actions.", primaryProblem: "Define trustworthy metrics and connect them to measurable actions."},
-  {slug: "first-10000-ai-investment", series: "What Would Uzair Do?", category: "AI Investment", readTime: "3 min read", title: "Where Should a Business Spend Its First $10,000 on AI?", excerpt: "Allocate a limited AI budget around a measurable business bottleneck.", primaryProblem: "Allocate a limited AI budget around a measurable business bottleneck."},
-  {slug: "integrate-ai-without-replacing-software", series: "What Would Uzair Do?", category: "Integration", readTime: "3 min read", title: "How to Integrate AI Without Replacing Existing Software", excerpt: "Add AI capabilities around existing systems without surrendering their authority.", primaryProblem: "Add AI capabilities around existing systems without surrendering their authority."},
-  {slug: "technology-costs-growing-faster-than-business", series: "What Would Uzair Do?", category: "Cost & Efficiency", readTime: "3 min read", title: "Why Technology Costs Grow Faster Than Your Business", excerpt: "Diagnose unit economics and avoid indiscriminate infrastructure cuts.", primaryProblem: "Diagnose unit economics and avoid indiscriminate infrastructure cuts."},
-  {slug: "ai-idea-to-reliable-product", series: "What Would Uzair Do?", category: "Production AI", readTime: "3 min read", title: "How to Turn an AI Idea Into a Reliable Product", excerpt: "Move from an idea to an evaluated, operable product through explicit release gates.", primaryProblem: "Move from an idea to an evaluated, operable product through explicit release gates."},
+  {
+    slug: "evaluating-ai-prototype-production-readiness",
+    series: "What Would Uzair Do?",
+    category: "Production AI",
+    readTime: "9 min read",
+    title: "How to Decide Whether an AI Prototype Is Ready for Production",
+    excerpt:
+      "Moving from a convincing notebook demo to paying users requires golden eval datasets, pre-retrieval ACL boundaries, spend limits, and rollback plans.",
+    primaryProblem: "Uncertain reliability, security exposure, and unbounded costs in customer-facing AI launches.",
+  },
+  {
+    slug: "ai-or-conventional-automation",
+    series: "What Would Uzair Do?",
+    category: "Automation",
+    readTime: "8 min read",
+    title: "Should You Use AI or Conventional Automation?",
+    excerpt:
+      "A four-quadrant decision rubric comparing deterministic APIs, structured extraction sidecars, and full LLM workflows using total cost per verified outcome.",
+    primaryProblem: "Deploying probabilistic AI on deterministic workflows where rules would be faster and cheaper.",
+  },
+  {
+    slug: "why-software-delivery-slows-down",
+    series: "What Would Uzair Do?",
+    category: "Delivery & Architecture",
+    readTime: "8 min read",
+    title: "Why Software Teams Take Too Long to Deliver Features",
+    excerpt:
+      "Trace wait queues across product clarification, code review, shared database schemas, and manual QA before assuming hiring more developers fixes velocity.",
+    primaryProblem: "Adding headcount while invisible deployment coupling and review queues double lead time.",
+  },
+  {
+    slug: "turning-business-data-into-decisions",
+    series: "What Would Uzair Do?",
+    category: "Data & Decisions",
+    readTime: "8 min read",
+    title: "Turning Business Data Into Better Decisions",
+    excerpt:
+      "Reverse-engineer analytics pipelines from specific operational actions, reconcilable definitions, and exception queues rather than vanity dashboards.",
+    primaryProblem: "Teams surrounded by conflicting reports yet unable to trigger timely operational interventions.",
+  },
+  {
+    slug: "first-10000-ai-investment",
+    series: "What Would Uzair Do?",
+    category: "AI Investment",
+    readTime: "8 min read",
+    title: "Where Should a Business Spend Its First $10,000 on AI?",
+    excerpt:
+      "Prioritize high-friction document triage, benchmark baseline data hygiene, and allocate seed budget across instrumentation, shadow evals, and thin vertical slices.",
+    primaryProblem: "Wasting seed AI capital on premature model fine-tuning or vendor demos without ROI proof.",
+  },
+  {
+    slug: "integrate-ai-without-replacing-software",
+    series: "What Would Uzair Do?",
+    category: "Integration",
+    readTime: "8 min read",
+    title: "How to Integrate AI Without Replacing Existing Software",
+    excerpt:
+      "Use read-only sidecar adapters, webhook shadow queues, and deterministic middleware so legacy ERPs and CRMs keep full ownership of business state.",
+    primaryProblem: "Stalling AI adoption because teams assume legacy systems must be rewritten first.",
+  },
+  {
+    slug: "technology-costs-growing-faster-than-business",
+    series: "What Would Uzair Do?",
+    category: "Cost & Efficiency",
+    readTime: "8 min read",
+    title: "Why Technology Costs Grow Faster Than Your Business",
+    excerpt:
+      "Deconstruct unit economics across database CPU waste, retry amplification, oversized context windows, and cloud idle headroom using a per-outcome cost model.",
+    primaryProblem: "Cloud and LLM API spend compounding super-linearly relative to customer transactions.",
+  },
+  {
+    slug: "ai-idea-to-reliable-product",
+    series: "What Would Uzair Do?",
+    category: "Production AI",
+    readTime: "9 min read",
+    title: "How to Turn an AI Idea Into a Reliable Product",
+    excerpt:
+      "Progress safely from problem specification to narrow shadow slice, held-out failure testing, failure contracts, and staged rollout with reversible switches.",
+    primaryProblem: "Promising AI product concepts stalling in perpetual pilot limbo or failing post-launch.",
+  },
 ];
 
 export default function ProblemLibraryPage() {
