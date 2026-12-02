@@ -1,0 +1,40 @@
+// Run against the built static site or an explicitly selected public origin.
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
+(async () => {
+  const sitemap = await fetch(origin + '/sitemap.xml');
+  if (!sitemap.ok) throw Error('Sitemap HTTP ' + sitemap.status);
+  const paths = [...new Set([...((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g))].map(m => new URL(m[1]).pathname))];
+  if (!paths.length) throw Error('Empty sitemap');
+  const browser = await chromium.launch();
+  const results = [];
+  fs.mkdirSync('responsive-results', { recursive: true });
+  try {
+    for (const width of [320,360,390,412,430,768,1024,1440]) {
+      const page = await browser.newPage({ viewport: {width,height:900}, reducedMotion:'reduce' });
+      for (const path of paths) {
+        const response = await page.goto(origin + path, {waitUntil:'load',timeout:30000});
+        await page.evaluate(async () => { await document.fonts.ready; for(const el of document.querySelectorAll('main > section')) el.style.contentVisibility='visible'; });
+        const issues = await page.evaluate(() => {
+          const w = document.documentElement.clientWidth;
+          const out = [];
+          if(document.documentElement.scrollWidth > w+2) out.push('Document overflow');
+          for(const el of document.querySelectorAll('h1,h2,h3,p,a,button,input,textarea,select,table')) {
+            const r=el.getBoundingClientRect(), s=getComputedStyle(el);
+            if(!r.width || !r.height || s.visibility==='hidden' || el.closest('[aria-hidden="true"],[inert]')) continue;
+            if(r.left < -2 || r.right > w+2) out.push('Outside viewport: '+el.tagName+' '+(el.textContent||'').trim().slice(0,80));
+            if(el.scrollWidth > el.clientWidth+3 && ['H1','H2','H3','P','BUTTON'].includes(el.tagName) && s.display!=='inline') out.push('Internal overflow: '+el.tagName+' '+(el.textContent||'').trim().slice(0,80));
+          }
+          return [...new Set(out)];
+        });
+        if(!response?.ok()) issues.push('HTTP '+response?.status());
+        results.push({path,width,issues});
+        await page.screenshot({path:'responsive-results/'+width+'-'+(path.replace(/[^a-z0-9]+/gi,'-')||'home')+'.png',fullPage:true,animations:'disabled'});
+      }
+      await page.close();
+    }
+  } finally { await browser.close(); fs.writeFileSync('responsive-results/report.json',JSON.stringify(results,null,2)); }
+  console.log(JSON.stringify({pages:paths.length,checks:results.length,flagged:results.filter(r=>r.issues.length).length}));
+  if(results.some(r=>r.issues.length)) process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});
