@@ -479,3 +479,10 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 640px) {
+  .pathwaysRow { grid-template-columns: minmax(0, 1fr); padding: .75rem; }
+  .pathwayCell { min-width: 0; padding: .85rem; }
+  .pathwayBtnOutline, .pathwayBtnGold { box-sizing: border-box; min-width: 0; max-width: 100%; white-space: normal; text-align: center; min-height: 44px; }
+  .pathwayDesc { white-space: normal; overflow-wrap: anywhere; }
+}

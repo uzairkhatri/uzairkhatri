@@ -817,3 +817,6 @@
   .portraitStage { width: min(100%, 280px); }
   .portraitImg { max-height: 290px; }
 }
+
+/* The long problem-led headline must wrap even on wide desktop layouts. */
+.h1, .h1Line2 { white-space: normal; overflow-wrap: anywhere; }

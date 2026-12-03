@@ -874,3 +874,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep all navigation destinations reachable without page-wide overflow. */
+@media (max-width: 760px) {
+  .nav { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .65rem 1rem; position: relative; }
+  .navLinks { width: 100%; min-width: 0; flex-wrap: wrap; gap: .35rem .8rem; }
+  .navLinks a { display: inline-flex; align-items: center; min-height: 36px; }
+  .navLinks a:first-child { display: inline-flex; }
+  .navCta { text-align: center; }
+  .closingActions { min-width: 0; }
+  .comparisonWrap { min-width: 0; max-width: 100%; }
+  .hero h1 { font-size: clamp(1.85rem, 7vw, 2.4rem); overflow-wrap: anywhere; }
+  .heroInner, .sectionInner, .deepInner, .closingInner { padding: 1.15rem; }
+  .primary, .secondary, .email { height: auto; padding: .65rem .8rem; text-align: center; }
+}

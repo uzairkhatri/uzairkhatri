@@ -746,3 +746,13 @@
     white-space: normal;
   }
 }
+
+@media (max-width: 640px) {
+  .stageGrid { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+  .leftCol, .stageGrid > * { min-width: 0; }
+  .callCard { padding: 1rem; }
+  .callTopBar { flex-wrap: wrap; }
+  .stageBtn { white-space: normal; min-height: 44px; }
+  .input, .textarea { min-width: 0; max-width: 100%; }
+  .channelsGrid, .formRow { grid-template-columns: minmax(0, 1fr); }
+}

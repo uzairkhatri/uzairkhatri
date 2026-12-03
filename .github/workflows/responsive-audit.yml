@@ -1,0 +1,48 @@
+name: Responsive browser audit
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      AUDIT_ORIGIN: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/responsive-tools" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/responsive-tools/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/responsive-tools/node_modules" >> "$GITHUB_ENV"
+      - name: Serve static export
+        run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 --directory out > /tmp/responsive-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS "$AUDIT_ORIGIN/sitemap.xml" > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/responsive-server.log
+          exit 1
+      - name: Audit every sitemap route
+        run: node scripts/audit-responsive.cjs
+      - name: Upload screenshots and findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-browser-evidence
+          path: responsive-results/
+          retention-days: 7
+          if-no-files-found: warn
