@@ -82,6 +82,7 @@ export default function Landing() {
         </nav>
       </div>
       <section className={styles.heroSection} aria-label="Introduction">
+        <div className={styles.mountain} aria-hidden="true" style={{backgroundImage: `url("${withBasePath("/img/hero/approved-mountain.svg")}")`}} />
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
             <p className={styles.eyebrow}>AI <span>/</span> AGENTIC SYSTEMS <span>/</span> ARCHITECTURE</p>
