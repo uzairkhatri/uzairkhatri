@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
+import Landing from "@/components/Landing";
+import HomeOverview from "@/components/HomeOverview";
+import Contact from "@/components/Contact";
+import BookingModal from "@/components/BookingModal";
+import { CV_URL, EMAIL_URL, withBasePath } from "@/components/siteLinks";
+import styles from "@/components/HomeOverview.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "https://uzairkhatri.com/" } };
-import Landing from "@/components/Landing";
-import DualPathways from "@/components/DualPathways";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import SelectedWork from "@/components/SelectedWork";
-import EngagementModels from "@/components/EngagementModels";
-import StickyNav from "@/components/StickyNav";
-import ScrollReveal from "@/components/ScrollReveal";
-import BookingModal from "@/components/BookingModal";
-import MobileActionBar from "@/components/MobileActionBar";
 
 export default function Home() {
   return (
-    <main>
-      <ScrollReveal />
-      <StickyNav />
+    <main className={styles.home} data-home="minimal">
       <Landing />
-      <DualPathways />
-      <SelectedWork />
-      <EngagementModels />
+      <HomeOverview />
       <Contact />
-      <Footer />
+      <footer className={styles.footer}>
+        <span>© 2026 Uzair Khatri</span>
+        <nav aria-label="Footer navigation">
+          <a href={withBasePath("/insights/")}>Insights</a>
+          <a href={CV_URL} data-source="footer">CV</a>
+          <a href="https://www.linkedin.com/in/uzair-khatri">LinkedIn</a>
+          <a href="https://github.com/uzairkhatri">GitHub</a>
+          <a href={EMAIL_URL}>Email</a>
+        </nav>
+      </footer>
       <BookingModal />
-      <MobileActionBar />
     </main>
   );
 }
