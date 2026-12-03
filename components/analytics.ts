@@ -216,6 +216,7 @@ export function trackBookingClick(source: string = "general") {
     source,
     page_path: window.location.pathname,
     value: 1,
+    ...buildAttributionEventFields(),
   });
 }
 
@@ -227,6 +228,7 @@ export function trackBookingScheduled(source: string = "calendly_modal_embed") {
     source,
     page_path: window.location.pathname,
     value: 1,
+    ...buildAttributionEventFields(),
   });
 }
 
@@ -264,7 +266,9 @@ export function trackLinkClick(event: MouseEvent) {
   const destination = new URL(anchor.href, window.location.href);
 
   // 1. Calendly booking intent
-  if (normalizeUrlWithoutParams(destination) === BOOKING_URL) {
+  if (normalizeUrlWithoutParams(destination) === BOOKING_URL ||
+      (destination.origin === window.location.origin &&
+       [`${BASE_PATH}/book`, `${BASE_PATH}/book/`, `${BASE_PATH}/book/index.html`].includes(destination.pathname))) {
     trackBookingClick(source);
     return;
   }

@@ -407,3 +407,33 @@ test("inquiry intent does not bypass opt-outs or preview analytics restrictions"
     assert.equal(events().length, 0);
   }
 });
+
+test("booking intent and verified embed completion preserve first-touch campaign across navigation", () => {
+  const first = setup("https://uzairkhatri.com/library/ai-or-conventional-automation/?utm_source=instagram&utm_medium=social&utm_campaign=workflow_01");
+  first.api.initializeAnalytics();
+  first.win.location = new URL("https://uzairkhatri.com/?utm_source=other&utm_campaign=later");
+  first.click("https://calendly.com/uz-khatri/30min?email=private%40example.invalid", "hero");
+  first.api.trackBookingScheduled();
+  assert.deepEqual(Array.from(first.events(), e => e[1]), ["booking_click", "booking_scheduled"]);
+  for (const [, , params] of first.events()) {
+    assert.equal(params.landing_path, "/library/ai-or-conventional-automation/");
+    assert.equal(params.utm_source, "instagram");
+    assert.equal(params.utm_medium, "social");
+    assert.equal(params.utm_campaign, "workflow_01");
+    assert.equal(params.page_path, "/");
+    assert.equal(JSON.stringify(params).includes("private"), false);
+  }
+});
+
+test("same-origin booking shortlinks record intent only, including base paths, and exclude lookalikes", () => {
+  for (const basePath of ["", "/portfolio"]) {
+    const { api, click, events } = setup("https://uzairkhatri.com/?utm_source=github", { basePath });
+    api.initializeAnalytics();
+    for (const suffix of ["/book", "/book/", "/book/index.html"]) click(basePath + suffix + "?private=ignored");
+    click("https://example.com" + basePath + "/book");
+    click(basePath + "/book-other");
+    assert.equal(events().length, 3);
+    assert.ok(events().every(e => e[1] === "booking_click" && e[2].utm_source === "github"));
+    assert.equal(JSON.stringify(events()).includes("ignored"), false);
+  }
+});
