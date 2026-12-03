@@ -35,3 +35,12 @@ test("IndexNow helper extracts all sitemap URLs dynamically and maps changed fil
   assert.equal(payload.keyLocation, `https://uzairkhatri.com/${mod.KEY}.txt`);
   assert.equal(payload.urlList.length, 3);
 });
+
+ test("Shared layout, component and sitemap changes notify all canonical pages", async () => {
+  const mod = await import(pathToFileURL(path.join(__dirname, "..", "scripts", "ping-indexnow.mjs")).href);
+  const urls = ["https://uzairkhatri.com/", "https://uzairkhatri.com/library/"];
+  for (const file of ["components/FeaturedLanding.tsx", "app/layout.tsx", "public/sitemap.xml"]) {
+    assert.deepEqual(mod.mapChangedFilesToUrls([file], urls), urls);
+  }
+  assert.deepEqual(mod.mapChangedFilesToUrls(["docs/README.md"], urls), []);
+});
