@@ -335,3 +335,12 @@
   background: #e6c387;
   transform: translateY(-2px);
 }
+
+.page,.hubHero,.articleHero{background:#0b1014;color:#f2f1eb}
+.hubHero{background:radial-gradient(ellipse at 70% 20%,#253038,#0b1014 72%)}
+.hubHeroInner,.articleCard,.inquiryCtaBox{border-color:#cfc1a736;background:linear-gradient(145deg,#1b252b,#10161b 72%);border-radius:12px;box-shadow:0 20px 45px #0003}
+.hubTitle,.articleTitle,.articleInner h2{font-weight:650;letter-spacing:-.04em}
+.hubSubtitle,.articleLead,.cardExcerpt{color:#b6c0c3}
+.cardMeta{flex-wrap:wrap;line-height:1.5}
+.articleAuthorBar{flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.articleCard,.inquiryCtaBtn{transition:none!important;transform:none!important}}
