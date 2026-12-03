@@ -37,6 +37,17 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
    }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
    await page.screenshot({path:'studio-preview/'+label+'-full.png',fullPage:true,animations:'disabled'});
+   const about=page.locator('#about');
+   assert.equal(await about.locator('article').count(),3);
+   assert.match(await about.locator('h2').innerText(),/The business decision comes first/);
+   assert.equal(await about.getByRole('link',{name:/Fintech case study/}).count(),1);
+   assert.equal(await about.getByRole('link',{name:/Public RAG reference/}).count(),1);
+   const portrait=await about.locator('img').boundingBox();
+   assert.ok(portrait.width>=180,'Portrait remains prominent');
+   assert.ok(await about.getByRole('link',{name:/View professional experience/}).isVisible());
+   assert.ok(await about.getByRole('link',{name:/Explore selected work/}).isVisible());
+   await about.screenshot({path:'studio-preview/'+label+'-about.png',animations:'disabled'});
+   console.log('Professional journey and portrait: '+label+' PASS');
    console.log('Approved static hero: '+label+' PASS '+JSON.stringify(geometry));
    await page.close();
  }

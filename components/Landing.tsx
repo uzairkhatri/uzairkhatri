@@ -77,9 +77,28 @@ export default function Landing() {
           {proof.map(p=><div key={p.title}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p.path}/></svg><div><strong>{p.title}</strong><span>{p.detail}</span></div></div>)}
         </div>
       </section>
-      <section id="about" className={styles.identity} aria-label="About Uzair Khatri">
-        <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 640px) 90px, 126px"/>
-        <div><strong>Uzair Khatri</strong><p>AI Solutions Architect &amp; Technology Advisor. I bridge business problems and engineering decisions, with a focus on practical, reliable systems.</p><a href={CV_URL}>View experience ↗</a></div>
+      <section id="about" className={styles.identity} aria-labelledby="about-heading">
+        <div className={styles.aboutInner}>
+          <figure className={styles.aboutPortrait}>
+            <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 260px, (max-width: 1100px) 300px, 380px"/>
+            <figcaption><div><strong>Uzair Khatri</strong><span>AI Solutions Architect &amp; Technology Advisor</span></div><a href={CV_URL} data-source="about_portrait_cv" aria-label="View CV">CV ↗</a></figcaption>
+          </figure>
+          <div className={styles.aboutContent}>
+            <p className={styles.aboutKicker}>01 / PERSPECTIVE</p>
+            <h2 id="about-heading">The business decision comes first.<br/><em>The architecture follows.</em></h2>
+            <p className={styles.aboutLead}>I bring 14+ years of hands-on engineering and architecture experience to decisions about what to build, what to change and what to leave alone.</p>
+            <p className={styles.aboutBody}>From commerce integrations to distributed fintech platforms and agentic AI, my work has moved from building individual systems to designing how entire systems fit together. I consider the operating model, technical constraints and cost of failure before choosing an implementation.</p>
+            <div className={styles.aboutActions}>
+              <a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work <span aria-hidden="true">↗</span></a>
+              <a href={CV_URL} data-source="about_experience">View professional experience <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div className={styles.journey} aria-label="Professional journey">
+            <article><span>01 / ENGINEERING</span><h3>Commerce &amp; integrations</h3><p>Built backend services, integrated business platforms and connected operational workflows.</p></article>
+            <article><span>02 / ARCHITECTURE</span><h3>Distributed platforms</h3><p>Designed for concurrency, data consistency, reliability and scale.</p><a href={withBasePath("/work/savyour/")} data-source="about_savyour">Fintech case study ↗</a></article>
+            <article><span>03 / INTELLIGENCE</span><h3>Agentic AI systems</h3><p>Designing orchestration, retrieval, evaluation and execution boundaries.</p><a href={withBasePath("/work/production-rag/")} data-source="about_rag">Public RAG reference ↗</a></article>
+          </div>
+        </div>
       </section>
     </header>
   );
