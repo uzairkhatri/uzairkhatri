@@ -25,7 +25,7 @@ void main(){
   p=rotate(p);
   vPosition=p;vNormal=rotate(aNormal);vColor=aColor;
   float w=4.8-p.z;
-  gl_Position=vec4(p.x*3.15/uAspect,p.y*3.15,1.01005*w-.201005,w);
+  gl_Position=vec4(p.x*2.72/uAspect,p.y*2.72,1.01005*w-.201005,w);
 }`;
 const fragment = `
 precision mediump float;
@@ -50,7 +50,7 @@ void main(){
   env+=vec3(1.,.68,.34)*softbox(r,vec3(.4,.8,-.7),17.)*.9;
   float strip=pow(max(0.,1.-abs(r.y-.28)*7.),5.)*smoothstep(-.5,.5,r.x);
   env+=vec3(1.,.92,.76)*strip*.65;
-  float brushed=.965+.035*sin(vPosition.y*390.+vPosition.x*26.);
+  float brushed=.985+.015*sin(vPosition.y*380.+vPosition.x*24.);
   float diffuse=max(dot(n,normalize(vec3(-.5,1.,.5))),0.);
   vec3 f0=clamp(vColor,vec3(.08),vec3(.92));
   vec3 metal=mix(f0,vec3(.95,.95,.92),fresnel);
@@ -190,10 +190,10 @@ export default function StudioObject(){
         </defs>
         <ellipse cx="240" cy="406" rx="132" ry="15" fill="#000" opacity=".3"/>
         {[0,1,2,3,4].map(i=><g key={i} transform={"translate(240 "+(339-i*65)+") scale("+(1-i*.035)+")"}>
-          {i===2&&<circle cy="-9" r="54" fill="url(#sculpt-core)"/>}
           <path d="M-142 0Q-145-6-134-11L-12-60Q0-65 12-60L134-11Q145-6 142 0V8Q145 13 134 17L12 67Q0 72-12 67L-134 17Q-145 13-142 8Z" fill={i%2?"#62452b":"#202a30"} stroke="#9a9d97" strokeOpacity=".45"/>
           <path fillRule="evenodd" d="M-142 0Q-145-6-134-11L-12-60Q0-65 12-60L134-11Q145-6 142 0L12 54Q0 59-12 54Z M-113-1 0-48 113-1 0 45Z" fill={i%2?"url(#sculpt-gold)":"url(#sculpt-metal)"} stroke={i%2?"#e0bc88":"#899ba2"} strokeOpacity=".8" strokeWidth="1.2"/>
           <path d="M-132 5 0 60 132 5" fill="none" stroke={i%2?"#e8cba0":"#a8b5ba"} strokeOpacity=".65"/>
+          {i===2&&<circle cy="-15" r="45" fill="url(#sculpt-core)"/>}
         </g>)}
       </svg>
       <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/>
