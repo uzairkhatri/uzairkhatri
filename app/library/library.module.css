@@ -335,3 +335,31 @@
   background: #e6c387;
   transform: translateY(-2px);
 }
+
+/* Reading room: compact index and editorial prose; keep every article and CTA. */
+.page,.hubHero,.articleHero{background:#0b1014;color:#f2f1eb}
+.hubHero{background:radial-gradient(ellipse at 80% 0%,#1e292e,#0b1014 70%);padding:clamp(1.75rem,4vw,3.5rem) clamp(1rem,5vw,4.5rem) 1.5rem}
+.hubHeroInner{max-width:1176px;border:0;background:none;border-radius:0;padding:0;box-shadow:none}
+.hubTitle,.articleTitle{font-weight:650;letter-spacing:-.045em}
+.hubTitle{font-size:clamp(2.2rem,5vw,4rem)}
+.hubTitle span,.cardCategory,.cardFooter,.seriesTag{color:#e0bb80}
+.hubSubtitle,.cardExcerpt,.articleLead{color:#b6c0c3}
+.editorialSignature{gap:.6rem 1rem;padding-top:.8rem;margin-top:1rem}
+.articlesSection{padding:1rem clamp(1rem,5vw,4.5rem) 3rem}
+.articlesGrid{max-width:1176px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #cfc1a733}
+.articleCard{min-width:0;padding:1.25rem 1.3rem 1.25rem 0;border:0;border-bottom:1px solid #cfc1a733;border-radius:0;background:none}
+.articleCard:hover{background:#e0bb8007;transform:none;box-shadow:none;border-color:#cfc1a733}
+.cardMeta,.articleAuthorBar{flex-wrap:wrap}
+.cardTitle{font-weight:650;margin-bottom:.6rem}
+.cardExcerpt{margin-bottom:1rem}
+.cardFooter{border:0;padding-top:0}
+.seriesTag{background:none;border:0;padding:0;border-radius:0}
+.articleHeroInner,.articleInner{max-width:780px}
+.articleInner{line-height:1.8;color:#c5cecf}
+.articleInner h2{font-weight:650;letter-spacing:-.03em;border-color:#cfc1a733}
+.inquiryCtaBox{background:#151e23;border-color:#cfc1a733;text-align:left;box-shadow:none}
+.inquiryCtaDesc{margin:0 0 1.2rem}
+.inquiryCtaBtn{background:#e0bb80;min-height:44px}
+@media(min-width:761px){.articleCard:nth-child(even){padding-left:1.3rem;border-left:1px solid #cfc1a733}}
+@media(max-width:760px){.articlesGrid{grid-template-columns:1fr}.articleCard{padding:1rem 0}.articleInner{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.articleCard,.inquiryCtaBtn{transform:none!important;transition:none!important}}
