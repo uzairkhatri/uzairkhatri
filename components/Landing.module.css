@@ -42,3 +42,25 @@
 @media(max-width:860px){.heroGrid{grid-template-columns:1fr;gap:1.6rem}.contentColumn{padding:0}.h1{font-size:clamp(2.7rem,8.3vw,4.6rem)}.mainDesc{max-width:620px}.heroGrid figure{max-width:630px;width:100%;justify-self:center}.outcomeStrip{grid-template-columns:1fr}.identity{margin-top:1.35rem;padding-top:1rem}}
 @media(max-width:480px){.navOuter{padding-top:.6rem}.heroSection{padding-top:1.5rem}.h1{font-size:clamp(2.45rem,9vw,3.5rem)}.eyebrow{font-size:.66rem;margin-bottom:.8rem}.eyebrow span{width:1rem}.mainDesc{line-height:1.55;margin-bottom:1.15rem}.ctaGroup{display:grid;grid-template-columns:1fr}.identity{gap:.7rem}.portraitImg{width:62px;height:80px}.outcomeStrip a{padding:1rem 2rem 1rem .85rem}}
 @media(prefers-reduced-motion:reduce){.btnPrimary,.btnSecondary,.outcomeStrip a{transition:none}.btnPrimary:hover,.btnSecondary:hover{transform:none}}
+
+/* Minimal cinematic edition: art without a dashboard. */
+.heroHeaderWrap{background:radial-gradient(ellipse at 72% 48%,#21282a 0%,#0b1014 64%);border-color:#cfc1a726}
+.heroHeaderWrap::before{opacity:.3}
+.navOuter,.heroSection{max-width:1320px;padding-inline:clamp(1rem,5vw,4.5rem)}
+.nav{padding:.6rem 0 1rem}
+.heroSection{padding-block:clamp(1.35rem,3vw,2.8rem)}
+.heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(1rem,3.5vw,3rem)}
+.eyebrow{margin-bottom:.75rem;font-size:.7rem}
+.h1{font-size:clamp(2.85rem,5.7vw,5.25rem);line-height:1.03;margin-bottom:1rem;text-wrap:initial}
+.mainDesc{max-width:390px;margin-bottom:1.15rem;line-height:1.55}
+.ctaGroup{gap:.65rem}
+.ctaGroup .btnPrimary{order:-1}
+.btnSecondary{border:0;background:none;padding-inline:.6rem;color:#e0bb80}
+.identity{border:0;margin-top:1.3rem;padding-top:0;gap:.7rem;align-items:center}
+.portraitImg{width:54px;height:62px;border:0;background:none;border-radius:4px}
+.identity p{margin:.25rem 0 0}
+@media(max-width:860px){.heroGrid{grid-template-columns:1fr;gap:.3rem}.heroGrid figure{max-width:360px}.contentColumn{padding:0}.heroSection{padding-block:1.35rem}.h1{font-size:clamp(2.55rem,8vw,4rem)}}
+@media(max-width:480px){.heroGrid figure{max-width:270px}.heroSection{padding-top:1.15rem}.h1{font-size:clamp(2.3rem,9vw,3.4rem)}.ctaGroup{display:flex;align-items:center;gap:.4rem}.btnPrimary{font-size:.87rem;padding:.65rem .85rem;min-height:44px}.btnSecondary{font-size:.85rem;min-height:44px;justify-content:flex-start;padding-inline:.4rem}.mainDesc{font-size:.96rem;margin-bottom:.85rem}.identity{margin-top:.85rem}.portraitImg{width:46px;height:55px}}
+
+/* Tablet landscape and portrait: keep the artwork beside the introduction. */
+@media(min-width:700px) and (max-width:860px){.heroGrid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1rem}.heroGrid figure{max-width:320px}.h1{font-size:clamp(2.4rem,5vw,3rem)}.eyebrow{font-size:.65rem}.identity{margin-top:.85rem}.heroSection{padding-block:1.5rem}}

@@ -11,113 +11,6 @@ import {
 } from "./siteLinks";
 import { getAttributionContext, trackLeadSubmission, trackRecruiterCta } from "./analytics";
 
-interface ChannelCard {
-  label: string;
-  value: string;
-  href: string;
-  external?: boolean;
-  download?: boolean;
-  arrow: string;
-  icon: React.ReactNode;
-}
-
-const channels: ChannelCard[] = [
-  {
-    label: "EMAIL",
-    value: EMAIL_ADDRESS,
-    href: EMAIL_URL,
-    arrow: "↗",
-    icon: (
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-      </svg>
-    ),
-  },
-  {
-    label: "LINKEDIN",
-    value: "Connect professionally",
-    href: "https://www.linkedin.com/in/uzair-khatri",
-    external: true,
-    arrow: "↗",
-    icon: (
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect x="2" y="9" width="4" height="12" />
-        <circle cx="4" cy="4" r="2" />
-      </svg>
-    ),
-  },
-  {
-    label: "GITHUB",
-    value: "Code & repositories",
-    href: "https://github.com/uzairkhatri",
-    external: true,
-    arrow: "↗",
-    icon: (
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-        <path d="M9 18c-4.51 2-5-2-7-2" />
-      </svg>
-    ),
-  },
-  {
-    label: "RESUME / CV",
-    value: "Uzair Iqbal · PDF",
-    href: CV_URL,
-    download: true,
-    arrow: "↓",
-    icon: (
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="12" y1="18" x2="12" y2="12" />
-        <polyline points="9 15 12 18 15 15" />
-      </svg>
-    ),
-  },
-];
-
 const inquiryOptions = [
   "Idea / MVP",
   "In Production",
@@ -257,192 +150,20 @@ export default function Contact() {
   };
 
   return (
-    <section
-      className={styles.section}
-      id="contact"
-      aria-labelledby="contact-title"
-    >
+    <section className={styles.section} id="contact" aria-labelledby="contact-title">
       <div className={styles.container}>
         <div className={styles.dossierFrame}>
-          {/* 4 Precision L-Shaped Gold Corner Brackets */}
-          <span className={styles.cornerTL} aria-hidden="true" />
-          <span className={styles.cornerTR} aria-hidden="true" />
-          <span className={styles.cornerBL} aria-hidden="true" />
-          <span className={styles.cornerBR} aria-hidden="true" />
-
-          <div className={styles.topEdgeGlow} aria-hidden="true" />
-
-          {/* Row 1: Balanced Header + Timezone Availability Pill */}
-          <header className={styles.headerRow}>
-            <div className={styles.headerCopy}>
-              <div className={styles.eyebrow}>
-                <svg
-                  className={styles.eyebrowStar}
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="#d4aa67"
-                  aria-hidden="true"
-                >
-                  <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
-                </svg>
-                <span>05 // BUSINESS PROBLEM INQUIRY &middot; SCHEDULE A CONVERSATION</span>
-              </div>
-              <h2 className={styles.heading} id="contact-title">
-                Don&apos;t bring me a technology requirement. Bring me a business problem.
-              </h2>
-              <p className={styles.subtitle}>
-                Whether you are tackling operational cost drag, software scaling bottlenecks,
-                or evaluating an AI prototype for production readiness.
-              </p>
-            </div>
-
-            <div className={styles.timezoneBadge}>
-              <span className={styles.timezoneDot} aria-hidden="true" />
-              <span>
-                UTC+5 (PKT) &middot; AVAILABLE FOR DUBAI/GCC &amp; GLOBAL REMOTE
-              </span>
-            </div>
-          </header>
-
-          {/* Row 2: 2-Column Split Stage Inside Dossier */}
           <div className={styles.stageGrid}>
-            {/* LEFT COLUMN (45%): Strategy Call Card + 2x2 Channel Grid */}
             <div className={styles.leftCol}>
-              <div className={styles.callCard}>
-                <div>
-                  <div className={styles.callTopBar}>
-                    <div className={styles.hostProfile}>
-                      <div className={styles.hostAvatarWrap}>
-                        <img
-                          src={withBasePath("/img/profile/hero-portrait.webp")}
-                          alt="Uzair Khatri"
-                          width={42}
-                          height={42}
-                          className={styles.hostAvatar}
-                          loading="lazy"
-                        />
-                        <span
-                          className={styles.hostOnlineDot}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div className={styles.hostMeta}>
-                        <strong className={styles.hostName}>Uzair Khatri</strong>
-                        <span className={styles.hostRole}>
-                          AI Solutions Architect &amp; Technology Advisor
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className={styles.callBadge}>
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      <span>FREE · 30 MIN</span>
-                    </div>
-                  </div>
-
-                  <h3 className={styles.callTitle}>
-                    Book a 30-Minute Discovery Call
-                  </h3>
-                  <p className={styles.callDesc}>
-                    A focused 30-minute conversation for founders, CTOs, and
-                    business leaders to discuss your operational context, surface the
-                    primary bottleneck, and agree on a practical next step (verbal call — no written deliverable).
-                  </p>
-
-                  {/* 30-Min Discovery Call Flow Preview */}
-                  <div className={styles.agendaWindow} aria-hidden="true">
-                    <div className={styles.agendaHeader}>
-                      <span>30-MIN DISCOVERY CALL FLOW</span>
-                      <span className={styles.agendaTag}>VERBAL · FREE</span>
-                    </div>
-                    <div className={styles.agendaRows}>
-                      <div className={styles.agendaRow}>
-                        <span>01 · System Context &amp; Constraints</span>
-                        <span className={styles.agendaPill}>Walkthrough</span>
-                      </div>
-                      <div className={styles.agendaRow}>
-                        <span>02 · Primary Bottleneck or Role Fit</span>
-                        <span className={styles.agendaPillGold}>Triage</span>
-                      </div>
-                      <div className={styles.agendaRow}>
-                        <span>03 · Agreed Practical Next Step</span>
-                        <span className={styles.agendaPill}>No Written Report</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-source="contact_section"
-                  className={styles.goldBtn}
-                >
-                  <span>Book 30-Minute Discovery Call</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-
-              {/* 2x2 Direct Channels Grid */}
-              <div
-                className={styles.channelsGrid}
-                role="list"
-                aria-label="Direct contact channels"
-              >
-                {channels.map((ch) => (
-                  <a
-                    key={ch.label}
-                    href={ch.href}
-                    target={ch.external ? "_blank" : undefined}
-                    rel={ch.external ? "noreferrer" : undefined}
-                    download={ch.download ? true : undefined}
-                    data-source="contact_section"
-                    className={styles.channelCard}
-                    role="listitem"
-                  >
-                    <span className={styles.channelKicker}>
-                      {ch.icon}
-                      <span>{ch.label}</span>
-                    </span>
-                    <strong className={styles.channelValue}>
-                      <span>{ch.value}</span>
-                      <span
-                        className={styles.channelArrow}
-                        aria-hidden="true"
-                      >
-                        {ch.arrow}
-                      </span>
-                    </strong>
-                  </a>
-                ))}
-              </div>
+              <h2 className={styles.heading} id="contact-title">Let's solve it.</h2>
+              <p className={styles.subtitle}>Tell me what's holding your business back.</p>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-source="contact_section" className={styles.goldBtn}>Book a free 30-minute call &rarr;</a>
+              <a href={EMAIL_URL} data-source="contact_section">{EMAIL_ADDRESS}</a>
             </div>
-
-            {/* RIGHT COLUMN (55%): Async Inquiry & Hiring Form */}
             <div className={styles.rightCol} id="contact-card">
               <div className={styles.formPanel}>
                 <div className={styles.formHeader}>
-                  <span className={styles.formKicker}>
-                    PREFER ASYNC? // PROBLEM, AUDIT &amp; HIRING INQUIRIES
-                  </span>
-                  <h3 className={styles.formHeading}>
-                    Describe your business challenge for an objective architectural assessment.
-                  </h3>
+                  <h3 className={styles.formHeading}>Send a message</h3>
                 </div>
 
                 {status === "success" ? (
@@ -630,8 +351,7 @@ export default function Contact() {
                     </button>
 
                     <p className={styles.formFootnote}>
-                      Your inquiry comes directly to me. I&apos;ll respond as
-                      soon as possible &middot; No sales intermediaries
+                      Your message comes directly to me.
                     </p>
                   </form>
                 )}

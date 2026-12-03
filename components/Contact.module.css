@@ -756,3 +756,23 @@
   .input, .textarea { min-width: 0; max-width: 100%; }
   .channelsGrid, .formRow { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the working inquiry form; remove the dashboard-like contact framing. */
+.section{background:#0b1014;padding:1.25rem 0 2rem}
+.container{max-width:1320px;padding-inline:clamp(1rem,5vw,4.5rem)}
+.dossierFrame{background:none;border:0;border-top:1px solid #cfc1a733;border-radius:0;box-shadow:none}
+.stageGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.25rem,4vw,3rem);padding:1.5rem 0 0}
+.leftCol{border:0;display:flex;align-items:flex-start;gap:.85rem;min-width:0}
+.leftCol .heading{font-size:clamp(1.8rem,3.8vw,3rem);letter-spacing:-.04em;font-weight:650}
+.leftCol .goldBtn{width:auto;justify-content:center;text-align:center;margin-top:.35rem}
+.leftCol>a:not(.goldBtn){color:#e0bb80;font-size:.9rem;overflow-wrap:anywhere}
+.rightCol{min-width:0;border:0;padding:0}
+.formPanel{background:none;border:0;padding:0;box-shadow:none}
+.formHeading{font-size:1.2rem;font-weight:650}
+@media(max-width:760px){.stageGrid{grid-template-columns:1fr;gap:1.2rem}.leftCol,.rightCol{padding:0}.leftCol .goldBtn{width:100%}}
+
+.leftCol{justify-content:flex-start;padding:0}.stageGrid{align-items:start}
+
+/* Prevent narrow tablet form columns from clipping inquiry labels. */
+.stageBtn{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:641px) and (max-width:1000px){.stageTrack{grid-template-columns:repeat(2,minmax(0,1fr))}.stageBtn{min-height:44px}}
