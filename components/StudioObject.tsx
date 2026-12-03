@@ -94,14 +94,16 @@ export default function StudioObject(){
   const canvas=useRef<HTMLCanvasElement>(null);
   const [ready,setReady]=useState(false);
   useEffect(()=>{
-    const el=host.current, surface=canvas.current;
-    if(!el||!surface)return;
+    const root=host.current, target=canvas.current;
+    if(!root||!target)return;
+    const el=root, surface=target;
     const preference=window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
     if(!preference.matches)return;
     let dispose:undefined|(()=>void);
     try{
-      const gl=surface.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:"low-power"});
-      if(!gl)return;
+      const context=surface.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:"low-power"});
+      if(!context)return;
+      const gl=context;
       const shaders:WebGLShader[]=[];
       const compile=(type:number,source:string)=>{
         const sh=gl.createShader(type);
