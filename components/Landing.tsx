@@ -261,7 +261,7 @@ export default function Landing() {
 
             {/* Audience-Aware CTAs */}
             <div className={styles.ctaGroup} aria-label="Primary actions">
-              <a href={withBasePath("/#contact-card")} className={styles.btnPrimary}>
+              <a href={withBasePath("/#contact-card")} data-source="homepage_hero" className={styles.btnPrimary}>
                 <span>Describe Your Problem</span>
                 <span className={styles.btnArrow} aria-hidden="true">&rarr;</span>
               </a>

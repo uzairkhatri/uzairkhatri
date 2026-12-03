@@ -8,9 +8,14 @@ const ts = require("typescript");
 // Run the actual client modules with an isolated browser and no network access.
 function setup(url = "https://uzairkhatri.com/", options = {}) {
   const storage = options.storage || new Map();
+  const session = options.session || new Map();
   const location = new URL(url);
   const win = {
     location,
+    sessionStorage: {
+      getItem: (key) => session.get(key) || null,
+      setItem: (key, value) => session.set(key, value),
+    },
     localStorage: {
       getItem: (key) => storage.get(key) || null,
       setItem: (key, value) => storage.set(key, value),
@@ -348,4 +353,57 @@ test("First-touch UTM attribution persists across navigation and duplicate conve
   assert.equal(leadEvents[0][2].landing_path, "/library/reduce-operational-costs/");
   assert.equal(leadEvents[0][2].utm_source, "devto");
   assert.equal(leadEvents[0][2].utm_campaign, "launch_01");
+});
+
+test("a later tagged URL cannot overwrite session first-touch attribution, including an untagged first visit", () => {
+  for (const tagged of [true, false]) {
+    const session = new Map();
+    const firstPath = "/library/ai-or-conventional-automation/";
+    const first = setup("https://uzairkhatri.com" + firstPath + (tagged ? "?utm_source=linkedin&utm_medium=social&utm_campaign=episode_01" : ""), { session });
+    first.api.initializeAnalytics();
+
+    // Full page navigation creates a fresh browser JS context, keeping the tab's sessionStorage.
+    const later = setup("https://uzairkhatri.com/?utm_source=tiktok&utm_medium=video&utm_campaign=episode_02#contact-card", { session });
+    later.api.initializeAnalytics();
+    const next = later.api.getAttributionContext();
+    assert.equal(next.landingPath, firstPath);
+    assert.equal(next.currentPath, "/");
+    assert.equal(next.utmSource, tagged ? "linkedin" : "");
+    assert.equal(next.utmMedium, tagged ? "social" : "");
+    assert.equal(next.utmCampaign, tagged ? "episode_01" : "");
+  }
+});
+
+test("homepage and library inquiry clicks emit a non-conversion event with first-touch fields and no destination query", () => {
+  for (const basePath of ["", "/portfolio"]) {
+    const page = basePath + "/library/ai-or-conventional-automation/";
+    const { api, click, events } = setup("https://uzairkhatri.com" + page + "?utm_source=linkedin&utm_medium=social&utm_campaign=episode_01", { basePath });
+    api.initializeAnalytics();
+    click(basePath + "/?private=hidden%40example.invalid#contact-card", "library_ai_vs_automation");
+    click(basePath + "/#contact-card", "homepage_hero", { type: "auxclick", button: 1 });
+    click(basePath + "/#contact");
+    click(basePath + "/other/#contact-card");
+    click("https://example.com" + basePath + "/#contact-card");
+    click(basePath + "/#contact-card", "homepage_hero", { type: "auxclick", button: 2 });
+    assert.equal(events().length, 2);
+    for (const [index, [, name, params]] of events().entries()) {
+      assert.equal(name, "inquiry_cta_click");
+      assert.equal(params.source, index ? "homepage_hero" : "library_ai_vs_automation");
+      assert.equal(params.page_path, page);
+      assert.equal(params.landing_path, page);
+      assert.equal(params.utm_source, "linkedin");
+      assert.equal(params.utm_medium, "social");
+      assert.equal(params.utm_campaign, "episode_01");
+      assert.deepEqual(Object.keys(params).sort(), ["landing_path", "page_path", "source", "utm_campaign", "utm_medium", "utm_source"]);
+    }
+  }
+});
+
+test("inquiry intent does not bypass opt-outs or preview analytics restrictions", () => {
+  for (const url of ["https://uzairkhatri.com/?test=true", "https://preview.example.com/", "http://localhost:3000/"]) {
+    const { api, click, events } = setup(url);
+    assert.equal(api.initializeAnalytics(), false);
+    click("/#contact-card", "homepage_hero");
+    assert.equal(events().length, 0);
+  }
 });

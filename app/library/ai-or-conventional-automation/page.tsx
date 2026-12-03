@@ -190,7 +190,7 @@ export default function AutomationDecisionArticle() {
               Bring your workflow constraint and error tolerance. We will compare deterministic vs. hybrid options
               objectively before writing code.
             </p>
-            <a className={styles.inquiryCtaBtn} href={withBasePath("/#contact")}>
+            <a className={styles.inquiryCtaBtn} href={withBasePath("/#contact-card")} data-source="library_ai_vs_automation">
               Discuss an Architecture Problem &rarr;
             </a>
           </div>
