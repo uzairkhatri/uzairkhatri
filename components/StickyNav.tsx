@@ -55,6 +55,8 @@ export default function StickyNav() {
       style={{ pointerEvents: visible ? "auto" : "none" }}
       className={styles.nav}
       aria-label="Sticky navigation"
+      inert={!visible}
+      aria-hidden={!visible}
     >
       <a
         href={withBasePath("/")}
@@ -66,8 +68,7 @@ export default function StickyNav() {
       </a>
 
       <div className={styles.links}>
-        <a href={withBasePath("/#work")}>Work</a>
-        <a href={withBasePath("/services/ai-systems/")}>Services</a>
+        <a href={withBasePath("/#services")}>Services</a>
         <a href={withBasePath("/case-studies/")}>Case Studies</a>
         <a href={withBasePath("/library/")}>Library</a>
         <a href={withBasePath("/insights/")}>Insights</a>
