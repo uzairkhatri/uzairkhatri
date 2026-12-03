@@ -292,3 +292,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.page,.hero,.section,.sectionAlt{background:#0b1014;color:#f2f1eb}
+.hero{background:radial-gradient(ellipse at 76% 20%,#1e292e,#0b1014 70%)}
+.inner{background:none;border:0;border-radius:0;box-shadow:none;padding:clamp(1rem,2vw,1.8rem) 0}
+.section .inner,.sectionAlt .inner{border-top:1px solid #cfc1a733}
+.title,.heading{font-weight:650;letter-spacing:-.04em}
+.lead,.intro{color:#b6c0c3}
+.chip{background:none;border:0;border-radius:0;padding:.3rem .5rem .3rem 0;color:#e0bb80}
+.architecture,.card,.metric{background:#121a1f;border-color:#cfc1a726;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.card,.metric{transform:none!important;transition:none!important}}
