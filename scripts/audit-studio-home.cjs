@@ -1,35 +1,31 @@
-// Real shader rendering (software GPU in CI) and reduced-motion fallback.
+// Test the approved static hero at desktop and mobile sizes; no WebGL needed.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
 (async()=>{
- const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ const browser=await chromium.launch();
  fs.mkdirSync('studio-preview',{recursive:true});
  try{
-   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ for(const [width,height,label] of [[1440,900,'desktop'],[390,844,'mobile'],[320,740,'small-mobile']]){
+   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    await page.goto(origin+'/?analytics=off',{waitUntil:'load'});
-   const art=page.locator('[data-studio-renderer]');
-   await page.locator('[data-studio-renderer="webgl"]').waitFor({state:'visible',timeout:15000});
-   assert.equal(await art.locator('canvas').evaluate(el=>el.width>0&&el.height>0),true);
-   const box=await art.boundingBox();
-   await page.waitForTimeout(800);
-   const before = await art.screenshot({animations:'disabled'});
-   await page.mouse.move(box.x+box.width*.75,box.y+box.height*.35);
-   await page.waitForTimeout(650);
-   const after = await art.screenshot({animations:'disabled'});
-   assert.notDeepEqual(before, after, 'Pointer movement must alter the rendered artwork');
-   console.log('Pointer motion changes rendered pixels');
-   await page.screenshot({path:'studio-preview/desktop-hero.png',animations:'disabled'});
-   await page.screenshot({path:'studio-preview/desktop-full.png',fullPage:true,animations:'disabled'});
-   await page.emulateMedia({reducedMotion:'reduce'});
-   await page.locator('[data-studio-renderer="fallback"]').waitFor({state:'visible'});
-   assert.equal(await art.locator('canvas').isVisible(),false);
-   console.log('Native WebGL shader rendered; reduced motion fallback passed');
-   const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
-   await phone.goto(origin+'/?analytics=off',{waitUntil:'load'});
-   assert.equal(await phone.locator('[data-studio-renderer]').getAttribute('data-studio-renderer'),'fallback');
-   await phone.screenshot({path:'studio-preview/mobile-full.png',fullPage:true,animations:'disabled'});
-   console.log('Mobile fallback passed');
- } finally {await browser.close();}
+   await page.evaluate(()=>document.fonts.ready);
+   const art=page.locator('[data-studio-renderer="static"]');
+   await art.waitFor({state:'visible'});
+   assert.match(await page.locator('h1').innerText(),/You see a problem\./);
+   assert.match(await page.locator('h1').innerText(),/I see a system waiting to be designed\./);
+   assert.equal(await art.locator('canvas').count(),0);
+   assert.equal(await art.getByText('Multi-agent orchestration',{exact:true}).isVisible(),true);
+   assert.equal(await page.getByRole('link',{name:/Discuss Your Challenge/i}).first().isVisible(),true);
+   assert.equal(await page.locator('#about img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+   const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,hero:document.querySelector('header[role="banner"]').getBoundingClientRect().height}));
+   assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
+   if(width===1440)assert.ok(geometry.hero>=height*.82,'Hero should fill most of first viewport');
+   await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
+   await page.screenshot({path:'studio-preview/'+label+'-full.png',fullPage:true,animations:'disabled'});
+   console.log('Approved static hero: '+label+' PASS '+JSON.stringify(geometry));
+   await page.close();
+ }
+ }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
