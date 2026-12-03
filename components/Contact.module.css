@@ -772,3 +772,7 @@
 @media(max-width:760px){.stageGrid{grid-template-columns:1fr;gap:1.2rem}.leftCol,.rightCol{padding:0}.leftCol .goldBtn{width:100%}}
 
 .leftCol{justify-content:flex-start;padding:0}.stageGrid{align-items:start}
+
+/* Prevent narrow tablet form columns from clipping inquiry labels. */
+.stageBtn{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:641px) and (max-width:1000px){.stageTrack{grid-template-columns:repeat(2,minmax(0,1fr))}.stageBtn{min-height:44px}}
