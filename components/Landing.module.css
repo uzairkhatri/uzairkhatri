@@ -64,3 +64,18 @@
 
 /* Tablet landscape and portrait: keep the artwork beside the introduction. */
 @media(min-width:700px) and (max-width:860px){.heroGrid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1rem}.heroGrid figure{max-width:320px}.h1{font-size:clamp(2.4rem,5vw,3rem)}.eyebrow{font-size:.65rem}.identity{margin-top:.85rem}.heroSection{padding-block:1.5rem}}
+
+/* Cinematic typography, without changing document flow or adding content. */
+.heroHeaderWrap{background:radial-gradient(ellipse at 76% 44%,#1d282c 0%,#11171b 37%,#0b1014 72%)}
+.heroHeaderWrap::before{opacity:.16}
+.h1{font-weight:650;letter-spacing:-.048em}
+.h1 span{color:#e0bb80;background:linear-gradient(112deg,#f0d6a4 0%,#dcb67e 45%,#bb9158 100%);background-clip:text;-webkit-text-fill-color:transparent}
+.btnPrimary{box-shadow:0 2px 16px #e0bb8012}
+.btnPrimary:hover{background:#efcf98;box-shadow:0 6px 20px #e0bb8025}
+@media(prefers-reduced-motion:no-preference){
+ .contentColumn .h1{animation:studio-type-in .65s cubic-bezier(.18,.75,.22,1) both}
+ .contentColumn .mainDesc{animation:studio-type-in .65s .07s cubic-bezier(.18,.75,.22,1) both}
+ .contentColumn .ctaGroup{animation:studio-type-in .65s .12s cubic-bezier(.18,.75,.22,1) both}
+ @keyframes studio-type-in{from{transform:translateY(9px)}to{transform:translateY(0)}}
+}
+@media(forced-colors:active){.h1 span{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
