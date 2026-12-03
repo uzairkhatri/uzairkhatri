@@ -20,15 +20,21 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
    await artwork.waitFor({state:'visible'});
    assert.equal(await artwork.evaluate(img=>img.complete&&img.naturalWidth>0),true);
    const src=await artwork.evaluate(img=>img.currentSrc);
-   assert.ok(src.endsWith(width<=760?'/approved-agentic-mobile.webp':'/approved-agentic-desktop.webp'), 'Approved image variant selected');
+   assert.ok(src.endsWith(width<=1000?'/first-composition-mobile.webp':'/first-composition-desktop.webp'), 'Approved image variant selected');
    assert.match(await artwork.getAttribute('alt'),/multi-agent orchestration/i);
-   if(width>760){const mountain=await page.locator('header[role="banner"] [aria-hidden="true"][style*="approved-mountain.webp"]').count();assert.equal(mountain,1);}
+   assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
    console.log('Exact approved artwork loaded: '+src);
    assert.equal(await page.getByRole('link',{name:/Discuss Your Challenge/i}).first().isVisible(),true);
    assert.equal(await page.locator('#about img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,hero:document.querySelector('header[role="banner"]').getBoundingClientRect().height}));
    assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
-   if(width===1440)assert.ok(geometry.hero>=height*.82,'Hero should fill most of first viewport');
+   if(width===1440){
+     const artBox=await art.boundingBox();
+     const titleBox=await page.locator('h1').boundingBox();
+     assert.ok(geometry.hero>=height*.82,'Hero should fill most of first viewport');
+     assert.ok(artBox.width>=width*.96,'Panoramic composition must span the hero');
+     assert.ok(titleBox.x+titleBox.width<=width*.5+40,'Headline must stay on the left of the artwork');
+   }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
    await page.screenshot({path:'studio-preview/'+label+'-full.png',fullPage:true,animations:'disabled'});
    console.log('Approved static hero: '+label+' PASS '+JSON.stringify(geometry));
