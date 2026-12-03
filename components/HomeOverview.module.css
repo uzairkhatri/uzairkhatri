@@ -23,3 +23,12 @@
 .footer a:hover{color:#e0bb80}
 .home a:focus-visible{outline:2px solid #e0bb80;outline-offset:3px}
 @media(max-width:640px){.servicesGrid,.workGrid{grid-template-columns:1fr}.service+.service{border-left:0;border-top:1px solid #cfc1a733;padding-left:0}.service{padding:.75rem 1.6rem .8rem 0}.service h3{margin:.3rem 0}.services,.work{padding-block:1.25rem}.footer{padding-block:1rem}.workGrid a{padding-block:.65rem}}
+
+/* Small movement only where the user can interact. */
+.service,.workGrid a{transition:background-color .2s ease}
+.service:hover,.workGrid a:hover{background:#e0bb8007}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .arrow,.workGrid i{transition:transform .2s ease}
+ .service:hover .arrow,.workGrid a:hover i{transform:translate(2px,-2px)}
+}
+@media(prefers-reduced-motion:reduce){.service,.workGrid a{transition:none}}
