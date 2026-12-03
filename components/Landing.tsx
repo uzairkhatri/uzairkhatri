@@ -77,9 +77,28 @@ export default function Landing() {
           {proof.map(p=><div key={p.title}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p.path}/></svg><div><strong>{p.title}</strong><span>{p.detail}</span></div></div>)}
         </div>
       </section>
-      <section id="about" className={styles.identity} aria-label="About Uzair Khatri">
-        <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 640px) 90px, 126px"/>
-        <div><strong>Uzair Khatri</strong><p>AI Solutions Architect &amp; Technology Advisor. I bridge business problems and engineering decisions, with a focus on practical, reliable systems.</p><a href={CV_URL}>View experience ↗</a></div>
+      <section id="about" className={styles.identity} aria-labelledby="about-heading">
+        <div className={styles.aboutInner}>
+          <figure className={styles.aboutPortrait}>
+            <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 240px, (max-width: 1100px) 290px, 340px"/>
+            <figcaption><strong>Uzair Khatri</strong><span>AI Solutions Architect &amp; Technology Advisor</span></figcaption>
+          </figure>
+          <div className={styles.aboutContent}>
+            <p className={styles.aboutKicker}>01 / THE ARCHITECT BEHIND THE SYSTEM</p>
+            <h2 id="about-heading">Built by an engineer.<br/><em>Designed for the business.</em></h2>
+            <p className={styles.aboutLead}>Over 14 years in engineering and architecture have taught me that the most expensive technology problems rarely start with technology.</p>
+            <p className={styles.aboutBody}>My work spans eCommerce integrations, distributed fintech platforms and multi-agent AI systems. I connect business goals with architecture, delivery and operational risk — so teams can make better decisions before committing to a solution.</p>
+            <div className={styles.journey} aria-label="Professional journey">
+              <article><span>01 / BUILD</span><h3>Software engineering</h3><p>Backend services, commerce platforms and systems integration.</p></article>
+              <article><span>02 / SCALE</span><h3>Solutions architecture</h3><p>Distributed systems, engineering leadership and cloud platforms.</p></article>
+              <article><span>03 / INTELLIGENCE</span><h3>AI systems architecture</h3><p>Agent orchestration, retrieval, evaluation and governance.</p></article>
+            </div>
+            <div className={styles.aboutActions}>
+              <a href={CV_URL} data-source="about_experience">View professional experience <span aria-hidden="true">↗</span></a>
+              <a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
       </section>
     </header>
   );
