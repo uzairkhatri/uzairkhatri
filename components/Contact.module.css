@@ -776,3 +776,6 @@
 /* Prevent narrow tablet form columns from clipping inquiry labels. */
 .stageBtn{white-space:normal;overflow-wrap:anywhere}
 @media(min-width:641px) and (max-width:1000px){.stageTrack{grid-template-columns:repeat(2,minmax(0,1fr))}.stageBtn{min-height:44px}}
+
+/* Home-only contact color alignment; retain all existing form behavior. */
+:global([data-home="minimal"]) .section{background:#07121d}:global([data-home="minimal"]) .dossierFrame{border-top-color:#91b2d433}:global([data-home="minimal"]) .leftCol>a:not(.goldBtn){color:#8bb8fa}:global([data-home="minimal"]) .goldBtn{background:#8bb8fa;color:#081321;border-color:#8bb8fa}
