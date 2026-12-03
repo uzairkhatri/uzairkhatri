@@ -1856,3 +1856,15 @@ main > section:not(.hero-canvas) {
     animation: none !important;
   }
 }
+
+
+/* Architecture studio v1: shared restrained materials and spacing. */
+:root {
+  --studio-text: #f2f1eb;
+  --studio-muted: #b6c0c3;
+  --studio-accent: #e0bb80;
+  --studio-rule: rgba(207, 193, 167, .23);
+  --studio-radius: 12px;
+  --studio-gutter: clamp(1rem, 4vw, 4.25rem);
+  --studio-shadow: 0 24px 70px rgba(0,0,0,.32);
+}

@@ -35,6 +35,22 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
           return [...new Set(out)];
         });
         if(!response?.ok()) issues.push('HTTP '+response?.status());
+        if (path === '/') {
+          try {
+            const layers = page.getByRole('group', {name:'Explore system layers'});
+            await layers.getByRole('button', {name:'Governance',exact:true}).click({timeout:10000});
+            if (await layers.getByRole('button', {name:'Governance',exact:true}).getAttribute('aria-pressed') !== 'true') issues.push('Architecture layer selection failed');
+            if (!(await page.getByText('Independent authorization, human oversight and cost limits.',{exact:true}).isVisible())) issues.push('Architecture detail failed');
+            await layers.getByRole('button', {name:'Intelligence',exact:true}).click();
+            if (width <= 1060) {
+              const menu = page.locator('header nav details');
+              await menu.locator('summary').click();
+              if (!(await menu.getByRole('link',{name:'Problem Library',exact:true}).isVisible())) issues.push('Mobile menu failed');
+              await menu.locator('summary').click();
+            }
+            await page.evaluate(()=>window.scrollTo(0,0));
+          } catch (error) { issues.push('Studio interaction: '+error.message); }
+        }
         results.push({path,width,issues});
         await page.screenshot({path:'responsive-results/'+width+'-'+(path.replace(/[^a-z0-9]+/gi,'-')||'home')+'.png',fullPage:true,animations:'disabled'});
       }
