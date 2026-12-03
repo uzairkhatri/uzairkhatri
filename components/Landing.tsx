@@ -43,8 +43,8 @@ export default function Landing() {
             <h1 className={styles.h1}>Bring me a <span>business problem.</span></h1>
             <p className={styles.mainDesc}>AI, automation and software architecture that solve real business problems.</p>
             <div className={styles.ctaGroup}>
-              <a href={withBasePath("/library/#diagnostic")} className={styles.btnSecondary} data-source="hero_decision_desk">Explore the Decision Desk <span aria-hidden="true">&rarr;</span></a>
               <a href={withBasePath("/#contact-card")} data-source="homepage_hero" className={styles.btnPrimary}>Discuss your problem</a>
+              <a href={withBasePath("/library/#diagnostic")} className={styles.btnSecondary} data-source="hero_decision_desk">Explore the Decision Desk <span aria-hidden="true">&rarr;</span></a>
             </div>
             <div id="about" className={styles.identity}>
               <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="64px"/>
