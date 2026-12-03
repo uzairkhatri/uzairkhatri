@@ -37,11 +37,13 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
         if(!response?.ok()) issues.push('HTTP '+response?.status());
         if (path === '/') {
           try {
-            const layers = page.getByRole('group', {name:'Explore system layers'});
-            await layers.getByRole('button', {name:'Governance',exact:true}).click({timeout:10000});
-            if (await layers.getByRole('button', {name:'Governance',exact:true}).getAttribute('aria-pressed') !== 'true') issues.push('Architecture layer selection failed');
-            if (!(await page.getByText('Independent authorization, human oversight and cost limits.',{exact:true}).isVisible())) issues.push('Architecture detail failed');
-            await layers.getByRole('button', {name:'Intelligence',exact:true}).click();
+            const art = page.locator('[data-studio-renderer]');
+            if (await art.getAttribute('data-studio-renderer') !== 'fallback') issues.push('Reduced motion fallback failed');
+            const height = await page.evaluate(()=>document.documentElement.scrollHeight);
+            if (height > (width<=640?2700:1950)) issues.push('Homepage height exceeds compact budget: '+height);
+            for (const anchor of ['services','work','about','experience','capabilities','contact','contact-card']) {
+              if (await page.locator('#'+anchor).count() !== 1) issues.push('Missing or duplicate anchor: '+anchor);
+            }
             if (width <= 1060) {
               const menu = page.locator('header nav details');
               await menu.locator('summary').click();
