@@ -6,24 +6,30 @@ import { CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
 const links = [
-  ["AI", "/services/ai-systems/"],
-  ["Agentic Systems", "/library/#diagnostic"],
-  ["Architecture", "/services/saas-architecture/"],
-  ["Engagements", "/#services"],
+  ["Work", "/case-studies/"],
+  ["Services", "/#services"],
+  ["Approach", "/library/#diagnostic"],
   ["Insights", "/insights/"],
+  ["About", "/#about"],
 ] as const;
 
 function Architecture() {
   return (
-    <figure className={styles.architecture} data-studio-renderer="static" aria-label="Illustrative agentic system design">
+    <figure className={styles.architecture} data-studio-renderer="static">
       <picture>
-        <source media="(max-width: 760px)" srcSet={withBasePath("/img/hero/approved-agentic-mobile.webp")} />
-        {/* Native picture selects the approved composition for each screen, without client scripts. */}
-        <img src={withBasePath("/img/hero/approved-agentic-desktop.webp")} alt="Agentic AI system: multi-agent orchestration, business logic and guardrails, tools and integrations, evaluation and monitoring. Transform manual work, slow decisions, disconnected data and higher cost into faster operations, lower cost, better decisions and measurable impact." width={701} height={825} fetchPriority="high" loading="eager" />
+        <source media="(max-width: 1000px)" srcSet={withBasePath("/img/hero/first-composition-mobile.webp")} />
+        <img src={withBasePath("/img/hero/first-composition-desktop.webp")} alt="Illustrative flow from business problems through multi-agent orchestration, business logic and guardrails, tools and integrations, evaluation and monitoring, to business outcomes." fetchPriority="high" loading="eager" />
       </picture>
     </figure>
   );
 }
+
+const proof = [
+  {title:"14+ Years",detail:"Engineering & architecture",path:"M5 3v4m14-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 13h2m3 0h2m3 0h1M7 17h2m3 0h2m3 0h1"},
+  {title:"Production AI",detail:"Agents & orchestration",path:"m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"},
+  {title:"Scalable systems",detail:"Cloud, data & integrations",path:"M12 6v6m-7 5 7-5 7 5M12 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm14 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"},
+  {title:"Business impact",detail:"Efficiency · cost · scale",path:"m2 18 7-7 4 4 9-11m-7 0h7v7"},
+] as const;
 
 export default function Landing() {
   const menu=useRef<HTMLDetailsElement>(null);
@@ -37,19 +43,17 @@ export default function Landing() {
               <path d="M31 5H39V18L51 5H54L39 22 54 39H44L31 24Z" fill="#f2f6fa"/>
               <path d="M20 28 44 5H54L24 34Z" fill="#87b6ff"/>
             </svg>
-            <span>Uzair Khatri<small>AI Solutions Architect</small></span>
+            <span>Uzair Khatri<small>AI Solutions Architect &amp; Technology Advisor</small></span>
           </a>
           <div className={styles.desktopLinks}>
             {links.map(([label,href])=><a key={href} href={withBasePath(href)}>{label}</a>)}
-            <a href={withBasePath("/#contact-card")} className={styles.navCta} data-source="hero_nav">Let&apos;s Talk ↗</a>
+            <a href={withBasePath("/#contact-card")} className={styles.navCta} data-source="hero_nav">Discuss a Challenge ↗</a>
           </div>
           <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"&&menu.current){menu.current.open=false;menu.current.querySelector("summary")?.focus();}}}>
             <summary aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary>
             <div className={styles.menuPanel}>
               {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={()=>{if(menu.current)menu.current.open=false;}}>{label}</a>)}
-              <a href={withBasePath("/case-studies/")}>Work</a>
               <a href={withBasePath("/library/")}>Problem Library</a>
-              <a href={withBasePath("/#about")}>About</a>
               <a href={CV_URL} data-source="hero_mobile_menu">CV (PDF)</a>
               <a href={withBasePath("/#contact-card")} onClick={()=>{if(menu.current)menu.current.open=false;}}>Discuss a Challenge &rarr;</a>
             </div>
@@ -58,11 +62,9 @@ export default function Landing() {
       </div>
       <section className={styles.heroSection} aria-label="Introduction">
         <div className={styles.heroGrid}>
-          <div className={styles.mountain} aria-hidden="true" style={{backgroundImage: `url("${withBasePath("/img/hero/approved-mountain.webp")}")`}} />
           <div className={styles.contentColumn}>
-            <p className={styles.eyebrow}>AI <span>/</span> AGENTIC SYSTEMS <span>/</span> ARCHITECTURE</p>
+            <p className={styles.eyebrow}>AI <span>/</span> AGENTIC SYSTEMS <span>/</span> ARCHITECTURE <span>/</span> EXECUTION</p>
             <h1 className={styles.h1}>You see a problem.<em><span>I see a system</span><span> waiting to be designed.</span></em></h1>
-            <span className={styles.blueRule} aria-hidden="true"/>
             <p className={styles.mainDesc}>I turn complex business challenges into intelligent, governed AI systems — from idea and architecture to production and scale.</p>
             <div className={styles.ctaGroup}>
               <a href={withBasePath("/#contact-card")} data-source="homepage_hero" className={styles.btnPrimary}>Discuss Your Challenge <span aria-hidden="true">↗</span></a>
@@ -72,9 +74,7 @@ export default function Landing() {
           <Architecture />
         </div>
         <div className={styles.proofStrip} aria-label="Experience and areas of expertise">
-          <div><strong>14+ Years</strong><span>Engineering &amp; architecture</span></div>
-          <div><strong>Production AI</strong><span>Agents, RAG &amp; orchestration</span></div>
-          <div><strong>Scalable systems</strong><span>Cloud, data &amp; integrations</span></div>
+          {proof.map(p=><div key={p.title}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p.path}/></svg><div><strong>{p.title}</strong><span>{p.detail}</span></div></div>)}
         </div>
       </section>
       <section id="about" className={styles.identity} aria-label="About Uzair Khatri">

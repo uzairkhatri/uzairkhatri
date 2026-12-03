@@ -40,3 +40,34 @@
 @media(max-width:1100px){.desktopLinks{display:none}.mobileMenu{display:block}.mobileMenu summary{display:grid;place-items:center;width:46px;height:46px;border:0;list-style:none;cursor:pointer;font-size:1.6rem}.mobileMenu summary::-webkit-details-marker{display:none}.menuPanel{position:absolute;top:calc(100% + .6rem);right:0;display:grid;width:min(280px,calc(100vw - 2rem));padding:.5rem;background:#0b1a29;border:1px solid #86a9cf55;border-radius:10px;box-shadow:0 10px 30px #0008}.menuPanel a{padding:.75rem;min-height:44px;border-bottom:1px solid #86a9cf26}.menuPanel a:last-child{border:0;color:var(--hero-blue)}}
 @media(min-width:761px) and (max-width:1100px){.h1{font-size:clamp(2.55rem,4.45vw,3.4rem)}.contentColumn{padding-top:3rem;padding-bottom:9rem}.ctaGroup{gap:.6rem}.btnPrimary,.btnSecondary{padding:.7rem .85rem}.architecture img{max-height:none}}
 @media(max-width:760px){.navOuter,.heroSection,.identity{padding-inline:6vw}.nav{padding:1.1rem 0;gap:.75rem}.navBrand{font-size:1.2rem;gap:10px}.navBrand svg{width:39px;height:34px}.navBrand>span{padding-left:10px}.navBrand small{font-size:.55rem;letter-spacing:.085em}.heroSection{min-height:0;padding-bottom:1.35rem}.heroGrid{display:flex;flex-direction:column;gap:0;align-items:stretch}.contentColumn{padding-top:2.5rem;padding-bottom:0;width:100%}.eyebrow{font-size:.6rem;letter-spacing:.12em;gap:.4rem;margin-bottom:1.1rem}.h1{font-size:clamp(2.15rem,10vw,3.25rem);line-height:1;letter-spacing:-.055em}.h1 em span{display:inline}.blueRule{width:45px;margin:1.2rem 0 .8rem}.mainDesc{font-size:1rem;line-height:1.5;margin-bottom:1.2rem}.ctaGroup{display:grid;grid-template-columns:1fr;gap:.65rem}.btnPrimary,.btnSecondary{font-size:.88rem;min-height:46px;padding:.65rem .85rem}.mountain{display:none}.architecture{width:calc(100% + 12vw);max-width:none;margin:0 -6vw;align-self:center}.architecture img{max-height:none;height:auto;aspect-ratio:639/717;mask-image:linear-gradient(0deg,transparent,#000 4%,#000 96%,transparent);object-fit:contain}.proofStrip{padding:.95rem 0;border-radius:10px;margin-top:.3rem}.proofStrip>div{padding:0 .45rem;gap:.35rem}.proofStrip strong{font-size:clamp(.85rem,3.5vw,1.15rem)}.proofStrip span{font-size:.65rem;line-height:1.4}.identity{gap:.85rem;padding-block:1.25rem}.portraitImg{width:78px;height:102px}.identity p{font-size:.83rem}}
+
+/* Section 01 / restore the first panoramic composition. Real copy overlays original art. */
+.heroHeaderWrap{background:#0b1119}
+.navOuter,.heroSection,.identity{max-width:1920px;padding-inline:clamp(1rem,5.4vw,6rem)}
+.nav{padding:1.3rem 0 1.1rem}
+.navBrand small{text-transform:none;letter-spacing:0;font-size:.72rem}
+.desktopLinks{font-size:.88rem;letter-spacing:0;text-transform:none;gap:clamp(1.15rem,3vw,3.25rem)}
+.navCta{color:#a5c8ff;border-color:#92baf4;font-size:.88rem;padding:.6rem 1rem}
+.heroSection{min-height:calc(94svh - 80px);padding:0 0 1.2rem;background:linear-gradient(105deg,#0b1016,#171e29 80%,#11161c);justify-content:initial}
+.heroGrid{display:block;isolation:isolate;min-height:max(540px,calc(94svh - 210px));flex:1;padding:clamp(3.25rem,5.2vw,5.4rem) 5.4% 6.25rem}
+.architecture{position:absolute;inset:0;width:100%;height:100%;z-index:-1;margin:0;align-self:auto;overflow:hidden}
+.architecture picture{display:block;width:100%;height:100%}
+.architecture img{width:100%;height:100%;max-height:none;object-fit:fill;mask-image:none}
+.contentColumn{width:45%;padding:0}
+.eyebrow{font-size:clamp(.6rem,.77vw,.75rem);letter-spacing:.15em;gap:.55rem;margin:0 0 1.8rem}
+.eyebrow::after{width:60px;flex-basis:auto;max-width:60px;margin:0}
+.h1{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2.45rem,4.15vw,4.5rem);line-height:1.035;letter-spacing:-.045em;margin:0 0 1.35rem}
+.h1 em{color:#91b8fb}
+.mainDesc{font-size:clamp(1rem,1.28vw,1.32rem);line-height:1.48;margin-bottom:1.7rem;max-width:540px}
+.ctaGroup{gap:clamp(.65rem,1.3vw,1.2rem)}
+.btnPrimary,.btnSecondary{min-height:48px;border-radius:9px;font-size:clamp(.82rem,1.05vw,.98rem);padding:.75rem 1.1rem}
+.proofStrip{margin:0 5.4%;padding:1.85rem 0;grid-template-columns:repeat(4,minmax(0,1fr));border:0;border-block:1px solid #72809255;border-radius:0;background:none;overflow:visible}
+.proofStrip>div{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:0 .8rem;text-align:left}
+.proofStrip>div+div{border-left:1px solid #72809255}
+.proofStrip svg{width:32px;height:32px;flex:none;color:#bad4ff}
+.proofStrip strong{display:block;font-size:clamp(.96rem,1.3vw,1.2rem);letter-spacing:-.025em;line-height:1.3}
+.proofStrip span{display:block;font-size:clamp(.7rem,.9vw,.84rem);line-height:1.45;margin-top:.2rem}
+@media(min-width:1001px) and (max-width:1280px){.heroGrid{min-height:560px;padding-top:3.2rem}.contentColumn{width:46%}.h1{font-size:clamp(2.5rem,4.05vw,3.5rem)}.eyebrow::after{display:none}.proofStrip svg{width:25px;height:25px}.proofStrip>div{gap:.6rem}}
+@media(max-width:1100px){.navBrand small{font-size:.67rem}}
+@media(max-width:1000px){.heroSection{min-height:0;padding-bottom:1.1rem}.heroGrid{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:2.5rem 6vw 0}.contentColumn{width:100%;padding:0;max-width:720px}.h1{font-size:clamp(2.4rem,7.5vw,4.5rem)}.h1 em span{display:inline}.eyebrow{font-size:.67rem;letter-spacing:.12em;margin-bottom:1.25rem}.eyebrow::after{display:none}.architecture{position:relative;inset:auto;z-index:0;align-self:center;width:calc(100% + 12vw);max-width:740px;height:auto;margin:1.35rem -6vw 0;overflow:visible}.architecture picture{height:auto}.architecture img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}.proofStrip{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 6vw;gap:1.2rem 0;padding:1.25rem 0}.proofStrip>div{justify-content:flex-start;gap:.7rem;padding:0 .75rem}.proofStrip>div:nth-child(3){border-left:0}.proofStrip strong{font-size:1rem}.proofStrip span{font-size:.75rem}.proofStrip svg{width:26px;height:26px}}
+@media(max-width:640px){.navOuter,.identity{padding-inline:6vw}.navBrand{font-size:1.1rem}.navBrand small{font-size:.63rem;max-width:180px}.heroGrid{padding-top:2rem}.h1{font-size:clamp(2.15rem,9.8vw,3.15rem);line-height:1.035}.mainDesc{font-size:1rem;margin-bottom:1.4rem}.eyebrow{font-size:.6rem;gap:.4rem}.ctaGroup{grid-template-columns:1fr}.proofStrip svg{width:22px;height:22px}.proofStrip strong{font-size:.88rem}.proofStrip span{font-size:.69rem}.proofStrip>div{padding:0 .35rem;gap:.5rem}}
