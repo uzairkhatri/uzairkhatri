@@ -92,3 +92,12 @@ test("business diagnostic provides a relevant action, measurable outcome and ris
   assert.match(component, /No email required/);
   assert.match(readFileSync(path.join(__dirname, "..", "app", "library", "page.tsx"), "utf8"), /<BusinessDiagnostic\s*\/>/);
 });
+
+test("decision desk keeps the no-registration progressive flow and existing conversion link", () => {
+ const code=readFileSync(path.join(__dirname,"..","app","library","BusinessDiagnostic.tsx"),"utf8");
+ assert.match(code,/aria-current=\{step===i\?"step":undefined\}/);
+ assert.match(code,/go\(step-1\)/);
+ assert.match(code,/go\(step\+1\)/);
+ assert.match(code,/data-source="business_diagnostic"/);
+ assert.match(code,/trackEvent\("business_diagnostic_complete"\)/);
+});
