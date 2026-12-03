@@ -40,6 +40,16 @@ jobs:
         run: node scripts/audit-responsive.cjs
       - name: Verify Decision Desk interaction
         run: node scripts/audit-decision-desk.cjs
+      - name: Verify native WebGL and mobile fallback
+        run: node scripts/audit-studio-home.cjs
+      - name: Upload compact homepage previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-home-preview
+          path: studio-preview/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Upload screenshots and findings
         if: always()
         uses: actions/upload-artifact@v4
