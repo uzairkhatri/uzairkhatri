@@ -17,7 +17,7 @@ const work = [
 export default function HomeOverview(){
   return <div className={styles.wrap}>
     <section id="services" className={styles.services} aria-labelledby="services-heading">
-      <span id="capabilities" aria-hidden="true"/>
+      <span id="capabilities" aria-hidden="true"/><span id="start" aria-hidden="true"/>
       <h2 id="services-heading">What I can help you solve.</h2>
       <div className={styles.servicesGrid}>
         {services.map(s=><a key={s.href} className={styles.service} href={withBasePath(s.href)}>
