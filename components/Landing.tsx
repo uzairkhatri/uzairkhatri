@@ -80,23 +80,23 @@ export default function Landing() {
       <section id="about" className={styles.identity} aria-labelledby="about-heading">
         <div className={styles.aboutInner}>
           <figure className={styles.aboutPortrait}>
-            <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 240px, (max-width: 1100px) 290px, 340px"/>
-            <figcaption><strong>Uzair Khatri</strong><span>AI Solutions Architect &amp; Technology Advisor</span></figcaption>
+            <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 260px, (max-width: 1100px) 300px, 380px"/>
+            <figcaption><div><strong>Uzair Khatri</strong><span>AI Solutions Architect &amp; Technology Advisor</span></div><a href={CV_URL} data-source="about_portrait_cv" aria-label="View CV">CV ↗</a></figcaption>
           </figure>
           <div className={styles.aboutContent}>
-            <p className={styles.aboutKicker}>01 / THE ARCHITECT BEHIND THE SYSTEM</p>
-            <h2 id="about-heading">Built by an engineer.<br/><em>Designed for the business.</em></h2>
-            <p className={styles.aboutLead}>Over 14 years in engineering and architecture have taught me that the most expensive technology problems rarely start with technology.</p>
-            <p className={styles.aboutBody}>My work spans eCommerce integrations, distributed fintech platforms and multi-agent AI systems. I connect business goals with architecture, delivery and operational risk — so teams can make better decisions before committing to a solution.</p>
-            <div className={styles.journey} aria-label="Professional journey">
-              <article><span>01 / BUILD</span><h3>Software engineering</h3><p>Backend services, commerce platforms and systems integration.</p></article>
-              <article><span>02 / SCALE</span><h3>Solutions architecture</h3><p>Distributed systems, engineering leadership and cloud platforms.</p></article>
-              <article><span>03 / INTELLIGENCE</span><h3>AI systems architecture</h3><p>Agent orchestration, retrieval, evaluation and governance.</p></article>
-            </div>
+            <p className={styles.aboutKicker}>01 / PERSPECTIVE</p>
+            <h2 id="about-heading">The business decision comes first.<br/><em>The architecture follows.</em></h2>
+            <p className={styles.aboutLead}>I bring 14+ years of hands-on engineering and architecture experience to decisions about what to build, what to change and what to leave alone.</p>
+            <p className={styles.aboutBody}>From commerce integrations to distributed fintech platforms and agentic AI, my work has moved from building individual systems to designing how entire systems fit together. I consider the operating model, technical constraints and cost of failure before choosing an implementation.</p>
             <div className={styles.aboutActions}>
-              <a href={CV_URL} data-source="about_experience">View professional experience <span aria-hidden="true">↗</span></a>
               <a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work <span aria-hidden="true">↗</span></a>
+              <a href={CV_URL} data-source="about_experience">View professional experience <span aria-hidden="true">↗</span></a>
             </div>
+          </div>
+          <div className={styles.journey} aria-label="Professional journey">
+            <article><span>01 / ENGINEERING</span><h3>Commerce &amp; integrations</h3><p>Built backend services, integrated business platforms and connected operational workflows.</p></article>
+            <article><span>02 / ARCHITECTURE</span><h3>Distributed platforms</h3><p>Designed for concurrency, data consistency, reliability and scale.</p><a href={withBasePath("/work/savyour/")} data-source="about_savyour">Fintech case study ↗</a></article>
+            <article><span>03 / INTELLIGENCE</span><h3>Agentic AI systems</h3><p>Designing orchestration, retrieval, evaluation and execution boundaries.</p><a href={withBasePath("/work/production-rag/")} data-source="about_rag">Public RAG reference ↗</a></article>
           </div>
         </div>
       </section>
