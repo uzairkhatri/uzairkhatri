@@ -770,3 +770,5 @@
 .formPanel{background:none;border:0;padding:0;box-shadow:none}
 .formHeading{font-size:1.2rem;font-weight:650}
 @media(max-width:760px){.stageGrid{grid-template-columns:1fr;gap:1.2rem}.leftCol,.rightCol{padding:0}.leftCol .goldBtn{width:100%}}
+
+.leftCol{justify-content:flex-start;padding:0}.stageGrid{align-items:start}
