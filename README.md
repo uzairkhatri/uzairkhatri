@@ -1,19 +1,12 @@
-<h1 align="center">Hi, I'm Uzair Khatri</h1>
+# Uzair Khatri
 
-<p align="center">
-  <strong>Principal AI Systems Architect &amp; SaaS Engineer</strong><br />
-  I turn fragile AI prototypes into observable, testable, production systems.
-</p>
+**AI Solutions Architect & Technology Advisor**
 
-<p align="center">
-  <a href="https://uzairkhatri.com/?utm_source=github&utm_medium=profile&utm_campaign=profile_hero"><img src="https://img.shields.io/badge/Portfolio-uzairkhatri.com-0052CC?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://uzairkhatri.com/audit/?utm_source=github&utm_medium=profile&utm_campaign=profile_hero"><img src="https://img.shields.io/badge/Architecture_Audit-Production_AI-4F46E5?style=flat-square&logo=target&logoColor=white" alt="Architecture Audit" /></a>
-  <a href="https://uzairkhatri.com/services/ai-systems/?utm_source=github&utm_medium=profile&utm_campaign=profile_hero"><img src="https://img.shields.io/badge/Services-AI_Systems-2563EB?style=flat-square&logo=blueprint&logoColor=white" alt="AI Systems Services" /></a>
-  <a href="https://uzairkhatri.com/insights/?utm_source=github&utm_medium=profile&utm_campaign=profile_hero"><img src="https://img.shields.io/badge/Insights-Engineering-7C3AED?style=flat-square&logo=rss&logoColor=white" alt="Blog" /></a>
-  <a href="https://uzairkhatri.com/Uzair-Iqbal-AI-Architect-CV.pdf"><img src="https://img.shields.io/badge/Resume%2FCV-Download_PDF-blue?style=flat-square&logo=adobeacrobatreader&logoColor=white" alt="Resume / CV" /></a>
-  <a href="https://www.linkedin.com/in/uzair-khatri/"><img src="https://img.shields.io/badge/LinkedIn-Uzair_Khatri-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://uzairkhatri.com/book?utm_source=github&utm_medium=profile&utm_campaign=profile_hero"><img src="https://img.shields.io/badge/Book_a_Call-30_minutes-EA580C?style=flat-square&logo=calendly&logoColor=white" alt="Book a call" /></a>
-</p>
+Before choosing a model, a cloud service, or an automation tool, I ask: what business problem needs solving, and how will we know the solution works?
+
+I help teams make that decision, design the architecture and turn it into reliable software.
+
+[Business problem library](https://uzairkhatri.com/library/?utm_source=github&utm_medium=profile&utm_campaign=problem_library) · [Architecture services](https://uzairkhatri.com/services/ai-systems/?utm_source=github&utm_medium=profile&utm_campaign=profile_hero) · [Case studies](https://uzairkhatri.com/case-studies/?utm_source=github&utm_medium=profile&utm_campaign=profile_hero) · [CV](https://uzairkhatri.com/Uzair-Iqbal-AI-Architect-CV.pdf) · [Book a call](https://uzairkhatri.com/book?utm_source=github&utm_medium=profile&utm_campaign=profile_hero)
 
 I have spent **14+ years** designing backend platforms, enterprise workflows, distributed services, and production AI systems. My current work sits at the intersection of **RAG quality**, **agent orchestration**, **event-driven architecture**, and **operational reliability**.
 
@@ -21,6 +14,14 @@ I have spent **14+ years** designing backend platforms, enterprise workflows, di
 - Designing Python/FastAPI services, event streams, idempotent workers, and reliable data workflows
 - Turning system-design decisions into runnable reference implementations, tests, and operational documentation
 - Contributing fixes upstream when the problem belongs in the ecosystem rather than a local workaround
+
+## Decisions I help teams make
+
+| Business problem | Architecture question |
+| :--- | :--- |
+| An AI prototype works in demos but is unreliable in production | [What evidence is needed before release?](https://uzairkhatri.com/library/evaluating-ai-prototype-production-readiness/?utm_source=github&utm_medium=profile&utm_campaign=problem_library) |
+| Repetitive operations consume staff time | [Does the workflow need AI or conventional automation?](https://uzairkhatri.com/library/ai-or-conventional-automation/?utm_source=github&utm_medium=profile&utm_campaign=problem_library) |
+| Existing software cannot keep up with demand | [Which system constraint should be removed first?](https://uzairkhatri.com/library/growth-outpaces-software/?utm_source=github&utm_medium=profile&utm_campaign=problem_library) |
 
 ## Featured Projects
 
@@ -84,7 +85,7 @@ Multi-agent engineering workflow with specialized roles and explicit verificatio
 
 I submitted [open-telemetry/opentelemetry-python-contrib#5111](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5111) to ensure Psycopg2 tracing remains active when applications pass a custom `cursor_factory` per cursor.
 
-The contribution includes focused regression coverage, package-level validation, a changelog entry, and Linux Foundation CLA completion. It is currently **open and awaiting maintainer review**.
+The contribution includes focused regression coverage, package-level validation, a changelog entry, and Linux Foundation CLA completion. See the linked upstream PR for its current review status.
 
 > I list upstream work by its real status: submitted while under review, merged only after maintainers merge it.
 
@@ -92,12 +93,10 @@ The contribution includes focused regression coverage, package-level validation,
 
 | Product | System | Engineering focus |
 | :--- | :--- | :--- |
-| [AI Search Visibility Platform](https://uzairkhatri.com/work/wellows/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | AI search visibility platform | Multi-agent workflows, retrieval, citation scoring, and production observability |
+| AI search visibility platform | Multi-agent research and retrieval | Citation scoring, orchestration and observability |
 | [Savyour](https://uzairkhatri.com/work/savyour/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Fintech and merchant platform | Distributed services, ledger workflows, partner APIs, and settlement processing |
-| [Enterprise Insurer](https://uzairkhatri.com/work/efu-life/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Regulated insurance workflows | Auditable workflow services, enterprise integration, and access controls |
-| [ClassFlow](https://uzairkhatri.com/work/classflow/?utm_source=github&utm_medium=profile&utm_campaign=experience_table) | Live marketplace SaaS | Concurrency control, Redis coordination, matching, and payment workflows |
 
-Detailed outcomes and architecture metrics are available in the [case studies](https://uzairkhatri.com/case-studies/?utm_source=github&utm_medium=profile&utm_campaign=experience_table).
+Architecture context is available in the [case studies](https://uzairkhatri.com/case-studies/?utm_source=github&utm_medium=profile&utm_campaign=experience_table).
 
 ## Engineering Toolkit
 
@@ -124,18 +123,11 @@ Detailed outcomes and architecture metrics are available in the [case studies](h
 - Researching a second upstream contribution without duplicating active work
 - Writing about production AI architecture, evaluation, and reliability
 
-## Activity
-
-<p align="center">
-  <img src="https://github-readme-stats-ivory-alpha-36.vercel.app/api?username=uzairkhatri&show_icons=true&hide_border=true&hide=stars&hide_rank=true&title_color=0052CC&icon_color=0052CC&text_color=333333" alt="Uzair Khatri's GitHub stats" width="49%" />
-  <img src="https://streak-stats.demolab.com/?user=uzairkhatri&hide_border=true&ring=0052CC&fire=EA580C&currStreakLabel=0052CC" alt="Uzair Khatri's GitHub streak" width="49%" />
-</p>
-
 ## Connect
 
 I work with teams moving AI prototypes into production and with engineering organizations that need stronger architecture, reliability, or delivery controls.
 
-**Availability:** Open to Staff / Principal AI Systems Architect roles and technical architecture advisory.
+**Engagements:** AI architecture advisory, production readiness reviews and senior technical leadership.
 
 [Portfolio](https://uzairkhatri.com/?utm_source=github&utm_medium=profile&utm_campaign=profile_connect) | [AI Systems Architecture](https://uzairkhatri.com/services/ai-systems/?utm_source=github&utm_medium=profile&utm_campaign=profile_connect) | [Case Studies](https://uzairkhatri.com/case-studies/?utm_source=github&utm_medium=profile&utm_campaign=profile_connect) | [Architecture Audit](https://uzairkhatri.com/audit/?utm_source=github&utm_medium=profile&utm_campaign=profile_connect) | [Insights](https://uzairkhatri.com/insights/?utm_source=github&utm_medium=profile&utm_campaign=profile_connect) | [LinkedIn](https://www.linkedin.com/in/uzair-khatri/) | [Book a Call](https://uzairkhatri.com/book?utm_source=github&utm_medium=profile&utm_campaign=profile_connect) | [Email](mailto:hello@uzairkhatri.com)
 
