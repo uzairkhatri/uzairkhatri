@@ -66,3 +66,29 @@ test("Public discovery resources link to the released Problem Library articles o
     assert.equal(content.split("https://uzairkhatri.com/library/turning-business-data-into-decisions/").length - 1, 1);
   }
 });
+
+test("business diagnostic provides a relevant action, measurable outcome and risk boundary across all 54 combinations", () => {
+  const ts = require("typescript");
+  const vm = require("node:vm");
+  const module = { exports: {} };
+  const file = path.join(__dirname, "..", "app", "library", "diagnostic.ts");
+  const source = ts.transpileModule(readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  vm.runInNewContext(source, { exports: module.exports, module });
+  const { problems, diagnose } = module.exports;
+  assert.equal(Object.keys(problems).length, 6);
+  for (const problem of Object.keys(problems)) {
+    for (const evidence of ["measured", "partial", "unknown"]) {
+      for (const impact of ["reversible", "significant", "critical"]) {
+        const result = diagnose(problem, evidence, impact);
+        assert.ok(result.action && result.measure && result.firstStep && result.gate);
+        assert.equal(existsSync(path.join(__dirname, "..", "app", "library", result.article, "page.tsx")), true);
+        if (impact === "critical") assert.match(result.gate, /human review/);
+        if (evidence === "unknown") assert.match(result.firstStep, /baseline/);
+      }
+    }
+  }
+  const component = readFileSync(path.join(__dirname, "..", "app", "library", "BusinessDiagnostic.tsx"), "utf8");
+  assert.match(component, /trackEvent\("business_diagnostic_complete"\)/);
+  assert.match(component, /No email required/);
+  assert.match(readFileSync(path.join(__dirname, "..", "app", "library", "page.tsx"), "utf8"), /<BusinessDiagnostic\s*\/>/);
+});

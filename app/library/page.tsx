@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import styles from "./library.module.css";
+import BusinessDiagnostic from "./BusinessDiagnostic";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import { withBasePath } from "@/components/siteLinks";
@@ -166,6 +167,8 @@ export default function ProblemLibraryPage() {
           </div>
         </div>
       </header>
+
+      <BusinessDiagnostic />
 
       <section className={styles.articlesSection} aria-label="Problem Library Articles">
         <div className={styles.articlesGrid}>
