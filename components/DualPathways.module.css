@@ -486,3 +486,15 @@
   .pathwayBtnOutline, .pathwayBtnGold { box-sizing: border-box; min-width: 0; max-width: 100%; white-space: normal; text-align: center; min-height: 44px; }
   .pathwayDesc { white-space: normal; overflow-wrap: anywhere; }
 }
+
+
+/* Keep project evidence readable; quieter studio materials. */
+.section{background:#0b1014}.container{max-width:1440px;padding-inline:clamp(1rem,4vw,4.25rem)}
+.topSpotlight,.blueprintGrid{opacity:.35}
+.headerBlock{align-items:flex-start;text-align:left;max-width:none;margin-inline:0}
+.eyebrowPill{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+.eyebrowDot{width:1.4rem;height:1px;border-radius:0;box-shadow:none;background:#e0bb80}
+.heading{font-weight:650;letter-spacing:-.035em}
+.projectCard{background:linear-gradient(155deg,#1c272e,#10171c 65%);border-color:#cfc1a736;box-shadow:0 16px 40px #0003}
+.categorySubtag{color:#aeb9bb}.blockText{line-height:1.65}.techTag{border-radius:4px}
+
