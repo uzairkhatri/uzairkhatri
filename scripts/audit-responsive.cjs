@@ -40,7 +40,11 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             const art = page.locator('[data-studio-renderer]');
             if (await art.getAttribute('data-studio-renderer') !== 'static') issues.push('Static architecture illustration missing');
             const height = await page.evaluate(()=>document.documentElement.scrollHeight);
-            if (height > (width<=640?4100:3200)) issues.push('Homepage height exceeds approved spacious layout budget: '+height);
+            // Section 02 restores substantive credibility content; allow its bounded editorial layout.
+            if (height > (width<=640?5400:4200)) issues.push('Homepage height exceeds section-02 layout budget: '+height);
+            const about=page.locator('#about');
+            if(await about.locator('article').count()!==3) issues.push('Professional journey missing');
+            if(!(await about.locator('h2').isVisible())) issues.push('About heading missing');
             for (const anchor of ['services','work','about','experience','capabilities','contact','contact-card']) {
               if (await page.locator('#'+anchor).count() !== 1) issues.push('Missing or duplicate anchor: '+anchor);
             }
