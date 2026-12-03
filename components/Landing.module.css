@@ -61,3 +61,6 @@
 .identity p{margin:.25rem 0 0}
 @media(max-width:860px){.heroGrid{grid-template-columns:1fr;gap:.3rem}.heroGrid figure{max-width:360px}.contentColumn{padding:0}.heroSection{padding-block:1.35rem}.h1{font-size:clamp(2.55rem,8vw,4rem)}}
 @media(max-width:480px){.heroGrid figure{max-width:270px}.heroSection{padding-top:1.15rem}.h1{font-size:clamp(2.3rem,9vw,3.4rem)}.ctaGroup{display:flex;align-items:center;gap:.4rem}.btnPrimary{font-size:.87rem;padding:.65rem .85rem;min-height:44px}.btnSecondary{font-size:.85rem;min-height:44px;justify-content:flex-start;padding-inline:.4rem}.mainDesc{font-size:.96rem;margin-bottom:.85rem}.identity{margin-top:.85rem}.portraitImg{width:46px;height:55px}}
+
+/* Tablet landscape and portrait: keep the artwork beside the introduction. */
+@media(min-width:700px) and (max-width:860px){.heroGrid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1rem}.heroGrid figure{max-width:320px}.h1{font-size:clamp(2.4rem,5vw,3rem)}.eyebrow{font-size:.65rem}.identity{margin-top:.85rem}.heroSection{padding-block:1.5rem}}
