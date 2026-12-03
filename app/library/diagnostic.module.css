@@ -1,0 +1,27 @@
+.section{padding:0 clamp(1.25rem,3vw,2.5rem) 1.5rem;scroll-margin-top:5rem}
+.panel{max-width:1280px;margin:auto;border:1px solid #5b4933;border-radius:14px;background:#111418;padding:clamp(1.25rem,3vw,2.5rem);color:#f7f7f5}
+.intro{max-width:760px}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#d4aa67;margin:0 0 .7rem}
+.intro h2{font-family:var(--font-outfit),sans-serif;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.15;margin:0 0 .8rem}
+.intro p,.note{color:#c4c7c5;line-height:1.6}
+.intro .kicker{color:#d4aa67}
+.note{font-size:.82rem}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
+.form fieldset{border:0;padding:0;min-width:0;margin:0}
+.form legend{font-weight:700;line-height:1.4;margin-bottom:.75rem;color:#f7f7f5}
+.option{display:flex;align-items:flex-start;gap:.65rem;padding:.7rem;border:1px solid #343a40;border-radius:7px;margin-bottom:.5rem;cursor:pointer;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.option:has(input:checked){border-color:#d4aa67;background:#221e19}
+.option input{flex:none;accent-color:#d4aa67;margin-top:.22rem}
+.primary{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:#d4aa67;color:#101214;text-decoration:none;font-weight:700;font-size:.95rem;padding:.8rem 1.1rem;cursor:pointer;min-height:44px}
+.form>.primary{grid-column:1/-1;justify-self:start}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.result{margin-top:1.6rem;border-top:1px solid #5b4933;padding-top:1.5rem}
+.result h3{font-size:clamp(1.3rem,2.2vw,1.9rem);margin:.5rem 0 1rem}
+.result dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.4rem;max-width:850px}
+.result dt{font-weight:700;color:#e6c387;grid-column:1/-1}
+.result dd{grid-column:1/-1;margin:0 0 .8rem;color:#c4c7c5;line-height:1.6}
+.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.actions>a:not(.primary),.reset{color:#e6c387;text-decoration:underline}
+.reset{background:none;border:0;font:inherit;cursor:pointer;padding:.5rem}
+.panel :is(a,button,input):focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){.form{grid-template-columns:1fr}.form>.primary{width:100%}.actions{align-items:flex-start;flex-direction:column}.actions .primary{width:100%}}
