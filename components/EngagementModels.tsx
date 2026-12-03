@@ -112,6 +112,26 @@ const engagementTiers: EngagementTier[] = [
   },
 ];
 
+function ServiceArtwork({ number }: { number: string }) {
+  return <svg className={styles.serviceArtwork} viewBox="0 0 320 144" aria-hidden="true" fill="none">
+    <g stroke="#c7ac7f" strokeOpacity=".14" strokeWidth=".8"><path d="M20 24H300M20 48H300M20 72H300M20 96H300M20 120H300M40 12V132M80 12V132M120 12V132M160 12V132M200 12V132M240 12V132M280 12V132"/></g>
+    {number==="01" ? <g stroke="#e0bb80" strokeWidth="1.3">
+      <path className={styles.artTrace} d="M48 72H104L160 35 216 72H272M104 72 160 109 216 72M160 35V109" strokeDasharray="5 5"/>
+      <path d="m128 72 32-18 32 18-32 18Z" fill="#e0bb801d"/><path d="m128 72 32 18 32-18v14l-32 18-32-18Z" fill="#755e3b"/>
+      {[48,104,216,272].map(x=><rect key={x} x={x-9} y="63" width="18" height="18" rx="3" fill="#202d35"/>)}
+      {[35,109].map(y=><circle key={y} cx="160" cy={y} r="5" fill="#d7b47e"/>)}
+    </g> : number==="02" ? <g stroke="#e0bb80" strokeWidth="1.2">
+      <path className={styles.artTrace} d="M42 72H96M136 72H184M224 72H278M116 51V24H204V51M116 93V120H204V93" strokeDasharray="4 5"/>
+      {[116,204].map(x=><g key={x}><path d={"M"+(x-20)+" 51h40v42h-40Z"} fill="#29343a"/><path d={"M"+(x-13)+" 60h26m-26 8h26m-26 8h26"} stroke="#9daeb0"/></g>)}
+      <circle cx="42" cy="72" r="8" fill="#d7b47e"/><circle cx="278" cy="72" r="8" fill="#d7b47e"/>
+    </g> : <g stroke="#e0bb80" strokeWidth="1.3">
+      <path className={styles.artTrace} d="M46 36H96L160 72 224 36H274M46 108H96L160 72 224 108H274" strokeDasharray="5 5"/>
+      <path d="M160 49 182 61V83L160 95 138 83V61Z" fill="#394349"/><path d="m150 71 7 6 13-12"/>
+      {[36,108].map(y=><g key={y}><rect x="28" y={y-11} width="36" height="22" rx="3" fill="#202d35"/><rect x="256" y={y-11} width="36" height="22" rx="3" fill="#202d35"/></g>)}
+    </g>}
+  </svg>
+}
+
 export default function EngagementModels() {
   return (
     <section
@@ -168,6 +188,7 @@ export default function EngagementModels() {
                 <span className={styles.serviceCategory}>{svc.category}</span>
               </div>
 
+              <ServiceArtwork number={svc.number} />
               <h3 className={styles.serviceTitle}>{svc.title}</h3>
 
               <div className={styles.serviceBody}>

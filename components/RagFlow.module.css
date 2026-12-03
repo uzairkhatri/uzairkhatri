@@ -1,0 +1,10 @@
+.frame{margin:0;min-width:0;background:radial-gradient(ellipse at 50% 30%,#26323a,#11181d 70%);border:1px solid #cfc1a736;border-radius:10px;overflow:hidden}
+.instrument{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.9rem;color:#b6c0c3;font:600 .65rem/1.4 var(--font-space-mono);letter-spacing:.05em;border-bottom:1px solid #cfc1a736}
+.graph{padding:.6rem;perspective:700px}.graph svg{width:100%;display:block;filter:drop-shadow(0 10px 10px #0006)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid #cfc1a736}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;color:#b6c0c3;font:600 .76rem/1.4 var(--font-inter);min-height:46px;cursor:pointer;padding:.3rem;overflow-wrap:anywhere}
+.tabs button[aria-pressed=true]{color:#e0bb80;background:#e0bb800e;border-bottom-color:#e0bb80}
+.tabs button:focus-visible{outline:2px solid #e0bb80;outline-offset:-2px}
+.caption{padding:1rem;min-height:9rem}.caption span{font:600 .7rem/1.5 var(--font-space-mono);color:#e0bb80}.caption p{font-size:.92rem;line-height:1.6;color:#f2f1eb;margin:.4rem 0 0}
+@media(max-width:480px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.caption{min-height:0}.instrument{font-size:.6rem}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.frame:hover .trace{animation:trace .8s ease-out both}@keyframes trace{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}}

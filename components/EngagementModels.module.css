@@ -623,3 +623,37 @@
     animation: none !important;
   }
 }
+
+
+/* Studio visual system: distinct diagram-led service tiles. */
+.section{background:linear-gradient(180deg,#0b1014,#11171b 48%,#0b1014)}
+.container{max-width:1440px;padding-inline:clamp(1rem,4vw,4.25rem)}
+.heading{font-weight:650;letter-spacing:-.04em;font-size:clamp(2rem,4vw,3.5rem)}
+.eyebrowPill{border:0;background:none;border-radius:0;padding:0;box-shadow:none}
+.eyebrowDot{box-shadow:none;border-radius:0;width:1.4rem;height:1px;background:#e0bb80}
+.serviceCard{min-width:0;background:radial-gradient(ellipse at 50% 0%,#26323a,#11171c 60%);border-color:#cfc1a736;box-shadow:0 18px 45px #0003;gap:.6rem}
+.serviceCardHeader{gap:.8rem;flex-wrap:wrap;margin-bottom:0}
+.serviceArtwork{display:block;width:100%;height:auto;max-height:170px;margin:.4rem 0;filter:drop-shadow(0 7px 12px #0006)}
+.serviceTitle{font-size:clamp(1.35rem,2.1vw,1.8rem);letter-spacing:-.025em;margin:.4rem 0 .7rem}
+.serviceBody{gap:.8rem;margin-bottom:.6rem}
+.problemBox,.helpBox{background:none;border:0;border-left:1px solid #cfc1a735;border-radius:0;padding:.3rem 0 .3rem .85rem}
+.helpBox{border-color:#e0bb80}
+.boxText{font-size:.93rem;line-height:1.6}
+.techPill{border-radius:4px;background:none}
+.engagementSection{border-color:#cfc1a736;box-shadow:none;background:#10161a}
+.engagementCard,.recruiterPathway{background:#141c21;border-color:#cfc1a726}
+.engagementCardFeatured{background:linear-gradient(135deg,#302920,#151d22 75%);border-color:#e0bb80}
+@media(min-width:1025px){
+ .servicesGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+ .serviceCard:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2rem;align-items:center}
+ .serviceCard:first-child .serviceCardHeader{grid-column:1/-1}
+ .serviceCard:first-child .serviceArtwork{grid-column:2;grid-row:2/5;max-height:270px}
+ .serviceCard:first-child .serviceTitle,.serviceCard:first-child .serviceBody,.serviceCard:first-child .serviceCardFooter{grid-column:1}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .serviceCard:hover .artTrace{animation:trace-slide .9s ease-out both}
+ @keyframes trace-slide{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+ .serviceArtwork{transition:transform .25s ease}.serviceCard:hover .serviceArtwork{transform:perspective(700px) rotateX(3deg) translateY(-3px)}
+}
+@media(max-width:480px){.serviceCard{gap:.3rem}.serviceArtwork{max-height:135px}}
+

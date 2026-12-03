@@ -87,10 +87,7 @@ export default function FeaturedLanding({
             <div className={styles.heroInner}>
               <div className={styles.eyebrowRow}>
                 <p className={styles.eyebrow}>{eyebrow}</p>
-                <div className={styles.livePill}>
-                  <span className={styles.liveDot} aria-hidden="true" />
-                  <span>PRODUCTION ARCHITECTURE &middot; ZERO BLACK-BOX HANDOFFS</span>
-                </div>
+                <span className={styles.studioIndex}>ARCHITECTURE STUDIO / TECHNICAL ADVISORY</span>
               </div>
 
               <h1>{title}</h1>
@@ -145,16 +142,7 @@ export default function FeaturedLanding({
               <div className={styles.cardGrid}>
                 {cards.map((card, idx) => (
                   <article className={styles.card} key={card.title}>
-                    <div className={styles.cardWindowBar} aria-hidden="true">
-                      <div className={styles.windowDots}>
-                        <span className={styles.dotRed} />
-                        <span className={styles.dotAmber} />
-                        <span className={styles.dotGreen} />
-                      </div>
-                      <span className={styles.windowTag}>
-                        {card.eyebrow || `MODULE 0${idx + 1} // PRODUCTION SPEC`}
-                      </span>
-                    </div>
+                    <div className={styles.cardWindowBar} aria-hidden="true"><span className={styles.studioIndex}>0{idx + 1} / FIELD NOTES</span><span className={styles.cardMark}>+</span></div>
                     <div className={styles.cardBody}>
                       {card.eyebrow ? <span className={styles.cardKicker}>{card.eyebrow}</span> : null}
                       <h3>{card.title}</h3>

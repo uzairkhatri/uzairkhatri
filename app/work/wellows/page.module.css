@@ -696,3 +696,11 @@
     white-space: normal;
   }
 }
+
+
+.page,.hero,.section,.sectionDark{background:#0b1014;color:#f2f1eb}
+.hero{background:radial-gradient(ellipse at 75% 25%,#253038,#0b1014 68%)}
+.heroInner,.sectionInner{border-color:#cfc1a736;background:linear-gradient(145deg,#1b252b,#10161b 72%);border-radius:12px;box-shadow:0 24px 55px #0003}
+.heroTitle,.sectionTitle,.sectionTitleLight{font-weight:650;letter-spacing:-.04em}
+.heroSub{color:#e0bb80}.heroDesc,.sectionDesc,.sectionDescLight{color:#b6c0c3}
+

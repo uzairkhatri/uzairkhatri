@@ -756,3 +756,10 @@
   .input, .textarea { min-width: 0; max-width: 100%; }
   .channelsGrid, .formRow { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+.section{background:#0b1014}.container{max-width:1440px;padding-inline:clamp(1rem,4vw,4.25rem)}
+.dossierFrame{background:linear-gradient(135deg,#1b252b,#11171b 65%);border-color:#cfc1a736;border-radius:12px;box-shadow:0 20px 55px #0003}
+.cornerTL,.cornerTR,.cornerBL,.cornerBR,.topEdgeGlow{display:none}
+.heading{font-weight:650;letter-spacing:-.035em}
+

@@ -292,3 +292,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.page,.hero,.section,.sectionAlt{background:#0b1014;color:#f2f1eb}
+.hero{background:radial-gradient(ellipse at 75% 25%,#253038,#0b1014 68%)}
+.inner{border-color:#cfc1a736;background:linear-gradient(145deg,#1b252b,#10161b 72%);border-radius:12px;box-shadow:0 24px 55px #0003}
+.title,.heading{font-weight:650;letter-spacing:-.04em}.lead,.intro{color:#b6c0c3}
+.card,.metric{border-color:#cfc1a736;background:#141d22}
+@media(prefers-reduced-motion:reduce){.card,.metric{transform:none!important;transition:none!important}}
