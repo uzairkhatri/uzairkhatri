@@ -27,10 +27,10 @@ I have spent **14+ years** designing backend platforms, enterprise workflows, di
 
 ### [Production RAG Reference](https://github.com/uzairkhatri/production-rag-reference)
 
-Provider-independent FastAPI reference architecture for measurable retrieval-augmented generation.
+Runnable FastAPI reference for inspecting retrieval and generation boundaries. The default local generator copies retrieved excerpts; it is not an LLM or a production deployment.
 
-- Hybrid BM25 and dense retrieval with explicit reranking
-- Grounded citations and deterministic value-presence checks
+- Two lexical retrieval scoring signals (token overlap and token-frequency cosine similarity) with explicit reranking
+- Source citations and limited deterministic value-presence checks
 - Reproducible evaluation with Recall@5 and MRR quality gates in CI
 - Local adapters for offline development and provider interfaces for production integration
 
