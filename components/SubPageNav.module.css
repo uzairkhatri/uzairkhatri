@@ -1,126 +1,16 @@
-.topNav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 1.4rem;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(212, 170, 103, 0.22);
-  background: rgba(11, 13, 16, 0.94);
-  padding: 0.85rem clamp(1.25rem, 3vw, 2.5rem);
-  backdrop-filter: blur(16px);
-  width: 100%;
-  box-sizing: border-box;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-.back {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #f7f7f5;
-  font-family: var(--font-outfit), var(--font-inter), sans-serif;
-  font-size: 0.86rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  white-space: nowrap;
-}
-
-.back svg {
-  flex-shrink: 0;
-  color: #d4aa67;
-}
-
-.back:hover {
-  color: #d4aa67;
-}
-
-.topNavRight {
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  justify-content: flex-end;
-}
-
-.topNavLink {
-  color: #a3abb6;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.topNavLink:hover {
-  color: #ffffff;
-}
-
-.topNavCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #dfb97a;
-  border-radius: 8px;
-  padding: 0.45rem 1.05rem;
-  background: linear-gradient(180deg, #dfb97a 0%, #c49a57 100%);
-  color: #0b0d0e;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(212, 170, 103, 0.22);
-  transition: filter 0.2s ease, transform 0.2s ease;
-  white-space: nowrap;
-}
-
-.topNavCta:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-.topNav a:focus-visible {
-  outline: 2px solid #d4aa67;
-  outline-offset: 3px;
-}
-
-@media (max-width: 900px) {
-  .topNav {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.25rem 0.75rem;
-    padding: 0.5rem 1.25rem;
-  }
-  .back {
-    min-height: 44px;
-  }
-  .topNavRight {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 0 1.25rem;
-  }
-  .topNavLink {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 0.74rem;
-    white-space: nowrap;
-  }
-  .topNavCta {
-    grid-column: 2;
-    grid-row: 1;
-    box-sizing: border-box;
-    min-height: 40px;
-  }
-}
-
-@media (max-width: 600px) {
-  .hideOnMobile {
-    display: none;
-  }
+.topNav{position:relative;z-index:40;background:#0b1014;color:#f2f1eb}
+.inner{max-width:1320px;margin:auto;padding:1rem clamp(1rem,5vw,4.5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #cfc1a733}
+.back{display:flex;align-items:center;gap:.6rem;min-width:0;font-weight:650;font-size:.9rem;line-height:1.4}
+.back span{color:#e0bb80;flex:none}
+.topNavRight{display:flex;align-items:center;gap:clamp(.65rem,1.4vw,1.3rem);color:#b6c0c3;font-size:.84rem}
+.topNavRight a:hover,.back:hover{color:#e0bb80}
+.topNavCta{border:1px solid #cfc1a750;border-radius:6px;padding:.75rem 1rem;color:#e0bb80;white-space:nowrap}
+.mobileMenu{display:none;position:relative;flex:none}
+.topNav :is(a,summary):focus-visible{outline:2px solid #e0bb80;outline-offset:3px}
+@media(max-width:1060px){
+ .inner{padding-block:.7rem}.topNavRight{display:none}.mobileMenu{display:block}
+ .mobileMenu summary{min-height:44px;display:flex;align-items:center;gap:.65rem;list-style:none;border:1px solid #cfc1a750;border-radius:6px;padding:.6rem .85rem;cursor:pointer}
+ .mobileMenu summary::-webkit-details-marker{display:none}
+ .menuPanel{position:absolute;top:calc(100% + .5rem);right:0;width:min(260px,calc(100vw - 2rem));display:grid;padding:.5rem;border:1px solid #cfc1a750;border-radius:8px;background:#121a1f;box-shadow:0 16px 45px #0006}
+ .menuPanel a{padding:.75rem;min-height:44px;border-bottom:1px solid #cfc1a726}.menuPanel a:last-child{border:0;color:#e0bb80}
 }

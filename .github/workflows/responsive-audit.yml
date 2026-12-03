@@ -50,6 +50,22 @@ jobs:
           path: studio-preview/
           retention-days: 7
           if-no-files-found: warn
+      - name: Upload focused internal-page previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-editorial-preview
+          path: |
+            responsive-results/390--services-ai-systems-.png
+            responsive-results/1440--services-ai-systems-.png
+            responsive-results/390--case-studies-.png
+            responsive-results/1440--case-studies-.png
+            responsive-results/390--library-.png
+            responsive-results/1440--library-.png
+            responsive-results/390--work-production-rag-.png
+            responsive-results/1440--work-production-rag-.png
+          retention-days: 7
+          if-no-files-found: warn
       - name: Upload screenshots and findings
         if: always()
         uses: actions/upload-artifact@v4

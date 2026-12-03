@@ -53,6 +53,22 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Studio interaction: '+error.message); }
         }
+        if (['/services/ai-systems/','/case-studies/','/library/','/work/production-rag/'].includes(path)) {
+          try {
+            const nav = page.getByRole('navigation',{name:'Section navigation',exact:true});
+            if (width <= 1060) {
+              const menu = nav.locator('details');
+              await menu.locator('summary').click();
+              for (const name of ['Services','Case studies','Problem Library','Book a call']) {
+                if (!(await menu.getByRole('link',{name}).first().isVisible())) issues.push('Internal mobile navigation missing: '+name);
+              }
+              await menu.locator('summary').click();
+            } else {
+              if (!(await nav.getByRole('link',{name:'Problem Library',exact:true}).first().isVisible())) issues.push('Internal desktop navigation missing library');
+            }
+            await page.evaluate(()=>window.scrollTo(0,0));
+          } catch (error) { issues.push('Editorial navigation: '+error.message); }
+        }
         results.push({path,width,issues});
         await page.screenshot({path:'responsive-results/'+width+'-'+(path.replace(/[^a-z0-9]+/gi,'-')||'home')+'.png',fullPage:true,animations:'disabled'});
       }

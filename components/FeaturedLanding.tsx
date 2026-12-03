@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import styles from "./FeaturedLanding.module.css";
-import { BOOKING_URL, CV_URL, EMAIL_URL, withBasePath } from "./siteLinks";
-import Logo from "./Logo";
+import { BOOKING_URL, EMAIL_URL } from "./siteLinks";
+import SubPageNav from "./SubPageNav";
 import Footer from "./Footer";
 
 type Stat = { value: string; label: string };
@@ -61,36 +61,16 @@ export default function FeaturedLanding({
 }: FeaturedLandingProps) {
   return (
     <main className={styles.page}>
-      <nav className={styles.nav} aria-label="Page navigation">
-        <a href={withBasePath("/")} aria-label="Uzair Khatri home"><Logo compact /></a>
-        <div className={styles.navLinks}>
-          <a href={withBasePath("/#work")}>Work</a>
-          <a href={withBasePath("/services/ai-systems/")}>Services</a>
-          <a href={withBasePath("/case-studies/")}>Case Studies</a>
-          <a href={withBasePath("/insights/")}>Insights</a>
-          <a href={withBasePath("/library/")}>Library</a>
-          <a href={CV_URL} target="_blank" rel="noreferrer">CV</a>
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-source="subpage_nav">Book Discovery Call</a>
-        </div>
-      </nav>
+      <SubPageNav />
 
       {/* Section 1: Hero Dossier */}
       <header className={styles.hero}>
         <div className={styles.container}>
           <div className={styles.dossierFrame}>
-            <span className={styles.cornerTL} aria-hidden="true" />
-            <span className={styles.cornerTR} aria-hidden="true" />
-            <span className={styles.cornerBL} aria-hidden="true" />
-            <span className={styles.cornerBR} aria-hidden="true" />
-            <div className={styles.topEdgeGlow} aria-hidden="true" />
 
             <div className={styles.heroInner}>
               <div className={styles.eyebrowRow}>
                 <p className={styles.eyebrow}>{eyebrow}</p>
-                <div className={styles.livePill}>
-                  <span className={styles.liveDot} aria-hidden="true" />
-                  <span>PRODUCTION ARCHITECTURE &middot; ZERO BLACK-BOX HANDOFFS</span>
-                </div>
               </div>
 
               <h1>{title}</h1>
@@ -131,10 +111,6 @@ export default function FeaturedLanding({
       <section className={styles.lightSection}>
         <div className={styles.container}>
           <div className={styles.dossierFrame}>
-            <span className={styles.cornerTL} aria-hidden="true" />
-            <span className={styles.cornerTR} aria-hidden="true" />
-            <span className={styles.cornerBL} aria-hidden="true" />
-            <span className={styles.cornerBR} aria-hidden="true" />
 
             <div className={styles.sectionInner}>
               <p className={styles.darkEyebrow}>{sectionEyebrow}</p>
@@ -143,18 +119,8 @@ export default function FeaturedLanding({
                 {sectionIntro ? <p>{sectionIntro}</p> : null}
               </div>
               <div className={styles.cardGrid}>
-                {cards.map((card, idx) => (
+                {cards.map((card) => (
                   <article className={styles.card} key={card.title}>
-                    <div className={styles.cardWindowBar} aria-hidden="true">
-                      <div className={styles.windowDots}>
-                        <span className={styles.dotRed} />
-                        <span className={styles.dotAmber} />
-                        <span className={styles.dotGreen} />
-                      </div>
-                      <span className={styles.windowTag}>
-                        {card.eyebrow || `MODULE 0${idx + 1} // PRODUCTION SPEC`}
-                      </span>
-                    </div>
                     <div className={styles.cardBody}>
                       {card.eyebrow ? <span className={styles.cardKicker}>{card.eyebrow}</span> : null}
                       <h3>{card.title}</h3>
@@ -175,10 +141,6 @@ export default function FeaturedLanding({
       <section className={styles.darkSection}>
         <div className={styles.container}>
           <div className={styles.dossierFrame}>
-            <span className={styles.cornerTL} aria-hidden="true" />
-            <span className={styles.cornerTR} aria-hidden="true" />
-            <span className={styles.cornerBL} aria-hidden="true" />
-            <span className={styles.cornerBR} aria-hidden="true" />
 
             <div className={styles.sectionInner}>
               <p className={styles.eyebrow}>{stepsEyebrow}</p>
@@ -205,10 +167,6 @@ export default function FeaturedLanding({
       <section className={styles.closing}>
         <div className={styles.container}>
           <div className={styles.closingInner}>
-            <span className={styles.cornerTL} aria-hidden="true" />
-            <span className={styles.cornerTR} aria-hidden="true" />
-            <span className={styles.cornerBL} aria-hidden="true" />
-            <span className={styles.cornerBR} aria-hidden="true" />
 
             <div>
               <p className={styles.eyebrow}>Start with clarity</p>
