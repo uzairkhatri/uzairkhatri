@@ -245,15 +245,13 @@ export default function Landing() {
 
             {/* Single Semantic Editorial H1 */}
             <h1 className={styles.h1}>
-              Don&apos;t Bring Me a Technology Requirement.{" "}
-              <span className={styles.h1Line2}>
-                Bring Me a <span className={styles.goldEmphasis}>Business Problem.</span>
-              </span>
+              Bring me a{" "}
+              <span className={styles.goldEmphasis}>business problem.</span>
             </h1>
 
             {/* Problem-Led Value Proposition */}
             <p className={styles.mainDesc}>
-              I help founders, CTOs, and operations leaders identify and solve high-value business challenges through intelligent systems architecture, resilient automation, and production-grade AI.
+              I help founders, CTOs, and operations leaders cut manual work, fix unreliable AI tools, and get promising pilots into production. We start by deciding what&apos;s worth fixing and where AI can actually help.
             </p>
 
             {/* 14+ Years Experience Statement with Left Gold Rule */}
@@ -263,12 +261,12 @@ export default function Landing() {
 
             {/* Audience-Aware CTAs */}
             <div className={styles.ctaGroup} aria-label="Primary actions">
-              <a href={withBasePath("/#contact")} className={styles.btnPrimary}>
-                <span>Tell Me Your Business Problem</span>
+              <a href={withBasePath("/#contact-card")} className={styles.btnPrimary}>
+                <span>Describe Your Problem</span>
                 <span className={styles.btnArrow} aria-hidden="true">&rarr;</span>
               </a>
-              <a href={withBasePath("/library/")} className={styles.btnSecondary}>
-                The Problem Library
+              <a href={withBasePath("/case-studies/")} className={styles.btnSecondary}>
+                See Case Studies
               </a>
             </div>
 
