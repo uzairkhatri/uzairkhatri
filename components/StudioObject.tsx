@@ -32,21 +32,32 @@ precision mediump float;
 varying vec3 vNormal;
 varying vec3 vPosition;
 varying vec3 vColor;
+// Analytic studio environment: broad softboxes, narrow edge strips and a dark floor.
+// This is a procedural metallic shader, not a photograph or a ray-traced environment.
+float softbox(vec3 r, vec3 direction, float tightness){
+  return pow(max(dot(r,normalize(direction)),0.),tightness);
+}
 void main(){
   vec3 n=normalize(vNormal);
   vec3 v=normalize(vec3(0.,0.,4.8)-vPosition);
-  vec3 l=normalize(vec3(-.7,1.,.8));
-  vec3 l2=normalize(vec3(.9,.35,-.45));
-  float diffuse=max(dot(n,l),0.);
-  float fill=max(dot(n,l2),0.);
-  float spec=pow(max(dot(n,normalize(l+v)),0.),42.);
-  float rim=pow(1.-max(dot(n,v),0.),3.);
-  vec3 refl=reflect(-v,n);
-  float band=pow(max(0.,1.-abs(refl.y-.55)*1.9),7.);
-  float stripe=pow(max(0.,1.-abs(refl.x+.4)*2.5),5.);
-  vec3 col=vColor*(.32+.72*diffuse+.28*fill);
-  col+=vec3(1.,.86,.63)*(spec*.72+band*.24+rim*.15);
-  col+=vec3(.55,.73,.82)*stripe*.18;
+  vec3 r=reflect(-v,n);
+  float ndv=max(dot(n,v),0.);
+  float fresnel=pow(1.-ndv,5.);
+  float upper=clamp(r.y*.5+.5,0.,1.);
+  vec3 env=mix(vec3(.035,.045,.052),vec3(.35,.39,.42),upper);
+  env+=vec3(1.0,.94,.82)*softbox(r,vec3(-.7,.9,.6),9.)*1.5;
+  env+=vec3(.67,.82,1.)*softbox(r,vec3(.95,.1,.2),32.)*1.35;
+  env+=vec3(1.,.68,.34)*softbox(r,vec3(.4,.8,-.7),17.)*.9;
+  float strip=pow(max(0.,1.-abs(r.y-.28)*7.),5.)*smoothstep(-.5,.5,r.x);
+  env+=vec3(1.,.92,.76)*strip*.65;
+  float brushed=.965+.035*sin(vPosition.y*390.+vPosition.x*26.);
+  float diffuse=max(dot(n,normalize(vec3(-.5,1.,.5))),0.);
+  vec3 f0=clamp(vColor,vec3(.08),vec3(.92));
+  vec3 metal=mix(f0,vec3(.95,.95,.92),fresnel);
+  vec3 col=(env*metal*1.45+f0*(.045+diffuse*.11))*brushed;
+  // Exposure and soft highlight roll-off before display gamma.
+  col=col/(col+vec3(.74));
+  col=pow(max(col,vec3(0.)),vec3(.4545));
   gl_FragColor=vec4(clamp(col,0.,1.),1.);
 }`;
 
@@ -56,9 +67,9 @@ function mesh(){
   const emit=(p:Vec3,n:Vec3,c:Vec3,layer:number)=>out.push(...p,...n,...c,layer);
   const signed=(x:number)=>Math.sign(x)*Math.pow(Math.abs(x),.55);
   const rotate=(v:Vec3,a:number):Vec3=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],-v[0]*Math.sin(a)+v[2]*Math.cos(a)];
-  const colors:Vec3[]=[[.29,.34,.37],[.58,.40,.20],[.36,.43,.46],[.77,.56,.29],[.50,.55,.55]];
+  const colors:Vec3[]=[[.16,.20,.23],[.78,.46,.20],[.24,.29,.33],[.84,.56,.28],[.23,.28,.31]];
   for(let k=0;k<5;k++){
-    const layer=k-2, angle=k*.155-.3, outer=1.13-k*.047, inner=outer-.34, half=.075, bevel=.035;
+    const layer=k-2, angle=k*.19-.38, outer=1.14-k*.045, inner=outer-.205, half=.047, bevel=.023;
     const rings=[
       [inner+bevel,half,0,1],[outer-bevel,half,0,1],
       [outer,half-bevel,1,.65],[outer,-half+bevel,1,-.65],
@@ -69,7 +80,7 @@ function mesh(){
       const theta=j*Math.PI*2/72, x=signed(Math.cos(theta)),z=signed(Math.sin(theta));
       const [rad,y,rn,yn]=rings[q];
       const nx=Math.sign(x)*Math.pow(Math.abs(x),2.6),nz=Math.sign(z)*Math.pow(Math.abs(z),2.6);
-      return [rotate([x*rad,y+layer*.38,z*rad],angle),rotate([nx*rn,yn,nz*rn],angle)];
+      return [rotate([x*rad,y+layer*.46,z*rad],angle),rotate([nx*rn,yn,nz*rn],angle)];
     };
     for(let j=0;j<72;j++)for(let q=0;q<rings.length;q++){
       const a=point(j,q),b=point(j+1,q),c=point(j+1,(q+1)%rings.length),d=point(j,(q+1)%rings.length);
@@ -80,11 +91,11 @@ function mesh(){
   const sphere=(i:number,j:number):[Vec3,Vec3]=>{
     const p=i*Math.PI/18,t=j*Math.PI*2/36;
     const n:Vec3=[Math.sin(p)*Math.cos(t),Math.cos(p),Math.sin(p)*Math.sin(t)];
-    return [[n[0]*.39,n[1]*.39,n[2]*.39],n];
+    return [[n[0]*.49,n[1]*.49,n[2]*.49],n];
   };
   for(let i=0;i<18;i++)for(let j=0;j<36;j++){
     const a=sphere(i,j),b=sphere(i+1,j),c=sphere(i+1,j+1),d=sphere(i,j+1);
-    for(const [p,n] of [a,b,c,a,c,d])emit(p,n,[.78,.54,.25],0);
+    for(const [p,n] of [a,b,c,a,c,d])emit(p,n,[.91,.60,.28],0);
   }
   return new Float32Array(out);
 }
@@ -115,8 +126,9 @@ export default function StudioObject(){
       const program=gl.createProgram(),buffer=gl.createBuffer();
       if(!program||!buffer)return;
       let frame=0,visible=true,alive=true,shown=false,px=0,py=0;
+      let turnX=.32,turnY=.32,separation=.035,lastTime=0;
       let observer:IntersectionObserver|undefined,resize:ResizeObserver|undefined;
-      const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+      const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0;};
       const lost=(e:Event)=>{e.preventDefault();alive=false;stop();setReady(false);};
       const pointer=(e:PointerEvent)=>{if(e.pointerType!=="mouse")return;const r=el.getBoundingClientRect();if(!r.width||!r.height)return;px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;schedule();};
       const leave=()=>{px=0;py=0;schedule();};
@@ -140,7 +152,7 @@ export default function StudioObject(){
       }
       const turn=gl.getUniformLocation(program,"uTurn"),aspect=gl.getUniformLocation(program,"uAspect"),spread=gl.getUniformLocation(program,"uSpread");
       gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
-      function draw(){
+      function draw(now:number){
         frame=0;if(!alive||!visible||!preference.matches)return;
         const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
         const scale=Math.min(window.devicePixelRatio||1,1.5,800/Math.max(r.width,r.height));
@@ -148,11 +160,17 @@ export default function StudioObject(){
         if(surface.width!==w||surface.height!==h){surface.width=w;surface.height=h;}
         const progress=Math.max(0,Math.min(1,-r.top/(r.height||1)));
         gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-        gl.uniform2f(turn,.52+px*.52+progress*.32,.56+py*.28);
-        gl.uniform1f(aspect,w/h);gl.uniform1f(spread,progress*.16);
+        const targetX=.62+px*.42+progress*.32,targetY=.36+py*.22,targetSpread=progress*.09;
+        const dt=lastTime?Math.min(50,now-lastTime):16;
+        lastTime=now;
+        const ease=1-Math.exp(-dt/95);
+        turnX+=(targetX-turnX)*ease;turnY+=(targetY-turnY)*ease;separation+=(targetSpread-separation)*ease;
+        gl.uniform2f(turn,turnX,turnY);
+        gl.uniform1f(aspect,w/h);gl.uniform1f(spread,separation);
         gl.drawArrays(gl.TRIANGLES,0,data.length/10);
         if(gl.getError()!==gl.NO_ERROR){alive=false;setReady(false);return;}
         if(!shown){shown=true;setReady(true);}
+        if(Math.abs(targetX-turnX)+Math.abs(targetY-turnY)+Math.abs(targetSpread-separation)>.0015)schedule();else lastTime=0;
       }
       surface.addEventListener("webglcontextlost",lost);
       el.addEventListener("pointermove",pointer,{passive:true});el.addEventListener("pointerleave",leave,{passive:true});
@@ -166,15 +184,16 @@ export default function StudioObject(){
     <div ref={host} className={styles.stage} data-studio-renderer={ready?"webgl":"fallback"}>
       <svg className={styles.fallback} viewBox="0 0 480 440" aria-hidden="true">
         <defs>
-          <linearGradient id="sculpt-metal" x1="0" x2=".9" y1="0" y2="1"><stop stopColor="#b6c0c4"/><stop offset=".42" stopColor="#536168"/><stop offset="1" stopColor="#20282b"/></linearGradient>
-          <linearGradient id="sculpt-gold" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#f3d29a"/><stop offset=".45" stopColor="#a87940"/><stop offset="1" stopColor="#422e1b"/></linearGradient>
-          <radialGradient id="sculpt-core" cx=".35" cy=".25" r=".8"><stop stopColor="#ffedc4"/><stop offset=".4" stopColor="#d4a464"/><stop offset="1" stopColor="#594023"/></radialGradient>
+          <linearGradient id="sculpt-metal" x1="0" x2=".9" y1="0" y2="1"><stop stopColor="#4f6069"/><stop offset=".23" stopColor="#252e34"/><stop offset=".48" stopColor="#79868b"/><stop offset=".54" stopColor="#303a40"/><stop offset="1" stopColor="#11191f"/></linearGradient>
+          <linearGradient id="sculpt-gold" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#e8c693"/><stop offset=".24" stopColor="#7e5834"/><stop offset=".5" stopColor="#b98a54"/><stop offset=".58" stopColor="#f0d5a5"/><stop offset="1" stopColor="#593d25"/></linearGradient>
+          <radialGradient id="sculpt-core" cx=".34" cy=".21" r=".8"><stop stopColor="#fff4db"/><stop offset=".16" stopColor="#e5bd80"/><stop offset=".4" stopColor="#a9753c"/><stop offset=".7" stopColor="#4c3524"/><stop offset=".9" stopColor="#b78855"/><stop offset="1" stopColor="#3a2b21"/></radialGradient>
         </defs>
-        <ellipse cx="240" cy="397" rx="145" ry="23" fill="#000" opacity=".24"/>
-        {[0,1,2,3,4].map(i=><g key={i} transform={"translate(240 "+(326-i*57)+")"}>
-          {i===2&&<circle cy="-4" r="42" fill="url(#sculpt-core)"/>}
-          <path d="M-142 0Q-146-7-134-13L-12-66Q0-72 12-66L134-13Q146-7 142 0V12Q145 17 134 22L12 75Q0 81-12 75L-134 22Q-145 17-142 12Z" fill={i%2?"#604529":"#303c40"} stroke="#a7a9a0" strokeOpacity=".35"/>
-          <path fillRule="evenodd" d="M-142 0Q-146-7-134-13L-12-66Q0-72 12-66L134-13Q146-7 142 0L12 57Q0 63-12 57Z M-87-1 0-41 87-1 0 39Z" fill={i%2?"url(#sculpt-gold)":"url(#sculpt-metal)"} stroke={i%2?"#dfbd88":"#b4c0c3"} strokeOpacity=".75"/>
+        <ellipse cx="240" cy="406" rx="132" ry="15" fill="#000" opacity=".3"/>
+        {[0,1,2,3,4].map(i=><g key={i} transform={"translate(240 "+(339-i*65)+") scale("+(1-i*.035)+")"}>
+          {i===2&&<circle cy="-9" r="54" fill="url(#sculpt-core)"/>}
+          <path d="M-142 0Q-145-6-134-11L-12-60Q0-65 12-60L134-11Q145-6 142 0V8Q145 13 134 17L12 67Q0 72-12 67L-134 17Q-145 13-142 8Z" fill={i%2?"#62452b":"#202a30"} stroke="#9a9d97" strokeOpacity=".45"/>
+          <path fillRule="evenodd" d="M-142 0Q-145-6-134-11L-12-60Q0-65 12-60L134-11Q145-6 142 0L12 54Q0 59-12 54Z M-113-1 0-48 113-1 0 45Z" fill={i%2?"url(#sculpt-gold)":"url(#sculpt-metal)"} stroke={i%2?"#e0bc88":"#899ba2"} strokeOpacity=".8" strokeWidth="1.2"/>
+          <path d="M-132 5 0 60 132 5" fill="none" stroke={i%2?"#e8cba0":"#a8b5ba"} strokeOpacity=".65"/>
         </g>)}
       </svg>
       <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/>
