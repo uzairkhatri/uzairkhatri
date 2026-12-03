@@ -4,6 +4,18 @@
 
 ---
 
+## Execution checkpoint — December 3, 2026
+
+| Workstream | Verified state | Next action |
+| :--- | :--- | :--- |
+| Public crawlability | All 30 sitemap URLs returned HTTP 200 at the listed URL, with a self-referencing canonical and no page-level `noindex`. | Check the priority service URLs in Search Console. Crawlability is not proof of indexing; the figures below are a historical baseline. |
+| Homepage and inquiry path | [PR #45](https://github.com/uzairkhatri/uzairkhatri/pull/45) is live. The inquiry anchor exists and the case studies page loads. | Keep the homepage stable while measuring where visitors arrive and what they do. |
+| Inquiry measurement | [PR #46](https://github.com/uzairkhatri/uzairkhatri/pull/46) is merged, and the live JavaScript bundle contains `inquiry_cta_click`. A click is not a lead. | Verify GA4 receipt and the first-touch source on a genuine inquiry or an authorized labeled test. This checkpoint does not verify analytics receipts or inbox delivery. |
+| Open-source proof | The [RAG reference draft](https://github.com/uzairkhatri/production-rag-reference/pull/9) and [event platform draft](https://github.com/uzairkhatri/high-throughput-event-platform/pull/2) link technical proof to relevant live pages. | Review both README-only drafts. Nothing was syndicated or sent externally. |
+| IndexNow | Shared-file detection is proposed in [PR #41](https://github.com/uzairkhatri/uzairkhatri/pull/41). No IndexNow submission was made in this checkpoint. | Review the changes and keep the workflow manual until production deployment triggering is verified. |
+
+---
+
 ## Live Search & Conversion KPI Baseline vs. Targets
 
 | KPI | Baseline (Dec 2, 2026) | 30-Day Target | Tracking Mechanism |
