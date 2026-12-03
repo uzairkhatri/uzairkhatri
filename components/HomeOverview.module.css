@@ -32,3 +32,7 @@
  .service:hover .arrow,.workGrid a:hover i{transform:translate(2px,-2px)}
 }
 @media(prefers-reduced-motion:reduce){.service,.workGrid a{transition:none}}
+
+/* Intelligence by Design: carry the approved midnight palette below the hero. */
+.home{--studio-accent:#8bb8fa;--studio-rule:#91b2d43b;background:#07121d;color:#f3f5f7}
+.servicesGrid,.service+.service,.workGrid a,.footer{border-color:#91b2d433}.index,.arrow,.workHeader a,.workGrid i{color:#8bb8fa}.service:hover h3,.workGrid a:hover strong,.footer a:hover{color:#b6d4ff}.service:hover,.workGrid a:hover{background:#89b9ff09}.services,.work{padding-block:clamp(1.8rem,4vw,3.5rem)}.home a:focus-visible{outline-color:#8bb8fa}

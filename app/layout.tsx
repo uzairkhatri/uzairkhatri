@@ -65,14 +65,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/img/profile/hero-portrait.webp"
-          type="image/webp"
-          fetchPriority="high"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
         />
         {/* Preconnect to Calendly to eliminate DNS/SSL handshake latency on review modal */}
         <link rel="preconnect" href="https://calendly.com" />

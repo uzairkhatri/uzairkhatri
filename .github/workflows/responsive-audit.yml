@@ -40,7 +40,7 @@ jobs:
         run: node scripts/audit-responsive.cjs
       - name: Verify Decision Desk interaction
         run: node scripts/audit-decision-desk.cjs
-      - name: Verify native WebGL and mobile fallback
+      - name: Verify approved static desktop and mobile hero
         run: node scripts/audit-studio-home.cjs
       - name: Upload compact homepage previews
         if: always()
