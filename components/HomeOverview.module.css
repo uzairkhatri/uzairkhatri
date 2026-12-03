@@ -1,0 +1,25 @@
+.home{background:#0b1014;color:#f2f1eb}
+.wrap,.footer{max-width:1320px;margin:auto;padding-inline:clamp(1rem,5vw,4.5rem)}
+.services,.work{padding-block:clamp(1.7rem,3.5vw,3rem);scroll-margin-top:1rem}
+.services h2,.work h2{font-size:clamp(1.55rem,2.8vw,2.55rem);letter-spacing:-.04em;line-height:1.1;font-weight:650;margin:0 0 1.1rem}
+.servicesGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #cfc1a733}
+.service{display:block;padding:1rem 1.8rem 1.15rem 0;position:relative;min-width:0}
+.service+.service{border-left:1px solid #cfc1a733;padding-left:1.15rem}
+.index{color:#e0bb80;font:600 .7rem/1.4 var(--font-space-mono)}
+.service h3{font-size:clamp(1.1rem,1.75vw,1.4rem);letter-spacing:-.02em;font-weight:650;margin:.5rem 0}
+.service p{margin:0;color:#b6c0c3;font-size:.94rem;line-height:1.55;max-width:30ch}
+.arrow{position:absolute;top:1rem;right:.8rem;color:#e0bb80}
+.service:hover h3,.workGrid a:hover strong{color:#e0bb80}
+.work{border-top:1px solid #ffffff0d;padding-top:1.35rem}
+.workHeader{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.workHeader a{font-size:.9rem;color:#e0bb80}
+.workGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.workGrid a{position:relative;display:grid;gap:.2rem;padding:.8rem 1.5rem .8rem 0;border-bottom:1px solid #cfc1a726;min-width:0}
+.workGrid strong{font-size:.98rem;font-weight:600}
+.workGrid span{font-size:.83rem;color:#b6c0c3}
+.workGrid i{position:absolute;right:.35rem;top:1rem;color:#e0bb80;font-style:normal}
+.footer{border-top:1px solid #cfc1a733;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:1.35rem;color:#b6c0c3;font-size:.82rem}
+.footer nav{display:flex;gap:1.15rem;flex-wrap:wrap}
+.footer a:hover{color:#e0bb80}
+.home a:focus-visible{outline:2px solid #e0bb80;outline-offset:3px}
+@media(max-width:640px){.servicesGrid,.workGrid{grid-template-columns:1fr}.service+.service{border-left:0;border-top:1px solid #cfc1a733;padding-left:0}.service{padding:.75rem 1.6rem .8rem 0}.service h3{margin:.3rem 0}.services,.work{padding-block:1.25rem}.footer{padding-block:1rem}.workGrid a{padding-block:.65rem}}
