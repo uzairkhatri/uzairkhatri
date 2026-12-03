@@ -90,8 +90,10 @@ async function main() {
   fs.mkdirSync(path.join(REPORT_DIR, "evidence"), { recursive: true });
   const outPath = path.join(REPORT_DIR, "evidence", `daily_visibility_${new Date().toISOString().slice(0, 10)}.json`);
   fs.writeFileSync(outPath, JSON.stringify({ checkedAt: new Date().toISOString(), rows }, null, 2));
-  const indexed = rows.filter((r) => r.gscVerdict === "PASS").length;
-  console.log(`Visibility check complete: ${rows.length} URLs checked, ${indexed}/${rows.length} PASS in GSC. Saved: ${outPath}`);
+  const inspected = rows.filter((r) => !["UNAVAILABLE", "UNKNOWN"].includes(r.gscVerdict));
+  const indexed = inspected.filter((r) => r.gscVerdict === "PASS").length;
+  const coverage = inspected.length === rows.length ? `${indexed}/${rows.length} PASS` : `${indexed}/${inspected.length} PASS among inspected URLs (${rows.length - inspected.length} unknown)`;
+  console.log(`Visibility check complete: ${rows.length} URLs checked, GSC: ${coverage}. Saved: ${outPath}`);
 }
 
 main().catch((err) => {
