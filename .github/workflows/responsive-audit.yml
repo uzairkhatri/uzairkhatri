@@ -38,6 +38,8 @@ jobs:
           exit 1
       - name: Audit every sitemap route
         run: node scripts/audit-responsive.cjs
+      - name: Verify Decision Desk interaction
+        run: node scripts/audit-decision-desk.cjs
       - name: Upload screenshots and findings
         if: always()
         uses: actions/upload-artifact@v4
