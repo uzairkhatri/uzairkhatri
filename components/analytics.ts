@@ -67,15 +67,17 @@ export function captureAttribution(): AttributionContext | null {
   const incomingUtmContent = sanitizeParam(params.get("utm_content"), 80);
   const incomingUtmTerm = sanitizeParam(params.get("utm_term"), 80);
 
-  const hasIncomingUtm = Boolean(incomingUtmSource || incomingUtmMedium || incomingUtmCampaign);
+  // Preserve the first landing, even when it was untagged. A later tagged
+  // navigation must not rewrite the campaign that originally brought the visitor.
+  const isFirstTouch = !sanitizeParam(existing?.landingPath, 160);
   const context: AttributionContext = {
     landingPath: sanitizeParam(existing?.landingPath, 160) || currentPath,
     currentPath,
-    utmSource: hasIncomingUtm ? incomingUtmSource : sanitizeParam(existing?.utmSource, 80),
-    utmMedium: hasIncomingUtm ? incomingUtmMedium : sanitizeParam(existing?.utmMedium, 80),
-    utmCampaign: hasIncomingUtm ? incomingUtmCampaign : sanitizeParam(existing?.utmCampaign, 80),
-    utmContent: hasIncomingUtm ? incomingUtmContent : sanitizeParam(existing?.utmContent, 80),
-    utmTerm: hasIncomingUtm ? incomingUtmTerm : sanitizeParam(existing?.utmTerm, 80),
+    utmSource: isFirstTouch ? incomingUtmSource : sanitizeParam(existing?.utmSource, 80),
+    utmMedium: isFirstTouch ? incomingUtmMedium : sanitizeParam(existing?.utmMedium, 80),
+    utmCampaign: isFirstTouch ? incomingUtmCampaign : sanitizeParam(existing?.utmCampaign, 80),
+    utmContent: isFirstTouch ? incomingUtmContent : sanitizeParam(existing?.utmContent, 80),
+    utmTerm: isFirstTouch ? incomingUtmTerm : sanitizeParam(existing?.utmTerm, 80),
     referrerHost: sanitizeParam(existing?.referrerHost, 100) || getSafeReferrerHost(),
   };
 
@@ -303,8 +305,19 @@ export function trackLinkClick(event: MouseEvent) {
     return;
   }
 
-  // 4. Internal case study navigation
   if (destination.origin !== window.location.origin) return;
+
+  // A click is intent, not a submitted inquiry or a qualified lead.
+  if (destination.pathname === `${BASE_PATH}/` && destination.hash === "#contact-card") {
+    trackEvent("inquiry_cta_click", {
+      source,
+      page_path: window.location.pathname,
+      ...buildAttributionEventFields(),
+    });
+    return;
+  }
+
+  // 4. Internal case study navigation
   const workPrefix = `${BASE_PATH}/work/`;
   if (!destination.pathname.startsWith(workPrefix)) return;
   const slug = destination.pathname.slice(workPrefix.length).replace(/\/$/, "");
