@@ -25,9 +25,9 @@ function LineIcon({name}:{name:IconName}){
 }
 const proof:{title:string;detail:string;icon:IconName}[] = [
   {title:"14+ Years",detail:"Engineering & architecture",icon:"calendar"},
-  {title:"Distributed Systems",detail:"Backend, cloud & integrations",icon:"layers"},
-  {title:"Fintech Platforms",detail:"Concurrency & reliable data",icon:"people"},
-  {title:"Agentic AI",detail:"Orchestration & evaluation",icon:"bolt"},
+  {title:"Distributed Systems",detail:"Cloud & integrations",icon:"layers"},
+  {title:"Fintech Platforms",detail:"Concurrency & reliability",icon:"people"},
+  {title:"Agentic AI",detail:"Agents & evaluation",icon:"bolt"},
   {title:"Real Business Impact",detail:"Efficiency, cost & scale",icon:"chart"},
 ];
 const journey:{title:string;detail:string;icon:IconName;href:string}[]=[
