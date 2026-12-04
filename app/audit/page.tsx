@@ -1229,7 +1229,8 @@ export default function AuditPage() {
             ))}
           </div>
         </section>
-\n        {/* Recruiter Fast-Track */}
+
+        {/* Recruiter Fast-Track */}
         <div className={styles.recruiterBanner}>
           <div className={styles.recruiterBadge}>HIRING LEADERS &amp; RECRUITERS</div>
           <div className={styles.recruiterContent}>
@@ -1241,7 +1242,8 @@ export default function AuditPage() {
               <a href="mailto:hello@uzairkhatri.com" data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_email" className={styles.recruiterSecondary}>hello@uzairkhatri.com</a>
             </div>
           </div>
-        </div>\n      </main>
+        </div>
+      </main>
       
       <Footer />
     </div>
