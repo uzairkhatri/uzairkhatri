@@ -1247,7 +1247,7 @@ export default function AuditPage() {
           <div className={styles.engineerPanel}>
             <Image src={withBasePath("/img/profile/hero-portrait.png")} alt="Uzair Khatri" width={118} height={118}/>
             <div className={styles.engineerCopy}>
-              <h2>Uzair Khatri (Uzair Iqbal) <span>·</span> AI Production Architect</h2>
+              <h2>Uzair Khatri <span>·</span> AI Production Architect</h2>
               <p>I design and build production AI systems for real-world enterprise use cases. With 14+ years of experience in distributed systems, high-concurrency backends, and cloud-native architecture, I focus on deterministic, scalable architectures built to handle real customer load.</p>
             </div>
             <ul className={styles.engineerPoints}>
@@ -1266,7 +1266,7 @@ export default function AuditPage() {
             <h3>Looking for a Principal AI Systems Architect or Staff Backend Engineer?</h3>
             <p>14+ years of software engineering and distributed systems, hands-on production AI architecture across Python, Java, AWS, Redis Redlock, and LangGraph multi-agent runtimes. Available for senior full-time roles, contracts, and fractional leadership.</p>
             <div className={styles.recruiterActions}>
-              <a href={CV_URL} target="_blank" rel="noreferrer" data-source="audit_recruiter_banner" className={styles.recruiterButton}>Download CV (Uzair Iqbal - PDF) &rarr;</a>
+              <a href={CV_URL} target="_blank" rel="noreferrer" data-source="audit_recruiter_banner" className={styles.recruiterButton}>Download CV (PDF) &rarr;</a>
               <a href={withBasePath("/#work")} data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_case_studies" className={styles.recruiterSecondary}>View Enterprise Case Studies</a>
               <a href="mailto:hello@uzairkhatri.com" data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_email" className={styles.recruiterSecondary}>hello@uzairkhatri.com</a>
             </div>
