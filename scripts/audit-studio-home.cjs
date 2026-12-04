@@ -28,6 +28,19 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
    const t=await page.locator('h1').boundingBox(), a=await artwork.boundingBox();
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
+   if(width===1536){
+     const about=await page.locator('#about').boundingBox();
+     const proof=await page.getByLabel('Experience and areas of expertise').boundingBox();
+     const nav=await page.getByRole('navigation',{name:'Primary navigation'}).boundingBox();
+     const near=(actual,expected,tolerance,label)=>assert.ok(Math.abs(actual-expected)<=tolerance,label+': expected '+expected+' ± '+tolerance+', got '+actual);
+     near(nav.height,73,4,'Reference navigation height');
+     near(a.x,718,12,'Reference artwork x');
+     near(a.y,73,18,'Reference artwork y');
+     near(a.width,818,12,'Reference artwork width');
+     near(proof.y,521,20,'Reference credibility strip top');
+     near(about.y,600,24,'Reference About top');
+     console.log('Reference geometry: '+JSON.stringify({artwork:a,proof,about,nav}));
+   }
    if(width>1000){
      assert.ok(t.x+t.width<=a.x+3,'Desktop title must remain beside artwork');
      assert.ok(a.width>=width*.45,'Desktop artwork remains prominent');
