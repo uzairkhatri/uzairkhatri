@@ -19,6 +19,11 @@ GA4 property tag: `G-1LXS5Z6GJ6`.
 | `booking_click` | One activation of a link to the configured Calendly booking URL, on any page | `source`, `page_path`, existing category/label/value |
 | `case_study_click` | An internal link to an individual `/work/<slug>` page | `case_study`, `source`, `page_path`, `destination_path` |
 
+| `audit_cta_click` | Click into the audit offer or its request form (intent only) | `audit_step` (offer_page / request_form), source, page_path, first-touch fields |
+| `audit_request` | Audit API accepted the request; not confirmed inbox delivery | Controlled stack and engagement type, first-touch fields |
+| `business_diagnostic_complete` | Rule-based diagnostic completed | Completion, not a purchase |
+| `booking_scheduled` | Validated embedded Calendly completion message | source, page_path, first-touch fields |
+
 Booking clicks are not completed bookings. A subsequent click on the modal's direct Calendly fallback is a separate click with source `booking_modal_direct`. The advisory contact anchor is not a booking click. GA enhanced measurement may separately record its own outbound `click` event; do not add that to `booking_click` as though they were distinct booking intents.
 
 One delegated capture listener tracks each left/keyboard/modified click or middle-click. The booking modal and individual components no longer emit the same event again. Explicit `data-source` values are retained; otherwise the nearest section ID or `page_link` is used. No form text, email addresses, link text, or URL query/hash values are added to these custom click events.
@@ -32,3 +37,12 @@ For historical review, compare reports using Host name equal to the production h
 ## Validation
 
 Run `npm run test:analytics` and `npm run build`. Tests use the actual client modules in an isolated browser simulation with no network access. Browser smoke tests should run on localhost; live visual checks must use the saved opt-out first. Do not submit test leads or bookings to live services without explicit approval.
+
+
+## Acquisition measurement: December 4, 2026
+
+- Register event-scoped `audit_step`, `source` and `landing_path` dimensions if needed. Keep `audit_cta_click` and `business_diagnostic_complete` as intent/engagement events, not leads.
+- Mark `generate_lead` and `audit_request` as key events after confirming GA4 receives them. Consider `booking_scheduled` for validated embedded bookings only. Direct Calendly tabs do not send the embedded completion message; compare bookings with Calendly records. Do not count a click as a booked call, and do not count a request as paid revenue.
+- Verify the production contact and audit inbox delivery using one explicitly approved controlled submission each, with analytics disabled; transport acceptance alone does not establish inbox receipt.
+- Use stable campaign tags without prospect names, emails or other personal information. Example: `https://uzairkhatri.com/audit/?utm_source=linkedin&utm_medium=social&utm_campaign=architecture_review`.
+- Search Console URL Inspection is required for index status; the production HTTP smoke check establishes crawlability, not indexing. The existing manually dispatched Search engine discovery notification workflow can submit verified URLs to IndexNow; it is not a Google indexing request.
