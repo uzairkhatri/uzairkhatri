@@ -33,6 +33,15 @@
 }
 @media(prefers-reduced-motion:reduce){.service,.workGrid a{transition:none}}
 
-/* Intelligence by Design: carry the approved midnight palette below the hero. */
-.home{--studio-accent:#8bb8fa;--studio-rule:#91b2d43b;background:#07121d;color:#f3f5f7}
-.servicesGrid,.service+.service,.workGrid a,.footer{border-color:#91b2d433}.index,.arrow,.workHeader a,.workGrid i{color:#8bb8fa}.service:hover h3,.workGrid a:hover strong,.footer a:hover{color:#b6d4ff}.service:hover,.workGrid a:hover{background:#89b9ff09}.services,.work{padding-block:clamp(1.8rem,4vw,3.5rem)}.home a:focus-visible{outline-color:#8bb8fa}
+
+/* Match the approved charcoal/champagne palette without removing any proof or routes. */
+.home{--studio-accent:#e8b960;--studio-rule:#b89b6744;background:#111214;color:#f5f3f0}
+.wrap,.footer{max-width:1440px;padding-inline:clamp(1rem,4.4vw,5rem)}
+.services,.work{padding-block:clamp(2.3rem,4.5vw,4.2rem)}
+.services h2,.work h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.035em}
+.servicesGrid,.service+.service,.workGrid a,.footer{border-color:#b89b6744}
+.index,.arrow,.workHeader a,.workGrid i{color:#e8b960}
+.service:hover h3,.workGrid a:hover strong,.footer a:hover{color:#ffdaa0}
+.service:hover,.workGrid a:hover{background:#e8b9600a}
+.service p,.workGrid span,.footer{color:#c9c4bb}
+.home a:focus-visible{outline-color:#ffdaa0}
