@@ -1,7 +1,7 @@
 # Uzair Khatri — Complete Technical Profile & AI Architecture Reference
 
 ## Executive Summary
-Uzair Khatri (Uzair Iqbal) is a AI Solutions Architect & Technology Advisor with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
+Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
 
 - Canonical URL: https://uzairkhatri.com
 - Resume / CV: https://uzairkhatri.com/Uzair-Iqbal-AI-Architect-CV.pdf
