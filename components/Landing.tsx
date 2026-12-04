@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { CV_URL, withBasePath } from "./siteLinks";
+import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
 const links = [
@@ -24,16 +24,15 @@ function LineIcon({name}:{name:IconName}){
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
 }
 const proof:{title:string;detail:string;icon:IconName}[] = [
-  {title:"14+ Years",detail:"Engineering & architecture",icon:"calendar"},
-  {title:"Distributed Systems",detail:"Cloud & integrations",icon:"layers"},
-  {title:"Fintech Platforms",detail:"Concurrency & reliability",icon:"people"},
-  {title:"Agentic AI",detail:"Agents & evaluation",icon:"bolt"},
-  {title:"Real Business Impact",detail:"Efficiency, cost & scale",icon:"chart"},
+  {title:"14+ Years",detail:"Building production systems",icon:"calendar"},
+  {title:"Fintech Ledgers",detail:"Reconciled wallet balances",icon:"layers"},
+  {title:"Insurance Workflows",detail:"Paper files to digital cases",icon:"people"},
+  {title:"Multi-Agent AI",detail:"Agent-level failure isolation",icon:"bolt"},
 ];
-const journey:{title:string;detail:string;icon:IconName;href:string}[]=[
-  {title:"Build",detail:"Software engineering, integrations & platforms",icon:"code",href:"/case-studies/"},
-  {title:"Scale",detail:"Solution architecture, distributed & cloud systems",icon:"layers",href:"/work/savyour/"},
-  {title:"Intelligence",detail:"Agentic AI, RAG, governance & adoption",icon:"spark",href:"/work/production-rag/"},
+const journey:{title:string;detail:string;icon:IconName}[]=[
+  {title:"1. Diagnose",detail:"You bring the business problem. I check whether AI is even the right answer.",icon:"spark"},
+  {title:"2. Pre-Mortem",detail:"I assess one agreed risk and prioritize practical fixes.",icon:"layers"},
+  {title:"3. Build",detail:"I design and help ship the version that holds in production.",icon:"code"},
 ];
 
 export default function Landing(){
@@ -45,7 +44,7 @@ export default function Landing(){
         <nav className={styles.nav} aria-label="Primary navigation">
           <a href={withBasePath("/")} className={styles.navBrand} aria-label="Uzair Khatri home">
             <span className={styles.mark} aria-hidden="true">UK</span>
-            <span className={styles.brandName}>Uzair Khatri<small>AI SOLUTIONS ARCHITECT <b> | </b> TECHNOLOGY ADVISOR</small></span>
+            <span className={styles.brandName}>Uzair Khatri<small>AI Solutions Architect</small></span>
           </a>
           <div className={styles.desktopLinks}>
             {links.map(([label,href],i)=><a key={href} href={withBasePath(href)} aria-current={i===0?"page":undefined}>{label}</a>)}
@@ -65,15 +64,15 @@ export default function Landing(){
       <section className={styles.heroSection} aria-label="Introduction">
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
-            <p className={styles.eyebrow}>AI <span>×</span> ARCHITECTURE <span>×</span> MODERNIZATION <span>×</span> BUSINESS GROWTH</p>
-            <h1 className={styles.h1}>Turn Business Challenges <em>into Scalable AI Systems.</em></h1>
-            <p className={styles.mainDesc}>I help organizations design, build and scale AI-powered systems, modernize platforms and unlock measurable business outcomes — with a focus on real impact, not experimentation.</p>
+            <p className={styles.eyebrow}>Don’t bring me a technology requirement. Bring me a business problem.</p>
+            <h1 className={styles.h1}>Know what will break. <em>Build what will last.</em></h1>
+            <p className={styles.mainDesc}>I'm a hands-on AI solutions architect with 14+ years building production systems in fintech, enterprise and SaaS. I help teams identify architectural risks, ship reliable AI and fix the systems slowing them down before committing budget.</p>
             <div className={styles.ctaGroup}>
-              <a href={withBasePath("/#contact-card")} className={styles.btnPrimary} data-source="homepage_hero">Discuss Your Challenge <span aria-hidden="true">↗</span></a>
-              <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_case_studies"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="m10 7 7 5-7 5Z" fill="currentColor"/></svg>See Real Impact</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
+              <a href={withBasePath("/audit/")} className={styles.btnSecondary} data-source="hero_premortem">Explore the $250 Pre-Mortem</a>
             </div>
             <ul className={styles.promises} aria-label="Approach">
-              {["Strategy to Implementation","Production-Ready AI","Measurable Results"].map(t=><li key={t}><span aria-hidden="true">✓</span>{t}</li>)}
+              {["Architect who still builds","Fintech & regulated systems","Independent architecture review"].map(t=><li key={t}><span aria-hidden="true">✓</span>{t}</li>)}
             </ul>
           </div>
           <figure className={styles.architecture} data-studio-renderer="static">
@@ -93,16 +92,16 @@ export default function Landing(){
           <figure className={styles.aboutPortrait}>
             <div className={styles.portraitBackdrop} aria-hidden="true"/>
             <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 300px, 480px"/>
-            <figcaption>Uzair Khatri <span>AI Solutions Architect &amp; Technology Advisor</span></figcaption>
+            <figcaption>Uzair Khatri <span>Builder turned architect · 14+ years in production</span></figcaption>
           </figure>
           <div className={styles.aboutContent}>
             <p className={styles.aboutKicker}>ABOUT ME</p>
-            <h2 id="about-heading">From Engineering to <em>AI Architecture.</em></h2>
-            <p className={styles.aboutLead}>A hands-on builder turned architect and advisor, with 14+ years of experience turning complex business problems into practical software and AI systems.</p>
-            <div className={styles.journey} aria-label="Professional journey">
-              {journey.map(j=><article key={j.title}><LineIcon name={j.icon}/><div><h3>{j.title}</h3><p>{j.detail}</p><a href={withBasePath(j.href)}>{j.title==="Intelligence"?"RAG reference":"View experience"} ↗</a></div></article>)}
+            <h2 id="about-heading">Architecture you can’t build <em>is just a diagram.</em></h2>
+            <p className={styles.aboutLead}>I started as an engineer and never stopped building. For 14+ years I’ve designed and shipped the systems behind fintech, insurance and marketplace products, and now production AI. When I review your plan, I review it as the person who would have to make it work.</p>
+            <div className={styles.journey} aria-label="How I work">
+              {journey.map(j=><article key={j.title}><LineIcon name={j.icon}/><div><h3>{j.title}</h3><p>{j.detail}</p></div></article>)}
             </div>
-            <div className={styles.aboutActions}><a href={CV_URL} data-source="about_experience">View professional experience ↗</a><a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work ↗</a></div>
+            <div className={styles.aboutActions}><a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work ↗</a></div>
           </div>
         </div>
       </section>

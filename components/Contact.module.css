@@ -783,3 +783,7 @@
 :global([data-home="minimal"]) .dossierFrame{border-top-color:#b89b6744}
 :global([data-home="minimal"]) .leftCol>a:not(.goldBtn){color:#e8b960}
 :global([data-home="minimal"]) .goldBtn{background:linear-gradient(165deg,#ffdda1,#e8ac4e);color:#15110a;border-color:#f3cf91}
+
+/* Homepage: align contact section with the other sections (width + serif heading). */
+:global([data-home="minimal"]) .container{max-width:1440px;padding-inline:clamp(1rem,4.4vw,5rem)}
+:global([data-home="minimal"]) .leftCol .heading{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.035em}
