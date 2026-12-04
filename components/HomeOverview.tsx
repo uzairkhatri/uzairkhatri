@@ -4,14 +4,14 @@ import styles from "./HomeOverview.module.css";
 const services = [
   {title:"Make AI useful.",desc:"Automate workflows and take AI from pilot to production.",href:"/services/ai-systems/",n:"01"},
   {title:"Scale without rebuilding.",desc:"Resolve performance bottlenecks and strengthen existing systems.",href:"/services/saas-architecture/",n:"02"},
-  {title:"Know what to fix.",desc:"Independent architecture reviews before committing budget.",href:"/audit/",n:"03"},
+  {title:"Know what to fix.",desc:"Independent architecture review before you commit budget. Start with a fixed-price $250 Pre-Mortem.",href:"/audit/",n:"03"},
 ];
 const work = [
-  {title:"Production RAG",detail:"Public engineering reference",href:"/work/production-rag/"},
-  {title:"AI search platform",detail:"Multi-agent architecture",href:"/work/wellows/"},
-  {title:"Savyour",detail:"Fintech & distributed systems",href:"/work/savyour/"},
-  {title:"ClassFlow",detail:"Scheduling & concurrency",href:"/work/classflow/"},
-  {title:"Enterprise workflows",detail:"Regulated systems",href:"/work/efu-life/"},
+  {title:"Savyour",detail:"Indexed read projections avoid dynamic balance aggregation",href:"/work/savyour/"},
+  {title:"Enterprise workflows",detail:"Approval work moved into digital workflows.",href:"/work/efu-life/"},
+  {title:"AI search platform",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
+  {title:"ClassFlow",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
+  {title:"Production RAG",detail:"Retrieval regressions can block a pull request",href:"/work/production-rag/"},
 ];
 
 export default function HomeOverview(){

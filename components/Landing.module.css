@@ -120,3 +120,8 @@
   .journey article h3{font-size:clamp(1.1rem,1.5vw,1.4rem)}
   .journey article p{font-size:clamp(.82rem,.94vw,.95rem)}
 }
+
+/* Homepage copy follow-up: preserve the approved desktop layout. */
+@media(min-width:1001px){.proofStrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.proofStrip>div:last-child{grid-column:auto;border-top:0;padding-top:.3rem}}
+@media(max-width:767px){.architecture img{max-height:180px;object-fit:contain}.brandName small{white-space:nowrap}}

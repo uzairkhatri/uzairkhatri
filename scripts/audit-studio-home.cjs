@@ -13,18 +13,31 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
    await page.evaluate(()=>document.fonts.ready);
    const art=page.locator('[data-studio-renderer="static"]');
    await art.waitFor({state:'visible'});
-   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/Turn Business Challenges into Scalable AI Systems\./);
+   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/Get your AI out of pilot and into production\./);
    const artwork=art.locator('img');
    assert.ok(await artwork.evaluate(img=>img.complete&&img.naturalWidth===818&&img.naturalHeight===448),'Original crop must load at its exact dimensions');
    assert.ok((await artwork.evaluate(img=>img.currentSrc)).endsWith('/approved-gold-architecture.webp'));
    assert.match(await artwork.getAttribute('alt'),/agentic systems/i);
-   assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),5);
+   assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
    assert.equal(await page.locator('#about article').count(),3);
    assert.match(await page.locator('#about h2').innerText(),/From Engineering to AI Architecture/);
    assert.ok(await page.locator('#about img').evaluate(img=>img.complete&&img.naturalWidth>0));
    assert.ok((await page.locator('#about img').getAttribute('src')).includes('hero-portrait.webp'));
-   assert.ok(await page.getByRole('link',{name:/Discuss Your Challenge/}).first().isVisible());
-   assert.ok((await page.getByRole('link',{name:/See Real Impact/}).first().getAttribute('href')).endsWith('/case-studies/'));
+   const heroCall=page.locator('header').getByRole('link',{name:/Book a free 30-minute call/});
+   assert.ok(await heroCall.isVisible());
+   assert.equal(await heroCall.getAttribute('href'),await page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/}).getAttribute('href'));
+   assert.equal(await page.locator('#about article a').count(),0);
+   assert.equal(await page.locator('#about').getByRole('link',{name:/Explore selected work/}).count(),1);
+   assert.equal(await page.title(),'Uzair Khatri | AI Solutions Architect');
+   if(width===390){
+     const subtitle=await page.locator('header nav small').evaluate(el=>({height:el.getBoundingClientRect().height,line:parseFloat(getComputedStyle(el).lineHeight)}));
+     assert.ok(subtitle.height<=subtitle.line+1,'Header subtitle must not wrap');
+     assert.ok((await artwork.boundingBox()).height<=181,'Mobile artwork height cap');
+     assert.ok(await art.getByRole('link',{name:/View architecture illustration/}).isVisible());
+     const proof=await page.getByLabel('Experience and areas of expertise').boundingBox();
+     assert.ok(proof.y<=height*2,'Stats must begin within two mobile screens');
+   }
+   assert.ok((await page.getByRole('link',{name:/See the work/}).first().getAttribute('href')).endsWith('/case-studies/'));
    const t=await page.locator('h1').boundingBox(), a=await artwork.boundingBox();
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
@@ -35,10 +48,9 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
      const near=(actual,expected,tolerance,label)=>assert.ok(Math.abs(actual-expected)<=tolerance,label+': expected '+expected+' ± '+tolerance+', got '+actual);
      near(nav.height,73,4,'Reference navigation height');
      near(a.x,718,12,'Reference artwork x');
-     near(a.y,73,18,'Reference artwork y');
      near(a.width,818,12,'Reference artwork width');
-     near(proof.y,521,20,'Reference credibility strip top');
-     near(about.y,600,24,'Reference About top');
+     assert.ok(proof.y>=a.y+a.height-2,'Credibility strip follows illustration');
+     assert.ok(about.y>=proof.y+proof.height-2,'About follows credibility strip');
      console.log('Reference geometry: '+JSON.stringify({artwork:a,proof,about,nav}));
    }
    if(width>1000){

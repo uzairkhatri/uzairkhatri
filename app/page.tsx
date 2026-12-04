@@ -6,7 +6,11 @@ import BookingModal from "@/components/BookingModal";
 import { CV_URL, EMAIL_URL, withBasePath } from "@/components/siteLinks";
 import styles from "@/components/HomeOverview.module.css";
 
-export const metadata: Metadata = { alternates: { canonical: "https://uzairkhatri.com/" } };
+export const metadata: Metadata = {
+  title: { absolute: "Uzair Khatri | AI Solutions Architect" },
+  description: "Hands-on AI Solutions Architect with 14+ years in fintech, enterprise and SaaS. Ship production AI, fix architecture bottlenecks and prioritize fixes.",
+  alternates: { canonical: "https://uzairkhatri.com/" },
+};
 
 export default function Home() {
   return (
