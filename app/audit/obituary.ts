@@ -32,9 +32,9 @@ const epitaphs: Record<Problem, { epitaph: string; cause: string }> = {
 export function obituary(problem: Problem, evidence: Evidence, impact: Impact) {
   const d = diagnose(problem, evidence, impact);
   const e = epitaphs[problem];
-  const title = "Here lies " + e.epitaph + ". It ignored one rule: " + d.title + ".";
+  const title = "Here lies " + e.epitaph + ". The principle worth testing: " + d.title + ".";
   const cause = e.cause + " What nobody checked first: " + d.action;
-  const prevention = "What would have saved it: measuring this from day one. " + d.measure;
+  const prevention = "What could have reduced the risk: investigate early, test the controls, and track these measures. " + d.measure;
   const text = [title, "Possible cause of failure: " + cause, prevention, d.firstStep, d.gate].join("\n\n");
   return { title, cause, prevention, firstStep: d.firstStep, gate: d.gate, article: d.article, text };
 }

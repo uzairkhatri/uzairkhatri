@@ -51,6 +51,6 @@ test('all 54 obituary scenarios render with real diagnostic content and article 
 test('CLI quick start remains the README command, with static evidence disclosure',()=>{
   const {CLI_COMMAND}=load(path.join(root,'app/audit/obituary.ts'));
   assert.ok(CLI_COMMAND.startsWith('git clone https://github.com/uzairkhatri/production-ai-readiness\ncd production-ai-readiness\n'));
-  assert.ok(CLI_COMMAND.includes('python -m pip install -e .\nproduction-ai-readiness audit '));
+  assert.equal(CLI_COMMAND,'git clone https://github.com/uzairkhatri/production-ai-readiness\ncd production-ai-readiness\npython -m pip install -e .\nproduction-ai-readiness audit examples/sample-ai-app');
   assert.match(fs.readFileSync(path.join(root,'app/audit/Obituary.tsx'),'utf8'),/not a production-safety certification/);
 });

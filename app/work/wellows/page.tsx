@@ -12,20 +12,20 @@ const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20
 export const metadata: Metadata = {
   title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
   description:
-    "A pre-mortem of what kills an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI.",
+    "A pre-mortem of what can break an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/wellows/",
   },
   openGraph: {
     title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
-    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
+    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then supports remediation through automated drafting and technical analysis. Multi-agent architecture on LangGraph.",
     url: "https://uzairkhatri.com/work/wellows/",
     images: [{ url: ogImage, width: 1734, height: 907, alt: "AI Search Visibility Architecture Case Study" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
-    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
+    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then supports remediation through automated drafting and technical analysis. Multi-agent architecture on LangGraph.",
     images: [ogImage],
   },
 };
@@ -170,22 +170,22 @@ const prototypeFailures = [
   {
     title: "One stuck agent freezes everyone's report",
     risk: "A single slow or stuck agent blocks the whole workflow, and customer requests hang indefinitely.",
-    prevented: "A separate circuit breaker per agent. After three failed retries the system saves its progress, marks the result as partial and finishes everything else.",
+    prevented: "A separate circuit breaker per agent. After three retry cycles, the documented design saves checkpoints and flags partial results so remaining work can proceed.",
   },
   {
     title: "Stale data makes the AI confidently wrong",
     risk: "Outdated crawl snippets and duplicate competitor mentions flood the AI's context, so its answers sound sure but rest on noise.",
-    prevented: "Deduplication, expiry on old crawl data, and re-ranking so only the top five verified citations reach the prompt.",
+    prevented: "Deduplication, expiry on old crawl data, and re-ranking to select the top five citations for the prompt. This does not independently guarantee factual accuracy.",
   },
   {
     title: "Agent loops run up the AI bill",
     risk: "Continuous crawling, audits and drafting loops multiply API calls, and costs balloon with no one noticing until the invoice arrives.",
-    prevented: "Strict token quotas per tenant and fixed limits on how many cycles any agent loop can run.",
+    prevented: "Token quotas and deterministic cycle limits are documented cost-control requirements; their effectiveness depends on enforcement across retries and providers.",
   },
   {
     title: "The fix contradicts the audit",
     risk: "Content drafted without the brand's data and citation findings contradicted the platform's own analysis of what was missing.",
-    prevented: "The drafting agent reads from the same retrieval layer as the monitoring agents, so every draft is grounded in the gap that was found.",
+    prevented: "The drafting agent reads from the same retrieval layer as the monitoring agents, to ground drafting in the same crawl artifacts and citation findings. The resulting content still needs evaluation.",
   },
 ];
 
@@ -201,7 +201,7 @@ export default function AiSearchVisibilityCaseStudy() {
       />
       <TechArticleJsonLd
         title="AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production"
-        description="A pre-mortem of what kills an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI."
+        description="A pre-mortem of what can break an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI."
         url="https://uzairkhatri.com/work/wellows/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
         datePublished="2026-11-29"
@@ -223,14 +223,13 @@ export default function AiSearchVisibilityCaseStudy() {
             <p className={styles.heroSub}>Enterprise LLM Citation &amp; Remediation Platform</p>
             <p className={styles.heroDesc}>
               The prototype had proved the idea: brands want to know whether ChatGPT, Gemini, Perplexity and Google AI
-              recommend them, and want the gaps fixed. But it was a set of disconnected scripts. Before rebuilding it,
-              I asked what would kill it in production, then designed three isolated agents to survive each failure.
+              recommend them, and want the gaps fixed. But it was a set of disconnected scripts. The architecture addressed production failure risks through three specialized agents with separate failure paths.
               Prototype to live business system in eleven weeks.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>One agent fails,</strong> the rest keep running</span>
-              <span><strong>Every AI answer</strong> checked against a schema</span>
-              <span><strong>Token spend</strong> capped per tenant</span>
+              <span><strong>Agent-level</strong> failure isolation</span>
+              <span><strong>Schema-checked</strong> agent outputs</span>
+              <span><strong>Token quotas</strong> and cycle limits</span>
             </div>
             <p className={styles.heroLive}>
               <span className={styles.tag} style={{ borderColor: "rgba(212, 170, 103, 0.4)", color: "#d4aa67" }}>
@@ -283,11 +282,10 @@ export default function AiSearchVisibilityCaseStudy() {
       <section className={styles.section} aria-label="The pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>02 / The pre-mortem</p>
-          <h2 className={styles.sectionTitle}>Six ways the prototype would have failed in production.</h2>
+          <h2 className={styles.sectionTitle}>Six ways the prototype could fail in production.</h2>
           <p className={styles.sectionDesc}>
             A demo runs one request at a time with clean data and a patient audience. Production has concurrent
-            customers, flaky providers, stale data and a monthly bill. Before writing the new architecture, I listed
-            how the prototype would die there, then designed a defense for each.
+            customers, flaky providers, stale data and a monthly bill. The following hypothetical scenarios connect those risks to documented architectural defenses. They are not a record of incidents or measured prevention results.
           </p>
           <div className={styles.failureGrid} style={{ marginTop: "1.5rem" }}>
             {prototypeFailures.map((f, i) => (
@@ -297,11 +295,11 @@ export default function AiSearchVisibilityCaseStudy() {
                   <h3>{f.title}</h3>
                 </div>
                 <div className={styles.failureRow}>
-                  <span className={styles.failureLabel}>What would have happened</span>
+                  <span className={styles.failureLabel}>What could go wrong</span>
                   <p>{f.risk}</p>
                 </div>
                 <div className={styles.failureRow}>
-                  <span className={styles.defenseLabel}>Prevented by</span>
+                  <span className={styles.defenseLabel}>Architectural defense</span>
                   <p>{f.prevented}</p>
                 </div>
               </article>

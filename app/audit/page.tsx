@@ -988,7 +988,7 @@ export default function AuditPage() {
           <div className={styles.heroCopy}>
             <div className={styles.eyebrowPill}>$250 AI PRE-MORTEM</div>
             <h1>Know what will break<br/><em>before you build it.</em></h1>
-            <p>Send me one AI or architecture problem. Once scope, materials and availability are confirmed, within 48 hours you get 3–5 pages of prioritized findings and recommended fixes, plus a 30-minute walkthrough with your team. No source code needed. Fixed $250.</p>
+            <p>Send me one AI or architecture problem. Within 48 hours of scope acceptance, receipt of complete materials and confirmed availability, you get 3–5 pages of prioritized findings and recommended fixes, plus a 30-minute walkthrough with your team. No source code needed. Fixed $250.</p>
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="#request-audit" onClick={requestPreMortem}>Request a $250 Pre-Mortem <span>→</span></a>
               <a className={styles.secondaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Not sure yet? Book a free 30-min call</a>

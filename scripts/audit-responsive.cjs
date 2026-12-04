@@ -81,7 +81,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             if(!/Possible cause of failure/.test(await obituary.innerText()) || !/human review/.test(await obituary.innerText())) issues.push('Obituary missing deterministic result or risk boundary');
             if(!(await obituary.getByRole('link',{name:'Read the relevant framework'}).getAttribute('href')).endsWith('/evaluating-ai-prototype-production-readiness/')) issues.push('Obituary framework link incorrect');
             if(await page.locator('#failure-examples article').count()!==5) issues.push('Missing failure examples');
-            if(!/production-ai-readiness audit \./.test(await page.locator('#readiness-tool pre').innerText())) issues.push('CLI command missing');
+            if((await page.locator('#readiness-tool pre').innerText()).trim() !== 'git clone https://github.com/uzairkhatri/production-ai-readiness\ncd production-ai-readiness\npython -m pip install -e .\nproduction-ai-readiness audit examples/sample-ai-app') issues.push('CLI quick start mismatch');
             await page.locator('#request-audit select[name="engagementType"]').selectOption('Implementation & Advisory (Custom Quote)');
             await obituary.getByRole('link',{name:'Request a $250 Pre-Mortem',exact:true}).click();
             await page.waitForURL(url=>url.hash==='#request-audit',{timeout:5000});

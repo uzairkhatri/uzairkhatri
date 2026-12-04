@@ -831,4 +831,4 @@
 .editorialSection .dashboard{margin-top:28px}
 .editorialSection :is(a,button,select,[tabindex]):focus-visible{outline:2px solid var(--audit-gold-bright);outline-offset:3px}
 @media(max-width:860px){.obituaryPanel,.toolPanel{grid-template-columns:1fr}.failureGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.obituaryOutput{border-left:0;border-top:1px solid rgba(216,169,67,.25);padding:20px 0 0;min-height:0}}
-@media(max-width:480px){.editorialSection{width:calc(100% - 32px);padding:32px 0}.obituaryPanel,.toolPanel{padding:14px;gap:16px}.failureGrid{grid-template-columns:1fr}.inlineActions{align-items:stretch;flex-direction:column}.inlineActions :is(a,button){width:100%}.obituaryOutput{min-height:590px}.commandPanel{padding:12px}}
+@media(max-width:480px){.editorialSection{width:calc(100% - 32px);padding:32px 0}.obituaryPanel,.toolPanel{padding:14px;gap:16px}.failureGrid{grid-template-columns:1fr}.inlineActions{align-items:stretch;flex-direction:column}.inlineActions :is(a,button){width:100%}.obituaryOutput{min-height:0}.commandPanel{padding:12px}}
