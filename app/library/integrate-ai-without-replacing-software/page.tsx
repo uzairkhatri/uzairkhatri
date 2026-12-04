@@ -150,6 +150,8 @@ export default function IntegrateWithoutReplacingArticle() {
             <a href={withBasePath("/services/ai-systems/")}>Production AI &amp; Integration Systems Advisory</a>.
           </p>
 
+          <p>For a documented example of conventional document capture, routing and access controls in regulated operations, see the <a href={withBasePath("/work/efu-life/")}>enterprise insurer workflow case study</a>. It illustrates why digitizing documents is only one part of the workflow.</p>
+
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Need AI capability around a mission-critical legacy platform?</h3>
             <p className={styles.inquiryCtaDesc}>

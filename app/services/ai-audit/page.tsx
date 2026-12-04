@@ -40,20 +40,20 @@ export default function AIAuditServicePage() {
       <FeaturedLanding
         eyebrow="2-Week Rapid Architecture Diagnostic"
         title={<>The full audit, <em>when one risk isn’t enough.</em></>}
-        intro="The $250 Pre-Mortem covers one agreed problem. This 2-week audit covers the whole AI system: data boundaries and prompt injection, token and cloud cost, model failover and blocking paths, and agent state and regression testing. You leave with reproducible test cases, concrete code diffs and a prioritized remediation plan, with no multi-month consulting lock-in."
-        proof="Backed by my open-source Production AI Readiness CLI and structured evaluation rubrics used before customer launch."
+        intro="The $250 Pre-Mortem covers one agreed problem. For a broader audit, I scope a custom-quoted, planned two-week diagnostic sprint across agreed risk areas: data boundaries, cost, resilience and evaluation. Timing starts after scope acceptance, access to required materials and confirmed availability. Deliverables are agreed before work begins; they may include reproducible tests, proposed code diffs and a prioritized remediation plan."
+        proof="Backed by my open-source Production AI Readiness CLI and structured evaluation rubrics for pre-launch review."
         primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
         secondaryLabel="Start smaller: $250 Pre-Mortem"
         secondaryHref={withBasePath("/audit/")}
         stats={[
-          { value: "14 Days", label: "Fixed sprint from repository ingestion to executive readout" },
-          { value: "Code + Evals", label: "Concrete diffs & failure test scripts, not generic slides" },
+          { value: "14 Days", label: "Planned cadence after scope, materials and availability are confirmed" },
+          { value: "Code + Evals", label: "Agreed proposed diffs and reproducible failure tests" },
           { value: "Cost Clarity", label: "Per-workflow token & cloud unit-cost breakdown" },
         ]}
         sectionEyebrow="Diagnostic Scope"
         sectionTitle="Four structural areas stress-tested across your stack."
-        sectionIntro="We audit every failure plane between prompt inputs, retrieval filters, backend execution, and unit economics."
+        sectionIntro="I review agreed failure paths across prompt inputs, retrieval filters, backend execution and unit economics."
         cards={[
           {
             eyebrow: "01 / Security & Privacy",
@@ -68,7 +68,7 @@ export default function AIAuditServicePage() {
           {
             eyebrow: "03 / Resiliency & Concurrency",
             title: "Model Failover & Blocking Path Review",
-            text: "Fixing synchronous request timeouts, provider HTTP 429 cascades, stale caches, and missing idempotency guarantees on write paths.",
+            text: "Identifying synchronous request timeouts, provider HTTP 429 cascades, stale caches, and missing idempotency controls; implementation is separately scoped.",
           },
           {
             eyebrow: "04 / Evaluation & Gates",
@@ -92,7 +92,7 @@ export default function AIAuditServicePage() {
             <div className={`${styles.dossierFrame} ${styles.deepInner}`}>
               <div className={styles.deepHeader}>
                 <p className={styles.eyebrow}>Audit Evaluation Framework</p>
-                <h2 id="audit-deliverables-rubric">What Every Audit Delivers—And Why Teams Request One Before Launch</h2>
+                <h2 id="audit-deliverables-rubric">What a Scoped Audit Can Deliver Before Launch</h2>
                 <p>
                   Whether preparing an AI feature for enterprise procurement or diagnosing rising token spend on an
                   already-live product, teams rarely lack ideas—they need independent verification of failure risk.
@@ -116,8 +116,7 @@ export default function AIAuditServicePage() {
                 <article className={styles.deepCard}>
                   <h3>Concrete Code &amp; Verification Outputs</h3>
                   <p>
-                    You do not receive vague strategic slide decks. Every sprint concludes with artifacts your engineers can
-                    merge cleanly into CI:
+                    Deliverables depend on the agreed access and scope. Examples of engineering artifacts include:
                   </p>
                   <ul>
                     <li>Annotated repository review pinpointing synchronous blocking paths and retry bugs</li>
@@ -166,8 +165,7 @@ export default function AIAuditServicePage() {
                   <p className={styles.eyebrow}>Open-Source Audit Rubric</p>
                   <h3>Inspect the Production AI Readiness Repository on GitHub</h3>
                   <p>
-                    Review the public evaluation checklist, scoring categories, and release gate criteria used across our
-                    advisory engagements before booking a conversation.
+                    Review the public static readiness checklist and scoring criteria before booking. The CLI does not certify production safety.
                   </p>
                 </div>
                 <div className={styles.proofActions}>
@@ -180,7 +178,7 @@ export default function AIAuditServicePage() {
                     View production-ai-readiness on GitHub &rarr;
                   </a>
                   <a href={withBasePath("/audit/")} className={styles.proofLinkSecondary}>
-                    Run Online Assessment
+                    Explore the $250 Pre-Mortem
                   </a>
                   <a href="https://github.com/uzairkhatri" target="_blank" rel="noreferrer" className={styles.proofLinkSecondary}>
                     GitHub Profile

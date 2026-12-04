@@ -39,16 +39,16 @@ export default function AISystemsServicePage() {
       <FeaturedLanding
         eyebrow="Production RAG & Enterprise AI Architecture"
         title={<>Make AI useful <em>on your real data.</em></>}
-        intro="Most AI prototypes look great in the demo and fail in production: they answer from the wrong documents, show users data they shouldn’t see, break when a model provider goes down, and nobody can tell whether they are getting better or worse. I design RAG and AI systems with retrieval quality, access control, model failover and evaluation built in from the start, so your team can run them, not just demo them."
+        intro="An AI prototype can look great in the demo and still fail in production: they answer from the wrong documents, show users data they shouldn’t see, break when a model provider goes down, and nobody can tell whether they are getting better or worse. I design RAG and AI systems with retrieval quality, access control, model failover and evaluation built in from the start, so your team can run them, not just demo them."
         proof="Backed by my open-source RAG reference with retrieval evaluation gates in CI, my Production AI Readiness CLI, and enterprise document workflow work."
         primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
         secondaryLabel="Start with a $250 Pre-Mortem"
         secondaryHref={withBasePath("/audit/")}
         stats={[
-          { value: "Hybrid RAG", label: "Dense semantic + BM25 lexical fusion retrieval" },
+          { value: "Retrieval First", label: "Choose lexical, semantic or hybrid search against measured needs" },
           { value: "ACL First", label: "Pre-retrieval document & tenant permission filtering" },
-          { value: "Eval Gated", label: "Automated citation & regression checks before release" },
+          { value: "Eval Gated", label: "Retrieval and answer-support checks before release" },
         ]}
         sectionEyebrow="Core Engagement Pillars"
         sectionTitle="Four architectural engagements designed around reliability boundaries."
@@ -99,9 +99,9 @@ export default function AISystemsServicePage() {
             <div className={`${styles.dossierFrame} ${styles.deepInner}`}>
               <div className={styles.deepHeader}>
                 <p className={styles.eyebrow}>Why Production AI Pilots Stall</p>
-                <h2 id="rag-architecture-failures">Five Failure Modes That Break Enterprise RAG in Production</h2>
+                <h2 id="rag-architecture-failures">Four Failure Modes That Can Break Enterprise RAG in Production</h2>
                 <p>
-                  Notebook demos evaluate on twenty curated documents without concurrent users, stale indices, or
+                  Notebook demos may evaluate on curated documents without concurrent users, stale indices, or
                   ambiguous permissions. Production systems fail along structural engineering boundaries, not prompt wording.
                 </p>
               </div>
@@ -110,8 +110,8 @@ export default function AISystemsServicePage() {
                 <article className={styles.deepCard}>
                   <h3>1. Lexical Blindness in Vector-Only Search</h3>
                   <p>
-                    Pure dense embeddings miss exact invoice IDs, SKUs, clause codes, and error signatures. Production
-                    retrieval pairs semantic embeddings with sparse BM25 keyword search using Reciprocal Rank Fusion
+                    Dense embeddings can miss exact invoice IDs, SKUs, clause codes, and error signatures. A candidate
+                    design pairs semantic embeddings with sparse BM25 keyword search using Reciprocal Rank Fusion
                     (RRF) and cross-encoder re-ranking.
                   </p>
                   <ul>
@@ -129,7 +129,7 @@ export default function AISystemsServicePage() {
                     and SQL query predicates prior to retrieval.
                   </p>
                   <ul>
-                    <li>Zero cross-tenant leakage in shared Qdrant or pgvector collections</li>
+                    <li>Test tenant isolation and deny unauthorized retrieval in shared vector stores</li>
                     <li>Role attributes inherited from existing identity providers</li>
                     <li>Deterministic redaction before logs or eval datasets are stored</li>
                   </ul>
@@ -145,7 +145,7 @@ export default function AISystemsServicePage() {
                   <ul>
                     <li>Idempotent document chunking keyed by source checksum</li>
                     <li>Automated deletion propagation when records are archived</li>
-                    <li>Every surfaced claim links directly to versioned source text</li>
+                    <li>Verify surfaced claims against versioned source text; a citation alone is not proof</li>
                   </ul>
                 </article>
 
@@ -208,9 +208,7 @@ export default function AISystemsServicePage() {
                   <p className={styles.eyebrow}>Verifiable Public Proof</p>
                   <h3>Inspect the Open-Source Production RAG Reference Repository</h3>
                   <p>
-                    Review a runnable local reference for lexical retrieval and reranking, citations, confidence
-                    abstention and Recall@5/MRR evaluation gates in CI, alongside my detailed architectural breakdown.
-                    It demonstrates evaluation patterns; it is not a deployed customer system.
+                    Review a runnable local reference for lexical retrieval, reranking, source citations, limited abstention and Recall@5/MRR evaluation gates in CI. It uses lexical scoring, not dense embeddings, and lacks authentication and tenant isolation. It demonstrates evaluation patterns; it is not a deployed customer system.
                   </p>
                 </div>
                 <div className={styles.proofActions}>
@@ -240,9 +238,9 @@ export default function AISystemsServicePage() {
                   <div className={styles.faqItem}>
                     <h3>Should we fine-tune an LLM or build a hybrid RAG pipeline first?</h3>
                     <p>
-                      Almost always start with hybrid retrieval plus strict evaluation. Fine-tuning teaches tone or narrow
+                      Start with measured retrieval needs and compare lexical or hybrid retrieval against evaluation data. Fine-tuning teaches tone or narrow
                       formatting, whereas proprietary business facts change weekly and require citation traceability. Read
-                      our <a href={withBasePath("/insights/rag-production-checklist/")} style={{ color: "#d4aa67" }}>RAG Production Checklist</a>.
+                      my <a href={withBasePath("/insights/rag-production-checklist/")} style={{ color: "#d4aa67" }}>RAG Production Checklist</a>.
                     </p>
                   </div>
                   <div className={styles.faqItem}>

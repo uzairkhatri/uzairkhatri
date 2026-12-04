@@ -154,6 +154,8 @@ export default function RagProductionChecklistArticle() {
               Discuss Your RAG Architecture
             </a>
           </div>
+          <p>Inspect a concrete <a href={withBasePath("/work/production-rag/")}>public Production RAG engineering reference</a> for lexical retrieval, evaluation gates and operational boundaries. It documents the local fixture results and deployment limitations, not customer accuracy or production certification.</p>
+
         </div>
       </article>
 

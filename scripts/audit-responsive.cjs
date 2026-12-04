@@ -96,6 +96,26 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             if (!issues.length) console.log('Audit buyer offer and CTA journey: '+width+'px PASS');
           } catch(error) { issues.push('Audit buyer journey: '+error.message); }
         }
+        if (width <= 430 && ['/work/savyour/','/work/classflow/','/work/wellows/','/work/efu-life/'].includes(path)) {
+          const diagramIssues = await page.evaluate(() => {
+            const figure = Array.from(document.querySelectorAll('figure')).find(el => el.querySelector('figcaption')?.textContent.trim() === 'System Architecture Blueprint');
+            if (!figure) return ['Architecture blueprint missing'];
+            const caption=figure.querySelector('figcaption'), header=figure.querySelector('header'), brand=header?.querySelector('strong');
+            if (!header || !brand) return ['Architecture header missing'];
+            const c=caption.getBoundingClientRect(), h=header.getBoundingClientRect();
+            const errors=[];
+            if(c.bottom > h.top + 1) errors.push('Architecture caption overlaps header');
+            for(const el of [brand, header.querySelector('small'), figure.querySelector('[class*="toolbar"] > strong')].filter(Boolean)){
+              if(el.scrollWidth>el.clientWidth+2 || getComputedStyle(el).whiteSpace==='nowrap') errors.push('Truncated mobile blueprint text: '+el.textContent);
+            }
+            return errors;
+          });
+          issues.push(...diagramIssues);
+        }
+        if (path === '/work/production-rag/' && (width===390 || width===1440)) {
+          if(await page.locator('section[aria-labelledby="rag-risks"] article').count()!==5) issues.push('RAG risk cards missing');
+          if(!/not independently held-out benchmarks/.test(await page.locator('body').innerText())) issues.push('RAG evidence limits missing');
+        }
         if (['/services/ai-systems/','/case-studies/','/library/','/work/production-rag/'].includes(path)) {
           try {
             const nav = page.getByRole('navigation',{name:'Section navigation',exact:true});
