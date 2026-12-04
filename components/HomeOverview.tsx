@@ -2,16 +2,17 @@ import { withBasePath } from "./siteLinks";
 import styles from "./HomeOverview.module.css";
 
 const services = [
-  {title:"Make AI useful.",desc:"Automate workflows and take AI from pilot to production.",href:"/services/ai-systems/",n:"01"},
-  {title:"Scale without rebuilding.",desc:"Resolve performance bottlenecks and strengthen existing systems.",href:"/services/saas-architecture/",n:"02"},
-  {title:"Know what to fix.",desc:"Independent architecture reviews before committing budget.",href:"/audit/",n:"03"},
+  {title:"Know what will break.",desc:"A fixed $250 Pre-Mortem on your biggest risk, delivered within 48 hours of agreeing scope. Or a full 2-week AI architecture & cost audit.",href:"/audit/",n:"01"},
+  {title:"Make AI useful.",desc:"Agents, RAG and automation that work on your real data, taken from pilot to production.",href:"/services/ai-systems/",n:"02"},
+  {title:"Scale without rebuilding.",desc:"Fix the bottlenecks, race conditions and cost leaks in the systems you already run.",href:"/services/saas-architecture/",n:"03"},
 ];
 const work = [
-  {title:"Production RAG",detail:"Public engineering reference",href:"/work/production-rag/"},
-  {title:"AI search platform",detail:"Multi-agent architecture",href:"/work/wellows/"},
-  {title:"Savyour",detail:"Fintech & distributed systems",href:"/work/savyour/"},
-  {title:"ClassFlow",detail:"Scheduling & concurrency",href:"/work/classflow/"},
-  {title:"Enterprise workflows",detail:"Regulated systems",href:"/work/efu-life/"},
+  {title:"Savyour · Fintech",detail:"Cashback ledger built so duplicate webhooks can’t double-credit a wallet",href:"/work/savyour/"},
+  {title:"AI search platform",detail:"Three isolated agents, so one failure doesn’t stop the platform",href:"/work/wellows/"},
+  {title:"Enterprise insurer",detail:"Paper policy files moved to digital case routing",href:"/work/efu-life/"},
+  {title:"ClassFlow · Marketplace",detail:"Manual tutor dispatch and spreadsheet payouts, automated",href:"/work/classflow/"},
+  {title:"Production RAG",detail:"Open-source RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
+  {title:"Production AI Readiness",detail:"Open-source CLI that checks AI repos for evals, cost leaks & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
 ];
 
 export default function HomeOverview(){
@@ -28,8 +29,8 @@ export default function HomeOverview(){
     </section>
     <section id="work" className={styles.work} aria-labelledby="selected-work-heading">
       <span id="experience" aria-hidden="true"/>
-      <div className={styles.workHeader}><h2 id="selected-work-heading">Selected work.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
-      <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><span>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
+      <div className={styles.workHeader}><h2 id="selected-work-heading">Systems I’ve built.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
+      <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={w.href.startsWith("http")?w.href:withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><span>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
     </section>
   </div>;
 }

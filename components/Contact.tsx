@@ -156,7 +156,7 @@ export default function Contact() {
           <div className={styles.stageGrid}>
             <div className={styles.leftCol}>
               <h2 className={styles.heading} id="contact-title">Let's solve it.</h2>
-              <p className={styles.subtitle}>Tell me what's holding your business back.</p>
+              <p className={styles.subtitle}>Tell me what's holding your business back. If AI is the answer, I'll tell you where it will break. If it isn't, I'll tell you that too.</p>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-source="contact_section" className={styles.goldBtn}>Book a free 30-minute call &rarr;</a>
               <a href={EMAIL_URL} data-source="contact_section">{EMAIL_ADDRESS}</a>
             </div>
