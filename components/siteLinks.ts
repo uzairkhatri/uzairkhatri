@@ -14,3 +14,12 @@ export function withBasePath(path: string) {
   return `${BASE_PATH}${path}`;
 }
 export const CV_URL = withBasePath("/Uzair-Iqbal-AI-Architect-CV.pdf");
+
+// Single source of truth for the shared buyer-facing navigation.
+export const PRIMARY_NAV_LINKS = [
+  ["Services", "/#services"],
+  ["Case Studies", "/case-studies/"],
+  ["Problem Library", "/library/"],
+  ["$250 Pre-Mortem", "/audit/"],
+  ["About", "/#about"],
+] as const;

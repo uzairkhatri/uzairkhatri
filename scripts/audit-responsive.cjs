@@ -45,12 +45,13 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             for (const anchor of ['services','work','about','experience','capabilities','contact','contact-card']) {
               if (await page.locator('#'+anchor).count() !== 1) issues.push('Missing or duplicate anchor: '+anchor);
             }
-            if (width <= 1060) {
-              const menu = page.locator('header nav details');
-              await menu.locator('summary').click();
-              if (!(await menu.getByRole('link',{name:'Problem Library',exact:true}).isVisible())) issues.push('Mobile menu failed');
-              await menu.locator('summary').click();
-            }
+            const nav=page.getByRole('navigation',{name:'Primary navigation',exact:true});
+            const menu=nav.locator('details');
+            if(width<=1320) await menu.locator('summary').click();
+            const expected=['Services','Case Studies','Problem Library','$250 Pre-Mortem','About','CV','Book a call'];
+            const actual=await nav.locator('a:visible').evaluateAll(els=>els.slice(1).map(el=>el.textContent.trim().replace(/\s*[↗→]\s*$/,'')));
+            if(JSON.stringify(actual)!==JSON.stringify(expected)) issues.push('Homepage menu order: '+JSON.stringify(actual));
+            if(width<=1320) await menu.locator('summary').click();
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Studio interaction: '+error.message); }
         }
@@ -119,16 +120,12 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
         if (['/services/ai-systems/','/case-studies/','/library/','/work/production-rag/'].includes(path)) {
           try {
             const nav = page.getByRole('navigation',{name:'Section navigation',exact:true});
-            if (width <= 1060) {
-              const menu = nav.locator('details');
-              await menu.locator('summary').click();
-              for (const name of ['Services','Case studies','Problem Library','Book a call']) {
-                if (!(await menu.getByRole('link',{name}).first().isVisible())) issues.push('Internal mobile navigation missing: '+name);
-              }
-              await menu.locator('summary').click();
-            } else {
-              if (!(await nav.getByRole('link',{name:'Problem Library',exact:true}).first().isVisible())) issues.push('Internal desktop navigation missing library');
-            }
+            const menu=nav.locator('details');
+            if(width<=1180) await menu.locator('summary').click();
+            const expected=['Services','Case Studies','Problem Library','$250 Pre-Mortem','About'];
+            const actual=await nav.locator('a:visible').evaluateAll(els=>els.slice(1).map(el=>el.textContent.trim().replace(/\s*[↗→]\s*$/,'')));
+            if(JSON.stringify(actual.slice(0,5))!==JSON.stringify(expected)||JSON.stringify(actual.slice(-2))!==JSON.stringify(['CV','Book a call'])) issues.push('Internal navigation order: '+JSON.stringify(actual));
+            if(width<=1180) await menu.locator('summary').click();
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Editorial navigation: '+error.message); }
         }
