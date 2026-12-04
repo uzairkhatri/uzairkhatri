@@ -10,21 +10,21 @@ import Footer from "@/components/Footer";
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+  title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
   description:
-    "How Uzair Khatri designed the production AI services and multi-agent workflow architecture for an enterprise LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI.",
+    "A pre-mortem of what kills an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/wellows/",
   },
   openGraph: {
-    title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+    title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
     description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
     url: "https://uzairkhatri.com/work/wellows/",
     images: [{ url: ogImage, width: 1734, height: 907, alt: "AI Search Visibility Architecture Case Study" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Search Visibility Platform — Multi-Agent Architecture Case Study",
+    title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
     description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then closes the gaps through automated remediation. Multi-agent architecture on LangGraph.",
     images: [ogImage],
   },
@@ -156,6 +156,39 @@ const outcomes = [
   },
 ];
 
+const prototypeFailures = [
+  {
+    title: "The dashboard crashes when the AI answers in the wrong format",
+    risk: "An LLM returns loose text or leaves out a required field, and the customer-facing dashboard that expects structured data breaks.",
+    prevented: "A strict schema check on every agent step. If an answer fails validation, the agent retries with a correction prompt before handing off to a human.",
+  },
+  {
+    title: "A busy audit week hits the AI provider's rate limits",
+    risk: "Many brand audits run at once, the AI providers start refusing requests, and pipelines abort halfway, losing data.",
+    prevented: "Work queued and retried with backoff, plus automatic failover to another model provider when one is overloaded.",
+  },
+  {
+    title: "One stuck agent freezes everyone's report",
+    risk: "A single slow or stuck agent blocks the whole workflow, and customer requests hang indefinitely.",
+    prevented: "A separate circuit breaker per agent. After three failed retries the system saves its progress, marks the result as partial and finishes everything else.",
+  },
+  {
+    title: "Stale data makes the AI confidently wrong",
+    risk: "Outdated crawl snippets and duplicate competitor mentions flood the AI's context, so its answers sound sure but rest on noise.",
+    prevented: "Deduplication, expiry on old crawl data, and re-ranking so only the top five verified citations reach the prompt.",
+  },
+  {
+    title: "Agent loops run up the AI bill",
+    risk: "Continuous crawling, audits and drafting loops multiply API calls, and costs balloon with no one noticing until the invoice arrives.",
+    prevented: "Strict token quotas per tenant and fixed limits on how many cycles any agent loop can run.",
+  },
+  {
+    title: "The fix contradicts the audit",
+    risk: "Content drafted without the brand's data and citation findings contradicted the platform's own analysis of what was missing.",
+    prevented: "The drafting agent reads from the same retrieval layer as the monitoring agents, so every draft is grounded in the gap that was found.",
+  },
+];
+
 export default function AiSearchVisibilityCaseStudy() {
   return (
     <div className={styles.page}>
@@ -167,8 +200,8 @@ export default function AiSearchVisibilityCaseStudy() {
         ]}
       />
       <TechArticleJsonLd
-        title="AI Search Visibility Platform — Multi-Agent Architecture Case Study"
-        description="How Uzair Khatri designed the production AI services and multi-agent workflow architecture for an enterprise LLM search visibility platform measuring brand citations across ChatGPT, Gemini, Perplexity, and Google AI."
+        title="AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production"
+        description="A pre-mortem of what kills an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI."
         url="https://uzairkhatri.com/work/wellows/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
         datePublished="2026-11-29"
@@ -185,19 +218,19 @@ export default function AiSearchVisibilityCaseStudy() {
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
-              AI Search Visibility Platform <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>Multi-Agent AI Workflow Architecture</span>
+              AI Search Visibility Platform <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>What breaks when an AI prototype meets real customers</span>
             </h1>
             <p className={styles.heroSub}>Enterprise LLM Citation &amp; Remediation Platform</p>
             <p className={styles.heroDesc}>
-              How I designed the production architecture for an enterprise platform that measures whether a brand
-              shows up in AI answers across ChatGPT, Gemini, Perplexity, and Google AI, then closes
-              the gaps it finds through automated content generation and technical page remediation.
+              The prototype had proved the idea: brands want to know whether ChatGPT, Gemini, Perplexity and Google AI
+              recommend them, and want the gaps fixed. But it was a set of disconnected scripts. Before rebuilding it,
+              I asked what would kill it in production, then designed three isolated agents to survive each failure.
               Prototype to live business system in eleven weeks.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>3</strong> production agents</span>
-              <span><strong>Automated</strong> citation audits</span>
-              <span><strong>Grounded</strong> vector retrieval</span>
+              <span><strong>One agent fails,</strong> the rest keep running</span>
+              <span><strong>Every AI answer</strong> checked against a schema</span>
+              <span><strong>Token spend</strong> capped per tenant</span>
             </div>
             <p className={styles.heroLive}>
               <span className={styles.tag} style={{ borderColor: "rgba(212, 170, 103, 0.4)", color: "#d4aa67" }}>
@@ -244,6 +277,44 @@ export default function AiSearchVisibilityCaseStudy() {
               and strict token cost ceilings.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-label="The pre-mortem">
+        <div className={styles.sectionInner}>
+          <p className={styles.eyebrow}>02 / The pre-mortem</p>
+          <h2 className={styles.sectionTitle}>Six ways the prototype would have failed in production.</h2>
+          <p className={styles.sectionDesc}>
+            A demo runs one request at a time with clean data and a patient audience. Production has concurrent
+            customers, flaky providers, stale data and a monthly bill. Before writing the new architecture, I listed
+            how the prototype would die there, then designed a defense for each.
+          </p>
+          <div className={styles.failureGrid} style={{ marginTop: "1.5rem" }}>
+            {prototypeFailures.map((f, i) => (
+              <article className={styles.failureCard} key={f.title}>
+                <div className={styles.failureHeader}>
+                  <span className={styles.failureTag}>{`Failure ${String(i + 1).padStart(2, "0")}`}</span>
+                  <h3>{f.title}</h3>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.failureLabel}>What would have happened</span>
+                  <p>{f.risk}</p>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.defenseLabel}>Prevented by</span>
+                  <p>{f.prevented}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className={styles.sectionDesc} style={{ marginTop: "1.5rem" }}>
+            The sections below document the constraints, decisions and defenses in engineering detail. For the
+            business version of this problem, read{" "}
+            <a href={withBasePath("/library/evaluating-ai-prototype-production-readiness/")}>
+              How to Decide Whether an AI Prototype Is Ready for Production
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -417,8 +488,8 @@ export default function AiSearchVisibilityCaseStudy() {
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>What the architecture delivered.</h2>
           <p className={styles.sectionDesc}>
-            These are production numbers, not decorative metrics. Every outcome connects to an
-            architecture decision made before handoff.
+            Technical milestones delivered at handoff. Each connects to an architecture decision; commercial results
+            belong to the client and are not claimed here.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (
@@ -440,9 +511,9 @@ export default function AiSearchVisibilityCaseStudy() {
       <section className={styles.cta} aria-label="Call to action">
         <div className={styles.ctaInner}>
           <CaseStudyAuditCTA
-            focusArea="Multi-Agent Systems & LLM Architecture"
-            title="Moving your AI agents from prototype to production?"
-            description="If your agent loops are freezing, hallucinating, or blowing past token budgets under concurrent load, let's triage your state isolation, tool-calling boundaries, and failure fallbacks."
+            focusArea="Pre-Mortem for AI Agents & LLM Workflows"
+            title="Your AI demo works. What will break when customers arrive?"
+            description="A fixed-scope $250 Pre-Mortem examines one critical risk in your AI system, such as agent loops, malformed outputs, rate limits, retrieval quality or token cost, before launch. You get 3–5 pages of findings and a 30-minute walkthrough."
           />
           <div className={styles.ctaActions} style={{ marginTop: "1.5rem" }}>
             <a href={withBasePath("/#work")} className={styles.ctaSecondary}>
