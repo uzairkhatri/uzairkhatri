@@ -38,7 +38,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
         if (path === '/') {
           try {
             const art = page.locator('[data-studio-renderer]');
-            if (await art.getAttribute('data-studio-renderer') !== 'static') issues.push('Static architecture illustration missing');
+            if (await art.getAttribute('data-studio-renderer') !== 'portrait-proof') issues.push('Portrait and case-study proof missing');
             const height = await page.evaluate(()=>document.documentElement.scrollHeight);
             if (height > (width<=640?5400:4200)) issues.push('Homepage height exceeds approved credibility layout budget: '+height);
             if(await page.locator('#about article').count()!==3) issues.push('Professional journey missing');

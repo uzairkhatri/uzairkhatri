@@ -57,23 +57,23 @@ async function assertBookingActivation(page, calls) {
    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    await page.goto(origin+'/?analytics=off',{waitUntil:'load'});
    await page.evaluate(()=>document.fonts.ready);
-   const art=page.locator('[data-studio-renderer="static"]');
-   await art.waitFor({state:'visible'});
-   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/Know what will break\. Build what will last\./);
-   const artwork=art.locator('img');
-   const selected=await artwork.evaluate(img=>({loaded:img.complete&&img.naturalWidth>0,src:new URL(img.currentSrc).pathname}));
-   assert.ok(selected.loaded,'Approved artwork variant must load');
-   assert.ok(width>1000?selected.src.endsWith('/approved-gold-architecture.webp'):/\/approved-gold-architecture(?:-480)?\.webp$/.test(selected.src),'Only approved artwork variants');
-   assert.equal(await artwork.getAttribute('width'),'818');
-   assert.equal(await artwork.getAttribute('height'),'448');
-   assert.ok((await art.getByRole('link',{name:/View architecture illustration/}).getAttribute('href')).endsWith('/approved-gold-architecture.webp'),'Full-quality illustration remains available');
-   assert.match(await artwork.getAttribute('alt'),/agentic systems/i);
+   const visual=page.locator('[data-studio-renderer="portrait-proof"]');
+   const proofCard=visual.locator('article');
+   const portrait=visual.locator('img');
+   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/Bring me the business problem\. Not the technology requirement\./);
+   assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/I find what will break in your AI or software before you build it/);
+   assert.ok(await proofCard.isVisible());
+   assert.match(await proofCard.innerText(),/50ms apart/);
+   assert.match(await proofCard.innerText(),/45-second reservation hold/);
+   assert.ok((await proofCard.getByRole('link').getAttribute('href')).endsWith('/work/classflow/'));
+   assert.ok((await portrait.getAttribute('src')).endsWith('/img/profile/hero-portrait.webp'),'Original existing portrait only');
    assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
+   assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/Based in Karachi · working remotely/);
    assert.equal(await page.locator('#about article').count(),3);
    assert.match(await page.locator('#about h2').innerText(),/Architecture you can’t build is just a diagram/);
-   assert.ok(await page.locator('#about img').evaluate(img=>img.complete&&img.naturalWidth>0));
-   assert.ok((await page.locator('#about img').getAttribute('src')).includes('hero-portrait-960.webp'));
-   const heroCall=page.locator('header').getByRole('link',{name:/Book a free 30-minute call/});
+   assert.ok((await page.locator('#about img').getAttribute('src')).endsWith('/approved-gold-architecture.webp'));
+   assert.ok((await page.locator('#about').getByRole('link',{name:/View architecture illustration/}).getAttribute('href')).endsWith('/approved-gold-architecture.webp'));
+   const heroCall=page.locator('header').getByRole('link',{name:/Discuss your business problem/});
    assert.ok(await heroCall.isVisible());
    const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
    assert.equal(await heroCall.getAttribute('href'),bookingUrl);
@@ -81,36 +81,35 @@ async function assertBookingActivation(page, calls) {
    assert.equal(await page.locator('#about article a').count(),0);
    assert.equal(await page.locator('#about').getByRole('link',{name:/Explore selected work/}).count(),1);
    assert.equal(await page.title(),'Uzair Khatri | AI Solutions Architect');
-   if(width===390){
+   const audit=page.locator('header section[aria-label="Introduction"]').getByRole('link',{name:'$250 Pre-Mortem',exact:true});
+   assert.ok((await audit.getAttribute('href')).endsWith('/audit/'));
+   const cardBox=await proofCard.boundingBox(), callBox=await heroCall.boundingBox(), auditBox=await audit.boundingBox();
+   if(width<=1000){
+     const avatar=page.locator('header nav img');
+     assert.ok(await avatar.isVisible());
+     assert.ok(await avatar.evaluate(img=>img.complete&&img.naturalWidth>0));
+     assert.ok((await avatar.getAttribute('src')).endsWith('/hero-portrait-320.webp'));
+     assert.ok(!await portrait.isVisible(),'Hide large portrait on mobile');
+     assert.ok(auditBox.y+auditBox.height<=cardBox.y+1,'Both CTAs above proof card');
+     assert.ok(auditBox.y+auditBox.height<=height,'Both CTAs on first screen');
      const subtitle=await page.locator('header nav small').evaluate(el=>({height:el.getBoundingClientRect().height,line:parseFloat(getComputedStyle(el).lineHeight)}));
      assert.ok(subtitle.height<=subtitle.line+1,'Header subtitle must not wrap');
-     assert.ok((await artwork.boundingBox()).height<=181,'Mobile artwork height cap');
-     assert.ok(await art.getByRole('link',{name:/View architecture illustration/}).isVisible());
-     const proof=await page.getByLabel('Experience and areas of expertise').boundingBox();
-     assert.ok(proof.y<=height*2,'Stats must begin within two mobile screens');
+   }else{
+     assert.ok(await portrait.isVisible());
+     assert.ok(await portrait.evaluate(img=>img.complete&&img.naturalWidth>0));
+     const photo=await portrait.boundingBox();
+     assert.ok(cardBox.x<photo.x+photo.width/2 && cardBox.y>=photo.y+photo.height*.35,'Proof card overlays lower-left of portrait region');
+     assert.ok(cardBox.y+cardBox.height<=photo.y+photo.height+1,'Card inside portrait region');
+     assert.ok(callBox.y+callBox.height<=height,'Desktop booking CTA above fold');
    }
-   assert.ok((await page.getByRole('link',{name:/Explore the \$250 Pre-Mortem/}).first().getAttribute('href')).endsWith('/audit/'));
    assert.deepEqual(await page.locator('#work [data-source="selected-work"] strong').allTextContents(),["Savyour","Enterprise workflows","AI search platform","ClassFlow","Production RAG","Production AI Readiness"]);
    assert.ok(await page.locator('#contact h2').evaluate(el=>getComputedStyle(el).fontFamily.includes('Bodoni Moda')));
-   const t=await page.locator('h1').boundingBox(), a=await artwork.boundingBox();
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
-   if(width===1536){
-     const about=await page.locator('#about').boundingBox();
-     const proof=await page.getByLabel('Experience and areas of expertise').boundingBox();
-     const nav=await page.getByRole('navigation',{name:'Primary navigation'}).boundingBox();
-     const near=(actual,expected,tolerance,label)=>assert.ok(Math.abs(actual-expected)<=tolerance,label+': expected '+expected+' ± '+tolerance+', got '+actual);
-     near(nav.height,73,4,'Reference navigation height');
-     near(a.x,718,12,'Reference artwork x');
-     near(a.width,818,12,'Reference artwork width');
-     assert.ok(proof.y>=a.y+a.height-2,'Credibility strip follows illustration');
-     assert.ok(about.y>=proof.y+proof.height-2,'About follows credibility strip');
-     console.log('Reference geometry: '+JSON.stringify({artwork:a,proof,about,nav}));
-   }
-   if(width>1000){
-     assert.ok(t.x+t.width<=a.x+3,'Desktop title must remain beside artwork');
-     assert.ok(a.width>=width*.45,'Desktop artwork remains prominent');
-   }else assert.ok(a.y>=t.y+t.height,'Mobile artwork follows text');
+   const strip=await page.getByLabel('Experience and areas of expertise').boundingBox();
+   const about=await page.locator('#about').boundingBox();
+   assert.ok(strip.y>=cardBox.y+cardBox.height-2,'Credibility strip follows proof');
+   assert.ok(about.y>=strip.y+strip.height-2,'About follows credibility strip');
    if(width===1440||width===390){
      await assertBookingActivation(page,[heroCall,contactCall]);
      console.log('Direct booking activation: '+label+' PASS (hero and contact; modal control preserved)');
@@ -120,7 +119,7 @@ async function assertBookingActivation(page, calls) {
    await page.locator('#about').screenshot({path:'studio-preview/'+label+'-about.png',animations:'disabled'});
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.screenshot({path:'studio-preview/'+label+'-full.png',fullPage:true,animations:'disabled'});
-   console.log('Approved gold hero and About: '+label+' PASS '+JSON.stringify(geometry));
+   console.log('Portrait-led hero and About: '+label+' PASS '+JSON.stringify(geometry));
    await page.close();
  }
  }finally{await browser.close()}
