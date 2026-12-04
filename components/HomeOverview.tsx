@@ -2,17 +2,17 @@ import { withBasePath } from "./siteLinks";
 import styles from "./HomeOverview.module.css";
 
 const services = [
-  {title:"Know what will break.",desc:"A fixed $250 Pre-Mortem on your biggest risk, delivered within 48 hours of agreeing scope. Or a full 2-week AI architecture & cost audit.",href:"/audit/",n:"01"},
+  {title:"Know what will break.",desc:"Independent architecture review before you commit budget. Start with a fixed-price $250 Pre-Mortem for one agreed technical problem.",href:"/audit/",n:"01"},
   {title:"Make AI useful.",desc:"Agents, RAG and automation that work on your real data, taken from pilot to production.",href:"/services/ai-systems/",n:"02"},
   {title:"Scale without rebuilding.",desc:"Fix the bottlenecks, race conditions and cost leaks in the systems you already run.",href:"/services/saas-architecture/",n:"03"},
 ];
 const work = [
-  {title:"Savyour · Fintech",detail:"Cashback ledger built so duplicate webhooks can’t double-credit a wallet",href:"/work/savyour/"},
-  {title:"AI search platform",detail:"Three isolated agents, so one failure doesn’t stop the platform",href:"/work/wellows/"},
-  {title:"Enterprise insurer",detail:"Paper policy files moved to digital case routing",href:"/work/efu-life/"},
-  {title:"ClassFlow · Marketplace",detail:"Manual tutor dispatch and spreadsheet payouts, automated",href:"/work/classflow/"},
-  {title:"Production RAG",detail:"Open-source RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
-  {title:"Production AI Readiness",detail:"Open-source CLI that checks AI repos for evals, cost leaks & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
+  {title:"Savyour",detail:"Indexed read projections avoid dynamic balance aggregation",href:"/work/savyour/"},
+  {title:"Enterprise workflows",detail:"Approval work moved into digital workflows.",href:"/work/efu-life/"},
+  {title:"AI search platform",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
+  {title:"ClassFlow",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
+  {title:"Production RAG",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
+  {title:"Production AI Readiness",detail:"Static CLI checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
 ];
 
 export default function HomeOverview(){
