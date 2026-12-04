@@ -11,7 +11,7 @@ export default function SubPageNav({backHref=withBasePath("/"),backLabel="Uzair 
     ...PRIMARY_NAV_LINKS.map(([label,href])=>({label,href:withBasePath(href),external:false})),
     ...extraLinks,
   ];
-  const renderLinks=()=>links.map(link=><a key={link.href+"-"+link.label} href={link.href} {...(link.external?{target:"_blank",rel:"noreferrer"}:{})}>{link.label}</a>);
+  const renderLinks=()=>links.map(link=><a key={link.href+"-"+link.label} href={link.href} data-source="subpage_nav" {...(link.external?{target:"_blank",rel:"noreferrer"}:{})}>{link.label}</a>);
   return <nav className={styles.topNav} aria-label="Section navigation">
     <div className={styles.inner}>
       <a href={backHref} className={styles.back}><span aria-hidden="true">&larr;</span>{backLabel}</a>

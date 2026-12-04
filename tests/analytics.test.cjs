@@ -437,3 +437,44 @@ test("same-origin booking shortlinks record intent only, including base paths, a
     assert.equal(JSON.stringify(events()).includes("ignored"), false);
   }
 });
+
+
+test("Pre-Mortem funnel records separate attributed entry and form-intent events, never leads", () => {
+  for (const basePath of ["", "/portfolio"]) {
+    const {api, win, click, events} = setup("https://uzairkhatri.com"+basePath+"/?utm_source=linkedin&utm_medium=social&utm_campaign=client_outreach", {basePath});
+    api.initializeAnalytics();
+    click(basePath+"/audit/?private=ignored", "hero_premortem");
+    click("https://example.com"+basePath+"/audit/");
+    click(basePath+"/audit-other/");
+    win.location = new URL("https://uzairkhatri.com"+basePath+"/audit/");
+    api.trackDiagnosticComplete("audit_obituary");
+    click("#request-audit", "audit_obituary");
+    click(basePath+"/audit/", "subpage_nav");
+    click(basePath+"/audit/#pricing-tiers");
+    click("#request-audit", "audit_readiness_tool", {type:"auxclick",button:1});
+    click("#request-audit", "audit_hero", {type:"auxclick",button:2});
+    assert.deepEqual(Array.from(events(),e=>e[1]),["audit_page_click","business_diagnostic_complete","audit_form_click","audit_form_click"]);
+    for(const [,,params] of events()){
+      assert.equal(params.utm_source,"linkedin");
+      assert.equal(params.utm_campaign,"client_outreach");
+      assert.equal(params.landing_path,basePath+"/");
+      assert.equal(JSON.stringify(params).includes("ignored"),false);
+      assert.deepEqual(Object.keys(params).sort(),["landing_path","page_path","source","utm_campaign","utm_medium","utm_source"]);
+    }
+    assert.equal(events()[2][2].source,"audit_obituary");
+    assert.equal(events()[3][2].source,"audit_readiness_tool");
+    api.trackAuditSubmission("RAG","Production Architecture Pre-Mortem ($250 Flat)","AUD-QATEST");
+    api.trackAuditSubmission("RAG","Production Architecture Pre-Mortem ($250 Flat)","AUD-QATEST");
+    assert.equal(events().filter(e=>e[1]==="audit_request").length,1);
+  }
+});
+test("new diagnostic and audit funnel events respect preview and testing opt-outs",()=>{
+  for(const url of ["https://uzairkhatri.com/?analytics=off","http://localhost:3000/","https://preview.example.com/"]){
+    const {api,click,events}=setup(url);
+    assert.equal(api.initializeAnalytics(),false);
+    click("/audit/","hero_premortem");
+    click("/audit/#request-audit","audit_hero");
+    api.trackDiagnosticComplete("problem_library");
+    assert.equal(events().length,0);
+  }
+});

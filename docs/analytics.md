@@ -32,3 +32,18 @@ For historical review, compare reports using Host name equal to the production h
 ## Validation
 
 Run `npm run test:analytics` and `npm run build`. Tests use the actual client modules in an isolated browser simulation with no network access. Browser smoke tests should run on localhost; live visual checks must use the saved opt-out first. Do not submit test leads or bookings to live services without explicit approval.
+
+## Buyer funnel (December 2026)
+
+| Event | Interpretation |
+| --- | --- |
+| `audit_page_click` | Internal click into the audit page from another route; not a pageview or a lead |
+| `business_diagnostic_complete` | Rule-based diagnostic completed; source distinguishes audit obituary and Problem Library; no selected answers |
+| `audit_form_click` | Intent to reach the audit request form, attributed to the CTA source; not a submission |
+| `audit_request` | Audit API confirmed dispatch acceptance and reference; not verified inbox receipt or a paid engagement |
+| `generate_lead` | Contact API confirmed dispatch acceptance; not a qualified or paid lead |
+| `booking_scheduled` | Verified Calendly embed completion only; direct external bookings require Calendly reporting/reconciliation |
+
+These events reuse the existing GA4 tag and opt-out, session attribution and single delegated listener. No additional tracker or new form-answer collection is introduced. Use `source`, `page_path`, `landing_path` and campaign fields to compare entry and form intent by channel; do not mark intent/completion-of-diagnostic events as key events. Verify actual GA4 receipt and mark only confirmed submission events as key events in the owner account. Do not count paid revenue until manually confirmed. Direct booking clicks are not proof of scheduled appointments.
+
+The production smoke check validates HTTP/canonicals, not Google index status. Google Search Console URL Inspection and performance reports remain the authoritative owner-side sources; the existing local visibility monitor can read URL Inspection when configured with authorized credentials. Never commit those credentials.

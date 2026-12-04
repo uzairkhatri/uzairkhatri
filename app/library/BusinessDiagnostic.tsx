@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { withBasePath } from "@/components/siteLinks";
-import { trackEvent } from "@/components/analytics";
+import { trackDiagnosticComplete } from "@/components/analytics";
 import { diagnose, problems, evidenceOptions, impactOptions, type Problem, type Evidence, type Impact } from "./diagnostic";
 import styles from "./diagnostic.module.css";
 
@@ -45,7 +45,7 @@ export default function BusinessDiagnostic() {
             if (!selected || step>2) return;
             if (step===2) {
               if (!problem || !evidence || !impact) return;
-              trackEvent("business_diagnostic_complete");
+              trackDiagnosticComplete("problem_library");
             }
             go(step+1);
           }}>

@@ -990,7 +990,7 @@ export default function AuditPage() {
             <h1>Know what will break<br/><em>before you build it.</em></h1>
             <p>Send me one AI or architecture problem. Within 48 hours of scope acceptance, receipt of complete materials and confirmed availability, you get 3–5 pages of prioritized findings and recommended fixes, plus a 30-minute walkthrough with your team. No source code needed. Fixed $250.</p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href="#request-audit" onClick={requestPreMortem}>Request a $250 Pre-Mortem <span>→</span></a>
+              <a className={styles.primaryButton} href="#request-audit" onClick={requestPreMortem} data-source="audit_hero">Request a $250 Pre-Mortem <span>→</span></a>
               <a className={styles.secondaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Not sure yet? Book a free 30-min call</a>
             </div>
             <div className={styles.heroProof}><span><b>♢</b>Confidential Review</span><span><b>ϟ</b>Fixed-Scope Pre-Mortem</span><span><b>▥</b>Actionable Recommendations</span></div>
@@ -1018,7 +1018,7 @@ export default function AuditPage() {
             <div className={styles.eyebrowPill}>$250 Pre-Mortem Deliverable</div>
             <h2>A clear findings report,<br/>not just a checklist.</h2>
             <p>In the $250 Production Architecture Pre-Mortem, you receive 3–5 pages of prioritized findings (P0/P1/P2 Risk Matrix) for one agreed technical problem, system boundary notes, recommended remediation approaches (no repository access required), and a 30-minute walkthrough delivered within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability.</p>
-            <a href="#request-audit" onClick={requestPreMortem} className={styles.primaryButton}>Request Pre-Mortem ($250) <span>→</span></a>
+            <a href="#request-audit" onClick={requestPreMortem} data-source="audit_sample_report" className={styles.primaryButton}>Request Pre-Mortem ($250) <span>→</span></a>
           </div>
           <div className={styles.reportStack} aria-label="Illustrative sample AI Production Audit report">
             <span className={styles.sampleLabel}>ILLUSTRATIVE SAMPLE</span>
@@ -1091,7 +1091,7 @@ export default function AuditPage() {
                 <li>30-minute live walkthrough &amp; team Q&amp;A</li>
                 <li>Delivered within 48 hours after scope acceptance, receipt of complete materials &amp; confirmed availability</li>
               </ul>
-              <a href="#request-audit" onClick={requestPreMortem} className={`${styles.primaryButton} ${styles.tierCta}`}>
+              <a href="#request-audit" onClick={requestPreMortem} data-source="audit_pricing_paid" className={`${styles.primaryButton} ${styles.tierCta}`}>
                 Request Architecture Pre-Mortem &rarr;
               </a>
             </article>
@@ -1112,7 +1112,7 @@ export default function AuditPage() {
                 <li>AI and backend integrations (APIs, queues, vector DBs)</li>
                 <li>Ongoing technical advisory, code reviews &amp; hiring guidance</li>
               </ul>
-              <a href="#request-audit" onClick={()=>update("engagementType","Implementation & Advisory (Custom Quote)")} className={`${styles.secondaryButton} ${styles.tierCta}`}>
+              <a href="#request-audit" data-source="audit_pricing_custom" onClick={()=>update("engagementType","Implementation & Advisory (Custom Quote)")} className={`${styles.secondaryButton} ${styles.tierCta}`}>
                 Inquire for Implementation &rarr;
               </a>
             </article>

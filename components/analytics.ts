@@ -180,6 +180,15 @@ function buildAttributionEventFields(): Record<string, string> {
   return fields;
 }
 
+export function trackDiagnosticComplete(source: "audit_obituary" | "problem_library") {
+  if (!isAnalyticsAllowed()) return;
+  trackEvent("business_diagnostic_complete", {
+    source,
+    page_path: window.location.pathname,
+    ...buildAttributionEventFields(),
+  });
+}
+
 export function trackLeadSubmission(stage: string, method: string = "contact_form", referenceId?: string) {
   if (!isAnalyticsAllowed()) return;
   const dedupeKey = referenceId ? `lead:${referenceId}` : `lead:${stage}:${method}`;
@@ -318,6 +327,27 @@ export function trackLinkClick(event: MouseEvent) {
       page_path: window.location.pathname,
       ...buildAttributionEventFields(),
     });
+    return;
+  }
+
+  // Pre-Mortem funnel: page entry and request-form intent are not conversions.
+  const auditPath = `${BASE_PATH}/audit`;
+  if (destination.pathname.replace(/\/$/, "") === auditPath) {
+    if (destination.hash === "#request-audit") {
+      trackEvent("audit_form_click", {
+        source,
+        page_path: window.location.pathname,
+        ...buildAttributionEventFields(),
+      });
+      return;
+    }
+    if (window.location.pathname.replace(/\/$/, "") !== auditPath) {
+      trackEvent("audit_page_click", {
+        source,
+        page_path: window.location.pathname,
+        ...buildAttributionEventFields(),
+      });
+    }
     return;
   }
 

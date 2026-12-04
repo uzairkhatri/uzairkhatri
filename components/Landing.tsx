@@ -45,14 +45,14 @@ export default function Landing(){
             <span className={styles.brandName}>Uzair Khatri<small>AI Solutions Architect</small></span>
           </a>
           <div className={styles.desktopLinks}>
-            {links.map(([label,href])=><a key={href} href={withBasePath(href)}>{label}</a>)}
+            {links.map(([label,href])=><a key={href} href={withBasePath(href)} data-source="hero_nav">{label}</a>)}
             <a href={CV_URL} data-source="hero_nav_cv">CV</a>
             <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Book a call ↗</a>
           </div>
           <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}>
             <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
             <div className={styles.menuPanel}>
-              {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={closeMenu}>{label}</a>)}
+              {links.map(([label,href])=><a key={href} href={withBasePath(href)} data-source="hero_mobile_menu" onClick={closeMenu}>{label}</a>)}
               <a href={CV_URL} data-source="hero_mobile_menu" onClick={closeMenu}>CV</a>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="hero_mobile_menu" onClick={closeMenu}>Book a call ↗</a>
             </div>
