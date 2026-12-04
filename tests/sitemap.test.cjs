@@ -18,7 +18,7 @@ test("sitemap.xml is valid, canonical, and contains no redirects or noindex rout
     urls.push(match[1]);
   }
 
-  assert.equal(urls.length, 30, `Expected exactly 30 canonical URLs, found ${urls.length}`);
+  assert.equal(urls.length, 32, `Expected exactly 32 canonical URLs, found ${urls.length}`);
 
   // Disallow any redirecting / noindex utility URLs
   for (const url of urls) {

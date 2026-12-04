@@ -129,6 +129,25 @@ const articles = [
     excerpt:
       "Progress safely from problem specification to narrow shadow slice, held-out failure testing, failure contracts, and staged rollout with reversible switches.",
     primaryProblem: "Promising AI product concepts stalling in perpetual pilot limbo or failing post-launch.",
+  },  {
+    slug: "duplicate-payments-webhook-retries",
+    series: "What Would Uzair Do?",
+    category: "Payments & Reliability",
+    readTime: "6 min read",
+    title: "Why Your System Pays the Same Customer Twice",
+    excerpt:
+      "Partners retry webhooks, and every retry can credit a wallet again. How duplicate payouts surface on peak sale days, and the signature, idempotency, ledger and settlement controls that stop them.",
+    primaryProblem: "Duplicate payouts and unexplained balance drift during high-traffic campaigns.",
+  },
+  {
+    slug: "double-booking-race-conditions",
+    series: "What Would Uzair Do?",
+    category: "Payments & Reliability",
+    readTime: "6 min read",
+    title: "Why Two Customers Can Book the Same Slot (and Both Get Charged)",
+    excerpt:
+      "Two clicks 50 milliseconds apart, one seat, two charges. Why double bookings pass every test, appear at launch, and how reservation holds, fallbacks and idempotent payments stop them.",
+    primaryProblem: "Double bookings and duplicate charges when demand spikes at launch.",
   },
 ];
 
