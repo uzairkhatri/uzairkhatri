@@ -24,10 +24,10 @@ function LineIcon({name}:{name:IconName}){
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
 }
 const proof:{title:string;detail:string;icon:IconName}[] = [
-  {title:"14+ Years",detail:"Building production systems",icon:"calendar"},
-  {title:"Fintech Ledgers",detail:"Reconciled wallet balances",icon:"layers"},
-  {title:"Insurance Workflows",detail:"Paper files to digital cases",icon:"people"},
-  {title:"Multi-Agent AI",detail:"Agent-level failure isolation",icon:"bolt"},
+  {title:"AI Systems & Agents",detail:"From idea to production",icon:"layers"},
+  {title:"Architecture & Scalability",detail:"Reliable, secure and cost-aware design",icon:"code"},
+  {title:"Production Readiness",detail:"Evaluation, guardrails, observability",icon:"bolt"},
+  {title:"Strategic Technical Advisory",detail:"Roadmap, trade-offs and execution",icon:"chart"},
 ];
 const journey:{title:string;detail:string;icon:IconName}[]=[
   {title:"1. Diagnose",detail:"You bring the business problem. I check whether AI is even the right answer.",icon:"spark"},
@@ -44,6 +44,7 @@ export default function Landing(){
         <nav className={styles.nav} aria-label="Primary navigation">
           <a href={withBasePath("/")} className={styles.navBrand} aria-label="Uzair Khatri home">
             <span className={styles.mark} aria-hidden="true">UK</span>
+            <Image src={withBasePath("/img/profile/hero-portrait-320.webp")} alt="" width={40} height={40} className={styles.mobileAvatar} />
             <span className={styles.brandName}>Uzair Khatri<small>AI Solutions Architect</small></span>
           </a>
           <div className={styles.desktopLinks}>
@@ -64,35 +65,43 @@ export default function Landing(){
       <section className={styles.heroSection} aria-label="Introduction">
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
-            <p className={styles.eyebrow}>Don’t bring me a technology requirement. Bring me a business problem.</p>
-            <h1 className={styles.h1}>Know what will break. <em>Build what will last.</em></h1>
-            <p className={styles.mainDesc}>I'm a hands-on AI solutions architect with 14+ years building production systems in fintech, enterprise and SaaS. I help teams identify architectural risks, ship reliable AI and fix the systems slowing them down before committing budget.</p>
+            <h1 className={styles.h1}>Bring me the business problem. <em>Not the technology requirement.</em></h1>
+            <p className={styles.mainDesc}>I find what will break in your AI or software before you build it, then help you build the version that lasts.</p>
             <div className={styles.ctaGroup}>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
-              <a href={withBasePath("/audit/")} className={styles.btnSecondary} data-source="hero_premortem">Explore the $250 Pre-Mortem</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Discuss your business problem <span aria-hidden="true">↗</span></a>
+              <a href={withBasePath("/audit/")} className={styles.btnSecondary} data-source="hero_premortem">$250 Pre-Mortem</a>
             </div>
-            <ul className={styles.promises} aria-label="Approach">
-              {["Architect who still builds","Fintech & regulated systems","Independent architecture review"].map(t=><li key={t}><span aria-hidden="true">✓</span>{t}</li>)}
-            </ul>
           </div>
-          <figure className={styles.architecture} data-studio-renderer="static">
-            {/* The original approved mockup's illustration, not a recreation. Text and CTAs outside it are real HTML. */}
-            <img src={withBasePath("/img/hero/approved-gold-architecture.webp")} srcSet={`${withBasePath("/img/hero/approved-gold-architecture-480.webp")} 480w, ${withBasePath("/img/hero/approved-gold-architecture.webp")} 818w`} sizes="(max-width: 520px) 100vw, (max-width: 1000px) 820px, 56vw" width={818} height={448} fetchPriority="high" loading="eager" alt="AI-driven solution architecture: business goals, architecture and execution connected to agentic systems, data and knowledge, application integrations and cloud scale; outcomes include measurable impact, AI governance and continuous evolution." />
-            <a className={styles.artDetail} href={withBasePath("/img/hero/approved-gold-architecture.webp")} target="_blank" rel="noreferrer">View architecture illustration ↗</a>
-          </figure>
+          <div className={styles.heroVisual} data-studio-renderer="portrait-proof">
+            <div className={styles.heroPortrait}>
+              <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} priority className={styles.heroPortraitImage} sizes="(max-width: 1000px) 1px, 42vw" />
+            </div>
+            <article className={styles.caseProof} aria-labelledby="hero-proof-title">
+              <p id="hero-proof-title" className={styles.caseProofKicker}>Architecture in practice</p>
+              <div className={styles.riskBlock}>
+                <span className={styles.riskLabel}>Problem</span>
+                <p>Two customers could book the same seat 50ms apart.</p>
+              </div>
+              <div className={styles.defenseBlock}>
+                <span className={styles.defenseLabel}>Architecture decision</span>
+                <p>45-second reservation hold with a database row-lock fallback.</p>
+              </div>
+              <a href={withBasePath("/work/classflow/")} data-source="hero_case_study" className={styles.proofLink}>ClassFlow · Read the case study ↗</a>
+            </article>
+          </div>
         </div>
         <div className={styles.proofOuter}>
           <div className={styles.proofStrip} aria-label="Experience and areas of expertise">
             {proof.map(p=><div key={p.title}><LineIcon name={p.icon}/><div><strong>{p.title}</strong><span>{p.detail}</span></div></div>)}
           </div>
         </div>
+        <div className={styles.heroMetaLine}><span>Based in Karachi · working remotely</span><span><strong>14+</strong> years of production engineering</span></div>
       </section>
       <section id="about" className={styles.identity} aria-labelledby="about-heading">
         <div className={styles.aboutInner}>
-          <figure className={styles.aboutPortrait}>
-            <div className={styles.portraitBackdrop} aria-hidden="true"/>
-            <Image src={withBasePath("/img/profile/hero-portrait-960.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 300px, 480px"/>
-            <figcaption>Uzair Khatri <span>Builder turned architect · 14+ years in production</span></figcaption>
+          <figure className={styles.aboutArchitecture}>
+            <img src={withBasePath("/img/hero/approved-gold-architecture.webp")} srcSet={`${withBasePath("/img/hero/approved-gold-architecture-480.webp")} 480w, ${withBasePath("/img/hero/approved-gold-architecture.webp")} 818w`} sizes="(max-width: 640px) 88vw, 38vw" width={818} height={448} loading="lazy" alt="AI-driven solution architecture connecting business goals, system design, and execution to agentic systems, retrieval, integrations and cloud scale." />
+            <figcaption><a href={withBasePath("/img/hero/approved-gold-architecture.webp")} target="_blank" rel="noreferrer">View architecture illustration ↗</a></figcaption>
           </figure>
           <div className={styles.aboutContent}>
             <p className={styles.aboutKicker}>ABOUT ME</p>
