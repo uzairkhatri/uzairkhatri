@@ -1,4 +1,4 @@
-// Test the approved static hero at desktop and mobile sizes; no WebGL needed.
+// Verify the approved gold composition, artwork identity, links, portrait and responsive geometry.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,37 +7,36 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
  const browser=await chromium.launch();
  fs.mkdirSync('studio-preview',{recursive:true});
  try{
- for(const [width,height,label] of [[1440,900,'desktop'],[390,844,'mobile'],[320,740,'small-mobile']]){
+ for(const [width,height,label] of [[1536,1024,'reference'],[1440,900,'desktop'],[390,844,'mobile'],[320,740,'small-mobile']]){
    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    await page.goto(origin+'/?analytics=off',{waitUntil:'load'});
    await page.evaluate(()=>document.fonts.ready);
    const art=page.locator('[data-studio-renderer="static"]');
    await art.waitFor({state:'visible'});
-   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/You see a problem\./);
-   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/I see a system waiting to be designed\./);
-   assert.equal(await art.locator('canvas').count(),0);
+   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/Turn Business Challenges into Scalable AI Systems\./);
    const artwork=art.locator('img');
-   await artwork.waitFor({state:'visible'});
-   assert.equal(await artwork.evaluate(img=>img.complete&&img.naturalWidth>0),true);
-   const src=await artwork.evaluate(img=>img.currentSrc);
-   assert.ok(src.endsWith(width<=1000?'/first-composition-mobile.webp':'/first-composition-desktop.webp'), 'Approved image variant selected');
-   assert.match(await artwork.getAttribute('alt'),/multi-agent orchestration/i);
-   assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
-   console.log('Exact approved artwork loaded: '+src);
-   assert.equal(await page.getByRole('link',{name:/Discuss Your Challenge/i}).first().isVisible(),true);
-   assert.equal(await page.locator('#about img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
-   const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,hero:document.querySelector('header[role="banner"]').getBoundingClientRect().height}));
+   assert.ok(await artwork.evaluate(img=>img.complete&&img.naturalWidth===818&&img.naturalHeight===448),'Original crop must load at its exact dimensions');
+   assert.ok((await artwork.evaluate(img=>img.currentSrc)).endsWith('/approved-gold-architecture.webp'));
+   assert.match(await artwork.getAttribute('alt'),/agentic systems/i);
+   assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),5);
+   assert.equal(await page.locator('#about article').count(),3);
+   assert.match(await page.locator('#about h2').innerText(),/From Engineering to AI Architecture/);
+   assert.ok(await page.locator('#about img').evaluate(img=>img.complete&&img.naturalWidth>0));
+   assert.ok((await page.locator('#about img').getAttribute('src')).includes('hero-portrait.webp'));
+   assert.ok(await page.getByRole('link',{name:/Discuss Your Challenge/}).first().isVisible());
+   assert.ok((await page.getByRole('link',{name:/See Real Impact/}).first().getAttribute('href')).endsWith('/case-studies/'));
+   const t=await page.locator('h1').boundingBox(), a=await artwork.boundingBox();
+   const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
-   if(width===1440){
-     const artBox=await art.boundingBox();
-     const titleBox=await page.locator('h1').boundingBox();
-     assert.ok(geometry.hero>=height*.82,'Hero should fill most of first viewport');
-     assert.ok(artBox.width>=width*.96,'Panoramic composition must span the hero');
-     assert.ok(titleBox.x+titleBox.width<=width*.5+40,'Headline must stay on the left of the artwork');
-   }
+   if(width>1000){
+     assert.ok(t.x+t.width<=a.x+3,'Desktop title must remain beside artwork');
+     assert.ok(a.width>=width*.45,'Desktop artwork remains prominent');
+   }else assert.ok(a.y>=t.y+t.height,'Mobile artwork follows text');
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
+   await page.locator('#about').screenshot({path:'studio-preview/'+label+'-about.png',animations:'disabled'});
+   await page.evaluate(()=>window.scrollTo(0,0));
    await page.screenshot({path:'studio-preview/'+label+'-full.png',fullPage:true,animations:'disabled'});
-   console.log('Approved static hero: '+label+' PASS '+JSON.stringify(geometry));
+   console.log('Approved gold hero and About: '+label+' PASS '+JSON.stringify(geometry));
    await page.close();
  }
  }finally{await browser.close()}
