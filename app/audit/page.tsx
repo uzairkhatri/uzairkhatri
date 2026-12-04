@@ -972,30 +972,16 @@ export default function AuditPage() {
     <div className={styles.page}>
       <SubPageNav backLabel="Uzair Khatri" />
       <main>
-        {/* Recruiter Fast-Track Header Callout */}
-        <div className={styles.recruiterBanner}>
-          <div className={styles.recruiterBadge}>HIRING LEADERS &amp; RECRUITERS</div>
-          <div className={styles.recruiterContent}>
-            <h3>Looking for a Principal AI Systems Architect or Staff Backend Engineer?</h3>
-            <p>14+ years of software engineering and distributed systems, hands-on production AI architecture across Python, Java, AWS, Redis Redlock, and LangGraph multi-agent runtimes. Available for senior full-time roles, contracts, and fractional leadership.</p>
-            <div className={styles.recruiterActions}>
-              <a href={CV_URL} target="_blank" rel="noreferrer" data-source="audit_recruiter_banner" className={styles.recruiterButton}>Download CV (Uzair Iqbal - PDF) &rarr;</a>
-              <a href={withBasePath("/#work")} data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_case_studies" className={styles.recruiterSecondary}>View Enterprise Case Studies</a>
-              <a href="mailto:hello@uzairkhatri.com" data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_email" className={styles.recruiterSecondary}>hello@uzairkhatri.com</a>
-            </div>
-          </div>
-        </div>
-
         <section className={styles.hero}>
           <div className={styles.heroGrid} aria-hidden="true" />
           <div className={`${styles.handNote} ${styles.noteLeft}`}>Turn your<br/>AI idea into<br/>real impact.<span>↪</span></div>
           <div className={styles.heroCopy}>
             <div className={styles.eyebrowPill}>Architecture Discovery &amp; Pre-Mortem</div>
-            <h1>Build Smarter.<br/><em>Ship with Confidence.</em></h1>
-            <p>Start with a free 30-minute discovery call to discuss your system and next steps—or choose a fixed-scope $250 pre-mortem covering one agreed technical problem with 3–5 pages of findings and recommended approaches.</p>
+            <h1>What will break<br/><em>when this goes live?</em></h1>
+            <p>The $250 Pre-Mortem examines one agreed technical problem. You get 3–5 pages of prioritized findings, recommended fixes, and a 30-minute walkthrough. Not sure what to review? Start with a free 30-minute discovery call.</p>
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Book Free 30-Min Discovery Call <span>→</span></a>
-              <a className={styles.secondaryButton} href="#pricing-tiers">View Review Tiers ($0 – $250)</a>
+              <a className={styles.secondaryButton} href="#pricing-tiers">See the $250 Pre-Mortem scope</a>
             </div>
             <div className={styles.heroProof}><span><b>♢</b>Confidential Review</span><span><b>ϟ</b>Fixed-Scope Pre-Mortem</span><span><b>▥</b>Actionable Recommendations</span></div>
           </div>
@@ -1038,7 +1024,7 @@ export default function AuditPage() {
               <span className={styles.tierBadge}>Fixed-Scope Single-Problem Review</span>
               <div className={styles.tierTag}>Paid Architecture Review</div>
               <div className={styles.tierPrice}>
-                $250 <span className={styles.tierPriceSub}>flat fee · 48-hr turnaround</span>
+                $250 <span className={styles.tierPriceSub}>flat fee</span>
               </div>
               <h3 className={styles.tierTitle}>Production Architecture Pre-Mortem</h3>
               <p className={styles.tierDescription}>
@@ -1243,6 +1229,20 @@ export default function AuditPage() {
             ))}
           </div>
         </section>
+
+        {/* Recruiter Fast-Track */}
+        <div className={styles.recruiterBanner}>
+          <div className={styles.recruiterBadge}>HIRING LEADERS &amp; RECRUITERS</div>
+          <div className={styles.recruiterContent}>
+            <h3>Looking for a Principal AI Systems Architect or Staff Backend Engineer?</h3>
+            <p>14+ years of software engineering and distributed systems, hands-on production AI architecture across Python, Java, AWS, Redis Redlock, and LangGraph multi-agent runtimes. Available for senior full-time roles, contracts, and fractional leadership.</p>
+            <div className={styles.recruiterActions}>
+              <a href={CV_URL} target="_blank" rel="noreferrer" data-source="audit_recruiter_banner" className={styles.recruiterButton}>Download CV (Uzair Iqbal - PDF) &rarr;</a>
+              <a href={withBasePath("/#work")} data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_case_studies" className={styles.recruiterSecondary}>View Enterprise Case Studies</a>
+              <a href="mailto:hello@uzairkhatri.com" data-source="audit_recruiter_banner" data-recruiter-cta="audit_banner_email" className={styles.recruiterSecondary}>hello@uzairkhatri.com</a>
+            </div>
+          </div>
+        </div>
       </main>
       
       <Footer />

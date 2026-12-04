@@ -54,6 +54,32 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Studio interaction: '+error.message); }
         }
+        if (path === '/audit/' && (width===390 || width===1440)) {
+          try {
+            const heading = page.getByRole('heading',{level:1,name:/What will break\s*when this goes live\?/});
+            const headingBox = await heading.boundingBox();
+            if (!headingBox || headingBox.y >= 900) issues.push('Audit buyer headline must be on the first screen');
+            const hero = page.locator('main > section').first();
+            if (!/\$250 Pre-Mortem examines one agreed technical problem/.test(await hero.innerText())) issues.push('Audit hero missing fixed price or one-problem scope');
+            const pricing = page.locator('#pricing-tiers');
+            const paid = pricing.locator('article').filter({has:page.getByRole('heading',{name:'Production Architecture Pre-Mortem',exact:true})});
+            if ((await paid.locator('[class*="tierPriceSub"]').textContent()).trim()!=='flat fee') issues.push('Paid audit badge should not promise unconditional turnaround');
+            if (!/Delivered within 48 hours after scope acceptance, receipt of complete materials & confirmed availability/.test(await paid.innerText())) issues.push('Conditional turnaround disclosure missing');
+            const ordered = await page.evaluate(() => {
+              const pricing = document.querySelector('#pricing-tiers');
+              const recruiter = document.querySelector('[data-source="audit_recruiter_banner"]');
+              return Boolean(pricing && recruiter && pricing.compareDocumentPosition(recruiter) & Node.DOCUMENT_POSITION_FOLLOWING);
+            });
+            if (!ordered || await page.locator('[data-source="audit_recruiter_banner"]').count()!==3) issues.push('Recruiter access should follow buyer pricing');
+            await hero.getByRole('link',{name:'See the $250 Pre-Mortem scope',exact:true}).click();
+            await page.waitForURL(url=>url.hash==='#pricing-tiers',{timeout:5000});
+            await paid.getByRole('link',{name:/Request Architecture Pre-Mortem/}).click();
+            await page.waitForURL(url=>url.hash==='#request-audit',{timeout:5000});
+            if (!(await page.locator('#request-audit form').isVisible())) issues.push('Paid audit request form must remain accessible');
+            await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+            if (!issues.length) console.log('Audit buyer offer and CTA journey: '+width+'px PASS');
+          } catch(error) { issues.push('Audit buyer journey: '+error.message); }
+        }
         if (['/services/ai-systems/','/case-studies/','/library/','/work/production-rag/'].includes(path)) {
           try {
             const nav = page.getByRole('navigation',{name:'Section navigation',exact:true});
