@@ -3,6 +3,52 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
+const bookingUrl = 'https://calendly.com/uz-khatri/30min';
+
+async function assertBookingActivation(page, calls) {
+  // Match a real browser activation, while never contacting Calendly in CI.
+  const context = page.context();
+  const calendly = 'https://calendly.com/**';
+  await context.route(calendly, route => route.fulfill({
+    contentType: 'text/html',
+    body: '<title>Stub booking destination</title>',
+  }));
+  const modal = page.getByRole('dialog', { name: /Discovery Call Booking Modal/ });
+  try {
+    // Confirm the homepage's interceptor is hydrated and still works for an
+    // ordinary Calendly link, so a pre-hydration popup can't make this test pass.
+    await page.evaluate(href => {
+      const a = document.createElement('a');
+      a.id = 'booking-modal-regression-control';
+      a.href = href;
+      a.textContent = 'Booking modal regression control';
+      Object.assign(a.style, {position:'fixed',left:'8px',bottom:'8px',zIndex:'9999',background:'white',color:'black'});
+      document.body.appendChild(a);
+    }, bookingUrl);
+    const control = page.locator('#booking-modal-regression-control');
+    await control.click();
+    await modal.waitFor({ state:'visible', timeout:5000 });
+    await modal.getByRole('button', { name:'Close booking modal' }).click();
+    await modal.waitFor({ state:'hidden', timeout:5000 });
+    await control.evaluate(a => a.remove());
+
+    for (const call of calls) {
+      const [popup] = await Promise.all([
+        page.waitForEvent('popup', { timeout:8000 }),
+        call.click({ timeout:8000 }),
+      ]);
+      try {
+        await popup.waitForURL(bookingUrl, { timeout:8000 });
+        assert.equal(popup.url(), bookingUrl, 'Call opens the intended Calendly URL');
+        assert.equal(await modal.isVisible(), false, 'Direct call must not open the homepage dialog');
+      } finally {
+        await popup.close();
+      }
+    }
+  } finally {
+    await context.unroute(calendly);
+  }
+}
 (async()=>{
  const browser=await chromium.launch();
  fs.mkdirSync('studio-preview',{recursive:true});
@@ -25,7 +71,9 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
    assert.ok((await page.locator('#about img').getAttribute('src')).includes('hero-portrait.webp'));
    const heroCall=page.locator('header').getByRole('link',{name:/Book a free 30-minute call/});
    assert.ok(await heroCall.isVisible());
-   assert.equal(await heroCall.getAttribute('href'),await page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/}).getAttribute('href'));
+   const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
+   assert.equal(await heroCall.getAttribute('href'),bookingUrl);
+   assert.equal(await contactCall.getAttribute('href'),bookingUrl);
    assert.equal(await page.locator('#about article a').count(),0);
    assert.equal(await page.locator('#about').getByRole('link',{name:/Explore selected work/}).count(),1);
    assert.equal(await page.title(),'Uzair Khatri | AI Solutions Architect');
@@ -59,6 +107,11 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
      assert.ok(t.x+t.width<=a.x+3,'Desktop title must remain beside artwork');
      assert.ok(a.width>=width*.45,'Desktop artwork remains prominent');
    }else assert.ok(a.y>=t.y+t.height,'Mobile artwork follows text');
+   if(width===1440||width===390){
+     await assertBookingActivation(page,[heroCall,contactCall]);
+     console.log('Direct booking activation: '+label+' PASS (hero and contact; modal control preserved)');
+     await page.evaluate(()=>window.scrollTo(0,0));
+   }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
    await page.locator('#about').screenshot({path:'studio-preview/'+label+'-about.png',animations:'disabled'});
    await page.evaluate(()=>window.scrollTo(0,0));

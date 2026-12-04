@@ -68,7 +68,7 @@ export default function Landing(){
             <h1 className={styles.h1}>Know what will break. <em>Build what will last.</em></h1>
             <p className={styles.mainDesc}>I'm a hands-on AI solutions architect with 14+ years building production systems in fintech, enterprise and SaaS. I help teams identify architectural risks, ship reliable AI and fix the systems slowing them down before committing budget.</p>
             <div className={styles.ctaGroup}>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
               <a href={withBasePath("/audit/")} className={styles.btnSecondary} data-source="hero_premortem">Explore the $250 Pre-Mortem</a>
             </div>
             <ul className={styles.promises} aria-label="Approach">
