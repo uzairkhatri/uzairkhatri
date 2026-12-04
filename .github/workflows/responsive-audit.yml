@@ -64,6 +64,10 @@ jobs:
             responsive-results/1440--library-.png
             responsive-results/390--work-production-rag-.png
             responsive-results/1440--work-production-rag-.png
+            responsive-results/390--audit-.png
+            responsive-results/1440--audit-.png
+            responsive-results/390-audit-obituary-result.png
+            responsive-results/1440-audit-obituary-result.png
           retention-days: 7
           if-no-files-found: warn
       - name: Upload screenshots and findings
