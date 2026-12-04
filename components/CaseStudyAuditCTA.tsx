@@ -52,7 +52,7 @@ export default function CaseStudyAuditCTA({
         </div>
         <div className={styles.trustItem}>
           <span className={styles.trustIcon}>⚡</span>
-          <span>48-Hr Turnaround (After Scope &amp; Materials)</span>
+          <span>48-Hr Turnaround (After Scope, Complete Materials &amp; Confirmed Availability)</span>
         </div>
         <div className={styles.trustItem}>
           <span className={styles.trustIcon}>🛠️</span>

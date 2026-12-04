@@ -10,22 +10,22 @@ import Footer from "@/components/Footer";
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "ClassFlow Case Study — Live Tutoring Marketplace Architecture",
+  title: "ClassFlow Case Study — Booking, Checkout and Payout Reliability",
   description:
-    "How Uzair Khatri architected ClassFlow: an automated live tutoring marketplace unifying dynamic teacher matching, distributed lock safety with Redis Redlock, and automated Stripe payouts.",
+    "How Uzair Khatri designed ClassFlow's tutoring marketplace around booking conflicts, reliable session state and idempotent instructor payouts.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/classflow/",
   },
   openGraph: {
-    title: "ClassFlow Case Study — Live Tutoring Marketplace Architecture",
-    description: "Live tutoring marketplace platform architecture unifying dynamic matchmaking, Redis Redlock concurrency, and Stripe Connect automated ledgers.",
+    title: "ClassFlow Case Study — Booking, Checkout and Payout Reliability",
+    description: "How ClassFlow addressed booking conflicts, interrupted live sessions and payment retries with reservation holds, server-owned session state and automated payouts.",
     url: "https://uzairkhatri.com/work/classflow/",
     images: [{ url: ogImage, width: 1734, height: 907, alt: "ClassFlow Architecture Case Study" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClassFlow Case Study — Live Tutoring Marketplace Architecture",
-    description: "Live tutoring marketplace platform architecture unifying dynamic matchmaking, Redis Redlock concurrency, and Stripe Connect automated ledgers.",
+    title: "ClassFlow Case Study — Booking, Checkout and Payout Reliability",
+    description: "How ClassFlow addressed booking conflicts, interrupted live sessions and payment retries with reservation holds, server-owned session state and automated payouts.",
     images: [ogImage],
   },
 };
@@ -46,7 +46,7 @@ const decisions = [
     problem:
       "Peak registration bursts created race conditions where multiple students attempted to confirm bookings for the same teacher calendar window at the exact same moment.",
     decision:
-      "Implemented a distributed lock pattern using Redis Redlock with a 45-second lease time and atomic lease release on checkout completion, ensuring strict mutual exclusion across nodes.",
+      "Implemented a distributed lock pattern using Redis Redlock with a 45-second lease time and atomic lease release on checkout completion, intended to coordinate concurrent reservation attempts across nodes within the lease boundary.",
     tradeoff:
       "Introduced a hard operational dependency on Redis cluster availability, backed by automated fallback to database row-level locking during failovers.",
   },
@@ -84,7 +84,7 @@ const constraints = [
   {
     label: "Financial Precision",
     title: "Idempotent Automated Ledgers",
-    text: "Automating hundreds of daily instructor payouts via Stripe Connect required strict idempotency to prevent duplicate transfers or ledger balance drift.",
+    text: "Automating instructor payouts via Stripe Connect required strict idempotency to prevent duplicate transfers or ledger balance drift.",
   },
 ];
 
@@ -115,6 +115,36 @@ const failureModes = [
   },
 ];
 
+const businessRisks = [
+  {
+    title: "Two customers want the same seat",
+    risk: "Two students could click Book within 50ms and both be charged for one instructor slot.",
+    defense: "A 45-second reservation lease before checkout, with a documented database row-lock fallback.",
+    reading: { title: "Why two customers can book the same slot", href: "/library/double-booking-race-conditions/" },
+  },
+  {
+    title: "A payment confirmation arrives twice",
+    risk: "A dropped or retried webhook could delay a payment update or trigger another instructor payout.",
+    defense: "Signature verification and an idempotent transactional outbox in PostgreSQL.",
+    reading: { title: "Why your system pays the same customer twice", href: "/library/duplicate-payments-webhook-retries/" },
+  },
+  {
+    title: "A student loses their connection mid-class",
+    risk: "A temporary network interruption could mark a student absent or end a session early.",
+    defense: "Server-owned session timers with a documented 90-second reconnection window.",
+  },
+  {
+    title: "Demand spikes when popular slots open",
+    risk: "Schedule-table contention could exhaust available connections and leave customers waiting.",
+    defense: "Connection pooling and read-replica routing for availability searches, with serialized booking writes.",
+  },
+  {
+    title: "Every booking creates more manual work",
+    risk: "Coordinators had to match teachers across time zones and reconcile weekly spreadsheet payouts.",
+    defense: "Heuristic teacher matching and automated commission calculations and payout dispatch.",
+  },
+];
+
 const timeline = [
   ["Phase 01", "Architecture and operational discovery. Audited teacher scheduling workflows, identified race condition vectors, and formalized the state machine spec."],
   ["Phase 02", "Built the dynamic matchmaking algorithm: timezone resolution matrix, instructor scoring criteria, and fast ranking pipeline."],
@@ -138,12 +168,12 @@ const outcomes = [
   {
     value: "Mutex-Gated",
     label: "Slot reservation safety",
-    note: "Atomic reservation leases via Redis Redlock preventing concurrent checkout collisions.",
+    note: "Atomic reservation leases via Redis Redlock designed to reduce concurrent checkout collisions.",
   },
   {
     value: "Idempotent",
     label: "Automated payout dispatch",
-    note: "All instructor disbursements computed and transferred idempotently via Stripe Connect webhooks.",
+    note: "Documented idempotent payout workflow for instructor disbursements via Stripe Connect.",
   },
 ];
 
@@ -158,8 +188,8 @@ export default function ClassFlowCaseStudy() {
         ]}
       />
       <TechArticleJsonLd
-        title="ClassFlow Case Study — Live Tutoring Marketplace Architecture"
-        description="How Uzair Khatri architected ClassFlow: an automated live tutoring marketplace unifying dynamic teacher matching, distributed lock safety with Redis Redlock, and automated Stripe payouts."
+        title="ClassFlow Case Study — Booking, Checkout and Payout Reliability"
+        description="How Uzair Khatri designed ClassFlow's tutoring marketplace around booking conflicts, reliable session state and idempotent instructor payouts."
         url="https://uzairkhatri.com/work/classflow/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
       />
@@ -174,46 +204,51 @@ export default function ClassFlowCaseStudy() {
               <span className={styles.tag}>Lead Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
-              ClassFlow <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>Live Tutoring Marketplace Architecture</span>
+              ClassFlow <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>One seat. Two customers. What happens next?</span>
             </h1>
             <p className={styles.heroSub}>Automated Global Tutoring &amp; Scheduling Engine</p>
             <p className={styles.heroDesc}>
-              How I architected a high-concurrency education marketplace unifying heuristic tutor matchmaking across global timezones,
-              distributed lock safety with Redis Redlock to prevent double-booking, and automated Stripe Connect teacher payouts.
+              A tutoring marketplace has to protect three things at once: the customer's booking, the teacher's time and the money moving between them. ClassFlow replaced manual scheduling and payout workflows with automated paths designed around those risks.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>Automated</strong> scheduling</span>
-              <span><strong>Dynamic</strong> match scoring</span>
-              <span><strong>Mutex-gated</strong> reservations</span>
+              <span><strong>45-second</strong> reservation hold</span>
+              <span><strong>90-second</strong> reconnection window</span>
+              <span><strong>Automated</strong> instructor payouts</span>
             </div>
           </div>
           <ProjectVisual type="classflow" variant="hero" />
         </div>
       </header>
 
-      <section className={styles.section} aria-label="The problem">
+      <section className={styles.section} aria-label="The business pre-mortem">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>The problem</p>
-          <h2 className={styles.sectionTitle}>
-            Scaling class volume choked on spreadsheets and race conditions.
-          </h2>
-          <div className={styles.prose}>
-            <p>
-              ClassFlow was growing rapidly, and growing enrollment required increasing
-              operational overhead to manually match instructors, reconcile cross-timezone calendars,
-              and prevent double-booking collisions.
-            </p>
-            <p>
-              When popular teachers opened availability slots, registration surges routinely caused
-              concurrent race conditions where multiple students paid for the exact same session,
-              forcing awkward customer support interventions and refunds.
-            </p>
-            <p>
-              The challenge was to engineer an autonomous, fault-tolerant backbone: dynamic algorithmic
-              matching, atomic reservation locks, live session telemetry, and automated financial
-              disbursements.
-            </p>
+          <p className={styles.eyebrow}>The pre-mortem</p>
+          <h2 className={styles.sectionTitle}>Five ways a busy booking day could hurt the business.</h2>
+          <p className={styles.sectionDesc}>
+            These scenarios illustrate the risks addressed by ClassFlow&apos;s documented architecture. They are not a count of incidents prevented or a claim of independently verified financial savings.
+          </p>
+          <div className={styles.failureGrid} style={{ marginTop: "1.5rem" }}>
+            {businessRisks.map((risk, index) => (
+              <article className={styles.failureCard} key={risk.title}>
+                <div className={styles.failureHeader}>
+                  <span className={styles.failureTag}>Risk {String(index + 1).padStart(2, "0")}</span>
+                  <h3>{risk.title}</h3>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.failureLabel}>Business exposure</span>
+                  <p>{risk.risk}</p>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.defenseLabel}>Architectural defense</span>
+                  <p>{risk.defense}</p>
+                  {risk.reading && <p><a href={withBasePath(risk.reading.href)}>{risk.reading.title} &rarr;</a></p>}
+                </div>
+              </article>
+            ))}
           </div>
+          <p className={styles.sectionDesc} style={{ marginTop: "1.5rem" }}>
+            Building a marketplace with similar risks? A <a href={withBasePath("/audit/")}>fixed-scope $250 Architecture Pre-Mortem</a> can examine one agreed booking, payment or reliability problem before you commit to a solution.
+          </p>
         </div>
       </section>
 
@@ -330,10 +365,7 @@ export default function ClassFlowCaseStudy() {
               </div>
             </div>
             <p className={styles.diagramNote}>
-              Lock-safe by design. Concurrent booking collisions are intercepted at the Redis mutex layer
-              before persisting database reservations or charging payment intents. Architecture patterns and
-              execution stages are presented for evaluation; private client telemetry and production schedules are
-              omitted where independent public benchmarks are not available.
+              The reservation layer was designed to reject competing checkout attempts before database writes or payment requests. A lease is not a permanent correctness guarantee. The database must remain the authoritative booking boundary. Architecture patterns and execution stages are presented for evaluation; private client telemetry and independent production benchmarks are not available.
             </p>
           </div>
         </div>
@@ -343,11 +375,10 @@ export default function ClassFlowCaseStudy() {
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Failure modes & defenses</p>
           <h2 className={styles.sectionTitle}>
-            How distributed concurrency failures are caught and neutralized.
+            The engineering controls behind those business risks.
           </h2>
           <p className={styles.sectionDesc}>
-            High-concurrency platforms break at the seams when race conditions occur. These are the critical
-            failure modes stress-tested before launch and the exact safeguards built to handle them.
+            These are the documented failure modes and safeguards. Their effectiveness depends on the transaction boundaries, retry behavior and failover conditions.
           </p>
           <div className={styles.failureGrid}>
             {failureModes.map((f) => (
@@ -370,6 +401,18 @@ export default function ClassFlowCaseStudy() {
         </div>
       </section>
 
+      <section className={styles.section} aria-label="Engineering review boundaries">
+        <div className={styles.sectionInner}>
+          <p className={styles.eyebrow}>What I would verify before release</p>
+          <h2 className={styles.sectionTitle}>A reservation lock is not enough on its own.</h2>
+          <div className={styles.prose}>
+            <p>For a new booking system, I would verify that both the normal reservation path and any database fallback enforce the same durable uniqueness invariant. I would test lease expiry during checkout, reject stale reservation ownership at commit, and reconcile late payments.</p>
+            <p>For payouts, I would verify durable event deduplication, atomic processing state, provider-side idempotency, and reconciliation of missing confirmations. These are review recommendations, not additional claims about the historical implementation.</p>
+            <p>The corresponding business measures are booking conflicts, duplicate charges, payout exceptions and time to recover an interrupted session. No independently verified baseline or improvement figures are available for publication.</p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.sectionDark} aria-label="Build timeline">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Delivery sequence</p>
@@ -388,10 +431,9 @@ export default function ClassFlowCaseStudy() {
       <section className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
-          <h2 className={styles.sectionTitle}>Measurable operational transformation.</h2>
+          <h2 className={styles.sectionTitle}>What changed in the documented workflows.</h2>
           <p className={styles.sectionDesc}>
-            Transitioned manual scheduling and payout workflows into automated system paths as booking volume scaled,
-            while mitigating double-booking collisions during surge windows.
+            Manual scheduling and payout workflows transitioned into automated system paths. The reservation and payment controls address concurrency and duplicate-processing risks; quantified improvements are not available for independent verification.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (
@@ -408,9 +450,9 @@ export default function ClassFlowCaseStudy() {
       <section className={styles.cta} aria-label="Call to action">
         <div className={styles.ctaInner}>
           <CaseStudyAuditCTA
-            focusArea="Marketplace & Real-Time Operational Architecture"
-            title="Scaling a complex marketplace or booking platform?"
-            description="Mitigate double-booking race conditions, WebSocket state desyncs, and payment reconciliation failures before scaling transaction volume."
+            focusArea="Pre-Mortem for Booking, Checkout & Payouts"
+            title="Could two customers pay for your last available slot?"
+            description="A fixed-scope $250 Pre-Mortem examines one agreed booking, checkout or payout problem. Get 3–5 pages of prioritized findings and recommended fixes, plus a 30-minute walkthrough."
           />
           <div className={styles.ctaActions} style={{ marginTop: "1.5rem" }}>
             <a href={withBasePath("/#work")} className={styles.ctaSecondary}>
