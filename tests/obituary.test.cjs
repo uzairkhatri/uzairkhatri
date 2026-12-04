@@ -12,7 +12,7 @@ function load(file){
   const m={exports:{}};cache.set(file,m);
   const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   const resolve=(name)=>{
-    if(name.endsWith('.css'))return {};
+    if(name.endsWith('.css'))return {__esModule:true,default:{}};
     if(name==='@/components/siteLinks')return {withBasePath:x=>x};
     if(name==='@/components/analytics')return {trackEvent:()=>{}};
     if(name.startsWith('.')){
