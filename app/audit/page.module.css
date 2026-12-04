@@ -798,3 +798,37 @@
   .dashboardBody { grid-template-columns: minmax(0, 1fr); }
   .consoleStage { min-width: 0; }
 }
+
+/* Buyer-first Pre-Mortem, reusing the audit palette and button styles. */
+.hero h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.035em}
+.hero h1 em{font-style:italic}
+.editorialSection{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:clamp(32px,4.5vw,66px) 0;scroll-margin-top:20px}
+.editorialSection .sectionHeading h2,.toolPanel h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:-.035em}
+.editorialSection .sectionHeading p{max-width:750px;margin-inline:auto}
+.obituaryPanel,.toolPanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;padding:clamp(18px,3vw,36px);margin-top:28px;border:1px solid rgba(216,169,67,.35);border-radius:8px;background:linear-gradient(145deg,var(--audit-panel),var(--audit-bg))}
+.obituaryForm{display:grid;gap:16px;min-width:0}
+.obituaryForm label{display:grid;gap:8px;min-width:0;font-size:.9rem;font-weight:600;color:#f7f7f5}
+.obituaryForm select{width:100%;min-width:0;max-width:100%;height:48px;padding:0 10px;border:1px solid rgba(216,169,67,.36);border-radius:6px;background:#0a0c0e;color:#f7f7f5;font:inherit;font-size:.85rem;text-overflow:ellipsis}
+.obituaryForm button:disabled{opacity:.55;cursor:not-allowed}
+.obituaryOutput{min-width:0;min-height:430px;border-left:1px solid rgba(216,169,67,.25);padding-left:clamp(16px,2vw,28px)}
+.obituaryCard h3{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.35rem,2vw,1.9rem);line-height:1.25;margin:0 0 14px}
+.obituaryCard p,.toolPanel p,.failureCard p{font-size:.92rem;line-height:1.6;color:rgba(255,255,255,.76);margin:0 0 12px;overflow-wrap:anywhere}
+.scenarioLabel,.obituaryCard .scenarioLabel,.toolPanel .scenarioLabel,.failureCard .scenarioLabel{color:var(--audit-gold-bright);font:700 .7rem/1.5 var(--font-space-mono),monospace;letter-spacing:.06em;margin:0 0 12px}
+.editorialNote,.toolPanel .editorialNote{font-size:.8rem;line-height:1.55;color:rgba(255,255,255,.62);margin:0}
+.inlineActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.inlineActions :is(a,button){min-width:0;white-space:normal;text-align:center;min-height:44px;max-width:100%}
+.copyStatus,.toolPanel .copyStatus{min-height:1.4em;font-size:.8rem;color:var(--audit-gold-bright);margin:8px 0 0;line-height:1.4}
+.failureGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.failureCard{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(161,184,185,.18);border-radius:8px;background:var(--audit-panel);padding:clamp(16px,2vw,24px)}
+.failureCard h3{font-size:1rem;line-height:1.45;margin:0 0 14px}
+.failureCard a{margin-top:auto;padding-top:10px;color:var(--audit-gold-bright);font-size:.88rem;text-decoration:underline}
+.defenseArrow{color:var(--audit-gold-bright);font-weight:700}
+.toolPanel{margin-top:0;align-items:center}
+.toolPanel h2{font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.1;margin:0 0 16px}
+.commandPanel{min-width:0;border:1px solid rgba(216,169,67,.25);border-radius:6px;padding:16px;background:#070c0e}
+.commandPanel pre{margin:0 0 12px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .85rem/1.6 var(--font-space-mono),monospace;color:#f7f7f5}
+.sampleLabel{position:absolute;z-index:2;right:12px;top:12px;background:var(--audit-bg);border:1px solid var(--audit-gold);color:var(--audit-gold-bright);padding:6px 10px;border-radius:4px;font:700 .65rem/1.4 var(--font-space-mono),monospace}
+.editorialSection .dashboard{margin-top:28px}
+.editorialSection :is(a,button,select,[tabindex]):focus-visible{outline:2px solid var(--audit-gold-bright);outline-offset:3px}
+@media(max-width:860px){.obituaryPanel,.toolPanel{grid-template-columns:1fr}.failureGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.obituaryOutput{border-left:0;border-top:1px solid rgba(216,169,67,.25);padding:20px 0 0;min-height:510px}}
+@media(max-width:480px){.editorialSection{width:calc(100% - 32px);padding:32px 0}.obituaryPanel,.toolPanel{padding:14px;gap:16px}.failureGrid{grid-template-columns:1fr}.inlineActions{align-items:stretch;flex-direction:column}.inlineActions :is(a,button){width:100%}.obituaryOutput{min-height:590px}.commandPanel{padding:12px}}

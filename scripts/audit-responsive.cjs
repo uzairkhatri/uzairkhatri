@@ -56,11 +56,11 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
         }
         if (path === '/audit/' && (width===390 || width===1440)) {
           try {
-            const heading = page.getByRole('heading',{level:1,name:/What will break\s*when this goes live\?/});
+            const heading = page.getByRole('heading',{level:1,name:/Know what will break\s*before you build it\./});
             const headingBox = await heading.boundingBox();
             if (!headingBox || headingBox.y >= 900) issues.push('Audit buyer headline must be on the first screen');
             const hero = page.locator('main > section').first();
-            if (!/\$250 Pre-Mortem examines one agreed technical problem/.test(await hero.innerText())) issues.push('Audit hero missing fixed price or one-problem scope');
+            if (!/one AI or architecture problem/.test(await hero.innerText()) || !/Fixed \$250/.test(await hero.innerText())) issues.push('Audit hero missing fixed price or one-problem scope');
             const pricing = page.locator('#pricing-tiers');
             const paid = pricing.locator('article').filter({has:page.getByRole('heading',{name:'Production Architecture Pre-Mortem',exact:true})});
             if ((await paid.locator('[class*="tierPriceSub"]').textContent()).trim()!=='flat fee') issues.push('Paid audit badge should not promise unconditional turnaround');
@@ -71,11 +71,27 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
               return Boolean(pricing && recruiter && pricing.compareDocumentPosition(recruiter) & Node.DOCUMENT_POSITION_FOLLOWING);
             });
             if (!ordered || await page.locator('[data-source="audit_recruiter_banner"]').count()!==3) issues.push('Recruiter access should follow buyer pricing');
-            await hero.getByRole('link',{name:'See the $250 Pre-Mortem scope',exact:true}).click();
-            await page.waitForURL(url=>url.hash==='#pricing-tiers',{timeout:5000});
-            await paid.getByRole('link',{name:/Request Architecture Pre-Mortem/}).click();
+            const sectionOrder = await page.evaluate(()=>['obituary','failure-examples','readiness-tool','sample-report','pricing-tiers','sample-console','request-audit'].map(id=>document.getElementById(id)?.getBoundingClientRect().top));
+            if(sectionOrder.some((v,i)=>v==null||(i>0&&v<=sectionOrder[i-1]))) issues.push('Audit section order incorrect');
+            const obituary=page.locator('#obituary');
+            await obituary.locator('select').nth(0).selectOption('ai');
+            await obituary.locator('select').nth(1).selectOption('unknown');
+            await obituary.locator('select').nth(2).selectOption('critical');
+            await obituary.getByRole('button',{name:/Write my project obituary/}).click();
+            if(!/Possible cause of failure/.test(await obituary.innerText()) || !/human review/.test(await obituary.innerText())) issues.push('Obituary missing deterministic result or risk boundary');
+            if(!(await obituary.getByRole('link',{name:'Read the relevant framework'}).getAttribute('href')).endsWith('/evaluating-ai-prototype-production-readiness/')) issues.push('Obituary framework link incorrect');
+            if(await page.locator('#failure-examples article').count()!==5) issues.push('Missing failure examples');
+            if(!/production-ai-readiness audit \./.test(await page.locator('#readiness-tool pre').innerText())) issues.push('CLI command missing');
+            await page.locator('#request-audit select[name="engagementType"]').selectOption('Implementation & Advisory (Custom Quote)');
+            await obituary.getByRole('link',{name:'Request a $250 Pre-Mortem',exact:true}).click();
+            await page.waitForURL(url=>url.hash==='#request-audit',{timeout:5000});
+            if(await page.locator('#request-audit select[name="engagementType"]').inputValue()!=='Production Architecture Pre-Mortem ($250 Flat)') issues.push('Obituary CTA did not preselect paid review');
+            await page.locator('#request-audit select[name="engagementType"]').selectOption('Implementation & Advisory (Custom Quote)');
+            await hero.getByRole('link',{name:/Request a \$250 Pre-Mortem/}).click();
             await page.waitForURL(url=>url.hash==='#request-audit',{timeout:5000});
             if (!(await page.locator('#request-audit form').isVisible())) issues.push('Paid audit request form must remain accessible');
+            if(await page.locator('#request-audit select[name="engagementType"]').inputValue()!=='Production Architecture Pre-Mortem ($250 Flat)') issues.push('Hero CTA did not preselect paid review');
+            await page.screenshot({path:'responsive-results/'+width+'-audit-obituary-result.png',fullPage:true,animations:'disabled'});
             await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
             if (!issues.length) console.log('Audit buyer offer and CTA journey: '+width+'px PASS');
           } catch(error) { issues.push('Audit buyer journey: '+error.message); }

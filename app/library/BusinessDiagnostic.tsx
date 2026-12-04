@@ -3,12 +3,10 @@
 import { useRef, useState, useEffect } from "react";
 import { withBasePath } from "@/components/siteLinks";
 import { trackEvent } from "@/components/analytics";
-import { diagnose, problems, type Problem, type Evidence, type Impact } from "./diagnostic";
+import { diagnose, problems, evidenceOptions, impactOptions, type Problem, type Evidence, type Impact } from "./diagnostic";
 import styles from "./diagnostic.module.css";
 
 const steps = ["Business problem", "Evidence", "Risk boundary"];
-const evidenceOptions = [["measured", "A reliable baseline", "We know the current volume, cost or failure rate."], ["partial", "Some measurements", "We have data, but gaps remain."], ["unknown", "Observations and complaints", "We have not measured the workflow yet."]] as const;
-const impactOptions = [["reversible", "Easy to reverse", "Small operational inconvenience."], ["significant", "Customer disruption", "Meaningful downtime, delay or rework."], ["critical", "Consequential failure", "Financial, privacy, safety or regulatory consequences."]] as const;
 const problemOptions = Object.entries(problems);
 
 export default function BusinessDiagnostic() {
