@@ -25,3 +25,6 @@ export function diagnose(problem: Problem, evidence: Evidence, impact: Impact) {
       : "Do not buy a solution yet. Establish a representative baseline of the current process, including failures and rework.";
   return { ...selected, firstStep, gate };
 }
+
+export const evidenceOptions = [["measured", "A reliable baseline", "We know the current volume, cost or failure rate."], ["partial", "Some measurements", "We have data, but gaps remain."], ["unknown", "Observations and complaints", "We have not measured the workflow yet."]] as const;
+export const impactOptions = [["reversible", "Easy to reverse", "Small operational inconvenience."], ["significant", "Customer disruption", "Meaningful downtime, delay or rework."], ["critical", "Consequential failure", "Financial, privacy, safety or regulatory consequences."]] as const;
