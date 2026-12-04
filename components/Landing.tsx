@@ -77,7 +77,7 @@ export default function Landing(){
           </div>
           <figure className={styles.architecture} data-studio-renderer="static">
             {/* The original approved mockup's illustration, not a recreation. Text and CTAs outside it are real HTML. */}
-            <img src={withBasePath("/img/hero/approved-gold-architecture.webp")} width={818} height={448} fetchPriority="high" loading="eager" alt="AI-driven solution architecture: business goals, architecture and execution connected to agentic systems, data and knowledge, application integrations and cloud scale; outcomes include measurable impact, AI governance and continuous evolution." />
+            <img src={withBasePath("/img/hero/approved-gold-architecture.webp")} srcSet={`${withBasePath("/img/hero/approved-gold-architecture-480.webp")} 480w, ${withBasePath("/img/hero/approved-gold-architecture.webp")} 818w`} sizes="(max-width: 520px) 100vw, (max-width: 1000px) 820px, 56vw" width={818} height={448} fetchPriority="high" loading="eager" alt="AI-driven solution architecture: business goals, architecture and execution connected to agentic systems, data and knowledge, application integrations and cloud scale; outcomes include measurable impact, AI governance and continuous evolution." />
             <a className={styles.artDetail} href={withBasePath("/img/hero/approved-gold-architecture.webp")} target="_blank" rel="noreferrer">View architecture illustration ↗</a>
           </figure>
         </div>
@@ -91,7 +91,7 @@ export default function Landing(){
         <div className={styles.aboutInner}>
           <figure className={styles.aboutPortrait}>
             <div className={styles.portraitBackdrop} aria-hidden="true"/>
-            <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 300px, 480px"/>
+            <Image src={withBasePath("/img/profile/hero-portrait-960.webp")} alt="Uzair Khatri" width={1200} height={1500} className={styles.portraitImg} sizes="(max-width: 760px) 300px, 480px"/>
             <figcaption>Uzair Khatri <span>Builder turned architect · 14+ years in production</span></figcaption>
           </figure>
           <div className={styles.aboutContent}>

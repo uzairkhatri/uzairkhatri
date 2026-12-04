@@ -39,12 +39,12 @@ export default function AIAuditServicePage() {
       />
       <FeaturedLanding
         eyebrow="2-Week Rapid Architecture Diagnostic"
-        title={<>Eliminate hidden AI failure points <em>before your customers find them.</em></>}
-        intro="A surgical 14-day review of your LLM pipelines, vector retrieval, cloud billing, and concurrency boundaries. You leave with reproducible test cases, concrete code diffs, and a prioritized remediation plan—zero multi-month consulting lock-in."
-        proof="Backed by our open-source Production AI Readiness assessment suite and structured evaluation rubrics used prior to customer launch."
-        primaryLabel="Request Audit Scope"
+        title={<>The full audit, <em>when one risk isn’t enough.</em></>}
+        intro="The $250 Pre-Mortem covers one agreed problem. This 2-week audit covers the whole AI system: data boundaries and prompt injection, token and cloud cost, model failover and blocking paths, and agent state and regression testing. You leave with reproducible test cases, concrete code diffs and a prioritized remediation plan, with no multi-month consulting lock-in."
+        proof="Backed by my open-source Production AI Readiness CLI and structured evaluation rubrics used before customer launch."
+        primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Try Interactive AI Readiness Check"
+        secondaryLabel="Start smaller: $250 Pre-Mortem"
         secondaryHref={withBasePath("/audit/")}
         stats={[
           { value: "14 Days", label: "Fixed sprint from repository ingestion to executive readout" },

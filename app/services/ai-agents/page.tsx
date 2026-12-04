@@ -39,12 +39,12 @@ export default function AIAgentsServicePage() {
       />
       <FeaturedLanding
         eyebrow="Agentic AI Workflows & Runtimes"
-        title={<>Multi-agent systems designed for <em>unforgiving production.</em></>}
-        intro="I architect stateful, error-isolated multi-agent workflows using LangGraph, explicit tool contracts, deterministic guardrails, and asynchronous task queues that survive third-party rate limits, context bloat, and unsafe tool invocations."
+        title={<>AI agents that don’t <em>freeze, loop or go rogue.</em></>}
+        intro="An agent demo runs one task for a patient audience. In production, agents get stuck, loop until the bill arrives, return answers your app cannot read, and call tools they should not. I design agent workflows with clear limits: isolated failures, schema-checked outputs, token caps, and human approval before risky actions."
         proof="Grounded in multi-agent production orchestration, open-source FastAPI + LangGraph agent team architecture, and strict evaluation harnesses."
-        primaryLabel="Discuss Agent Architecture"
+        primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Read Architecture Case Study"
+        secondaryLabel="See six ways an AI prototype fails"
         secondaryHref={withBasePath("/work/wellows/")}
         stats={[
           { value: "Checkpointed", label: "Resumable graph state across partial API outages" },

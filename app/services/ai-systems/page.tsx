@@ -38,18 +38,12 @@ export default function AISystemsServicePage() {
       />
       <FeaturedLanding
         eyebrow="Production RAG & Enterprise AI Architecture"
-        title={
-          <>
-            AI systems built for{" "}
-            <em>grounded accuracy,</em>{" "}
-            not prompt theater.
-          </>
-        }
-        intro="Most enterprise AI prototypes fail between staging and production because retrieval quality, authorization filtering, model failover, and evaluation gates were never designed as system boundaries. I architect deterministic RAG pipelines and model-agnostic AI platforms your engineering team can operate safely."
-        proof="Backed by open-source hybrid retrieval reference architecture (Next.js + FastAPI + Qdrant), production AI audit scorecards, and enterprise workflow integrations."
-        primaryLabel="Discuss AI Systems Architecture"
+        title={<>Make AI useful <em>on your real data.</em></>}
+        intro="Most AI prototypes look great in the demo and fail in production: they answer from the wrong documents, show users data they shouldn’t see, break when a model provider goes down, and nobody can tell whether they are getting better or worse. I design RAG and AI systems with retrieval quality, access control, model failover and evaluation built in from the start, so your team can run them, not just demo them."
+        proof="Backed by my open-source RAG reference with retrieval evaluation gates in CI, my Production AI Readiness CLI, and enterprise document workflow work."
+        primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Run the Interactive AI Readiness Audit"
+        secondaryLabel="Start with a $250 Pre-Mortem"
         secondaryHref={withBasePath("/audit/")}
         stats={[
           { value: "Hybrid RAG", label: "Dense semantic + BM25 lexical fusion retrieval" },
@@ -214,9 +208,9 @@ export default function AISystemsServicePage() {
                   <p className={styles.eyebrow}>Verifiable Public Proof</p>
                   <h3>Inspect the Open-Source Production RAG Reference Repository</h3>
                   <p>
-                    Review concrete implementation code for Next.js + FastAPI + Qdrant hybrid retrieval, confidence
-                    abstention gates, and dockerized evaluation scripts in public GitHub source alongside our detailed
-                    architectural breakdown.
+                    Review a runnable local reference for lexical retrieval and reranking, citations, confidence
+                    abstention and Recall@5/MRR evaluation gates in CI, alongside my detailed architectural breakdown.
+                    It demonstrates evaluation patterns; it is not a deployed customer system.
                   </p>
                 </div>
                 <div className={styles.proofActions}>

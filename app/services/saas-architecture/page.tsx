@@ -39,12 +39,12 @@ export default function SaaSArchitectureServicePage() {
       />
       <FeaturedLanding
         eyebrow="High-Concurrency Distributed Backends"
-        title={<>Scalable SaaS architecture engineered for <em>zero data corruption.</em></>}
-        intro="When fast-growing platforms hit traffic spikes, premature microservices, naive distributed locks, and synchronous webhook handlers break first. I architect ACID-safe transactional backends, transactional outbox pipelines, and resilient event ingestion tailored to your real team topology."
-        proof="Backed by an open-source Go + PostgreSQL high-throughput event platform reference implementation alongside multi-tenant B2B and loyalty ledger architectures."
-        primaryLabel="Discuss Architecture Bottleneck"
+        title={<>Scale without <em>rebuilding.</em></>}
+        intro="When traffic spikes, the first things to break are rarely the ones you would guess: retried webhooks that pay a customer twice, two customers booking the same slot, balances that drift, a database that melts when a cache expires. I find and fix those failure points in the system you already run, before anyone proposes a rewrite or a move to microservices."
+        proof="Backed by my open-source Python event platform reference (Kafka-style streaming, idempotent workers, retries and dead-letter queues on PostgreSQL and Redis) and the cashback ledger and booking marketplace work in my case studies."
+        primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Read Savyour Case Study"
+        secondaryLabel="See five ways sale day can go wrong"
         secondaryHref={withBasePath("/work/savyour/")}
         stats={[
           { value: "ACID + Keys", label: "Idempotent ledger writes preventing double-spend races" },
