@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -151,6 +152,8 @@ export default function IntegrateWithoutReplacingArticle() {
           </p>
 
           <p>For a documented example of conventional document capture, routing and access controls in regulated operations, see the <a href={withBasePath("/work/efu-life/")}>enterprise insurer workflow case study</a>. It illustrates why digitizing documents is only one part of the workflow.</p>
+
+          <AuthorBox />
 
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Need AI capability around a mission-critical legacy platform?</h3>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -140,6 +141,8 @@ export default function DuplicatePaymentsArticle() {
             <a href={withBasePath("/library/growth-outpaces-software/")}>What to Do When Growth Outpaces Your Software</a>, and the{" "}
             <a href={withBasePath("/work/savyour/")}>Savyour sale-day case study</a>.
           </p>
+
+          <AuthorBox />
 
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Not sure your payment flow survives a duplicate webhook?</h3>

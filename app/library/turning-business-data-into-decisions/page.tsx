@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -156,6 +157,8 @@ export default function BusinessDataDecisionsArticle() {
             <a href={withBasePath("/work/production-rag/")}>Hybrid RAG &amp; Grounded Retrieval Reference</a>, and{" "}
             <a href={withBasePath("/services/ai-systems/")}>Production AI &amp; Retrieval Systems Advisory</a>.
           </p>
+
+          <AuthorBox />
 
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Drowning in spreadsheets and conflicting metrics?</h3>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -160,6 +161,8 @@ export default function FirstTenKAiInvestmentArticle() {
             <a href={withBasePath("/services/ai-audit/")}>2-Week AI Architecture &amp; Cost Audit Sprint</a>, and{" "}
             <a href={withBasePath("/audit/")}>Interactive Production Readiness Self-Assessment</a>.
           </p>
+
+          <AuthorBox />
 
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Planning a lean first AI initiative?</h3>

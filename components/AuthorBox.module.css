@@ -1,0 +1,9 @@
+.box{display:flex;gap:1.1rem;align-items:flex-start;margin:2.2rem 0 1.4rem;padding:1.2rem 1.3rem;border:1px solid #b89b6744;border-radius:10px;background:#141517}
+.photo{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #e8b960}
+.body{min-width:0}
+.kicker{margin:0;color:#e8b960;font:700 .64rem/1.4 var(--font-space-mono),"Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.name{margin:.15rem 0 0;font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:1.3rem;color:#f5f3f0}
+.role{margin:.15rem 0 .5rem;color:#b6c0c3;font-size:.85rem;line-height:1.45}
+.line{margin:0;color:#ddd7ce;font-size:.92rem;line-height:1.55}
+.line a{color:#e8b960;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){.box{flex-direction:column}.photo{width:64px;height:64px}}
