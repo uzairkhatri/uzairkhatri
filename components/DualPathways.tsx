@@ -166,7 +166,7 @@ export default function DualPathways() {
               <div className={styles.pathwayText}>
                 <span className={styles.pathwayTitle}>FOR HIRING TEAMS</span>
                 <span className={styles.pathwayDesc}>
-                  Staff, Principal &amp; AI Architect Roles &middot; Uzair Khatri (Uzair Iqbal)
+                  Staff, Principal &amp; AI Architect Roles &middot; Uzair Khatri
                 </span>
               </div>
             </div>
