@@ -1119,10 +1119,6 @@ export default function AuditPage() {
           </div>
         </section>
 
-        <section className={styles.editorialSection} id="sample-console" aria-labelledby="sample-console-title">
-          <div className={styles.sectionHeading}><span>Illustrative sample console</span><h2 id="sample-console-title">See how a review is structured.</h2><p>Illustrative benchmarks only — not live customer data or results.</p></div>
-          <AuditDashboard />
-        </section>
 
         <section className={styles.formSection} id="request-audit">
           {status === "success" ? (

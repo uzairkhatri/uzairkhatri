@@ -302,3 +302,6 @@
 .chip{background:none;border:0;border-radius:0;padding:.3rem .5rem .3rem 0;color:#e0bb80}
 .architecture,.card,.metric{background:#121a1f;border-color:#cfc1a726;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.card,.metric{transform:none!important;transition:none!important}}
+
+/* Site-wide heading style: serif, matching the homepage. */
+.title,.heading{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:-.03em}
