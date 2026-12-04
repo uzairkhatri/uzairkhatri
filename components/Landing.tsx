@@ -2,14 +2,10 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
+import { BOOKING_URL, CV_URL, PRIMARY_NAV_LINKS, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
-// Shared with SubPageNav: keep labels and order identical across the site.
-const links = [
-  ["Services", "/#services"], ["Case Studies", "/case-studies/"], ["Problem Library", "/library/"],
-  ["$250 Pre-Mortem", "/audit/"], ["About", "/#about"],
-] as const;
+const links = PRIMARY_NAV_LINKS;
 
 const icons = {
   calendar:"M5 3v4m14-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
@@ -51,14 +47,14 @@ export default function Landing(){
           <div className={styles.desktopLinks}>
             {links.map(([label,href])=><a key={href} href={withBasePath(href)}>{label}</a>)}
             <a href={CV_URL} data-source="hero_nav_cv">CV</a>
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-source="hero_nav">Book a call ↗</a>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Book a call ↗</a>
           </div>
           <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}>
             <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
             <div className={styles.menuPanel}>
               {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={closeMenu}>{label}</a>)}
-              <a href={CV_URL} data-source="hero_mobile_menu">CV (PDF)</a>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-source="hero_mobile_menu" onClick={closeMenu}>Book a call ↗</a>
+              <a href={CV_URL} data-source="hero_mobile_menu" onClick={closeMenu}>CV</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="hero_mobile_menu" onClick={closeMenu}>Book a call ↗</a>
             </div>
           </details>
         </nav>

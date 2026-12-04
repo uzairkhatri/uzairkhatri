@@ -7,10 +7,12 @@
 .topNavCta{border:1px solid #cfc1a750;border-radius:6px;padding:.75rem 1rem;color:#e0bb80;white-space:nowrap}
 .mobileMenu{display:none;position:relative;flex:none}
 .topNav :is(a,summary):focus-visible{outline:2px solid #e0bb80;outline-offset:3px}
-@media(max-width:1060px){
+@media(max-width:1180px){
  .inner{padding-block:.7rem}.topNavRight{display:none}.mobileMenu{display:block}
  .mobileMenu summary{min-height:44px;display:flex;align-items:center;gap:.65rem;list-style:none;border:1px solid #cfc1a750;border-radius:6px;padding:.6rem .85rem;cursor:pointer}
  .mobileMenu summary::-webkit-details-marker{display:none}
  .menuPanel{position:absolute;top:calc(100% + .5rem);right:0;width:min(260px,calc(100vw - 2rem));display:grid;padding:.5rem;border:1px solid #cfc1a750;border-radius:8px;background:#121a1f;box-shadow:0 16px 45px #0006}
  .menuPanel a{padding:.75rem;min-height:44px;border-bottom:1px solid #cfc1a726}.menuPanel a:last-child{border:0;color:#e0bb80}
 }
+
+@media(min-width:1181px){.topNavRight{white-space:nowrap;gap:clamp(.6rem,1.05vw,1rem)}}

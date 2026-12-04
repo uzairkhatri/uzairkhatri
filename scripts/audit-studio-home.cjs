@@ -71,8 +71,9 @@ async function assertBookingActivation(page, calls) {
    assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/Based in Karachi · working remotely/);
    assert.equal(await page.locator('#about article').count(),3);
    assert.match(await page.locator('#about h2').innerText(),/Architecture you can’t build is just a diagram/);
-   assert.ok((await page.locator('#about img').getAttribute('src')).endsWith('/approved-gold-architecture.webp'));
-   assert.ok((await page.locator('#about').getByRole('link',{name:/View architecture illustration/}).getAttribute('href')).endsWith('/approved-gold-architecture.webp'));
+   assert.equal(await page.locator('#about img').count(),0,'Approved text-only About');
+   assert.equal(await page.locator('#about figure').count(),0);
+   assert.ok((await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).getAttribute('href')).endsWith('/insights/'));
    const heroCall=page.locator('header').getByRole('link',{name:/Discuss your business problem/});
    assert.ok(await heroCall.isVisible());
    const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
@@ -111,8 +112,14 @@ async function assertBookingActivation(page, calls) {
    assert.ok(strip.y>=cardBox.y+cardBox.height-2,'Credibility strip follows proof');
    assert.ok(about.y>=strip.y+strip.height-2,'About follows credibility strip');
    if(width===1440||width===390){
-     await assertBookingActivation(page,[heroCall,contactCall]);
-     console.log('Direct booking activation: '+label+' PASS (hero and contact; modal control preserved)');
+     const nav=page.getByRole('navigation',{name:'Primary navigation'});
+     const menu=nav.locator('details');
+     if(width===390) await menu.locator('summary').click();
+     const navCall=nav.getByRole('link',{name:/Book a call/}).filter({visible:true});
+     assert.equal(await navCall.count(),1);
+     assert.equal(await navCall.getAttribute('href'),bookingUrl);
+     await assertBookingActivation(page,[navCall,heroCall,contactCall]);
+     console.log('Direct booking activation: '+label+' PASS (navigation, hero and contact; modal control preserved)');
      await page.evaluate(()=>window.scrollTo(0,0));
    }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
