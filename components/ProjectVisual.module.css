@@ -382,3 +382,15 @@
     display: none;
   }
 }
+
+/* Keep blueprint caption and toolbar readable without overlaying the mobile title. */
+@media (max-width: 620px) {
+  .visual figcaption { position: static; display: block; width: fit-content; max-width: 100% !important; margin: 0 0 .55rem; padding: .3rem .55rem; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: .58rem !important; line-height: 1.35; }
+  .window header { gap: .5rem; align-items: flex-start; }
+  .brand { flex: 1 1 0; align-items: flex-start; }
+  .brand strong, .brand small { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; line-height: 1.35; }
+  .windowTools { flex: 0 0 auto; padding-top: .35rem; }
+  .toolbar { align-items: flex-start; flex-wrap: wrap; gap: .35rem .6rem; }
+  .toolbar nav { flex: 1 1 100%; flex-wrap: wrap; }
+  .toolbar > strong { max-width: 100% !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; text-align: left !important; line-height: 1.4; }
+}

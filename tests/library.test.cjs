@@ -103,3 +103,19 @@ test("decision desk keeps the no-registration progressive flow and existing conv
  assert.match(code,/data-source="business_diagnostic"/);
  assert.match(code,/trackEvent\("business_diagnostic_complete"\)/);
 });
+
+
+test("Production RAG buyer narrative retains evidence limits and reciprocal guidance links", () => {
+  const root = path.join(__dirname,"..");
+  const page = readFileSync(path.join(root,"app/work/production-rag/page.tsx"),"utf8");
+  assert.match(page,/not a deployed customer system/);
+  assert.match(page,/hypothetical failure scenarios/);
+  assert.match(page,/not independently held-out benchmarks/);
+  assert.match(page,/Strict 100% abstention still fails/);
+  assert.match(page,/proposed review criteria/);
+  assert.match(page,/fixed-scope \$250 Pre-Mortem/);
+  for(const slug of ["library/evaluating-ai-prototype-production-readiness","insights/rag-production-checklist"]){
+    assert.ok(page.includes("/"+slug+"/"));
+    assert.ok(readFileSync(path.join(root,"app",slug,"page.tsx"),"utf8").includes("/work/production-rag/"));
+  }
+});
