@@ -8,9 +8,11 @@ interface SubPageNavProps {
 }
 export default function SubPageNav({backHref=withBasePath("/"),backLabel="Uzair Khatri",extraLinks=[]}:SubPageNavProps){
   const links=[
-    {label:"Services",href:withBasePath("/services/ai-systems/"),external:false},
-    {label:"Case studies",href:withBasePath("/case-studies/"),external:false},
+    {label:"Services",href:withBasePath("/#services"),external:false},
+    {label:"Case Studies",href:withBasePath("/case-studies/"),external:false},
     {label:"Problem Library",href:withBasePath("/library/"),external:false},
+    {label:"$250 Pre-Mortem",href:withBasePath("/audit/"),external:false},
+    {label:"About",href:withBasePath("/#about"),external:false},
     ...extraLinks,
   ];
   const renderLinks=()=>links.map(link=><a key={link.href+"-"+link.label} href={link.href} {...(link.external?{target:"_blank",rel:"noreferrer"}:{})}>{link.label}</a>);

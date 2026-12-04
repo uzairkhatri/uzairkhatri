@@ -7,7 +7,7 @@ const services = [
   {title:"Scale without rebuilding.",desc:"Fix the bottlenecks, race conditions and cost leaks in the systems you already run.",href:"/services/saas-architecture/",n:"03"},
 ];
 const work = [
-  {title:"Savyour",detail:"Indexed read projections avoid dynamic balance aggregation",href:"/work/savyour/"},
+  {title:"Savyour",detail:"Cashback ledger built so duplicate webhooks can’t double-credit a wallet",href:"/work/savyour/"},
   {title:"Enterprise workflows",detail:"Approval work moved into digital workflows.",href:"/work/efu-life/"},
   {title:"AI search platform",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
   {title:"ClassFlow",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},

@@ -45,3 +45,6 @@
 .service:hover,.workGrid a:hover{background:#e8b9600a}
 .service p,.workGrid span,.footer{color:#c9c4bb}
 .home a:focus-visible{outline-color:#ffdaa0}
+
+/* Tighten the gap between "Systems I've built" and the contact section. */
+.work{padding-bottom:clamp(.75rem,1.6vw,1.25rem)}

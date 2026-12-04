@@ -5,9 +5,10 @@ import Image from "next/image";
 import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
+// Shared with SubPageNav: keep labels and order identical across the site.
 const links = [
-  ["Home", "/"], ["About", "/#about"], ["Solutions", "/#services"],
-  ["Work", "/#work"], ["Insights", "/insights/"], ["Engagement", "/audit/"],
+  ["Services", "/#services"], ["Case Studies", "/case-studies/"], ["Problem Library", "/library/"],
+  ["$250 Pre-Mortem", "/audit/"], ["About", "/#about"],
 ] as const;
 
 const icons = {
@@ -48,16 +49,16 @@ export default function Landing(){
             <span className={styles.brandName}>Uzair Khatri<small>AI Solutions Architect</small></span>
           </a>
           <div className={styles.desktopLinks}>
-            {links.map(([label,href],i)=><a key={href} href={withBasePath(href)} aria-current={i===0?"page":undefined}>{label}</a>)}
-            <a href={withBasePath("/#contact-card")} className={styles.navCta} data-source="hero_nav">Start a Conversation ↗</a>
+            {links.map(([label,href])=><a key={href} href={withBasePath(href)}>{label}</a>)}
+            <a href={CV_URL} data-source="hero_nav_cv">CV</a>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-source="hero_nav">Book a call ↗</a>
           </div>
           <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}>
             <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
             <div className={styles.menuPanel}>
               {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={closeMenu}>{label}</a>)}
-              <a href={withBasePath("/library/")} onClick={closeMenu}>Problem Library</a>
               <a href={CV_URL} data-source="hero_mobile_menu">CV (PDF)</a>
-              <a href={withBasePath("/#contact-card")} onClick={closeMenu}>Start a Conversation ↗</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-source="hero_mobile_menu" onClick={closeMenu}>Book a call ↗</a>
             </div>
           </details>
         </nav>
@@ -99,10 +100,6 @@ export default function Landing(){
       </section>
       <section id="about" className={styles.identity} aria-labelledby="about-heading">
         <div className={styles.aboutInner}>
-          <figure className={styles.aboutArchitecture}>
-            <img src={withBasePath("/img/hero/approved-gold-architecture.webp")} srcSet={`${withBasePath("/img/hero/approved-gold-architecture-480.webp")} 480w, ${withBasePath("/img/hero/approved-gold-architecture.webp")} 818w`} sizes="(max-width: 640px) 88vw, 38vw" width={818} height={448} loading="lazy" alt="AI-driven solution architecture connecting business goals, system design, and execution to agentic systems, retrieval, integrations and cloud scale." />
-            <figcaption><a href={withBasePath("/img/hero/approved-gold-architecture.webp")} target="_blank" rel="noreferrer">View architecture illustration ↗</a></figcaption>
-          </figure>
           <div className={styles.aboutContent}>
             <p className={styles.aboutKicker}>ABOUT ME</p>
             <h2 id="about-heading">Architecture you can’t build <em>is just a diagram.</em></h2>

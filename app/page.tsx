@@ -21,7 +21,7 @@ export default function Home() {
       <footer className={styles.footer}>
         <span>© 2026 Uzair Khatri</span>
         <nav aria-label="Footer navigation">
-          <a href={withBasePath("/insights/")}>Insights</a>
+          <a href={withBasePath("/library/")}>Problem Library</a>
           <a href={CV_URL} data-source="footer">CV</a>
           <a href="https://www.linkedin.com/in/uzair-khatri">LinkedIn</a>
           <a href="https://github.com/uzairkhatri">GitHub</a>
