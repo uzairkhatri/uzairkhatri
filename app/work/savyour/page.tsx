@@ -10,22 +10,22 @@ import Footer from "@/components/Footer";
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "Savyour Case Study — High-Throughput Fintech SaaS Ledger",
+  title: "Savyour Case Study — Keeping a Fintech Cashback Ledger Correct on Sale Day",
   description:
-    "How Uzair Khatri architected high-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's cashback platform.",
+    "A pre-mortem of what could break a cashback platform on an 11.11-style sale day: duplicate credits, drifting balances, cache stampedes, payout timeouts and cancelled orders. And the fintech ledger architecture Uzair Khatri designed against each one.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/savyour/",
   },
   openGraph: {
-    title: "Savyour Case Study — High-Throughput Fintech SaaS Ledger",
-    description: "High-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's cashback platform.",
+    title: "Savyour Case Study — Keeping a Fintech Cashback Ledger Correct on Sale Day",
+    description: "Five ways sale day could break a cashback platform, and the idempotent ingestion, double-entry ledger and caching architecture designed to stop each one.",
     url: "https://uzairkhatri.com/work/savyour/",
     images: [{ url: ogImage, width: 1734, height: 907, alt: "Savyour Architecture Case Study" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Savyour Case Study — High-Throughput Fintech SaaS Ledger",
-    description: "High-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's cashback platform.",
+    title: "Savyour Case Study — Keeping a Fintech Cashback Ledger Correct on Sale Day",
+    description: "Five ways sale day could break a cashback platform, and the idempotent ingestion, double-entry ledger and caching architecture designed to stop each one.",
     images: [ogImage],
   },
 };
@@ -148,6 +148,34 @@ const outcomes = [
   },
 ];
 
+const saleDayFailures = [
+  {
+    title: "The same order pays out twice",
+    risk: "Merchant networks retry webhooks unpredictably and sometimes deliver them out of order. Without protection, each retry credits the customer's wallet again, and that is real money leaving the business.",
+    prevented: "Verifying each partner's signature and checking an idempotency key before anything is processed. Within the configured retry window, recognized duplicates receive an \u201calready done\u201d reply rather than reprocessing.",
+  },
+  {
+    title: "Balances drift and nobody can explain why",
+    risk: "Cashback is credited while the same user is withdrawing to their bank. Without strict accounting, balances slowly diverge, and finding where money went means manual database forensics.",
+    prevented: "An immutable double-entry ledger: every balance is the sum of recorded credits and debits, and nothing is ever overwritten.",
+  },
+  {
+    title: "The database melts at peak",
+    risk: "A popular brand's commission rate changes mid-sale, its cached value expires, and hundreds of requests hit the database at the same moment.",
+    prevented: "Two-tier caching that refreshes popular values early and lets only one worker rebuild a missing entry.",
+  },
+  {
+    title: "Withdrawals hang when the bank is slow",
+    risk: "Banking and 1-Link payout gateways time out or rate-limit requests during withdrawal rushes, blocking the app while it waits.",
+    prevented: "A payout queue that retries with backoff and escalates stuck payouts to an operator, to decouple customer requests from bank availability.",
+  },
+  {
+    title: "Cashback is paid for cancelled orders",
+    risk: "A user collects cashback and then returns the purchase, so the business pays a reward for a sale that never happened.",
+    prevented: "Holding cashback in stages (Pending, Verified, Cleared) until the merchant's return window has closed.",
+  },
+];
+
 export default function SavyourCaseStudy() {
   return (
     <div className={styles.page}>
@@ -159,8 +187,8 @@ export default function SavyourCaseStudy() {
         ]}
       />
       <TechArticleJsonLd
-        title="Savyour Case Study — High-Throughput Fintech SaaS Ledger"
-        description="How Uzair Khatri architected high-throughput webhook ingestion, double-entry financial ledgers, and hierarchical Redis caching for Savyour's cashback platform."
+        title="Savyour Case Study — Keeping a Fintech Cashback Ledger Correct on Sale Day"
+        description="A pre-mortem of what could break a cashback platform on an 11.11-style sale day: duplicate credits, drifting balances, cache stampedes, payout timeouts and cancelled orders. And the fintech ledger architecture Uzair Khatri designed against each one."
         url="https://uzairkhatri.com/work/savyour/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
       />
@@ -175,44 +203,62 @@ export default function SavyourCaseStudy() {
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
-              Savyour <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>High-Throughput Fintech SaaS Ledger</span>
+              Savyour <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>What could have gone wrong on sale day</span>
             </h1>
             <p className={styles.heroSub}>Enterprise Cashback &amp; Affiliate Ecosystem</p>
             <p className={styles.heroDesc}>
-              How I architected high-throughput webhook ingestion, double-entry financial ledgers,
-              and hierarchical Redis caching for a consumer rewards platform serving merchant partners and consumer wallets.
+              On a mega-sale day like 11.11, a cashback platform takes its heaviest traffic at exactly the moment
+              mistakes cost real money. This is a pre-mortem of what could have broken at Savyour, and the architecture
+              I designed to reduce each failure risk before it reached a customer&apos;s wallet.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>Multi-partner</strong> rewards platform</span>
-              <span><strong>Double-Entry</strong> immutable ledger</span>
-              <span><strong>Idempotent</strong> webhook ingestion</span>
+              <span><strong>Duplicate-credit risk</strong> addressed at ingestion</span>
+              <span><strong>Double-entry</strong> ledger for reconciliation</span>
+              <span><strong>Queued payouts</strong> with bounded retries</span>
             </div>
           </div>
           <ProjectVisual type="savyour" variant="hero" />
         </div>
       </header>
 
-      <section className={styles.section} aria-label="The problem">
+      <section className={styles.section} aria-label="The pre-mortem">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>The problem</p>
+          <p className={styles.eyebrow}>The pre-mortem</p>
           <h2 className={styles.sectionTitle}>
-            Affiliate webhooks are noisy, duplicated, and financially dangerous.
+            Five ways sale day could have gone wrong.
           </h2>
-          <div className={styles.prose}>
-            <p>
-              Savyour operates at the intersection of affiliate networks and consumer wallets.
-              When a major shopping festival launched, merchant partners could generate bursts of status updates, purchase confirmations, and order cancellations.
-            </p>
-            <p>
-              A single duplicate webhook processing bug would credit real money to a user&apos;s wallet twice.
-              Without immutable double-entry bookkeeping, auditing where money entered and exited the system
-              required manual database forensic queries.
-            </p>
-            <p>
-              The challenge was to engineer a high-concurrency ingestion barrier that validates signatures,
-              enforces idempotent key handling, preserves double-entry ledger consistency, and scales cached reads under load.
-            </p>
+          <p className={styles.sectionDesc}>
+              Savyour sits between affiliate networks and consumer wallets. When a major shopping festival launches,
+              merchant partners send bursts of purchase confirmations, status updates and cancellations, all at once and
+              all carrying money. The pre-mortem lens asks one question: if this platform failed on its biggest day, what
+              would the cause have been?
+          </p>
+          <div className={styles.failureGrid} style={{ marginTop: "1.5rem" }}>
+            {saleDayFailures.map((f, i) => (
+              <article className={styles.failureCard} key={f.title}>
+                <div className={styles.failureHeader}>
+                  <span className={styles.failureTag}>{`Failure ${String(i + 1).padStart(2, "0")}`}</span>
+                  <h3>{f.title}</h3>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.failureLabel}>What could go wrong</span>
+                  <p>{f.risk}</p>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.defenseLabel}>Architectural defense</span>
+                  <p>{f.prevented}</p>
+                </div>
+              </article>
+            ))}
           </div>
+          <p className={styles.sectionDesc} style={{ marginTop: "1.5rem" }}>
+              The sections below document each defense in engineering detail. For the business version of the first
+              failure, read{" "}
+              <a href={withBasePath("/library/duplicate-payments-webhook-retries/")}>
+                Why Your System Pays the Same Customer Twice
+              </a>
+              .
+          </p>
         </div>
       </section>
 
@@ -405,9 +451,9 @@ export default function SavyourCaseStudy() {
       <section className={styles.cta} aria-label="Call to action">
         <div className={styles.ctaInner}>
           <CaseStudyAuditCTA
-            focusArea="High-Concurrency SaaS & Data Pipelines"
-            title="Building high-throughput transactional backends?"
-            description="If you're dealing with webhook surges, distributed race conditions, or cache consistency issues, let's stress-test your idempotency keys, message queues, and ledger boundaries."
+            focusArea="Pre-Mortem for Payment & Transaction Flows"
+            title="Is your next sale day going to break something?"
+            description="A fixed-scope $250 Pre-Mortem examines one critical flow, such as webhook ingestion, payouts or balance updates, for duplicate-payment, race-condition and timeout risks before your customers find them. You get 3–5 pages of findings and a 30-minute walkthrough."
           />
           <div className={styles.ctaActions} style={{ marginTop: "1.5rem" }}>
             <a href={withBasePath("/#work")} className={styles.ctaSecondary}>

@@ -102,6 +102,8 @@ Business-first architectural guidance for founders, CTOs and operations leaders.
 - [How to Integrate AI Without Replacing Existing Software](https://uzairkhatri.com/library/integrate-ai-without-replacing-software/): Add AI capabilities around existing systems without surrendering their authority.
 - [Why Technology Costs Grow Faster Than Your Business](https://uzairkhatri.com/library/technology-costs-growing-faster-than-business/): Diagnose unit economics and avoid indiscriminate infrastructure cuts.
 - [How to Turn an AI Idea Into a Reliable Product](https://uzairkhatri.com/library/ai-idea-to-reliable-product/): Move from an idea to an evaluated, operable product through explicit release gates.
+- [Why Your System Pays the Same Customer Twice](https://uzairkhatri.com/library/duplicate-payments-webhook-retries/): Stop webhook retries from becoming duplicate payouts with signatures, idempotency keys and a double-entry ledger.
+- [Why Two Customers Can Book the Same Slot (and Both Get Charged)](https://uzairkhatri.com/library/double-booking-race-conditions/): Prevent double bookings and duplicate charges with reservation holds, fallbacks and idempotent payments.
 
 ## Frequently Asked Questions (FAQ)
 
