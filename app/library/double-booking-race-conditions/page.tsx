@@ -57,9 +57,8 @@ export default function DoubleBookingArticle() {
           <span className={styles.seriesTag}>What Would Uzair Do? · Issue #12</span>
           <h1 className={styles.articleTitle}>Why Two Customers Can Book the Same Slot (and Both Get Charged)</h1>
           <p className={styles.articleLead}>
-            Two customers click &ldquo;Book&rdquo; on the same slot, 50 milliseconds apart. Both see a confirmation.
-            Both are charged. Only one of them gets the seat. Your team tested booking a hundred times and it never
-            happened, because a hundred tests by one person are not two people clicking at once.
+            Imagine two customers click &ldquo;Book&rdquo; on the same slot, 50 milliseconds apart. Both see a confirmation.
+            Both are charged. Only one of them gets the seat. Sequential tests can miss this race, because one person clicking repeatedly is not two people clicking at once.
           </p>
           <div className={styles.articleAuthorBar}>
             <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect &amp; Technology Advisor</span>
@@ -80,7 +79,7 @@ export default function DoubleBookingArticle() {
             before either booking is saved. Both see &ldquo;free&rdquo;. Both pay.
           </p>
           <p>
-            The window is milliseconds wide, so it almost never appears in normal use. It appears exactly when it hurts
+            The race may be brief and difficult to reproduce in sequential testing. It appears exactly when it hurts
             most: a launch, a flash sale, a popular instructor opening their calendar, a ticket release. The moments
             you care most about are the moments the bug comes out.
           </p>
@@ -111,13 +110,11 @@ export default function DoubleBookingArticle() {
               and an apology email.
             </li>
             <li>
-              <strong>Have a fallback when the lock service is down.</strong> If the locking layer fails, fall back to
-              database row-level locking rather than letting bookings through unprotected.
+              <strong>Have a fallback when the lock service is down.</strong> At ClassFlow the documented fallback was database row-level locking. For a new system, both the ordinary reservation path and fallback must enforce the same authoritative database invariant. A lease may expire before payment completes, so validate reservation ownership and expiry at commit, use a durable uniqueness constraint for confirmed bookings, and reconcile or refund late payments. Redis locks alone do not guarantee correctness across outages or expired leases.
             </li>
             <li>
               <strong>Make payments idempotent too.</strong> Verify payment webhook signatures and record each event ID
-              before acting on it, so a duplicated confirmation returns &ldquo;OK&rdquo; without triggering a second
-              payout.
+              atomically with the durable processing state, so duplicate confirmations can be acknowledged without triggering another payout. Handle dropped events through reconciliation and use provider idempotency for retries.
             </li>
           </ol>
 

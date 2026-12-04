@@ -152,7 +152,7 @@ const saleDayFailures = [
   {
     title: "The same order pays out twice",
     risk: "Merchant networks retry webhooks unpredictably and sometimes deliver them out of order. Without protection, each retry credits the customer's wallet again, and that is real money leaving the business.",
-    prevented: "Verifying each partner's signature and checking an idempotency key before anything is processed. A duplicate gets an \u201calready done\u201d reply and never reaches the database.",
+    prevented: "Verifying each partner's signature and checking an idempotency key before anything is processed. Within the configured retry window, recognized duplicates receive an \u201calready done\u201d reply rather than reprocessing.",
   },
   {
     title: "Balances drift and nobody can explain why",
@@ -167,7 +167,7 @@ const saleDayFailures = [
   {
     title: "Withdrawals hang when the bank is slow",
     risk: "Banking and 1-Link payout gateways time out or rate-limit requests during withdrawal rushes, blocking the app while it waits.",
-    prevented: "A payout queue that retries with backoff and escalates stuck payouts to an operator, so the app never waits on the bank.",
+    prevented: "A payout queue that retries with backoff and escalates stuck payouts to an operator, to decouple customer requests from bank availability.",
   },
   {
     title: "Cashback is paid for cancelled orders",
@@ -209,12 +209,12 @@ export default function SavyourCaseStudy() {
             <p className={styles.heroDesc}>
               On a mega-sale day like 11.11, a cashback platform takes its heaviest traffic at exactly the moment
               mistakes cost real money. This is a pre-mortem of what could have broken at Savyour, and the architecture
-              I designed to stop each failure before it reached a customer&apos;s wallet.
+              I designed to reduce each failure risk before it reached a customer&apos;s wallet.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>Duplicate credits</strong> rejected at the gate</span>
-              <span><strong>Every reward</strong> traceable in the ledger</span>
-              <span><strong>Payouts</strong> that survive bank timeouts</span>
+              <span><strong>Duplicate-credit risk</strong> addressed at ingestion</span>
+              <span><strong>Double-entry</strong> ledger for reconciliation</span>
+              <span><strong>Queued payouts</strong> with bounded retries</span>
             </div>
           </div>
           <ProjectVisual type="savyour" variant="hero" />
@@ -230,7 +230,7 @@ export default function SavyourCaseStudy() {
           <p className={styles.sectionDesc}>
               Savyour sits between affiliate networks and consumer wallets. When a major shopping festival launches,
               merchant partners send bursts of purchase confirmations, status updates and cancellations, all at once and
-              all carrying money. Before building, I asked one question: if this platform failed on its biggest day, what
+              all carrying money. The pre-mortem lens asks one question: if this platform failed on its biggest day, what
               would the cause have been?
           </p>
           <div className={styles.failureGrid} style={{ marginTop: "1.5rem" }}>
@@ -241,11 +241,11 @@ export default function SavyourCaseStudy() {
                   <h3>{f.title}</h3>
                 </div>
                 <div className={styles.failureRow}>
-                  <span className={styles.failureLabel}>What would have happened</span>
+                  <span className={styles.failureLabel}>What could go wrong</span>
                   <p>{f.risk}</p>
                 </div>
                 <div className={styles.failureRow}>
-                  <span className={styles.defenseLabel}>Prevented by</span>
+                  <span className={styles.defenseLabel}>Architectural defense</span>
                   <p>{f.prevented}</p>
                 </div>
               </article>

@@ -96,21 +96,20 @@ export default function DuplicatePaymentsArticle() {
             real money to a user&apos;s wallet twice.
           </p>
           <p>
-            So before building the ingestion pipeline, I treated it as a pre-mortem: assume the platform paid people
-            twice on its biggest day, then work backwards to every way that could happen.
+            A useful pre-mortem is to assume a duplicate credit on the busiest day, then work backwards to the ways it could happen. This is a hypothetical failure scenario, not a reported sale-day incident.
           </p>
 
           <h2>3. Four Controls That Stop Paying Twice</h2>
           <ol>
             <li>
               <strong>Prove the message is genuine.</strong> Verify each partner&apos;s cryptographic signature (HMAC)
-              before doing anything else. Forged or tampered messages never reach your business logic.
+              before doing anything else. Reject messages that fail signature validation before processing them.
             </li>
             <li>
               <strong>Remember what you have already processed.</strong> Give every event an idempotency key, check it
               atomically before processing, and keep it for longer than the partner&apos;s retry window. At Savyour,
               duplicates were answered with the same &ldquo;OK&rdquo; as the original, without touching the database,
-              so partners stop retrying and the duplicate is never credited.
+              to avoid reprocessing known duplicates within the retention window. A Redis key alone is not a durable exactly-once guarantee: a worker can fail after taking the key or after committing a credit. Design the authoritative ledger transaction with a durable unique event or order identifier, atomic recording and reconciliation before acknowledging successful processing. Those are recommended safeguards, not additional claims about the historical implementation.
             </li>
             <li>
               <strong>Never overwrite a balance.</strong> Record every credit and debit as an immutable line in a
@@ -119,8 +118,7 @@ export default function DuplicatePaymentsArticle() {
             </li>
             <li>
               <strong>Don&apos;t pay before the money is real.</strong> Hold rewards in stages (Pending, Verified,
-              Cleared) until the merchant&apos;s return window closes, so a cancelled order never becomes a paid-out
-              reward.
+              Cleared) until the merchant&apos;s return window closes, to reduce payout exposure from returns. Late reversals still need reconciliation.
             </li>
           </ol>
 
@@ -133,8 +131,7 @@ export default function DuplicatePaymentsArticle() {
             <li>Has our webhook handling been load-tested at sale-day volume, or only one request at a time?</li>
           </ul>
           <p>
-            If any answer is &ldquo;I&apos;m not sure&rdquo;, you have found your biggest financial risk before your
-            customers did.
+            If any answer is &ldquo;I&apos;m not sure&rdquo;, you have found a financial risk worth investigating before customers encounter it.
           </p>
 
           <p>
@@ -148,7 +145,7 @@ export default function DuplicatePaymentsArticle() {
             <h3 className={styles.inquiryCtaTitle}>Not sure your payment flow survives a duplicate webhook?</h3>
             <p className={styles.inquiryCtaDesc}>
               A fixed-scope $250 Pre-Mortem examines one critical flow, such as webhook ingestion, payouts or balance
-              updates, and tells you where it will break. You get 3–5 pages of findings and a 30-minute walkthrough.
+              updates, and identifies likely failure risks and recommended controls. You get 3–5 pages of findings and a 30-minute walkthrough.
             </p>
             <a className={styles.inquiryCtaBtn} href={withBasePath("/audit/")}>
               Explore The Architecture Pre-Mortem &rarr;
