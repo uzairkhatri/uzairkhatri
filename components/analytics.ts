@@ -321,6 +321,23 @@ export function trackLinkClick(event: MouseEvent) {
     return;
   }
 
+  // Audit landing-page and form intent are separate from an accepted request.
+  // Ignore same-page plain navigation; only the form jump is a meaningful step.
+  const auditPath = `${BASE_PATH}/audit`;
+  const isAuditPath = (pathname: string) => pathname === auditPath || pathname === auditPath + "/";
+  if (isAuditPath(destination.pathname)) {
+    const requestForm = destination.hash === "#request-audit";
+    if (requestForm || !isAuditPath(window.location.pathname)) {
+      trackEvent("audit_cta_click", {
+        source,
+        page_path: window.location.pathname,
+        audit_step: requestForm ? "request_form" : "offer_page",
+        ...buildAttributionEventFields(),
+      });
+    }
+    return;
+  }
+
   // 4. Internal case study navigation
   const workPrefix = `${BASE_PATH}/work/`;
   if (!destination.pathname.startsWith(workPrefix)) return;
