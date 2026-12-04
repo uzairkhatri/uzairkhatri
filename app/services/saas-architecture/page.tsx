@@ -9,7 +9,7 @@ const image = "https://uzairkhatri.com/linkedin-featured/services.png?v=20260921
 export const metadata: Metadata = {
   title: "SaaS & Distributed Backend Architecture",
   description:
-    "High-concurrency SaaS backend engineering: idempotent webhook ingestion, distributed mutexes, transactional financial safety, and zero-downtime scaling.",
+    "High-concurrency SaaS backend engineering: idempotent webhook ingestion, distributed mutexes, transactional integrity, and incremental scaling.",
   alternates: {
     canonical: "https://uzairkhatri.com/services/saas-architecture/",
   },
@@ -39,15 +39,15 @@ export default function SaaSArchitectureServicePage() {
       />
       <FeaturedLanding
         eyebrow="High-Concurrency Distributed Backends"
-        title={<>Scalable SaaS architecture engineered for <em>zero data corruption.</em></>}
-        intro="When fast-growing platforms hit traffic spikes, premature microservices, naive distributed locks, and synchronous webhook handlers break first. I architect ACID-safe transactional backends, transactional outbox pipelines, and resilient event ingestion tailored to your real team topology."
-        proof="Backed by an open-source Go + PostgreSQL high-throughput event platform reference implementation alongside multi-tenant B2B and loyalty ledger architectures."
-        primaryLabel="Discuss Architecture Bottleneck"
+        title={<>Scale without <em>rebuilding.</em></>}
+        intro="When traffic spikes, the first things to break are rarely the ones you would guess: retried webhooks that pay a customer twice, two customers booking the same slot, balances that drift, a database that melts when a cache expires. I find and fix those failure points in the system you already run, before anyone proposes a rewrite or a move to microservices."
+        proof="Backed by my open-source Python event platform reference (Kafka-style streaming, idempotent workers, retries and dead-letter queues on PostgreSQL and Redis) and the cashback ledger and booking marketplace work in my case studies."
+        primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Read Savyour Case Study"
+        secondaryLabel="See five ways sale day can go wrong"
         secondaryHref={withBasePath("/work/savyour/")}
         stats={[
-          { value: "ACID + Keys", label: "Idempotent ledger writes preventing double-spend races" },
+          { value: "ACID + Keys", label: "Durable idempotency and ledger constraints to reduce duplicate processing" },
           { value: "Outbox", label: "Atomic event publishing decoupled from HTTP latency" },
           { value: "Incremental", label: "Strangler-fig evolution without risky big-bang rewrites" },
         ]}
@@ -58,7 +58,7 @@ export default function SaaSArchitectureServicePage() {
           {
             eyebrow: "01 / Concurrency Safety",
             title: "Database Fencing & Distributed Mutexes",
-            text: "Combining Redis lease fencing tokens with PostgreSQL uniqueness constraints and row-level locking so stale workers never corrupt balances or bookings.",
+            text: "Combining Redis lease fencing tokens with PostgreSQL uniqueness constraints and row-level locking to reject stale writes and protect authoritative balance and booking invariants.",
           },
           {
             eyebrow: "02 / Financial Integrity",
@@ -77,7 +77,7 @@ export default function SaaSArchitectureServicePage() {
           },
         ]}
         stepsEyebrow="Modernization Engagement"
-        stepsTitle="How we eliminate bottlenecks without halting feature delivery."
+        stepsTitle="How I target bottlenecks while protecting feature delivery."
         steps={[
           { number: "01", title: "Queue & Contention Audit", text: "Trace lock waits, connection saturation, retry storms, and deployment coupling across services." },
           { number: "02", title: "Boundary & Contract Design", text: "Define transactional ownership rules, idempotency keys, and read/write isolation barriers." },
@@ -195,8 +195,7 @@ export default function SaaSArchitectureServicePage() {
                   <p className={styles.eyebrow}>Verifiable Public Reference</p>
                   <h3>Inspect the High-Throughput Event Platform on GitHub</h3>
                   <p>
-                    Explore runnable Go + PostgreSQL event ingestion, transactional outbox delivery, idempotency guards,
-                    and load tests in the public repository alongside our Savyour and ClassFlow architectural case studies.
+                    Explore the public Python event platform reference with Kafka-style streaming, PostgreSQL, Redis, idempotent workers and retry handling, alongside my Savyour and ClassFlow architectural case studies. This is an engineering reference, not evidence of customer throughput or uptime.
                   </p>
                 </div>
                 <div className={styles.proofActions}>
@@ -226,7 +225,7 @@ export default function SaaSArchitectureServicePage() {
                   <div className={styles.faqItem}>
                     <h3>What should we inspect first when growth outpaces our app?</h3>
                     <p>
-                      Follow our triage framework covering lock contention, retry storms, and queue backlogs:{" "}
+                      Follow my triage framework covering lock contention, retry storms, and queue backlogs:{" "}
                       <a href={withBasePath("/library/growth-outpaces-software/")} style={{ color: "#d4aa67" }}>
                         When Business Growth Outpaces Software
                       </a>.

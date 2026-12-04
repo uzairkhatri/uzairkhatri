@@ -39,12 +39,12 @@ export default function AIAgentsServicePage() {
       />
       <FeaturedLanding
         eyebrow="Agentic AI Workflows & Runtimes"
-        title={<>Multi-agent systems designed for <em>unforgiving production.</em></>}
-        intro="I architect stateful, error-isolated multi-agent workflows using LangGraph, explicit tool contracts, deterministic guardrails, and asynchronous task queues that survive third-party rate limits, context bloat, and unsafe tool invocations."
+        title={<>AI agents built to <em>handle failures without going rogue.</em></>}
+        intro="An agent demo runs one task for a patient audience. In production, agents get stuck, loop until the bill arrives, return answers your app cannot read, and call tools they should not. I design agent workflows with clear limits: isolated failures, schema-checked outputs, token caps, and human approval before risky actions."
         proof="Grounded in multi-agent production orchestration, open-source FastAPI + LangGraph agent team architecture, and strict evaluation harnesses."
-        primaryLabel="Discuss Agent Architecture"
+        primaryLabel="Book a free 30-minute call"
         primaryHref={BOOKING_URL}
-        secondaryLabel="Read Architecture Case Study"
+        secondaryLabel="See six ways an AI prototype fails"
         secondaryHref={withBasePath("/work/wellows/")}
         stats={[
           { value: "Checkpointed", label: "Resumable graph state across partial API outages" },
@@ -53,7 +53,7 @@ export default function AIAgentsServicePage() {
         ]}
         sectionEyebrow="Agent Engineering Deliverables"
         sectionTitle="How I take agents from fragile scripts to deterministic pipelines."
-        sectionIntro="Every agentic system I design enforces explicit memory boundaries, typed Pydantic/JSON contracts, rate-limit backpressure, and human-in-the-loop approval gates."
+        sectionIntro="I design agentic systems around explicit memory boundaries, typed Pydantic/JSON contracts, rate-limit backpressure, and human approval for consequential actions."
         cards={[
           {
             eyebrow: "01 / Orchestration",
@@ -84,7 +84,7 @@ export default function AIAgentsServicePage() {
           { number: "03", title: "Build Sandboxes & Approval Gates", text: "Wire checkpointed execution, shadow validation, and human-in-the-loop escalation for writes." },
           { number: "04", title: "Instrument Tracing & Eval CI", text: "Connect OpenTelemetry traces, cost limits, and automated scenario tests before rollout." },
         ]}
-        closingTitle="Need multi-agent workflows that never execute silent side effects?"
+        closingTitle="Need multi-agent workflows with controlled side effects?"
         closingText="Let's map your tool boundaries, human approval checkpoints, and failure recovery contract in a 30-minute technical call."
       >
         <section className={styles.deepSection} aria-labelledby="agent-architecture-control">
@@ -198,7 +198,7 @@ export default function AIAgentsServicePage() {
                   <h3>Review the FastAPI Multi-Agent Team Architecture on GitHub</h3>
                   <p>
                     Inspect clean Python FastAPI orchestration, isolated worker contracts, and state handling patterns in
-                    the public repository, paired with our agent guardrails and evaluation guides.
+                    the public repository, paired with my agent guardrails and evaluation guides.
                   </p>
                 </div>
                 <div className={styles.proofActions}>

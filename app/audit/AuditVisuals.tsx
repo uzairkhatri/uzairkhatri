@@ -326,7 +326,7 @@ export function ArchitectGuaranteeCard() {
   return (
     <div className={styles.architectCard}>
       <img
-        src="/img/profile/hero-portrait.webp"
+        src="/img/profile/hero-portrait-320.webp"
         alt="Uzair Khatri - AI Production Architect"
         className={styles.architectAvatar}
       />
