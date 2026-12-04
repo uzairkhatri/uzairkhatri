@@ -7,16 +7,25 @@ import Footer from "@/components/Footer";
 import { getAttributionContext, trackAuditSubmission } from "@/components/analytics";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
 import styles from "./page.module.css";
+import { ObituaryDiagnostic, ToolPreview } from "./Obituary";
 
 const auditAreas = [
-  { icon: "layers", title: "Architecture & Design", items: ["System design & flow", "Scalability & modularity", "Technology choices", "Production readiness"] },
-  { icon: "data", title: "Data & RAG Quality", items: ["Data sources & pipelines", "Chunking & retrieval strategy", "Context usage & citations", "Data privacy considerations"] },
-  { icon: "agents", title: "Agents & Workflows", items: ["Agent design & tool use", "Prompting & guardrails", "Workflow reliability", "Human-in-the-loop design"] },
-  { icon: "cost", title: "Costs & Optimization", items: ["Token usage & model costs", "Infrastructure efficiency", "Right model for the task", "Cost reduction opportunities"] },
-  { icon: "bolt", title: "Performance & Reliability", items: ["Latency & throughput", "Error handling & retries", "Monitoring & alerting", "Caching & fallbacks"] },
-  { icon: "shield", title: "Security & Compliance", items: ["Data handling & access", "Prompt injection risks", "Sensitive data protection", "Compliance best practices"] },
-  { icon: "deploy", title: "Deployment & Scaling", items: ["Environment setup", "CI/CD & versioning", "Scaling strategy", "Disaster recovery"] },
-  { icon: "report", title: "Actionable Roadmap", items: ["Prioritized findings", "Quick wins (0-30 days)", "Longer term improvements", "Clear next steps"] },
+  { icon: "layers", title: "Architecture & Design", items: ["Components are hard to change together (system design & flow)", "Growth forces a rewrite (scalability & modularity)", "The stack is expensive to maintain (technology choices)", "The demo cannot safely launch (production readiness)"] },
+  { icon: "data", title: "Data & RAG Quality", items: ["Inputs arrive late or incomplete (data pipelines)", "Works in the demo, answers wrong on real documents (RAG retrieval precision, chunking)", "Answers cannot be traced to evidence (context & citations)", "Private documents may be exposed (data privacy)"] },
+  { icon: "agents", title: "Agents & Workflows", items: ["An agent loops or takes an action it shouldn’t (recursion guards, LLM security boundaries)", "Output is unpredictable (prompting & guardrails)", "Tasks stall or fail halfway (workflow reliability)", "Sensitive decisions bypass people (human review)"] },
+  { icon: "cost", title: "Costs & Optimization", items: ["Your AI bill grows faster than your users (prompt token inflation / caching)", "Idle infrastructure consumes budget (resource efficiency)", "Simple tasks use costly models (model selection)", "Costs are difficult to explain (cost breakdown)"] },
+  { icon: "bolt", title: "Performance & Reliability", items: ["Every new feature makes responses slower (latency waterfalls / throughput)", "Falls over when 50 customers use it at once (DB connection pool exhaustion under streaming)", "Failures repeat or go unnoticed (error handling, retries & monitoring)", "A dependency outage breaks the experience (caching & fallbacks)"] },
+  { icon: "shield", title: "Security & Compliance", items: ["People can access data they shouldn’t (access controls)", "Untrusted text steers the model (prompt injection)", "Sensitive data appears in outputs (data protection)", "Controls are hard to demonstrate (compliance practices)"] },
+  { icon: "deploy", title: "Deployment & Scaling", items: ["Environments behave differently (environment setup)", "Releases are hard to repeat (CI/CD & versioning)", "Demand outgrows capacity (scaling strategy)", "Recovery after outages is unclear (disaster recovery)"] },
+  { icon: "report", title: "Actionable Roadmap", items: ["Nobody knows what to fix first (prioritized findings)", "Small improvements keep getting delayed (quick wins)", "Longer-term problems keep returning (roadmap)", "Teams cannot agree on next steps (clear remediation)"] },
+];
+
+const failureExamples = [
+  { project:"ClassFlow", risk:"Two students click Book within 50ms and could both be charged for one seat.", defense:"An atomic 45-second reservation hold using Redis Redlock.", href:"/work/classflow/" },
+  { project:"ClassFlow", risk:"Stripe webhook retries or drops could disrupt payment processing or trigger duplicate payouts.", defense:"HMAC verification and an idempotent transactional outbox.", href:"/work/classflow/" },
+  { project:"Savyour", risk:"Merchant webhook retries could credit the same cashback order twice.", defense:"HMAC verification and atomic Redis idempotency keys.", href:"/work/savyour/" },
+  { project:"Savyour", risk:"A customer could collect cashback and then cancel the purchase.", defense:"A settlement state machine holds cashback in escrow until the return dispute window expires.", href:"/work/savyour/" },
+  { project:"AI search platform", risk:"A stuck agent could hang an entire evaluation pipeline.", defense:"Independent circuit breakers, saved checkpoints and partial results.", href:"/work/wellows/" },
 ];
 
 const stacks = ["Python", "JavaScript / TypeScript", "LangChain", "LlamaIndex", "OpenAI", "Anthropic", "AWS", "GCP", "Azure", "Docker / Kubernetes", "PostgreSQL", "Redis", "Other"];
@@ -876,6 +885,8 @@ export default function AuditPage() {
   const update = (key: keyof typeof form, value: string) =>
     setForm((current) => ({ ...current, [key]: value }));
 
+  const requestPreMortem = () => update("engagementType", "Production Architecture Pre-Mortem ($250 Flat)");
+
   async function submitAudit(event: React.FormEvent) {
     event.preventDefault();
     if (sending.current) return;
@@ -974,19 +985,62 @@ export default function AuditPage() {
       <main>
         <section className={styles.hero}>
           <div className={styles.heroGrid} aria-hidden="true" />
-          <div className={`${styles.handNote} ${styles.noteLeft}`}>Turn your<br/>AI idea into<br/>real impact.<span>↪</span></div>
           <div className={styles.heroCopy}>
-            <div className={styles.eyebrowPill}>Architecture Discovery &amp; Pre-Mortem</div>
-            <h1>What will break<br/><em>when this goes live?</em></h1>
-            <p>The $250 Pre-Mortem examines one agreed technical problem. You get 3–5 pages of prioritized findings, recommended fixes, and a 30-minute walkthrough. Not sure what to review? Start with a free 30-minute discovery call.</p>
+            <div className={styles.eyebrowPill}>$250 AI PRE-MORTEM</div>
+            <h1>Know what will break<br/><em>before you build it.</em></h1>
+            <p>Send me one AI or architecture problem. Within 48 hours of agreeing scope, receiving complete materials and confirming availability, you get 3–5 pages of prioritized findings and recommended fixes, plus a 30-minute walkthrough with your team. No source code needed. Fixed $250.</p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Book Free 30-Min Discovery Call <span>→</span></a>
-              <a className={styles.secondaryButton} href="#pricing-tiers">See the $250 Pre-Mortem scope</a>
+              <a className={styles.primaryButton} href="#request-audit" onClick={requestPreMortem}>Request a $250 Pre-Mortem <span>→</span></a>
+              <a className={styles.secondaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Not sure yet? Book a free 30-min call</a>
             </div>
             <div className={styles.heroProof}><span><b>♢</b>Confidential Review</span><span><b>ϟ</b>Fixed-Scope Pre-Mortem</span><span><b>▥</b>Actionable Recommendations</span></div>
           </div>
-          <div className={styles.laptopVisual} aria-hidden="true"><Image src={withBasePath("/img/audit-laptop-v2.png")} alt="" width={1536} height={1152} priority /></div>
-          <AuditDashboard />
+        </section>
+
+        <ObituaryDiagnostic onRequest={requestPreMortem}/>
+
+        <section className={styles.editorialSection} id="failure-examples" aria-labelledby="failure-examples-title">
+          <div className={styles.sectionHeading}><span>Documented architectural defenses</span><h2 id="failure-examples-title">Failures I design against.</h2><p>What could go wrong, and the safeguards documented in my case studies. These are design defenses, not independently measured incident-prevention results.</p></div>
+          <div className={styles.failureGrid}>
+            {failureExamples.map((example,index)=><article className={styles.failureCard} key={example.project+index}>
+              <p className={styles.scenarioLabel}>{example.project} / 0{index+1}</p>
+              <h3>{example.risk}</h3>
+              <p><span className={styles.defenseArrow} aria-hidden="true">→</span> {example.defense}</p>
+              <a href={withBasePath(example.href)}>Read the case study →</a>
+            </article>)}
+          </div>
+        </section>
+
+        <ToolPreview onRequest={requestPreMortem}/>
+
+        <section className={styles.reportSection} id="sample-report">
+          <div className={styles.reportCopy}>
+            <div className={styles.eyebrowPill}>$250 Pre-Mortem Deliverable</div>
+            <h2>A clear findings report,<br/>not just a checklist.</h2>
+            <p>In the $250 Production Architecture Pre-Mortem, you receive 3–5 pages of prioritized findings (P0/P1/P2 Risk Matrix) for one agreed technical problem, system boundary notes, recommended remediation approaches (no repository access required), and a 30-minute walkthrough delivered within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability.</p>
+            <a href="#request-audit" onClick={requestPreMortem} className={styles.primaryButton}>Request Pre-Mortem ($250) <span>→</span></a>
+          </div>
+          <div className={styles.reportStack} aria-label="Illustrative sample AI Production Audit report">
+            <span className={styles.sampleLabel}>ILLUSTRATIVE SAMPLE</span>
+            <Image className={styles.reportAsset} src={withBasePath("/img/audit-report-v2.png")} alt="Three-page sample AI Production Audit report" width={1536} height={1024}/>
+          </div>
+        </section>
+
+        <section className={styles.checkSection}>
+          <div className={styles.sectionHeading}>
+            <span>Selectable Focus Domains</span>
+            <h2>Problem areas you can scope for review.</h2>
+            <p>Each $250 Production Architecture Pre-Mortem targets <strong>one agreed technical problem</strong> chosen from these domains. Multi-area reviews or full-stack engagements belong under Implementation &amp; Advisory (Custom Quote).</p>
+          </div>
+          <div className={styles.auditGrid}>
+            {auditAreas.map((area) => (
+              <article className={styles.auditCard} key={area.title}>
+                <AuditIcon type={area.icon}/>
+                <h3>{area.title}</h3>
+                <ul>{area.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </article>
+            ))}
+          </div>
         </section>
 
         {/* 3-Tier Offer Structure */}
@@ -1037,7 +1091,7 @@ export default function AuditPage() {
                 <li>30-minute live walkthrough &amp; team Q&amp;A</li>
                 <li>Delivered within 48 hours after scope acceptance, receipt of complete materials &amp; confirmed availability</li>
               </ul>
-              <a href="#request-audit" className={`${styles.primaryButton} ${styles.tierCta}`}>
+              <a href="#request-audit" onClick={requestPreMortem} className={`${styles.primaryButton} ${styles.tierCta}`}>
                 Request Architecture Pre-Mortem &rarr;
               </a>
             </article>
@@ -1058,58 +1112,16 @@ export default function AuditPage() {
                 <li>AI and backend integrations (APIs, queues, vector DBs)</li>
                 <li>Ongoing technical advisory, code reviews &amp; hiring guidance</li>
               </ul>
-              <a href="#request-audit" className={`${styles.secondaryButton} ${styles.tierCta}`}>
+              <a href="#request-audit" onClick={()=>update("engagementType","Implementation & Advisory (Custom Quote)")} className={`${styles.secondaryButton} ${styles.tierCta}`}>
                 Inquire for Implementation &rarr;
               </a>
             </article>
           </div>
         </section>
 
-        <section className={styles.checkSection}>
-          <div className={styles.sectionHeading}>
-            <span>Selectable Focus Domains</span>
-            <h2>Problem areas you can scope for review.</h2>
-            <p>Each $250 Production Architecture Pre-Mortem targets <strong>one agreed technical problem</strong> chosen from these domains. Multi-area reviews or full-stack engagements belong under Implementation &amp; Advisory (Custom Quote).</p>
-          </div>
-          <div className={styles.auditGrid}>
-            {auditAreas.map((area) => (
-              <article className={styles.auditCard} key={area.title}>
-                <AuditIcon type={area.icon}/>
-                <h3>{area.title}</h3>
-                <ul>{area.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.reportSection} id="sample-report">
-          <div className={styles.reportCopy}>
-            <div className={styles.eyebrowPill}>$250 Pre-Mortem Deliverable</div>
-            <h2>A clear findings report,<br/>not just a checklist.</h2>
-            <p>In the $250 Production Architecture Pre-Mortem, you receive 3–5 pages of prioritized findings (P0/P1/P2 Risk Matrix) for one agreed technical problem, system boundary notes, recommended remediation approaches (no repository access required), and a 30-minute walkthrough delivered within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability.</p>
-            <a href="#request-audit" className={styles.primaryButton}>Request Pre-Mortem ($250) <span>→</span></a>
-          </div>
-          <div className={styles.reportStack} aria-label="Sample AI Production Audit report">
-            <Image className={styles.reportAsset} src={withBasePath("/img/audit-report-v2.png")} alt="Three-page sample AI Production Audit report" width={1536} height={1024}/>
-          </div>
-          <div className={`${styles.handNote} ${styles.reportNote}`}>Real insights.<br/>Real impact.<span>↪</span></div>
-        </section>
-
-        <section className={styles.engineerSection}>
-          <div className={styles.sectionLabel}>Reviewed by an engineer who ships</div>
-          <div className={styles.engineerPanel}>
-            <Image src={withBasePath("/img/profile/hero-portrait.png")} alt="Uzair Khatri" width={118} height={118}/>
-            <div className={styles.engineerCopy}>
-              <h2>Uzair Khatri (Uzair Iqbal) <span>·</span> AI Production Architect</h2>
-              <p>I design and build production AI systems for real-world enterprise use cases. With 14+ years of experience in distributed systems, high-concurrency backends, and cloud-native architecture, I focus on deterministic, scalable architectures built to handle real customer load.</p>
-            </div>
-            <ul className={styles.engineerPoints}>
-              <li>Production-focused mindset</li>
-              <li>Hands-on technical experience</li>
-              <li>Practical, no-nonsense advice</li>
-              <li>Confidential review (NDA available)</li>
-            </ul>
-          </div>
+        <section className={styles.editorialSection} id="sample-console" aria-labelledby="sample-console-title">
+          <div className={styles.sectionHeading}><span>Illustrative sample console</span><h2 id="sample-console-title">See how a review is structured.</h2><p>Illustrative benchmarks only — not live customer data or results.</p></div>
+          <AuditDashboard />
         </section>
 
         <section className={styles.formSection} id="request-audit">
@@ -1175,7 +1187,7 @@ export default function AuditPage() {
                       onChange={(e) => update("engagementType", e.target.value)}
                       style={{ width: "100%", height: "46px", background: "#0a1012", border: "1px solid rgba(255, 255, 255, 0.15)", borderRadius: "6px", color: "#ffffff", padding: "0 14px", marginTop: "4px" }}
                     >
-                      <option value="Production Architecture Pre-Mortem ($250 Flat)">Production Architecture Pre-Mortem ($250 Flat — 48-hr turnaround after scope acceptance)</option>
+                      <option value="Production Architecture Pre-Mortem ($250 Flat)">Production Architecture Pre-Mortem ($250 Flat)</option>
                       <option value="30-Minute Architecture Discovery Call ($0)">30-Minute Architecture Discovery Call ($0 — Verbal Triage)</option>
                       <option value="Senior Engineering Role / Recruiter Inquiry">Senior Engineering Role / Recruiter Inquiry (Full-time / Contract)</option>
                       <option value="Implementation & Advisory (Custom Quote)">Implementation &amp; Advisory (Custom Quote)</option>
@@ -1227,6 +1239,23 @@ export default function AuditPage() {
                 <p>{answer}</p>
               </details>
             ))}
+          </div>
+        </section>
+
+        <section className={styles.engineerSection}>
+          <div className={styles.sectionLabel}>Reviewed by an engineer who ships</div>
+          <div className={styles.engineerPanel}>
+            <Image src={withBasePath("/img/profile/hero-portrait.png")} alt="Uzair Khatri" width={118} height={118}/>
+            <div className={styles.engineerCopy}>
+              <h2>Uzair Khatri (Uzair Iqbal) <span>·</span> AI Production Architect</h2>
+              <p>I design and build production AI systems for real-world enterprise use cases. With 14+ years of experience in distributed systems, high-concurrency backends, and cloud-native architecture, I focus on deterministic, scalable architectures built to handle real customer load.</p>
+            </div>
+            <ul className={styles.engineerPoints}>
+              <li>Production-focused mindset</li>
+              <li>Hands-on technical experience</li>
+              <li>Practical, no-nonsense advice</li>
+              <li>Confidential review (NDA available)</li>
+            </ul>
           </div>
         </section>
 
