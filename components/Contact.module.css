@@ -777,5 +777,9 @@
 .stageBtn{white-space:normal;overflow-wrap:anywhere}
 @media(min-width:641px) and (max-width:1000px){.stageTrack{grid-template-columns:repeat(2,minmax(0,1fr))}.stageBtn{min-height:44px}}
 
-/* Home-only contact color alignment; retain all existing form behavior. */
-:global([data-home="minimal"]) .section{background:#07121d}:global([data-home="minimal"]) .dossierFrame{border-top-color:#91b2d433}:global([data-home="minimal"]) .leftCol>a:not(.goldBtn){color:#8bb8fa}:global([data-home="minimal"]) .goldBtn{background:#8bb8fa;color:#081321;border-color:#8bb8fa}
+
+/* Homepage palette only; keep inquiry flow and internal page styling unchanged. */
+:global([data-home="minimal"]) .section{background:#111214;padding-block:clamp(2rem,4vw,3.5rem)}
+:global([data-home="minimal"]) .dossierFrame{border-top-color:#b89b6744}
+:global([data-home="minimal"]) .leftCol>a:not(.goldBtn){color:#e8b960}
+:global([data-home="minimal"]) .goldBtn{background:linear-gradient(165deg,#ffdda1,#e8ac4e);color:#15110a;border-color:#f3cf91}
