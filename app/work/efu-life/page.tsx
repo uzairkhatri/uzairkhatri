@@ -7,9 +7,9 @@ import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
 
-const title = "Enterprise Insurer Case Study - Document Workflow Architecture";
+const title = "Enterprise Insurer Case Study — From Paper Queues to Controlled Digital Workflows";
 const description =
-  "How Uzair Khatri architected automated document ingestion, content indexing, and case routing workflows for a Tier-1 national life insurer to move document-heavy operations toward paperless digital delivery.";
+  "How Uzair Khatri architected digital insurance approval workflows around document capture, case routing, access control and audit history.";
 const url = "https://uzairkhatri.com/work/efu-life/";
 const image = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -25,6 +25,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: [image] },
 };
+
+const businessRisks = [
+  { title: "The file is digital, but the case still waits", risk: "Scanning paper without indexing it leaves staff searching through files before they can act.", defense: "Automated ingestion and OCR processing, with structured metadata in a centralized content repository." },
+  { title: "The document arrives, but nobody owns the next step", risk: "Manual handoffs can leave an approval waiting in the wrong queue or dependent on one person.", defense: "Automated case routing and multi-tier approval workflows that make the next operational queue explicit." },
+  { title: "Making records easier to find also makes them easier to expose", risk: "Digitization without appropriate permissions and change history can increase exposure of sensitive documents.", defense: "Active Directory / LDAP integration, workflow access controls and document audit logging." },
+  { title: "The approval process stops when records are unavailable", risk: "Digital routing still depends on access to the underlying policy documents.", defense: "A centralized enterprise repository within an on-premise high-availability architecture." },
+];
 
 const decisions = [
   {
@@ -71,14 +78,16 @@ export default function EFULifeCaseStudy() {
               <span className={styles.tag}>Enterprise Insurance</span>
               <span className={styles.tag}>Enterprise Architect</span>
             </div>
-            <h1 className={styles.heroTitle}>Enterprise Insurer</h1>
+            <h1 className={styles.heroTitle}>Enterprise Insurer <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>A scanned document is not a finished workflow.</span></h1>
             <p className={styles.heroSub}>Regulated Document Workflow Architecture</p>
             <p className={styles.heroDesc}>
-              I architected automated document capture, repository indexing, and
-              case routing workflows for a Tier-1 national life insurer to move document-heavy insurance operations
-              from physical filing and manual handoffs toward digital case
-              management and paperless delivery.
+              An insurance case is not complete when its papers are scanned. The right records need to reach the right approval queue, with controlled access and a traceable history. I architected that connected digital path for a national life insurer.
             </p>
+            <div className={styles.heroFacts}>
+              <span><strong>Indexed</strong> document capture</span>
+              <span><strong>Automated</strong> approval routing</span>
+              <span><strong>Controlled</strong> document access</span>
+            </div>
           </div>
           <ProjectVisual type="efu" variant="hero" />
         </div>
@@ -86,24 +95,26 @@ export default function EFULifeCaseStudy() {
 
       <section className={styles.section} aria-labelledby="efu-problem">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>Problem</p>
-          <h2 id="efu-problem" className={styles.sectionTitle}>Paper files slowed the approval path.</h2>
-          <div className={styles.prose}>
-            <p>
-              Insurance operations relied on physical documents and manual filing
-              queues. Moving a case forward meant moving its supporting records
-              through document-heavy approval chains.
-            </p>
-            <p>
-              Scanning alone would not solve the workflow problem. Documents also
-              needed metadata, a managed repository, and routing into the right
-              operational queues.
-            </p>
-            <p>
-              The architecture had to preserve controlled access, auditability,
-              and continuity while shifting the work toward digital case handling.
-            </p>
+          <p className={styles.eyebrow}>The business pre-mortem</p>
+          <h2 id="efu-problem" className={styles.sectionTitle}>Four ways a paperless project can leave the real problem untouched.</h2>
+          <p className={styles.sectionDesc}>These hypothetical risks explain why the documented architecture addressed more than document scanning. They are not a record of actual incidents or independently measured savings.</p>
+          <div className={styles.failureGrid} style={{ marginTop: "1.5rem" }}>
+            {businessRisks.map((risk, index) => (
+              <article className={styles.failureCard} key={risk.title}>
+                <div className={styles.failureHeader}>
+                  <span className={styles.failureTag}>Risk {String(index + 1).padStart(2, "0")}</span>
+                  <h3>{risk.title}</h3>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.failureLabel}>Business exposure</span><p>{risk.risk}</p>
+                </div>
+                <div className={styles.failureRow}>
+                  <span className={styles.defenseLabel}>Architectural defense</span><p>{risk.defense}</p>
+                </div>
+              </article>
+            ))}
           </div>
+          <p className={styles.sectionDesc} style={{ marginTop: "1.5rem" }}>Related decision frameworks: <a href={withBasePath("/library/ai-or-conventional-automation/")}>Should you use AI or conventional automation?</a> and <a href={withBasePath("/library/integrate-ai-without-replacing-software/")}>How to integrate AI without replacing existing software</a>.</p>
         </div>
       </section>
 
@@ -130,6 +141,17 @@ export default function EFULifeCaseStudy() {
         </div>
       </section>
 
+      <section className={styles.section} aria-labelledby="efu-review">
+        <div className={styles.sectionInner}>
+          <p className={styles.eyebrow}>What I would verify before release</p>
+          <h2 id="efu-review" className={styles.sectionTitle}>Automation should move the case, not remove accountability.</h2>
+          <div className={styles.prose}>
+            <p>For a new document workflow, I would verify document-to-case matching, exception queues for uncertain extraction, approval ownership, permission enforcement and audit history. If AI assists extraction, the authoritative approval rules should remain explicit and testable.</p>
+            <p>Measure case completion time, waiting time between approvals, misrouted documents and rework, using a representative baseline. These are proposed review measures and safeguards, not additional claims about the insurer's historical implementation.</p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="efu-outcome">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcome</p>
@@ -151,7 +173,7 @@ export default function EFULifeCaseStudy() {
               paperless delivery.
             </p>
           </div>
-          <p className={styles.diagramNote}>Public details summarized under mutual NDA.</p>
+          <p className={styles.diagramNote}>Public details summarized under mutual NDA. No independently verified processing-time, cost-saving or compliance metrics are claimed.</p>
         </div>
       </section>
 
@@ -159,8 +181,8 @@ export default function EFULifeCaseStudy() {
         <div className={styles.sectionInner}>
           <CaseStudyAuditCTA
             focusArea="Enterprise Workflow Modernization"
-            title="Have a document or case workflow that needs modernizing?"
-            description="Whether you're moving from manual queues to automated routing, or integrating OCR/LLM extraction into legacy backends, let's triage your system boundaries, access rules, and throughput bottlenecks."
+            title="Where does your approval process actually get stuck?"
+            description="A fixed-scope $250 Pre-Mortem examines one agreed document, case-routing or access-control problem. Get prioritized findings, recommended fixes and a 30-minute walkthrough before committing to modernization."
           />
           <div className={styles.ctaActions} style={{ marginTop: "1.5rem" }}>
             <a className={styles.ctaSecondary} href={withBasePath("/case-studies/")}>All Case Studies &rarr;</a>
