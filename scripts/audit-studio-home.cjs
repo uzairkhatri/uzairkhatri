@@ -73,7 +73,7 @@ async function assertBookingActivation(page, calls) {
    assert.match(await page.locator('#about h2').innerText(),/Architecture you can’t build is just a diagram/);
    assert.equal(await page.locator('#about img').count(),0,'Approved text-only About');
    assert.equal(await page.locator('#about figure').count(),0);
-   assert.ok((await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).getAttribute('href')).endsWith('/insights/'));
+   assert.equal(await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).count(),0,'Homepage footer omits the redundant Insights link; crawlability is verified separately');
    const heroCall=page.locator('header').getByRole('link',{name:/Discuss your business problem/});
    assert.ok(await heroCall.isVisible());
    const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
