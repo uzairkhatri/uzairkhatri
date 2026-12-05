@@ -54,7 +54,7 @@ export default function Landing(){
             <div className={styles.menuPanel}>
               {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={closeMenu}>{label}</a>)}
               <a href={CV_URL} data-source="hero_mobile_menu" onClick={closeMenu}>CV</a>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="hero_mobile_menu" onClick={closeMenu}>Book a call ↗</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="hero_mobile_menu" onClick={closeMenu}>Discuss Your Challenge ↗</a>
             </div>
           </details>
         </nav>
