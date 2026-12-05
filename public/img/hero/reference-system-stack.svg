@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360">
+<defs>
+ <linearGradient id="top" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#1a1b1d"/><stop offset=".52" stop-color="#353129"/><stop offset="1" stop-color="#8c6a3b"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#211e19" stop-opacity=".94"/><stop offset=".62" stop-color="#443723" stop-opacity=".87"/><stop offset="1" stop-color="#79613e" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#82725b" stop-opacity=".8"/><stop offset="1" stop-color="#29251f" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c49755"/><stop offset=".38" stop-color="#8f7145"/><stop offset=".72" stop-color="#ffe2a0"/><stop offset="1" stop-color="#a3753b"/></linearGradient>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e5634"/><stop offset=".5" stop-color="#30271a"/><stop offset="1" stop-color="#b18b51"/></linearGradient>
+ <radialGradient id="ground"><stop stop-color="#bb9256" stop-opacity=".32"/><stop offset="1" stop-color="#ac824a" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000" flood-opacity=".65"/></filter>
+ <g id="layers" fill="none" stroke="#ecca83" stroke-width="1.6" stroke-linejoin="round"><path d="M0 7 12 0 24 7 12 14Z M0 12 12 19 24 12 M0 17 12 24 24 17"/></g>
+ <g id="network" fill="none" stroke="#f1d28d" stroke-width="1.7"><path d="M15 9 4 24 M25 24 15 9 M4 24h21"/><circle cx="15" cy="6" r="5" fill="#28251e"/><circle cx="4" cy="25" r="5" fill="#28251e"/><circle cx="26" cy="25" r="5" fill="#28251e"/></g>
+</defs>
+<ellipse cx="465" cy="325" rx="280" ry="34" fill="url(#ground)"/>
+<g fill="none" stroke="#e4c48b" stroke-width="1.6"><path d="M185 158 C232 158 216 211 258 211H282"/><path d="M581 217 C636 218 619 170 663 170H684"/></g>
+<g fill="#ffdd9e"><circle cx="185" cy="158" r="4.2"/><circle cx="684" cy="170" r="4.2"/></g>
+<g fill="#ffcf83" opacity=".6" filter="url(#glow)"><circle cx="185" cy="158" r="8"/><circle cx="684" cy="170" r="8"/></g>
+<g filter="url(#shadow)" stroke-linejoin="round">
+ <path d="M215 278 452 218 692 278 454 333Z" fill="url(#base)" stroke="url(#edge)"/>
+ <path d="M215 278 454 333 454 350 215 296Z" fill="#211d17" stroke="#675334"/>
+ <path d="M454 333 692 278 692 296 454 350Z" fill="#53402a" stroke="#927043"/>
+ <path d="M282 116 457 76 615 117 439 157Z" fill="url(#side)" stroke="#a48b60"/>
+ <path d="M282 116 439 157 439 195 282 157Z" fill="url(#face)" stroke="#bc9860"/>
+ <path d="M439 157 615 117 615 155 439 195Z" fill="url(#side)" stroke="#9b805a"/>
+ <path d="M282 157 439 195 439 233 282 195Z" fill="url(#face)" stroke="#b39465"/>
+ <path d="M439 195 615 155 615 193 439 233Z" fill="url(#side)" stroke="#92754e"/>
+ <path d="M282 195 439 233 439 271 282 233Z" fill="url(#face)" stroke="#c6a26a"/>
+ <path d="M439 233 615 193 615 231 439 271Z" fill="url(#side)" stroke="#a68a5e"/>
+ <path d="M282 233 439 271 439 308 282 271Z" fill="url(#face)" stroke="#c6a26a"/>
+ <path d="M439 271 615 231 615 268 439 308Z" fill="url(#side)" stroke="#a68a5e"/>
+ <path d="M282 157 439 195 615 155 M282 195 439 233 615 193 M282 233 439 271 615 231 M282 271 439 308 615 268" stroke="#f4cb82" stroke-width="4" opacity=".4" filter="url(#glow)"/>
+</g>
+<!-- Front-facing labels on the perspective cabinet. -->
+<g fill="#f5f0e8" font-family="Inter,Arial,sans-serif" font-size="12.5">
+ <g transform="translate(298 161) skewY(13)"><use href="#layers" transform="scale(.65)"/><text x="25" y="12">AI Architecture</text></g>
+ <g transform="translate(298 200) skewY(13)"><g fill="none" stroke="#ebc780" stroke-width="1.6"><circle cx="7" cy="8" r="4"/><path d="M7 0v4m0 8v4M0 8h3m8 0h4M1 2l3 3m6 6 3 3M1 14l3-3m6-6 3-3"/></g><text x="25" y="12">Automation &amp; Orchestration</text></g>
+ <g transform="translate(298 239) skewY(13)"><g fill="none" stroke="#ebc780" stroke-width="1.5"><path d="M0 4 8 0 16 4 16 13 8 17 0 13ZM0 4 8 8 16 4M8 8v9"/></g><text x="25" y="12">Business Systems &amp; Integration</text></g>
+</g>
+<g filter="url(#shadow)">
+ <path d="M265 87 444 8Q450 5 457 8L638 87Q649 94 638 101L457 180Q450 183 443 180L265 101Q254 94 265 87Z" fill="#a97e42" stroke="#edc580"/>
+ <path d="M265 81 444 4Q450 1 457 4L638 81Q649 88 638 95L457 174Q450 177 443 174L265 95Q254 88 265 81Z" fill="url(#top)" stroke="url(#edge)" stroke-width="2"/>
+ <path d="M265 95 443 174Q450 177 457 174L638 95" fill="none" stroke="#ffda90" stroke-width="4" opacity=".6" filter="url(#glow)"/>
+ <use href="#network" transform="translate(434 45)"/><text x="450" y="112" text-anchor="middle" fill="#fff5e4" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20">Agentic AI System</text>
+</g>
+<g font-family="Inter,Arial,sans-serif" fill="#f3eee6" font-size="15">
+ <rect x="8" y="129" width="177" height="69" rx="12" fill="#18191a" stroke="#9c8256"/>
+ <g transform="translate(24 145)" stroke="#edc781" fill="none" stroke-width="2"><circle cx="16" cy="17" r="13"/><circle cx="16" cy="17" r="8"/><circle cx="16" cy="17" r="3"/><path d="M16 17 31 2m-1 0v8h-8"/></g>
+ <text x="65" y="155">Business<tspan x="65" dy="19">Challenge</tspan></text>
+ <rect x="684" y="141" width="208" height="69" rx="12" fill="#18191a" stroke="#9c8256"/>
+ <g transform="translate(704 158)" fill="none" stroke="#edc781" stroke-width="1.7"><path d="M0 30h34M3 26v-9h6v9m6 0V9h6v17m6 0V1h6v25"/></g>
+ <text x="747" y="167">Measurable<tspan x="747" dy="19">Business Impact</tspan></text>
+</g></svg>
