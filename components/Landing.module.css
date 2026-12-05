@@ -251,3 +251,50 @@
 .stackLayer{background:linear-gradient(110deg,#28241d,#473822 80%,#5b4528);border-right:5px solid #9a77414d}
 .stackBase{height:1.35em;box-shadow:0 9px 17px #000a,0 0 18px #dcb46b25}
 @media(max-width:640px){.stackTop{min-height:6em;padding:.8em .2em}.heroGrid::before{top:32%;right:-68%;height:53%}}
+
+/* Reference-fidelity pass: editorial scale, cinematic tonal layers and a dimensional
+   architectural illustration. Keep real text, portrait and mobile interaction. */
+@media(min-width:1120px){
+ .heroGrid{grid-template-columns:minmax(0,1.11fr) minmax(0,.89fr);min-height:44vw;max-height:900px;padding-inline:5.4%;background:radial-gradient(ellipse at 64% 93%,#a17b4330 0%,transparent 45%),linear-gradient(169deg,transparent 79%,#3a30225e 79.2%,#141516 91%)}
+ .heroGrid::before{width:90%;height:100%;right:-57%;top:1%;transform:rotate(-37deg);background:linear-gradient(145deg,#e4bc7655,#7c5b2e30 12%,#211d18 38%,#151617 70%);border-top:1px solid #cba66c;box-shadow:0 -4px 24px #d0a26318}
+ .contentColumn{width:100%;align-self:center;padding:0 0 5.6vw;max-width:none}
+ .eyebrow{margin-bottom:1.3vw;letter-spacing:.23em;font-size:clamp(.66rem,.83vw,.95rem);font-weight:500}
+ .h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(3.6rem,4.75vw,6rem);line-height:.98;letter-spacing:-.032em;max-width:none;width:100%;margin-bottom:1.8vw}
+ .h1 em{font-weight:600;font-size:.96em;width:auto;max-width:100%;margin-top:.05em}
+ .mainDesc{font-size:clamp(1.05rem,1.43vw,1.5rem);max-width:47ch;font-weight:400;margin-bottom:2vw;line-height:1.4}
+ .btnPrimary,.btnSecondary{font-weight:550;min-height:clamp(50px,3.6vw,65px);font-size:clamp(.9rem,1.08vw,1.2rem);padding-inline:clamp(1rem,2vw,2.25rem)}
+ .heroPortrait{inset:0 -2% 7% -22%;min-height:0}
+ .heroPortraitImage{object-position:center top;filter:brightness(.84) saturate(.75) contrast(1.08);mask-image:linear-gradient(#000 67%,transparent 97%)}
+ .systemDiagram{bottom:2%;right:-7%;width:148%;height:auto;aspect-ratio:900/360;display:block;background:url("../public/img/hero/reference-system-stack.svg") center/100% 100% no-repeat;filter:drop-shadow(0 13px 15px #0005)}
+ .systemDiagram>div{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+ .systemDiagram::after{content:"";position:absolute;inset:auto 14% -2% 14%;height:12%;background:radial-gradient(ellipse,#d4a55e30,transparent 70%);pointer-events:none}
+ .proofStrip{padding-block:1.4rem}
+}
+@media(min-width:1700px){.heroGrid{min-height:740px}.contentColumn{padding-bottom:90px}}
+@media(max-width:1119px){.heroPortraitImage{filter:brightness(.9) saturate(.82) contrast(1.06)}}
+@media(max-width:640px){.systemDiagram{font-size:clamp(.58rem,2.2vw,.75rem)}.heroPortrait{inset:0 0 17%}.heroGrid::before{opacity:.6}}
+
+/* Screenshot review: keep the left-hand CTA row clear of the diagram input. */
+@media(min-width:1120px){.systemDiagram{width:134%;right:-7%;bottom:1.5%}.ctaGroup{position:relative;z-index:4}.contentColumn{z-index:4}.heroPortrait{inset:0 -2% 7% -16%}}
+
+/* Measured against the supplied composition, not merely the color palette. */
+@media(min-width:1120px){
+ .heroGrid{background:#111315 url("../public/img/hero/reference-cinematic-background.svg") center/100% 100% no-repeat}
+ .heroGrid::before{display:none}
+ .contentColumn{padding-bottom:5.9vw}
+ .h1{font-weight:600;font-size:clamp(3.6rem,4.75vw,6rem);line-height:.97;margin-bottom:1.65vw}
+ .h1 em{font-weight:500;letter-spacing:-.033em}
+ .mainDesc{line-height:1.38;margin-bottom:1.85vw}
+ .btnPrimary,.btnSecondary{font-weight:500}
+ .heroPortrait{inset:0 -2% 13% -30%}
+ .heroPortraitImage{object-fit:contain;object-position:58% top;filter:brightness(.81) saturate(.71) contrast(1.12) drop-shadow(1px -1px 1px #b8945e66);mask-image:linear-gradient(#000 57%,#000b 76%,transparent 99%)}
+ .systemDiagram{width:134%;right:-7%;bottom:1.8%}
+ .proofStrip strong{font-weight:600}
+}
+@media(max-width:640px){
+ .heroGrid::before{opacity:.25}
+ .mainDesc{font-size:.98rem;margin-bottom:1rem}
+ .ctaGroup{gap:.65rem}
+ .btnPrimary,.btnSecondary{min-height:48px}
+ .heroVisual{min-height:clamp(320px,92vw,480px)}
+}
