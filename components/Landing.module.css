@@ -276,3 +276,25 @@
 
 /* Screenshot review: keep the left-hand CTA row clear of the diagram input. */
 @media(min-width:1120px){.systemDiagram{width:134%;right:-7%;bottom:1.5%}.ctaGroup{position:relative;z-index:4}.contentColumn{z-index:4}.heroPortrait{inset:0 -2% 7% -16%}}
+
+/* Measured against the supplied composition, not merely the color palette. */
+@media(min-width:1120px){
+ .heroGrid{background:#111315 url("../public/img/hero/reference-cinematic-background.svg") center/100% 100% no-repeat}
+ .heroGrid::before{display:none}
+ .contentColumn{padding-bottom:5.9vw}
+ .h1{font-weight:600;font-size:clamp(3.6rem,4.75vw,6rem);line-height:.97;margin-bottom:1.65vw}
+ .h1 em{font-weight:500;letter-spacing:-.033em}
+ .mainDesc{line-height:1.38;margin-bottom:1.85vw}
+ .btnPrimary,.btnSecondary{font-weight:500}
+ .heroPortrait{inset:0 -2% 13% -30%}
+ .heroPortraitImage{object-fit:contain;object-position:58% top;filter:brightness(.81) saturate(.71) contrast(1.12) drop-shadow(1px -1px 1px #b8945e66);mask-image:linear-gradient(#000 57%,#000b 76%,transparent 99%)}
+ .systemDiagram{width:134%;right:-7%;bottom:1.8%}
+ .proofStrip strong{font-weight:600}
+}
+@media(max-width:640px){
+ .heroGrid::before{opacity:.25}
+ .mainDesc{font-size:.98rem;margin-bottom:1rem}
+ .ctaGroup{gap:.65rem}
+ .btnPrimary,.btnSecondary{min-height:48px}
+ .heroVisual{min-height:clamp(320px,92vw,480px)}
+}
