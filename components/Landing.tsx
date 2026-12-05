@@ -2,10 +2,10 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { BOOKING_URL, CV_URL, PRIMARY_NAV_LINKS, withBasePath } from "./siteLinks";
+import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
-const links = PRIMARY_NAV_LINKS;
+const links = [["Home","/"],["About","/#about"],["Work","/case-studies/"],["Services","/#services"],["Insights","/insights/"]] as const;
 
 const icons = {
   calendar:"M5 3v4m14-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
@@ -21,10 +21,10 @@ function LineIcon({name}:{name:IconName}){
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
 }
 const proof:{title:string;detail:string;icon:IconName}[] = [
-  {title:"AI Systems & Agents",detail:"From idea to production",icon:"layers"},
-  {title:"Architecture & Scalability",detail:"Reliable, secure and cost-aware design",icon:"code"},
-  {title:"Production Readiness",detail:"Evaluation, guardrails, observability",icon:"bolt"},
-  {title:"Strategic Technical Advisory",detail:"Roadmap, trade-offs and execution",icon:"chart"},
+  {title:"Strategy & Architecture",detail:"From problem to scalable solution",icon:"layers"},
+  {title:"AI & Automation",detail:"Agentic workflows that deliver",icon:"bolt"},
+  {title:"Systems & Integration",detail:"Fit for your business, not generic",icon:"layers"},
+  {title:"Measurable Outcomes",detail:"Clarity, control, and business impact",icon:"chart"},
 ];
 const journey:{title:string;detail:string;icon:IconName}[]=[
   {title:"1. Diagnose",detail:"You bring the business problem. I check whether AI is even the right answer.",icon:"spark"},
@@ -42,12 +42,12 @@ export default function Landing(){
           <a href={withBasePath("/")} className={styles.navBrand} aria-label="Uzair Khatri home">
             <span className={styles.mark} aria-hidden="true">UK</span>
             <Image src={withBasePath("/img/profile/hero-portrait-320.webp")} alt="" width={40} height={40} className={styles.mobileAvatar} />
-            <span className={styles.brandName}>Uzair Khatri<small>AI Solutions Architect</small></span>
+            <span className={styles.brandName}>Uzair Khatri<small>AI SOLUTIONS ARCHITECT &amp; TECHNOLOGY ADVISOR</small></span>
           </a>
           <div className={styles.desktopLinks}>
-            {links.map(([label,href])=><a key={href} href={withBasePath(href)}>{label}</a>)}
-            <a href={CV_URL} data-source="hero_nav_cv">CV</a>
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Book a call ↗</a>
+            {links.map(([label,href])=><a key={href} href={withBasePath(href)} aria-current={href === "/" ? "page" : undefined}>{label}</a>)}
+            
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Discuss Your Challenge ↗</a>
           </div>
           <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}>
             <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
@@ -62,29 +62,29 @@ export default function Landing(){
       <section className={styles.heroSection} aria-label="Introduction">
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
-            <h1 className={styles.h1}>Bring me the business problem. <em>Not the technology requirement.</em></h1>
-            <p className={styles.mainDesc}>I find what will break in your AI or software before you build it, then help you build the version that lasts.</p>
+            <p className={styles.eyebrow}>AI SOLUTIONS ARCHITECT / TECHNOLOGY ADVISOR</p>
+            <h1 className={styles.h1}>You bring the business challenge.<em>I design the intelligent system.</em></h1>
+            <p className={styles.mainDesc}>AI architecture, automation, and software systems designed to solve complex business problems with clarity, control, and measurable outcomes.</p>
             <div className={styles.ctaGroup}>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Discuss your business problem <span aria-hidden="true">↗</span></a>
-              <a href={withBasePath("/audit/")} className={styles.btnSecondary} data-source="hero_premortem">$250 Pre-Mortem</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Discuss Your Challenge <span aria-hidden="true">↗</span></a>
+              <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_selected_work">Explore Selected Work</a>
             </div>
           </div>
-          <div className={styles.heroVisual} data-studio-renderer="portrait-proof">
+          <div className={styles.heroVisual} data-studio-renderer="agentic-system">
             <div className={styles.heroPortrait}>
-              <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} priority className={styles.heroPortraitImage} sizes="(max-width: 1000px) 1px, 42vw" />
+              <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} priority className={styles.heroPortraitImage} sizes="(max-width: 1000px) 85vw, 48vw" />
             </div>
-            <article className={styles.caseProof} aria-labelledby="hero-proof-title">
-              <p id="hero-proof-title" className={styles.caseProofKicker}>Architecture in practice</p>
-              <div className={styles.riskBlock}>
-                <span className={styles.riskLabel}>Problem</span>
-                <p>Two customers could book the same seat 50ms apart.</p>
+            <figure className={styles.systemDiagram} aria-label="Business challenge flows through agentic AI architecture, automation and integration to measurable business impact">
+              <div className={styles.diagramInput}><LineIcon name="spark"/>Business<br/>Challenge</div>
+              <div className={styles.systemStack}>
+                <div className={styles.stackTop}><LineIcon name="people"/>Agentic AI System</div>
+                <div className={styles.stackLayer}><LineIcon name="layers"/>AI Architecture</div>
+                <div className={styles.stackLayer}><LineIcon name="bolt"/>Automation &amp; Orchestration</div>
+                <div className={styles.stackLayer}><LineIcon name="code"/>Business Systems &amp; Integration</div>
+                <div className={styles.stackBase}/>
               </div>
-              <div className={styles.defenseBlock}>
-                <span className={styles.defenseLabel}>Architecture decision</span>
-                <p>45-second reservation hold with a database row-lock fallback.</p>
-              </div>
-              <a href={withBasePath("/work/classflow/")} data-source="hero_case_study" className={styles.proofLink}>ClassFlow · Read the case study ↗</a>
-            </article>
+              <div className={styles.diagramOutput}><LineIcon name="chart"/>Measurable<br/>Business Impact</div>
+            </figure>
           </div>
         </div>
         <div className={styles.proofOuter}>
