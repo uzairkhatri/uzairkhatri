@@ -118,8 +118,10 @@ async function assertBookingActivation(page, calls) {
      const navCall=nav.getByRole('link',{name:/Book a call/}).filter({visible:true});
      assert.equal(await navCall.count(),1);
      assert.equal(await navCall.getAttribute('href'),bookingUrl);
-     await assertBookingActivation(page,[navCall,heroCall,contactCall]);
-     console.log('Direct booking activation: '+label+' PASS (navigation, hero and contact; modal control preserved)');
+     const ladderCall=page.locator('#services a[data-source="home_ladder"]').filter({hasText:'30-minute call'});
+     assert.equal(await ladderCall.getAttribute('href'),bookingUrl);
+     await assertBookingActivation(page,[navCall,heroCall,contactCall,ladderCall]);
+     console.log('Direct booking activation: '+label+' PASS (navigation, hero, contact and ladder; modal control preserved)');
      await page.evaluate(()=>window.scrollTo(0,0));
    }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});

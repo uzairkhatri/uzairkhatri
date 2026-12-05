@@ -243,9 +243,9 @@ export default function AiSearchVisibilityCaseStudy() {
       </header>
 
       <CaseSummary
-        risk="A working prototype built from disconnected scripts: one malformed AI answer, rate limit or stuck agent could stop every customer’s audit and run up the AI bill."
-        built="Three isolated AI agents on a shared retrieval layer, with schema-checked outputs, queued work, model-provider failover and token caps. Prototype to live system in eleven weeks."
-        protects="One agent can fail while the rest keep running, answers reach the dashboard in a format it can read, and spend stays within per-tenant limits."
+        risk="A prototype built from disconnected scripts risked stalled audits and higher model costs when answers were malformed, providers rate-limited requests, or agents got stuck."
+        built="Three isolated AI agents on a shared retrieval layer, with schema-checked outputs, queued work, model-provider failover and token caps."
+        protects="Separate failure paths contain agent faults; schemas check dashboard inputs, and per-tenant caps help control model spend."
       />
 
       <section className={styles.section} aria-label="The problem">

@@ -224,7 +224,7 @@ export default function ClassFlowCaseStudy() {
       <CaseSummary
         risk="On busy booking days two students could pay for the same seat, and instructor payouts were calculated by hand in spreadsheets."
         built="Short reservation holds with a database fallback, real-time classroom updates, and an automated, idempotent Stripe payout pipeline."
-        protects="Only one student can confirm a slot, and payouts run automatically without duplicate transfers."
+        protects="Reservation controls address competing bookings; idempotency protects automated payouts against repeat transfers."
       />
 
       <section className={styles.section} aria-label="The business pre-mortem">

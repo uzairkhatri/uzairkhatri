@@ -225,7 +225,7 @@ export default function SavyourCaseStudy() {
       <CaseSummary
         risk="On mega-sale days like 11.11, retried webhooks, racing balance updates and slow bank gateways could pay customers twice or leave balances nobody can explain."
         built="Idempotent webhook ingestion, an immutable double-entry ledger, two-tier caching and a payout queue with retries and operator escalation."
-        protects="Every reward stays traceable from partner notification to payout, and duplicate webhooks are rejected before any money moves."
+        protects="The ledger records cashback and payout activity, while idempotent ingestion is designed to prevent repeat credits from webhook retries."
       />
 
       <section className={styles.section} aria-label="The pre-mortem">

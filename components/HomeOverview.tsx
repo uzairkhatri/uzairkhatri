@@ -16,8 +16,8 @@ const work = [
 ];
 const ladder = [
   {price:"Free",name:"30-minute call",desc:"Talk through the problem and leave with a clear next step.",href:BOOKING_URL,external:true},
-  {price:"$250",name:"Pre-Mortem",desc:"One agreed risk. 3–5 pages of findings within 48 hours of agreed scope.",href:"/audit/",external:false},
-  {price:"2 weeks",name:"Full AI audit",desc:"Security, cost, reliability and testing across the whole system.",href:"/services/ai-audit/",external:false},
+  {price:"$250",name:"Pre-Mortem",desc:"One agreed problem. 3–5 pages of prioritized findings and a walkthrough.",href:"/audit/",external:false},
+  {price:"Custom quote",name:"Planned two-week audit",desc:"Diagnostic for agreed risks: data boundaries, cost, resilience and evaluation.",href:"/services/ai-audit/",external:false},
   {price:"Custom",name:"Build with me",desc:"Implementation sprints or ongoing architecture advisory.",href:"/#contact-card",external:false},
 ];
 
@@ -36,7 +36,7 @@ export default function HomeOverview(){
         <h3 id="ladder-heading" className={styles.ladderHeading}>How working together starts. <em>Small, then bigger.</em></h3>
         <ol className={styles.ladder}>
           {ladder.map((l,i)=><li key={l.name}>
-            <a href={l.external?l.href:withBasePath(l.href)} {...(l.external?{target:"_blank",rel:"noreferrer"}:{})} data-source="home_ladder" className={styles.step}>
+            <a href={l.external?l.href:withBasePath(l.href)} {...(l.external?{target:"_blank",rel:"noreferrer"}:{})} data-booking-direct={l.external && l.href===BOOKING_URL ? true : undefined} data-source="home_ladder" className={styles.step}>
               <span className={styles.stepNo}>{`Step ${i+1}`}</span>
               <strong className={styles.stepPrice}>{l.price}</strong>
               <span className={styles.stepName}>{l.name}</span>

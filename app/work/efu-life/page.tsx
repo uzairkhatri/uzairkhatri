@@ -97,7 +97,7 @@ export default function EFULifeCaseStudy() {
       <CaseSummary
         risk="Insurance cases moved on paper. Scanning alone would not route records to the right approval queue, keep them private or show who changed what."
         built="Document capture with OCR and metadata, a central repository, automated case routing with multi-tier approvals, Active Directory / LDAP access control and audit logging."
-        protects="Approval work moved into digital workflows, with controlled access and a traceable history for every document."
+        protects="Approval work moved into digital workflows with access controls and audit history."
       />
 
       <section className={styles.section} aria-labelledby="efu-problem">
