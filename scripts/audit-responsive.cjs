@@ -38,7 +38,12 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
         if (path === '/') {
           try {
             const art = page.locator('[data-studio-renderer]');
-            if (await art.getAttribute('data-studio-renderer') !== 'portrait-proof') issues.push('Portrait and case-study proof missing');
+            if (await art.getAttribute('data-studio-renderer') !== 'agentic-system') issues.push('Agentic system missing');
+            const portrait=art.locator('img');
+            if (!(await portrait.isVisible()) || !(await portrait.evaluate(img=>img.complete && img.naturalWidth>0))) issues.push('Hero portrait missing or unloaded');
+            const diagram=art.getByRole('figure');
+            if (!(await diagram.isVisible()) || !/Agentic AI System/.test(await diagram.innerText()) || !/Business Impact/.test(await diagram.innerText())) issues.push('Architecture diagram missing');
+            if (!(await page.getByRole('link',{name:'Explore Selected Work',exact:true}).isVisible())) issues.push('Selected work CTA missing');
             const height = await page.evaluate(()=>document.documentElement.scrollHeight);
             if (height > (width<=640?5400:4200)) issues.push('Homepage height exceeds approved credibility layout budget: '+height);
             if(await page.locator('#about article').count()!==3) issues.push('Professional journey missing');
@@ -47,11 +52,11 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             }
             const nav=page.getByRole('navigation',{name:'Primary navigation',exact:true});
             const menu=nav.locator('details');
-            if(width<=1320) await menu.locator('summary').click();
-            const expected=['Services','Case Studies','Problem Library','$250 Pre-Mortem','About','CV','Book a call'];
+            if(await menu.isVisible()) await menu.locator('summary').click();
+            const expected=['Home','About','Work','Services','Insights',...(await menu.isVisible()?['CV']:[]),'Discuss Your Challenge'];
             const actual=await nav.locator('a:visible').evaluateAll(els=>els.slice(1).map(el=>el.textContent.trim().replace(/\s*[↗→]\s*$/,'')));
             if(JSON.stringify(actual)!==JSON.stringify(expected)) issues.push('Homepage menu order: '+JSON.stringify(actual));
-            if(width<=1320) await menu.locator('summary').click();
+            if(await menu.isVisible()) await menu.locator('summary').click();
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Studio interaction: '+error.message); }
         }
