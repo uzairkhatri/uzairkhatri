@@ -25,7 +25,7 @@ function setup(url = "https://uzairkhatri.com/", options = {}) {
   if (options.blockStorage) Object.defineProperty(win, "localStorage", { get() { throw new Error("Blocked"); } });
   class Element {
     constructor(href, source, parentId, role = null, recruiterCta = null) {
-      this.href = href ? new URL(href, location).href : undefined;
+      this.href = href ? new URL(href, win.location.href).href : undefined;
       this.source = source;
       this.parentId = parentId;
       this.role = role;
