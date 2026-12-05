@@ -90,6 +90,15 @@ async function assertBookingActivation(page, calls) {
    assert.ok(cardBox.width>0 && cardBox.height>0,'Diagram has visible geometry');
    assert.ok(callBox.y+callBox.height<=height,'Booking CTA above fold');
    if(width<=1000) assert.ok(auditBox.y+auditBox.height<=cardBox.y+1,'Both CTAs above diagram');
+   if(width>=1120){
+     for(const box of [callBox,auditBox]){
+       const overlapX=Math.min(box.x+box.width,cardBox.x+cardBox.width)-Math.max(box.x,cardBox.x);
+       const overlapY=Math.min(box.y+box.height,cardBox.y+cardBox.height)-Math.max(box.y,cardBox.y);
+       assert.ok(overlapX<=1||overlapY<=1,'Hero CTA must not overlap architecture graphic');
+     }
+     const artwork=await proofCard.evaluate(el=>getComputedStyle(el).backgroundImage);
+     assert.notEqual(artwork,'none','Desktop dimensional artwork must be rendered');
+   }
    assert.deepEqual(await page.locator('#work [data-source="selected-work"] strong').allTextContents(),["Savyour","Enterprise workflows","AI search platform","ClassFlow","Production RAG","Production AI Readiness"]);
    assert.ok(await page.locator('#contact h2').evaluate(el=>getComputedStyle(el).fontFamily.includes('Bodoni Moda')));
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
