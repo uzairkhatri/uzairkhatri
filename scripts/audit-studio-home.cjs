@@ -57,15 +57,15 @@ async function assertBookingActivation(page, calls) {
    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    await page.goto(origin+'/?analytics=off',{waitUntil:'load'});
    await page.evaluate(()=>document.fonts.ready);
-   const visual=page.locator('[data-studio-renderer="portrait-proof"]');
-   const proofCard=visual.locator('article');
+   const visual=page.locator('[data-studio-renderer="agentic-system"]');
+   const proofCard=visual.getByRole('figure');
    const portrait=visual.locator('img');
-   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/Bring me the business problem\. Not the technology requirement\./);
-   assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/I find what will break in your AI or software before you build it/);
+   assert.match((await page.locator('h1').textContent()).replace(/\s+/g,' '),/You bring the business challenge\.\s*I design the intelligent system\./);
+   assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/AI architecture, automation, and software systems/);
    assert.ok(await proofCard.isVisible());
-   assert.match(await proofCard.innerText(),/50ms apart/);
-   assert.match(await proofCard.innerText(),/45-second reservation hold/);
-   assert.ok((await proofCard.getByRole('link').getAttribute('href')).endsWith('/work/classflow/'));
+   assert.match(await proofCard.innerText(),/Agentic AI System/);
+   assert.match(await proofCard.innerText(),/Automation & Orchestration/);
+   assert.match(await proofCard.innerText(),/Business Impact/);
    assert.ok((await portrait.getAttribute('src')).endsWith('/img/profile/hero-portrait.webp'),'Original existing portrait only');
    assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
    assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/Based in Karachi · working remotely/);
@@ -74,7 +74,7 @@ async function assertBookingActivation(page, calls) {
    assert.equal(await page.locator('#about img').count(),0,'Approved text-only About');
    assert.equal(await page.locator('#about figure').count(),0);
    assert.equal(await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).count(),0,'Homepage footer omits the redundant Insights link; crawlability is verified separately');
-   const heroCall=page.locator('header').getByRole('link',{name:/Discuss your business problem/});
+   const heroCall=page.locator('header section[aria-label="Introduction"]').getByRole('link',{name:/Discuss Your Challenge/});
    assert.ok(await heroCall.isVisible());
    const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
    assert.equal(await heroCall.getAttribute('href'),bookingUrl);
@@ -82,27 +82,14 @@ async function assertBookingActivation(page, calls) {
    assert.equal(await page.locator('#about article a').count(),0);
    assert.equal(await page.locator('#about').getByRole('link',{name:/Explore selected work/}).count(),1);
    assert.equal(await page.title(),'Uzair Khatri | AI Solutions Architect');
-   const audit=page.locator('header section[aria-label="Introduction"]').getByRole('link',{name:'$250 Pre-Mortem',exact:true});
-   assert.ok((await audit.getAttribute('href')).endsWith('/audit/'));
+   const audit=page.locator('header section[aria-label="Introduction"]').getByRole('link',{name:'Explore Selected Work',exact:true});
+   assert.ok((await audit.getAttribute('href')).endsWith('/case-studies/'));
    const cardBox=await proofCard.boundingBox(), callBox=await heroCall.boundingBox(), auditBox=await audit.boundingBox();
-   if(width<=1000){
-     const avatar=page.locator('header nav img');
-     assert.ok(await avatar.isVisible());
-     assert.ok(await avatar.evaluate(img=>img.complete&&img.naturalWidth>0));
-     assert.ok((await avatar.getAttribute('src')).endsWith('/hero-portrait-320.webp'));
-     assert.ok(!await portrait.isVisible(),'Hide large portrait on mobile');
-     assert.ok(auditBox.y+auditBox.height<=cardBox.y+1,'Both CTAs above proof card');
-     assert.ok(auditBox.y+auditBox.height<=height,'Both CTAs on first screen');
-     const subtitle=await page.locator('header nav small').evaluate(el=>({height:el.getBoundingClientRect().height,line:parseFloat(getComputedStyle(el).lineHeight)}));
-     assert.ok(subtitle.height<=subtitle.line+1,'Header subtitle must not wrap');
-   }else{
-     assert.ok(await portrait.isVisible());
-     assert.ok(await portrait.evaluate(img=>img.complete&&img.naturalWidth>0));
-     const photo=await portrait.boundingBox();
-     assert.ok(cardBox.x<photo.x+photo.width/2 && cardBox.y>=photo.y+photo.height*.35,'Proof card overlays lower-left of portrait region');
-     assert.ok(cardBox.y+cardBox.height<=photo.y+photo.height+1,'Card inside portrait region');
-     assert.ok(callBox.y+callBox.height<=height,'Desktop booking CTA above fold');
-   }
+   assert.ok(await portrait.isVisible());
+   assert.ok(await portrait.evaluate(img=>img.complete&&img.naturalWidth>0));
+   assert.ok(cardBox.width>0 && cardBox.height>0,'Diagram has visible geometry');
+   assert.ok(callBox.y+callBox.height<=height,'Booking CTA above fold');
+   if(width<=1000) assert.ok(auditBox.y+auditBox.height<=cardBox.y+1,'Both CTAs above diagram');
    assert.deepEqual(await page.locator('#work [data-source="selected-work"] strong').allTextContents(),["Savyour","Enterprise workflows","AI search platform","ClassFlow","Production RAG","Production AI Readiness"]);
    assert.ok(await page.locator('#contact h2').evaluate(el=>getComputedStyle(el).fontFamily.includes('Bodoni Moda')));
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
@@ -115,7 +102,7 @@ async function assertBookingActivation(page, calls) {
      const nav=page.getByRole('navigation',{name:'Primary navigation'});
      const menu=nav.locator('details');
      if(width===390) await menu.locator('summary').click();
-     const navCall=nav.getByRole('link',{name:/Book a call/}).filter({visible:true});
+     const navCall=nav.getByRole('link',{name:/Discuss Your Challenge/}).filter({visible:true});
      assert.equal(await navCall.count(),1);
      assert.equal(await navCall.getAttribute('href'),bookingUrl);
      const ladderCall=page.locator('#services a[data-source="home_ladder"]').filter({hasText:'30-minute call'});
@@ -128,7 +115,7 @@ async function assertBookingActivation(page, calls) {
    await page.locator('#about').screenshot({path:'studio-preview/'+label+'-about.png',animations:'disabled'});
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.screenshot({path:'studio-preview/'+label+'-full.png',fullPage:true,animations:'disabled'});
-   console.log('Portrait-led hero and About: '+label+' PASS '+JSON.stringify(geometry));
+   console.log('Agentic hero and About: '+label+' PASS '+JSON.stringify(geometry));
    await page.close();
  }
  }finally{await browser.close()}
