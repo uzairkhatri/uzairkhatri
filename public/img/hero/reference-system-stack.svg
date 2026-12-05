@@ -12,35 +12,33 @@
  <g id="network" fill="none" stroke="#f1d28d" stroke-width="1.7"><path d="M15 9 4 24 M25 24 15 9 M4 24h21"/><circle cx="15" cy="6" r="5" fill="#28251e"/><circle cx="4" cy="25" r="5" fill="#28251e"/><circle cx="26" cy="25" r="5" fill="#28251e"/></g>
 </defs>
 <ellipse cx="465" cy="325" rx="280" ry="34" fill="url(#ground)"/>
-<g fill="none" stroke="#e4c48b" stroke-width="1.6"><path d="M185 158 C232 158 216 211 258 211H282"/><path d="M581 217 C636 218 619 170 663 170H684"/></g>
+<g fill="none" stroke="#e4c48b" stroke-width="1.6"><path d="M185 158 C232 158 216 211 258 211H285"/><path d="M608 217 C650 218 632 170 663 170H684"/></g>
 <g fill="#ffdd9e"><circle cx="185" cy="158" r="4.2"/><circle cx="684" cy="170" r="4.2"/></g>
 <g fill="#ffcf83" opacity=".6" filter="url(#glow)"><circle cx="185" cy="158" r="8"/><circle cx="684" cy="170" r="8"/></g>
 <g filter="url(#shadow)" stroke-linejoin="round">
- <path d="M215 278 452 218 692 278 454 333Z" fill="url(#base)" stroke="url(#edge)"/>
- <path d="M215 278 454 333 454 350 215 296Z" fill="#211d17" stroke="#675334"/>
- <path d="M454 333 692 278 692 296 454 350Z" fill="#53402a" stroke="#927043"/>
- <path d="M282 116 457 76 615 117 439 157Z" fill="url(#side)" stroke="#a48b60"/>
- <path d="M282 116 439 157 439 195 282 157Z" fill="url(#face)" stroke="#bc9860"/>
- <path d="M439 157 615 117 615 155 439 195Z" fill="url(#side)" stroke="#9b805a"/>
- <path d="M282 157 439 195 439 233 282 195Z" fill="url(#face)" stroke="#b39465"/>
- <path d="M439 195 615 155 615 193 439 233Z" fill="url(#side)" stroke="#92754e"/>
- <path d="M282 195 439 233 439 271 282 233Z" fill="url(#face)" stroke="#c6a26a"/>
- <path d="M439 233 615 193 615 231 439 271Z" fill="url(#side)" stroke="#a68a5e"/>
- <path d="M282 233 439 271 439 308 282 271Z" fill="url(#face)" stroke="#c6a26a"/>
- <path d="M439 271 615 231 615 268 439 308Z" fill="url(#side)" stroke="#a68a5e"/>
- <path d="M282 157 439 195 615 155 M282 195 439 233 615 193 M282 233 439 271 615 231 M282 271 439 308 615 268" stroke="#f4cb82" stroke-width="4" opacity=".4" filter="url(#glow)"/>
+ <path d="M218 282 380 220 650 255 692 284 506 334Z" fill="url(#base)" stroke="url(#edge)"/>
+ <path d="M218 282 506 334 506 354 218 303Z" fill="#211d17" stroke="#675334"/>
+ <path d="M506 334 692 284 692 304 506 354Z" fill="#53402a" stroke="#927043"/>
+ <path d="M285 126 349 103 608 126 548 148Z" fill="url(#side)" stroke="#a48b60"/>
+ <path d="M285 126 548 148 548 196 285 174Z" fill="url(#face)" stroke="#bc9860"/>
+ <path d="M548 148 608 126 608 174 548 196Z" fill="url(#side)" stroke="#9b805a"/>
+ <path d="M285 174 548 196 548 244 285 222Z" fill="url(#face)" stroke="#b39465"/>
+ <path d="M548 196 608 174 608 222 548 244Z" fill="url(#side)" stroke="#92754e"/>
+ <path d="M285 222 548 244 548 292 285 270Z" fill="url(#face)" stroke="#c6a26a"/>
+ <path d="M548 244 608 222 608 270 548 292Z" fill="url(#side)" stroke="#a68a5e"/>
+ <path d="M285 174 548 196 608 174 M285 222 548 244 608 222 M285 270 548 292 608 270" fill="none" stroke="#f4cb82" stroke-width="4" opacity=".45" filter="url(#glow)"/>
 </g>
 <!-- Front-facing labels on the perspective cabinet. -->
-<g fill="#f5f0e8" font-family="Inter,Arial,sans-serif" font-size="12.5">
- <g transform="translate(298 161) skewY(13)"><use href="#layers" transform="scale(.65)"/><text x="25" y="12">AI Architecture</text></g>
- <g transform="translate(298 200) skewY(13)"><g fill="none" stroke="#ebc780" stroke-width="1.6"><circle cx="7" cy="8" r="4"/><path d="M7 0v4m0 8v4M0 8h3m8 0h4M1 2l3 3m6 6 3 3M1 14l3-3m6-6 3-3"/></g><text x="25" y="12">Automation &amp; Orchestration</text></g>
- <g transform="translate(298 239) skewY(13)"><g fill="none" stroke="#ebc780" stroke-width="1.5"><path d="M0 4 8 0 16 4 16 13 8 17 0 13ZM0 4 8 8 16 4M8 8v9"/></g><text x="25" y="12">Business Systems &amp; Integration</text></g>
+<g fill="#f5f0e8" font-family="Inter,Arial,sans-serif" font-size="13.5">
+ <g transform="translate(309 151) skewY(5)"><use href="#layers" transform="scale(.65)"/><text x="25" y="12">AI Architecture</text></g>
+ <g transform="translate(309 199) skewY(5)"><g fill="none" stroke="#ebc780" stroke-width="1.6"><circle cx="7" cy="8" r="4"/><path d="M7 0v4m0 8v4M0 8h3m8 0h4M1 2l3 3m6 6 3 3M1 14l3-3m6-6 3-3"/></g><text x="25" y="12">Automation &amp; Orchestration</text></g>
+ <g transform="translate(309 247) skewY(5)"><g fill="none" stroke="#ebc780" stroke-width="1.5"><path d="M0 4 8 0 16 4 16 13 8 17 0 13ZM0 4 8 8 16 4M8 8v9"/></g><text x="25" y="12">Business Systems &amp; Integration</text></g>
 </g>
 <g filter="url(#shadow)">
- <path d="M265 87 444 8Q450 5 457 8L638 87Q649 94 638 101L457 180Q450 183 443 180L265 101Q254 94 265 87Z" fill="#a97e42" stroke="#edc580"/>
- <path d="M265 81 444 4Q450 1 457 4L638 81Q649 88 638 95L457 174Q450 177 443 174L265 95Q254 88 265 81Z" fill="url(#top)" stroke="url(#edge)" stroke-width="2"/>
- <path d="M265 95 443 174Q450 177 457 174L638 95" fill="none" stroke="#ffda90" stroke-width="4" opacity=".6" filter="url(#glow)"/>
- <use href="#network" transform="translate(434 45)"/><text x="450" y="112" text-anchor="middle" fill="#fff5e4" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20">Agentic AI System</text>
+ <path d="M258 75 444 8Q450 5 457 8L628 75Q639 82 628 89L457 156Q450 159 443 156L258 89Q247 82 258 75Z" fill="#a97e42" stroke="#edc580"/>
+ <path d="M258 69 444 4Q450 1 457 4L628 69Q639 76 628 83L457 150Q450 153 443 150L258 83Q247 76 258 69Z" fill="url(#top)" stroke="url(#edge)" stroke-width="2"/>
+ <path d="M258 83 443 150Q450 153 457 150L628 83" fill="none" stroke="#ffda90" stroke-width="4" opacity=".6" filter="url(#glow)"/>
+ <use href="#network" transform="translate(434 35)"/><text x="450" y="98" text-anchor="middle" fill="#fff5e4" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20">Agentic AI System</text>
 </g>
 <g font-family="Inter,Arial,sans-serif" fill="#f3eee6" font-size="15">
  <rect x="8" y="129" width="177" height="69" rx="12" fill="#18191a" stroke="#9c8256"/>
