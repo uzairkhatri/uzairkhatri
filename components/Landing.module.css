@@ -240,3 +240,14 @@
 /* Keep all text inside its own measured box; compact narrow-phone hero. */
 @media(min-width:1120px){.contentColumn{width:100%}.h1{max-width:none;width:100%;font-size:clamp(3rem,4.35vw,5.2rem)}.h1 em{width:auto;max-width:100%;font-size:.91em}}
 @media(max-width:360px){.heroVisual{min-height:280px}.contentColumn{padding-top:1.2rem}.h1{font-size:2.3rem}.eyebrow{margin-bottom:.7rem}.proofStrip{gap:.65rem 0}}
+
+/* Visual review of reference-hero.png: contain the decorative arc above the capability strip. */
+.heroGrid{overflow:hidden}
+.proofOuter,.heroMetaLine{position:relative;z-index:1}
+.heroGrid::before{height:68%;top:15%;background:linear-gradient(155deg,#b18b4f44,#32291e 11%,#171819 43%,#111214 76%);box-shadow:inset 0 1px 2px #e5bf7844}
+.stackTop{position:relative;isolation:isolate;transform:none;background:transparent;border:0;box-shadow:none;min-height:7em;padding:1em .5em;margin-bottom:-.6em}
+.stackTop::before{content:"";position:absolute;z-index:-1;inset:0 -5% 0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(150deg,#f6d28c,#9c773f 48%,#f4c76b 76%,#b79457)}
+.stackTop::after{content:"";position:absolute;z-index:-1;inset:2px -4% 3px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(145deg,#191b1e,#33291d 65%,#594629)}
+.stackLayer{background:linear-gradient(110deg,#28241d,#473822 80%,#5b4528);border-right:5px solid #9a77414d}
+.stackBase{height:1.35em;box-shadow:0 9px 17px #000a,0 0 18px #dcb46b25}
+@media(max-width:640px){.stackTop{min-height:6em;padding:.8em .2em}.heroGrid::before{top:32%;right:-68%;height:53%}}
