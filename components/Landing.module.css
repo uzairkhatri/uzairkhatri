@@ -273,3 +273,6 @@
 @media(min-width:1700px){.heroGrid{min-height:740px}.contentColumn{padding-bottom:90px}}
 @media(max-width:1119px){.heroPortraitImage{filter:brightness(.9) saturate(.82) contrast(1.06)}}
 @media(max-width:640px){.systemDiagram{font-size:clamp(.58rem,2.2vw,.75rem)}.heroPortrait{inset:0 0 17%}.heroGrid::before{opacity:.6}}
+
+/* Screenshot review: keep the left-hand CTA row clear of the diagram input. */
+@media(min-width:1120px){.systemDiagram{width:134%;right:-7%;bottom:1.5%}.ctaGroup{position:relative;z-index:4}.contentColumn{z-index:4}.heroPortrait{inset:0 -2% 7% -16%}}
