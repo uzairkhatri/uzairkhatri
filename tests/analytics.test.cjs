@@ -25,7 +25,7 @@ function setup(url = "https://uzairkhatri.com/", options = {}) {
   if (options.blockStorage) Object.defineProperty(win, "localStorage", { get() { throw new Error("Blocked"); } });
   class Element {
     constructor(href, source, parentId, role = null, recruiterCta = null) {
-      this.href = href ? new URL(href, location).href : undefined;
+      this.href = href ? new URL(href, win.location.href).href : undefined;
       this.source = source;
       this.parentId = parentId;
       this.role = role;
@@ -435,5 +435,40 @@ test("same-origin booking shortlinks record intent only, including base paths, a
     assert.equal(events().length, 3);
     assert.ok(events().every(e => e[1] === "booking_click" && e[2].utm_source === "github"));
     assert.equal(JSON.stringify(events()).includes("ignored"), false);
+  }
+});
+
+
+test("audit offer and form clicks record distinct intent steps without treating them as leads", () => {
+  for (const basePath of ["", "/portfolio"]) {
+    const { api, win, click, events } = setup("https://uzairkhatri.com" + basePath + "/?utm_source=linkedin&utm_medium=social&utm_campaign=architecture_review", { basePath });
+    api.initializeAnalytics();
+    click(basePath + "/audit/?private=ignored", "hero_premortem");
+    click(basePath + "/audit/#request-audit", "case_study", {type:"auxclick",button:1});
+    win.location = new URL("https://uzairkhatri.com" + basePath + "/audit/");
+    click("#request-audit", "obituary");
+    click(basePath + "/audit/", "nav");
+    click("https://example.com" + basePath + "/audit/");
+    click(basePath + "/audit-other/");
+    click("#request-audit", "ignored", {type:"auxclick",button:2});
+    assert.equal(events().length,3);
+    assert.deepEqual(Array.from(events(),e=>e[1]),["audit_cta_click","audit_cta_click","audit_cta_click"]);
+    assert.deepEqual(Array.from(events(),e=>e[2].audit_step),["offer_page","request_form","request_form"]);
+    assert.ok(events().every(e=>e[2].utm_source==="linkedin" && e[2].landing_path===basePath+"/"));
+    assert.ok(!JSON.stringify(events()).includes("ignored"));
+    api.trackAuditSubmission("Python","Production Architecture Pre-Mortem ($250 Flat)","AUD-12345678");
+    api.trackAuditSubmission("Python","Production Architecture Pre-Mortem ($250 Flat)","AUD-12345678");
+    assert.equal(events().length,4);
+    assert.equal(events()[3][1],"audit_request");
+  }
+});
+
+test("audit intent respects production and analytics opt-out boundaries",()=>{
+  for(const url of ["http://localhost:3000/","https://preview.example.com/","https://uzairkhatri.com/?analytics=off"]){
+    const {api,click,events}=setup(url);
+    assert.equal(api.initializeAnalytics(),false);
+    click("/audit/","hero_premortem");
+    click("/audit/#request-audit","case_study");
+    assert.equal(events().length,0);
   }
 });
