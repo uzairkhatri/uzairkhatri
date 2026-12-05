@@ -1,4 +1,4 @@
-import { withBasePath } from "./siteLinks";
+import { BOOKING_URL, withBasePath } from "./siteLinks";
 import styles from "./HomeOverview.module.css";
 
 const services = [
@@ -7,12 +7,18 @@ const services = [
   {title:"Scale without rebuilding.",desc:"Fix the bottlenecks, race conditions and cost leaks in the systems you already run.",href:"/services/saas-architecture/",n:"03"},
 ];
 const work = [
-  {title:"Savyour",detail:"Cashback ledger designed to protect against duplicate credits",href:"/work/savyour/"},
-  {title:"Enterprise workflows",detail:"Approval work moved into digital workflows.",href:"/work/efu-life/"},
-  {title:"AI search platform",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
-  {title:"ClassFlow",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
-  {title:"Production RAG",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
-  {title:"Production AI Readiness",detail:"Static CLI checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
+  {title:"Savyour",risk:"Retried webhooks could pay the same wallet twice on sale day",detail:"Cashback ledger designed to protect against duplicate credits",href:"/work/savyour/"},
+  {title:"Enterprise workflows",risk:"Paper handoffs stalled insurance approval chains",detail:"Approval work moved into digital workflows.",href:"/work/efu-life/"},
+  {title:"AI search platform",risk:"Analysts pasting prompts into chatbots by hand, every week",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
+  {title:"ClassFlow",risk:"Hours of manual tutor dispatch and spreadsheet payouts",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
+  {title:"Production RAG",risk:"No reliable way to tell when answers get worse",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
+  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Static CLI checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
+];
+const ladder = [
+  {price:"Free",name:"30-minute call",desc:"Talk through the problem and leave with a clear next step.",href:BOOKING_URL,external:true},
+  {price:"$250",name:"Pre-Mortem",desc:"One agreed problem. 3–5 pages of prioritized findings and a walkthrough.",href:"/audit/",external:false},
+  {price:"Custom quote",name:"Planned two-week audit",desc:"Diagnostic for agreed risks: data boundaries, cost, resilience and evaluation.",href:"/services/ai-audit/",external:false},
+  {price:"Custom",name:"Build with me",desc:"Implementation sprints or ongoing architecture advisory.",href:"/#contact-card",external:false},
 ];
 
 export default function HomeOverview(){
@@ -26,11 +32,24 @@ export default function HomeOverview(){
           <h3>{s.title}</h3><p>{s.desc}</p><span className={styles.arrow} aria-hidden="true">↗</span>
         </a>)}
       </div>
+      <div className={styles.ladderWrap} aria-labelledby="ladder-heading">
+        <h3 id="ladder-heading" className={styles.ladderHeading}>How working together starts. <em>Small, then bigger.</em></h3>
+        <ol className={styles.ladder}>
+          {ladder.map((l,i)=><li key={l.name}>
+            <a href={l.external?l.href:withBasePath(l.href)} {...(l.external?{target:"_blank",rel:"noreferrer"}:{})} data-booking-direct={l.external && l.href===BOOKING_URL ? true : undefined} data-source="home_ladder" className={styles.step}>
+              <span className={styles.stepNo}>{`Step ${i+1}`}</span>
+              <strong className={styles.stepPrice}>{l.price}</strong>
+              <span className={styles.stepName}>{l.name}</span>
+              <span className={styles.stepDesc}>{l.desc}</span>
+            </a>
+          </li>)}
+        </ol>
+      </div>
     </section>
     <section id="work" className={styles.work} aria-labelledby="selected-work-heading">
       <span id="experience" aria-hidden="true"/>
       <div className={styles.workHeader}><h2 id="selected-work-heading">Systems I’ve built.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
-      <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={w.href.startsWith("http")?w.href:withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><span>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
+      <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={w.href.startsWith("http")?w.href:withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><em className={styles.risk}><b>Risk</b>{w.risk}</em><span className={styles.fixLine}><b>Fix</b>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
     </section>
   </div>;
 }

@@ -6,6 +6,7 @@ import ProjectVisual from "@/components/ProjectVisual";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
+import CaseSummary from "@/components/CaseSummary";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -220,6 +221,12 @@ export default function ClassFlowCaseStudy() {
         </div>
       </header>
 
+      <CaseSummary
+        risk="On busy booking days two students could pay for the same seat, and instructor payouts were calculated by hand in spreadsheets."
+        built="Short reservation holds with a database fallback, real-time classroom updates, and an automated, idempotent Stripe payout pipeline."
+        protects="Reservation controls address competing bookings; idempotency protects automated payouts against repeat transfers."
+      />
+
       <section className={styles.section} aria-label="The business pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The pre-mortem</p>
@@ -252,7 +259,7 @@ export default function ClassFlowCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.sectionDark} aria-label="Operating constraints">
+      <section id="engineering" className={styles.sectionDark} aria-label="Operating constraints">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Operating constraints</p>
           <h2 className={styles.sectionTitleLight}>

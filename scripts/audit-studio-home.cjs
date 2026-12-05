@@ -73,7 +73,7 @@ async function assertBookingActivation(page, calls) {
    assert.match(await page.locator('#about h2').innerText(),/Architecture you can’t build is just a diagram/);
    assert.equal(await page.locator('#about img').count(),0,'Approved text-only About');
    assert.equal(await page.locator('#about figure').count(),0);
-   assert.ok((await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).getAttribute('href')).endsWith('/insights/'));
+   assert.equal(await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).count(),0,'Homepage footer omits the redundant Insights link; crawlability is verified separately');
    const heroCall=page.locator('header').getByRole('link',{name:/Discuss your business problem/});
    assert.ok(await heroCall.isVisible());
    const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
@@ -118,8 +118,10 @@ async function assertBookingActivation(page, calls) {
      const navCall=nav.getByRole('link',{name:/Book a call/}).filter({visible:true});
      assert.equal(await navCall.count(),1);
      assert.equal(await navCall.getAttribute('href'),bookingUrl);
-     await assertBookingActivation(page,[navCall,heroCall,contactCall]);
-     console.log('Direct booking activation: '+label+' PASS (navigation, hero and contact; modal control preserved)');
+     const ladderCall=page.locator('#services a[data-source="home_ladder"]').filter({hasText:'30-minute call'});
+     assert.equal(await ladderCall.getAttribute('href'),bookingUrl);
+     await assertBookingActivation(page,[navCall,heroCall,contactCall,ladderCall]);
+     console.log('Direct booking activation: '+label+' PASS (navigation, hero, contact and ladder; modal control preserved)');
      await page.evaluate(()=>window.scrollTo(0,0));
    }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});

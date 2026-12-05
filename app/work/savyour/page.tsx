@@ -6,6 +6,7 @@ import ProjectVisual from "@/components/ProjectVisual";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
+import CaseSummary from "@/components/CaseSummary";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -221,6 +222,12 @@ export default function SavyourCaseStudy() {
         </div>
       </header>
 
+      <CaseSummary
+        risk="On mega-sale days like 11.11, retried webhooks, racing balance updates and slow bank gateways could pay customers twice or leave balances nobody can explain."
+        built="Idempotent webhook ingestion, an immutable double-entry ledger, two-tier caching and a payout queue with retries and operator escalation."
+        protects="The ledger records cashback and payout activity, while idempotent ingestion is designed to prevent repeat credits from webhook retries."
+      />
+
       <section className={styles.section} aria-label="The pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The pre-mortem</p>
@@ -264,7 +271,7 @@ export default function SavyourCaseStudy() {
 
       <section className={styles.section} aria-label="Commercial context and evidence">
 <div className={styles.sectionInner}><p className={styles.eyebrow}>Commercial context</p><h2 className={styles.sectionTitle}>Protecting cashback economics and customer trust.</h2><div className={styles.prose}><p>For a rewards business, duplicate credits can create direct financial exposure, while delayed or unexplained balances can increase support workload and undermine customer confidence. The architectural priority is to make each reward traceable from partner notification through settlement.</p><p>Business acceptance should be measured through duplicate-credit incidents, reconciliation exceptions, payout completion time and balance-read latency. These are proposed measurement criteria, not reported historical results.</p><p>This account describes architectural patterns and responsibilities documented in the existing portfolio. Detailed transaction volumes, financial savings, delivery dates and client audit results are not independently verified for publication.</p></div></div></section>
-<section className={styles.sectionDark} aria-label="Operating constraints">
+<section id="engineering" className={styles.sectionDark} aria-label="Operating constraints">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Operating constraints</p>
           <h2 className={styles.sectionTitleLight}>

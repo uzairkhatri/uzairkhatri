@@ -1,3 +1,4 @@
+import CaseSummary from "@/components/CaseSummary";
 import type { Metadata } from "next";
 import styles from "./page.module.css";
 import SubPageNav from "@/components/SubPageNav";
@@ -48,6 +49,7 @@ export default function ProductionRagCaseStudy() {
     <SubPageNav extraLinks={[{ label: "GitHub", href: repo, external: true }]} />
 
     <header className={styles.hero}><div className={`${styles.inner} ${styles.heroGrid}`}><div><p className={styles.eyebrow}>Engineering reference / Production RAG</p><h1 className={styles.title}>The answer sounds right. Can your system prove it?</h1><p className={styles.lead}>A convincing answer can still be wrong. I built this public, local engineering reference to show how retrieval quality, source evidence and release gates can be tested before a knowledge assistant is exposed to real customers. It is not a deployed customer system.</p><div className={styles.chips}><span className={styles.chip}>FastAPI</span><span className={styles.chip}>Lexical retrieval</span><span className={styles.chip}>Reranking</span><span className={styles.chip}>Recall@5 + MRR</span><span className={styles.chip}>CI quality gate</span></div></div><div className={styles.architecture}><img src={architecture} alt="Production RAG reference architecture" /></div></div></header>
+    <CaseSummary risk="An AI assistant can sound right and still be wrong, and nobody notices when its answers get worse." built="A public, local engineering reference: lexical retrieval and reranking, source citations, confidence abstention and Recall@5 / MRR quality gates in CI." protects="It shows how a release can be blocked when retrieval quality drops. It is a reference for evaluation patterns, not a deployed customer system." />
 
     <section className={styles.section} aria-labelledby="rag-risks">
       <div className={styles.inner}>
@@ -61,7 +63,7 @@ export default function ProductionRagCaseStudy() {
       </div>
     </section>
 
-    <section className={styles.sectionAlt}><div className={styles.inner}><p className={styles.eyebrow}>Architecture decisions</p><h2 className={styles.heading}>Boundaries first. Models second.</h2><div className={styles.grid2}>{decisions.map(([title,text])=><article className={styles.card} key={title}><span className={styles.label}>Decision</span><h3>{title}</h3><p>{text}</p></article>)}</div><pre className={styles.flow}>POST /documents → deterministic chunking → retrieval index{"\n"}POST /query → lexical retrieval → reranking → excerpt generation / abstention → citations{"\n"}evaluation dataset → Recall@5 + MRR → thresholds → CI pass / fail</pre></div></section>
+    <section id="engineering" className={styles.sectionAlt}><div className={styles.inner}><p className={styles.eyebrow}>Architecture decisions</p><h2 className={styles.heading}>Boundaries first. Models second.</h2><div className={styles.grid2}>{decisions.map(([title,text])=><article className={styles.card} key={title}><span className={styles.label}>Decision</span><h3>{title}</h3><p>{text}</p></article>)}</div><pre className={styles.flow}>POST /documents → deterministic chunking → retrieval index{"\n"}POST /query → lexical retrieval → reranking → excerpt generation / abstention → citations{"\n"}evaluation dataset → Recall@5 + MRR → thresholds → CI pass / fail</pre></div></section>
 
     <section className={styles.section}><div className={styles.inner}><p className={styles.eyebrow}>Production controls</p><h2 className={styles.heading}>The architecture exposes evidence, not just output.</h2><p className={styles.intro}>The public repository demonstrates selected controls for a production-oriented RAG path. It is a local engineering reference, not a deployed customer system.</p><div className={styles.metrics}>{controls.map(([label,title,text])=><article className={styles.metric} key={label}><span className={styles.label}>{label}</span><strong>{title}</strong><p>{text}</p></article>)}</div></div></section>
 

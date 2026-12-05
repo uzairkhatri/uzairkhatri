@@ -3,12 +3,12 @@ import { BOOKING_URL, EMAIL_URL, withBasePath } from "./siteLinks";
 
 
 const navLinks = [
-  { label: "Insights", href: withBasePath("/insights/") },
-  { label: "Services", href: withBasePath("/services/ai-systems/") },
+  { label: "Services", href: withBasePath("/#services") },
   { label: "Case Studies", href: withBasePath("/case-studies/") },
+  { label: "Problem Library", href: withBasePath("/library/") },
+  { label: "$250 Pre-Mortem", href: withBasePath("/audit/") },
   { label: "Strategy Call", href: withBasePath("/strategy-call/") },
   { label: "Playbook", href: withBasePath("/ai-playbook/") },
-  { label: "Work", href: withBasePath("/#work") },
   { label: "About", href: withBasePath("/#about") },
 ];
 

@@ -6,6 +6,7 @@ import ProjectVisual from "@/components/ProjectVisual";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
+import CaseSummary from "@/components/CaseSummary";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -241,6 +242,12 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </header>
 
+      <CaseSummary
+        risk="A prototype built from disconnected scripts risked stalled audits and higher model costs when answers were malformed, providers rate-limited requests, or agents got stuck."
+        built="Three isolated AI agents on a shared retrieval layer, with schema-checked outputs, queued work, model-provider failover and token caps."
+        protects="Separate failure paths contain agent faults; schemas check dashboard inputs, and per-tenant caps help control model spend."
+      />
+
       <section className={styles.section} aria-label="The problem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>01 / Commercial Context &amp; The Problem</p>
@@ -316,7 +323,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.sectionDark} aria-label="Operating constraints">
+      <section id="engineering" className={styles.sectionDark} aria-label="Operating constraints">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Operating constraints</p>
           <h2 className={styles.sectionTitleLight}>

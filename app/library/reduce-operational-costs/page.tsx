@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "../library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -229,7 +230,9 @@ export default function ReduceOperationalCostsArticle() {
           </p>
 
           <h2>What I learned from operating cashback software</h2><p>Working on a cashback platform made the distinction between infrastructure savings and financial correctness concrete. Partner integrations, reward status and customer balances are connected business operations, not interchangeable requests. I would start with cost attribution by workflow and protect reconciliation before tuning throughput.</p><p>Separate repeated reads from financial writes. Measure database CPU, query latency and cache hit rate under comparable load; then track reconciliation exceptions alongside cost per completed reward. A cache that makes a balance stale is not automatically a saving.</p>
-<div className={styles.inquiryCtaBox}>
+<AuthorBox />
+
+          <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Facing Operational Drag or Runaway Software Costs?</h3>
             <p className={styles.inquiryCtaDesc}>
               Before you make cuts or purchase another expensive enterprise software platform, let&apos;s diagnose the root bottleneck.

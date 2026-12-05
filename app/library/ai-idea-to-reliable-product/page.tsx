@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -153,6 +154,8 @@ export default function AiIdeaToReliableProductArticle() {
             <a href={withBasePath("/insights/ai-agent-evaluation/")}>AI Agent Evaluation Harness Guide</a>, and{" "}
             <a href={withBasePath("/services/ai-agents/")}>Multi-Agent Workflows &amp; Guardrails Advisory</a>.
           </p>
+
+          <AuthorBox />
 
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Taking a promising AI concept toward customer launch?</h3>

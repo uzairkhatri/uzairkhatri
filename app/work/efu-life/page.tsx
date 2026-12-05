@@ -6,6 +6,7 @@ import { BOOKING_URL, withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
+import CaseSummary from "@/components/CaseSummary";
 
 const title = "Enterprise Insurer Case Study — From Paper Queues to Controlled Digital Workflows";
 const description =
@@ -93,6 +94,12 @@ export default function EFULifeCaseStudy() {
         </div>
       </header>
 
+      <CaseSummary
+        risk="Insurance cases moved on paper. Scanning alone would not route records to the right approval queue, keep them private or show who changed what."
+        built="Document capture with OCR and metadata, a central repository, automated case routing with multi-tier approvals, Active Directory / LDAP access control and audit logging."
+        protects="Approval work moved into digital workflows with access controls and audit history."
+      />
+
       <section className={styles.section} aria-labelledby="efu-problem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The business pre-mortem</p>
@@ -118,7 +125,7 @@ export default function EFULifeCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.sectionDark} aria-labelledby="efu-architecture">
+      <section id="engineering" className={styles.sectionDark} aria-labelledby="efu-architecture">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>What I Architected</p>
           <h2 id="efu-architecture" className={styles.sectionTitleLight}>Capture, content, and case routing.</h2>

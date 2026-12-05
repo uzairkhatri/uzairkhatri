@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -167,6 +168,8 @@ export default function DeliverySlowsDownArticle() {
             <a href={withBasePath("/work/savyour/")}>Savyour Scaling Architecture Case Study</a>, and{" "}
             <a href={withBasePath("/services/saas-architecture/")}>SaaS &amp; Distributed Systems Advisory</a>.
           </p>
+
+          <AuthorBox />
 
           <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Shipping slower every quarter despite growing headcount?</h3>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "@/app/library/library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -227,7 +228,9 @@ export default function EvaluatingAiPrototypeReadinessArticle() {
           </p>
 
           <h2>What production agent work taught me</h2><p>In multi-agent system design, validation, schema enforcement, and clarification paths need explicit workflow ownership rather than prompt-only instructions. Separately, offloading blocking model or database work to asynchronous queues after tracing hot paths reduces tail latency significantly compared to synchronous execution. Streaming a plausible answer is not evidence that downstream state completed cleanly.</p><p>Evaluate each transition separately: retrieval evidence, tool authorization, output validation, and recovery. A confidence score is not a calibrated probability unless tested against representative outcomes. Below a validated threshold, abstain, clarify, or route to human review rather than silently proceeding.</p>
-<div className={styles.inquiryCtaBox}>
+<AuthorBox />
+
+          <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Need an Objective Pre-Launch Architecture Review?</h3>
             <p className={styles.inquiryCtaDesc}>
               Before deploying an AI system to live customers, ensure your operational risk, token economics, and error boundaries

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import styles from "../library.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
+import AuthorBox from "@/components/AuthorBox";
 import { withBasePath } from "@/components/siteLinks";
 import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 
@@ -221,7 +222,9 @@ export default function GrowthOutpacesSoftwareArticle() {
           </p>
 
           <h2>Experience from a multi-partner rewards platform</h2><p>When evolving high-traffic rewards and commerce backends away from tightly coupled monoliths, partner ingestion events and consumer-facing financial balances must enforce very different consistency boundaries. Defining explicit domain ownership prevents distributed deployment complexity from slowing feature teams down.</p><p>A Redis lease can expire while its holder is paused. Use a unique ownership token and atomic compare-and-delete on release; where stale writers matter, enforce monotonically increasing fencing tokens at the protected resource. A database uniqueness constraint, transaction, and idempotency key remain necessary for financial correctness. A lease alone does not guarantee it.</p>
-<div className={styles.inquiryCtaBox}>
+<AuthorBox />
+
+          <div className={styles.inquiryCtaBox}>
             <h3 className={styles.inquiryCtaTitle}>Are Scaling Outages Threatening Your Growth?</h3>
             <p className={styles.inquiryCtaDesc}>
               Before you lose customer trust or commit to an unmanageable full rebuild, let&apos;s identify the exact architectural
