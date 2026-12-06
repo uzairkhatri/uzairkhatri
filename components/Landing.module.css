@@ -298,3 +298,48 @@
  .btnPrimary,.btnSecondary{min-height:48px}
  .heroVisual{min-height:clamp(320px,92vw,480px)}
 }
+
+/* Dedicated editorial mobile composition: a single coherent visual, not three tiny cards. */
+@media(max-width:1119px){
+ .heroHeaderWrap{background:#111315}
+ .navOuter{padding-inline:5.5%}
+ .nav{padding:.85rem 0;border-bottom:1px solid #b89b6726}
+ .heroGrid{display:flex;flex-direction:column;align-items:stretch;padding:0 5.5%;gap:0;max-width:800px;margin:auto;background:none;overflow:hidden}
+ .heroSection{background:radial-gradient(ellipse at 75% 42%,#30271d 0%,#151719 38%,#111315 75%)}
+ .heroGrid::before{display:none}
+ .contentColumn{width:100%;max-width:680px;position:relative;z-index:2;padding:2rem 0 0}
+ .eyebrow{font-size:.64rem;letter-spacing:.12em;margin:0 0 1rem;gap:.55rem}
+ .eyebrow::before{width:1.2rem}.eyebrow::after{display:none}
+ .h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.65rem,8.9vw,4.8rem);line-height:.99;letter-spacing:-.034em;max-width:18ch;margin:0 0 1rem;font-weight:600}
+ .h1 em{font-size:.96em;font-weight:500;line-height:1.02;margin-top:.12em;width:auto}
+ .mainDesc{font-size:clamp(.95rem,2.5vw,1.12rem);line-height:1.55;max-width:48ch;margin:0 0 1.15rem;color:#dedbd5}
+ .ctaGroup{display:flex;flex-wrap:wrap;gap:.65rem}
+ .btnPrimary,.btnSecondary{width:auto;min-height:48px;padding:.7rem 1rem;font-size:.88rem;font-weight:600;flex:1 1 145px}
+ .heroVisual{position:relative;isolation:isolate;display:block;width:100%;max-width:650px;min-height:0;height:clamp(330px,95vw,530px);margin:1.1rem auto 0;padding:0;background:url("../public/img/hero/reference-cinematic-background.svg") center/cover no-repeat;border-radius:12px 12px 0 0}
+ .heroPortrait{display:block;position:absolute;inset:0 0 15%;min-height:0}
+ .heroPortraitImage{object-fit:contain;object-position:center top;filter:brightness(.87) saturate(.78);mask-image:linear-gradient(#000 64%,#0009 82%,transparent)}
+ .systemDiagram{position:absolute;display:block;right:0;bottom:1%;width:100%;height:auto;aspect-ratio:900/360;background:url("../public/img/hero/reference-system-stack.svg") center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px #0007);margin:0}
+ .systemDiagram>div{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+ .proofOuter{border-color:#b89b6744;background:#111315}
+ .proofStrip{grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem 5.5%;gap:.9rem 0}
+ .proofStrip>div{align-items:flex-start;gap:.6rem;padding:.15rem .65rem}
+ .proofStrip>div:nth-child(odd){padding-left:0;border-left:0}
+ .proofStrip strong{font-size:.87rem;font-weight:600;line-height:1.25}
+ .proofStrip span{font-size:.74rem;line-height:1.4}
+ .proofStrip svg{width:24px;height:24px}
+ .heroMetaLine{padding:.8rem 5.5%;font-size:.75rem}
+ .aboutContent{padding:2rem 5.5%}
+}
+@media(max-width:380px){
+ .brandName small{font-size:.46rem;letter-spacing:.04em}
+ .h1{font-size:2.45rem}
+ .contentColumn{padding-top:1.45rem}
+ .heroVisual{height:310px}
+ .btnPrimary,.btnSecondary{flex-basis:130px;font-size:.82rem;padding:.65rem .5rem}
+}
+@media(min-width:1120px){
+ .heroGrid{min-height:clamp(600px,44vw,770px)}
+ .h1{font-size:clamp(3.5rem,4.7vw,5.65rem);font-weight:600}
+ .heroPortrait{inset:0 -2% 9% -26%}
+ .systemDiagram{bottom:2.2%;right:-7%;width:134%}
+}
