@@ -90,6 +90,18 @@ async function assertBookingActivation(page, calls) {
    assert.ok(cardBox.width>0 && cardBox.height>0,'Diagram has visible geometry');
    assert.ok(callBox.y+callBox.height<=height,'Booking CTA above fold');
    if(width<=1000) assert.ok(auditBox.y+auditBox.height<=cardBox.y+1,'Both CTAs above diagram');
+   if(width<=640){
+     const labels=proofCard.locator('div').filter({hasText:/^(AI Architecture|Automation & Orchestration|Business Systems & Integration)$/});
+     assert.equal(await labels.count(),3);
+     for(const label of await labels.all()){
+       assert.ok(await label.isVisible(),'Mobile architecture label visible');
+       assert.ok(await label.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=13 && el.getBoundingClientRect().width>100),'Mobile architecture label readable');
+     }
+   }
+   assert.equal(await page.locator('#contact').evaluate(el=>getComputedStyle(el).contentVisibility),'visible','Do not reserve blank space for the homepage contact section');
+   const contactBox=await page.locator('#contact').boundingBox();
+   const footerBox=await page.getByRole('navigation',{name:'Footer navigation'}).boundingBox();
+   assert.ok(footerBox.y-contactBox.y-contactBox.height<100,'No unexplained gap after contact');
    if(width>=1120){
      for(const box of [callBox,auditBox]){
        const overlapX=Math.min(box.x+box.width,cardBox.x+cardBox.width)-Math.max(box.x,cardBox.x);
