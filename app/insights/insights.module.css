@@ -368,3 +368,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Editorial reading room: remove nested dashboard frames and align with home. */
+.page,.hubHero,.articleHero{background:#111315;color:#f5f3f0}
+.hubHero{background:radial-gradient(ellipse at 85% 0%,#30271e,#111315 70%);padding:clamp(1.5rem,4vw,3.5rem) clamp(1rem,4.4vw,5rem)}
+.hubHeroInner,.articleHeroInner,.articleInner{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.hubHeroInner,.hubSection{max-width:1440px}
+.hubSection{padding-inline:clamp(1rem,4.4vw,5rem)}
+.hubTitle,.articleTitle,.articleInner h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:-.035em}
+.hubTitle em{font-family:inherit;font-weight:inherit;color:#e8c68d}
+.hubGrid{gap:0;border-top:1px solid #b89b6744}
+.hubCard{background:none;box-shadow:none;border:0;border-bottom:1px solid #b89b6744;border-radius:0;padding:1.3rem 1rem 1.3rem 0;min-width:0}
+.hubCard:hover{transform:none;box-shadow:none;background:#e8c68d08}
+.hubCardMeta,.articleMeta{flex-wrap:wrap;color:#e8c68d}
+.hubCardCta{margin-top:1rem}
+.hubDesc,.hubCardExcerpt,.articleLead,.articleInner p{color:#d1ccc3}
+@media(min-width:851px){.hubCard:nth-child(even){border-left:1px solid #b89b6744;padding-left:1.3rem}}
+@media(max-width:640px){.hubTitle,.articleTitle{font-size:clamp(1.95rem,7.5vw,2.7rem)}.hubCard{padding:1rem 0}.articleCta{padding:1rem}.articleCtaBtn{height:auto;text-align:center;padding:.65rem .8rem}}
