@@ -16,3 +16,11 @@
 }
 
 @media(min-width:1181px){.topNavRight{white-space:nowrap;gap:clamp(.6rem,1.05vw,1rem)}}
+
+/* Match the homepage's charcoal and champagne editorial identity. */
+.topNav{background:#111315;color:#f5f3f0}
+.inner{max-width:1440px;padding-inline:clamp(1rem,4.4vw,5rem);border-color:#b89b6744}
+.back{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:700}
+.topNavRight{color:#d1ccc3}.topNavCta{background:#e8c68d;color:#17130e;border-color:#e8c68d}
+.topNavRight .topNavCta:hover{color:#17130e;background:#ffdda1}
+.menuPanel{background:#17191b;border-color:#b89b6766}.mobileMenu summary{border-color:#b89b6766}
