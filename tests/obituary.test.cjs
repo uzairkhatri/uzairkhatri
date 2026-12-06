@@ -26,7 +26,7 @@ function load(file){
 }
 test('all 54 obituary scenarios render with real diagnostic content and article links',()=>{
   const {problems,diagnose,evidenceOptions,impactOptions}=load(path.join(root,'app/library/diagnostic.ts'));
-  const {obituary}=load(path.join(root,'app/audit/obituary.ts'));
+  const {obituary}=load(path.join(root,'app/audit/obituaryData.ts'));
   const {ObituaryCard}=load(path.join(root,'app/audit/Obituary.tsx'));
   const unique=new Set();
   for(const p of Object.keys(problems)) for(const [e] of evidenceOptions) for(const [i] of impactOptions){
@@ -49,7 +49,7 @@ test('all 54 obituary scenarios render with real diagnostic content and article 
   assert.equal(unique.size,54);
 });
 test('CLI quick start remains the README command, with static evidence disclosure',()=>{
-  const {CLI_COMMAND}=load(path.join(root,'app/audit/obituary.ts'));
+  const {CLI_COMMAND}=load(path.join(root,'app/audit/obituaryData.ts'));
   assert.ok(CLI_COMMAND.startsWith('git clone https://github.com/uzairkhatri/production-ai-readiness\ncd production-ai-readiness\n'));
   assert.equal(CLI_COMMAND,'git clone https://github.com/uzairkhatri/production-ai-readiness\ncd production-ai-readiness\npython -m pip install -e .\nproduction-ai-readiness audit examples/sample-ai-app');
   assert.match(fs.readFileSync(path.join(root,'app/audit/Obituary.tsx'),'utf8'),/not a production-safety certification/);

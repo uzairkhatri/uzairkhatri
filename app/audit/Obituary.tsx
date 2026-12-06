@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { withBasePath } from "@/components/siteLinks";
 import { trackEvent } from "@/components/analytics";
 import { problems, evidenceOptions, impactOptions, type Problem, type Evidence, type Impact } from "../library/diagnostic";
-import { obituary, CLI_COMMAND } from "./obituary";
+import { obituary, CLI_COMMAND } from "./obituaryData";
 import styles from "./page.module.css";
 
 export function ObituaryCard({ result, onRequest, onCopy }: { result: ReturnType<typeof obituary>; onRequest: () => void; onCopy: () => void }) {
