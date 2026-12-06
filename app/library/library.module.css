@@ -363,3 +363,14 @@
 @media(min-width:761px){.articleCard:nth-child(even){padding-left:1.3rem;border-left:1px solid #cfc1a733}}
 @media(max-width:760px){.articlesGrid{grid-template-columns:1fr}.articleCard{padding:1rem 0}.articleInner{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.articleCard,.inquiryCtaBtn{transform:none!important;transition:none!important}}
+
+/* Match the homepage while keeping practical articles easy to read. */
+.page,.hubHero,.articleHero{background:#111315;color:#f5f3f0}
+.hubHero{background:radial-gradient(ellipse at 85% 0%,#30271e,#111315 70%);padding-inline:clamp(1rem,4.4vw,5rem)}
+.hubTitle,.articleTitle,.articleInner h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:-.035em}
+.hubTitle span,.cardCategory,.cardFooter,.seriesTag{color:#e8c68d}
+.hubSubtitle,.cardExcerpt,.articleLead,.articleInner{color:#d1ccc3}
+.articlesGrid,.articleCard,.articleInner h2{border-color:#b89b6744}
+.inquiryCtaBox{background:#1d1b18;border-color:#b89b6744}
+.inquiryCtaBtn{background:#e8c68d;color:#17130e}
+@media(max-width:640px){.hubTitle,.articleTitle{font-size:clamp(1.95rem,7.5vw,2.7rem)}.inquiryCtaBox{padding:1rem}.inquiryCtaBtn{padding:.65rem .8rem;text-align:center}}
