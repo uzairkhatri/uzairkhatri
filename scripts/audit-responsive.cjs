@@ -135,6 +135,12 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Editorial navigation: '+error.message); }
         }
+        if (['/services/ai-systems/','/case-studies/','/library/','/insights/'].includes(path)) {
+          const headingFont = await page.locator('h1').first().evaluate(el=>getComputedStyle(el).fontFamily);
+          if(!headingFont.includes('Bodoni Moda')) issues.push('Editorial brand heading font mismatch');
+          const nav = page.getByRole('navigation',{name:'Section navigation',exact:true});
+          if(await nav.evaluate(el=>getComputedStyle(el).backgroundColor)!=='rgb(17, 19, 21)') issues.push('Editorial brand navigation palette mismatch');
+        }
         results.push({path,width,issues});
         await page.screenshot({path:'responsive-results/'+width+'-'+(path.replace(/[^a-z0-9]+/gi,'-')||'home')+'.png',fullPage:true,animations:'disabled'});
       }
