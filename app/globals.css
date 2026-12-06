@@ -1839,7 +1839,7 @@ h3[id] {
    immediately. contain-intrinsic-size keeps the scrollbar honest before a
    section has been rendered, and the auto keyword makes the browser remember
    each section's real size once measured, so scrolling back up stays stable. */
-main > section:not(.hero-canvas) {
+main:not([data-home="minimal"]) > section:not(.hero-canvas) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }

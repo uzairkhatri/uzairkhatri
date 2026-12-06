@@ -298,3 +298,85 @@
  .btnPrimary,.btnSecondary{min-height:48px}
  .heroVisual{min-height:clamp(320px,92vw,480px)}
 }
+
+/* Dedicated editorial mobile composition: a single coherent visual, not three tiny cards. */
+@media(max-width:1119px){
+ .heroHeaderWrap{background:#111315}
+ .navOuter{padding-inline:5.5%}
+ .nav{padding:.85rem 0;border-bottom:1px solid #b89b6726}
+ .heroGrid{display:flex;flex-direction:column;align-items:stretch;padding:0 5.5%;gap:0;max-width:800px;margin:auto;background:none;overflow:hidden}
+ .heroSection{background:radial-gradient(ellipse at 75% 42%,#30271d 0%,#151719 38%,#111315 75%)}
+ .heroGrid::before{display:none}
+ .contentColumn{width:100%;max-width:680px;position:relative;z-index:2;padding:2rem 0 0}
+ .eyebrow{font-size:.64rem;letter-spacing:.12em;margin:0 0 1rem;gap:.55rem}
+ .eyebrow::before{width:1.2rem}.eyebrow::after{display:none}
+ .h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.65rem,8.9vw,4.8rem);line-height:.99;letter-spacing:-.034em;max-width:18ch;margin:0 0 1rem;font-weight:600}
+ .h1 em{font-size:.96em;font-weight:500;line-height:1.02;margin-top:.12em;width:auto}
+ .mainDesc{font-size:clamp(.95rem,2.5vw,1.12rem);line-height:1.55;max-width:48ch;margin:0 0 1.15rem;color:#dedbd5}
+ .ctaGroup{display:flex;flex-wrap:wrap;gap:.65rem}
+ .btnPrimary,.btnSecondary{width:auto;min-height:48px;padding:.7rem 1rem;font-size:.88rem;font-weight:600;flex:1 1 145px}
+ .heroVisual{position:relative;isolation:isolate;display:block;width:100%;max-width:650px;min-height:0;height:clamp(330px,95vw,530px);margin:1.1rem auto 0;padding:0;background:url("../public/img/hero/reference-cinematic-background.svg") center/cover no-repeat;border-radius:12px 12px 0 0}
+ .heroPortrait{display:block;position:absolute;inset:0 0 15%;min-height:0}
+ .heroPortraitImage{object-fit:contain;object-position:center top;filter:brightness(.87) saturate(.78);mask-image:linear-gradient(#000 64%,#0009 82%,transparent)}
+ .systemDiagram{position:absolute;display:block;right:0;bottom:1%;width:100%;height:auto;aspect-ratio:900/360;background:url("../public/img/hero/reference-system-stack.svg") center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px #0007);margin:0}
+ .systemDiagram>div{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+ .proofOuter{border-color:#b89b6744;background:#111315}
+ .proofStrip{grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem 5.5%;gap:.9rem 0}
+ .proofStrip>div{align-items:flex-start;gap:.6rem;padding:.15rem .65rem}
+ .proofStrip>div:nth-child(odd){padding-left:0;border-left:0}
+ .proofStrip strong{font-size:.87rem;font-weight:600;line-height:1.25}
+ .proofStrip span{font-size:.74rem;line-height:1.4}
+ .proofStrip svg{width:24px;height:24px}
+ .heroMetaLine{padding:.8rem 5.5%;font-size:.75rem}
+ .aboutContent{padding:2rem 5.5%}
+}
+@media(max-width:380px){
+ .brandName small{font-size:.46rem;letter-spacing:.04em}
+ .h1{font-size:2.45rem}
+ .contentColumn{padding-top:1.45rem}
+ .heroVisual{height:310px}
+ .btnPrimary,.btnSecondary{flex-basis:130px;font-size:.82rem;padding:.65rem .5rem}
+}
+@media(min-width:1120px){
+ .heroGrid{min-height:clamp(600px,44vw,770px)}
+ .h1{font-size:clamp(3.5rem,4.7vw,5.65rem);font-weight:600}
+ .heroPortrait{inset:0 -2% 9% -26%}
+ .systemDiagram{bottom:2.2%;right:-7%;width:134%}
+}
+
+/* On narrow screens, use the semantic architecture instead of shrinking desktop artwork. */
+@media(max-width:640px){
+ .heroVisual{height:auto;min-height:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:stretch;margin-top:1.4rem}
+ .heroPortrait{position:relative;inset:auto;height:clamp(210px,66vw,320px);min-height:0;background:radial-gradient(ellipse at 65% 50%,#59452a55,transparent 70%)}
+ .heroPortraitImage{object-position:center top;mask-image:linear-gradient(#000 65%,transparent)}
+ .systemDiagram{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;background:none;display:grid;grid-template-columns:1fr;gap:.6rem;margin:-1.1rem 0 1.2rem;filter:none;font-size:.88rem}
+ .systemDiagram>div{position:relative;inset:auto;width:auto;height:auto;overflow:visible;opacity:1;pointer-events:auto}
+ .diagramInput,.diagramOutput{display:flex;flex-direction:row;gap:.65rem;min-height:44px;padding:.65rem .8rem;border-radius:6px;background:#17191b;text-align:center;justify-content:center;font-size:.86rem}
+ .diagramInput br,.diagramOutput br{display:none}
+ .diagramInput::after,.diagramOutput::before{display:none}
+ .systemStack{width:94%!important;justify-self:center;filter:drop-shadow(0 6px 12px #0006)}
+ .stackTop{min-height:5rem;gap:.25rem;padding:.7rem 1rem;margin-bottom:0;background:linear-gradient(145deg,#232323,#5d472b);border:1px solid #e2b974;border-radius:8px 8px 0 0;box-shadow:inset 0 1px 0 #ffdc9c66;transform:none;font-size:1rem}
+ .stackTop::before,.stackTop::after{display:none}
+ .stackTop svg{width:1.7em;height:1.7em}
+ .stackLayer{min-height:42px;padding:.6rem .9rem;gap:.65rem;font-size:.88rem;background:linear-gradient(110deg,#24211c,#423521);border-color:#a88a585e}
+ .stackBase{height:8px;margin-inline:-2%;border-radius:0 0 4px 4px}
+ .systemDiagram::after{display:none}
+ .proofStrip{gap:.85rem 0}
+}
+
+/* Keep the phone composition compact without shrinking readable labels. */
+@media(max-width:640px){
+ .heroPortrait{height:clamp(160px,49vw,230px)}
+ .heroVisual{margin-top:.75rem}
+ .systemDiagram{gap:.35rem;margin:-.65rem 0 .65rem}
+ .diagramInput,.diagramOutput{min-height:40px;padding:.4rem .65rem}
+ .stackTop{min-height:3.5rem;padding:.45rem .75rem;flex-direction:row;gap:.65rem}
+ .stackLayer{min-height:36px;padding:.4rem .75rem}
+ .proofStrip{padding-block:.75rem;gap:.6rem 0}
+ .aboutContent{padding-block:1.45rem}
+}
+@media(max-width:380px){
+ .heroPortrait{height:155px}
+ .contentColumn{padding-top:1.1rem}
+ .mainDesc{margin-bottom:.75rem}
+}

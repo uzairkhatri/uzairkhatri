@@ -72,3 +72,13 @@
 .workGrid .risk b,.workGrid .fixLine b{flex:none;min-width:2.4rem;font:700 .62rem/1.9 var(--font-space-mono),monospace;letter-spacing:.1em;text-transform:uppercase}
 .workGrid .risk b{color:#ef6b5f}
 .workGrid .fixLine b{color:#7fd39a}
+
+/* Keep mobile section rhythm consistent and remove redundant vertical padding. */
+@media(max-width:640px){
+ .services,.work{padding-block:1.5rem}
+ .work{padding-bottom:.75rem}
+ .ladderWrap{margin-top:1.4rem}
+ .step{padding:.85rem 1rem}
+ .service p{max-width:none}
+ .footer{padding-block:1rem}
+}
