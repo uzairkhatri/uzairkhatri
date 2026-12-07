@@ -330,12 +330,15 @@
  .heroMetaLine{padding:.8rem 5.5%;font-size:.75rem}
  .aboutContent{padding:2rem 5.5%}
 }
+@media(max-width:440px){
+ .brandName small{font-size:.43rem;letter-spacing:.035em;white-space:nowrap}
+ .ctaGroup{flex-direction:column}
+ .btnPrimary,.btnSecondary{flex:none;width:100%;font-size:.9rem;padding:.75rem 1rem}
+}
 @media(max-width:380px){
- .brandName small{font-size:.46rem;letter-spacing:.04em}
  .h1{font-size:2.45rem}
  .contentColumn{padding-top:1.45rem}
  .heroVisual{height:310px}
- .btnPrimary,.btnSecondary{flex-basis:130px;font-size:.82rem;padding:.65rem .5rem}
 }
 @media(min-width:1120px){
  .heroGrid{min-height:clamp(600px,44vw,770px)}

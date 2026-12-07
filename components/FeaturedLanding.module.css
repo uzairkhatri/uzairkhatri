@@ -935,4 +935,4 @@
 .stats,.stats div+div,.cardGrid,.card,.steps,.steps article{border-color:#b89b6744}
 .closingInner{background:radial-gradient(ellipse at 80% 5%,#30271e,#17191b 75%);border-color:#b89b6744}
 .primary{background:#e8c68d;border-color:#e8c68d;color:#17130e}
-@media(max-width:640px){.hero h1{font-size:clamp(2.1rem,8vw,3rem);line-height:1.08}.hero{padding-block:1.6rem 1rem}.closingInner{padding:1rem}}
+@media(max-width:640px){.hero h1{font-size:clamp(2.1rem,8vw,3rem);line-height:1.08}.hero{padding-block:1.6rem 1rem}.closingInner{padding:1rem}.comparisonTable th,.comparisonTable td{padding:.65rem .6rem;font-size:.78rem}}

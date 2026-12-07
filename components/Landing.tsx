@@ -75,7 +75,7 @@ export default function Landing(){
               <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} priority className={styles.heroPortraitImage} sizes="(max-width: 1000px) 85vw, 48vw" />
             </div>
             <figure className={styles.systemDiagram} aria-label="Business challenge flows through agentic AI architecture, automation and integration to measurable business impact">
-              <div className={styles.diagramInput}><LineIcon name="spark"/>Business<br/>Challenge</div>
+              <div className={styles.diagramInput}><LineIcon name="spark"/><span>Business <br/>Challenge</span></div>
               <div className={styles.systemStack}>
                 <div className={styles.stackTop}><LineIcon name="people"/>Agentic AI System</div>
                 <div className={styles.stackLayer}><LineIcon name="layers"/>AI Architecture</div>
@@ -83,7 +83,7 @@ export default function Landing(){
                 <div className={styles.stackLayer}><LineIcon name="code"/>Business Systems &amp; Integration</div>
                 <div className={styles.stackBase}/>
               </div>
-              <div className={styles.diagramOutput}><LineIcon name="chart"/>Measurable<br/>Business Impact</div>
+              <div className={styles.diagramOutput}><LineIcon name="chart"/><span>Measurable <br/>Business Impact</span></div>
             </figure>
           </div>
         </div>
