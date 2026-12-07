@@ -347,39 +347,55 @@
  .systemDiagram{bottom:2.2%;right:-7%;width:134%}
 }
 
-/* On narrow screens, use the semantic architecture instead of shrinking desktop artwork. */
+/* Phone hero: the portrait and decision path share one editorial plate. */
 @media(max-width:640px){
- .heroVisual{height:auto;min-height:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:stretch;margin-top:1.4rem}
- .heroPortrait{position:relative;inset:auto;height:clamp(210px,66vw,320px);min-height:0;background:radial-gradient(ellipse at 65% 50%,#59452a55,transparent 70%)}
- .heroPortraitImage{object-position:center top;mask-image:linear-gradient(#000 65%,transparent)}
- .systemDiagram{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;background:none;display:grid;grid-template-columns:1fr;gap:.6rem;margin:-1.1rem 0 1.2rem;filter:none;font-size:.88rem}
+ .heroGrid{padding-left:max(5.5%,env(safe-area-inset-left));padding-right:max(5.5%,env(safe-area-inset-right))}
+ .eyebrow{display:flex;align-items:center;flex-wrap:nowrap;font-size:clamp(.51rem,2.3vw,.64rem);letter-spacing:.12em}
+ .eyebrow::before{flex:none;width:clamp(.65rem,4.5vw,1.2rem)}
+ .btnPrimary span{font-variant-emoji:text}
+ .heroVisual{
+  --plate-line:#a7834d75;
+  --plate-edge:clamp(.7rem,3.4vw,1.15rem);
+  height:auto;min-height:0;display:block;margin:.85rem auto 1rem;
+  border:1px solid var(--plate-line);border-radius:10px;overflow:hidden;
+  background:radial-gradient(ellipse at 82% 22%,#594126aa,transparent 54%),linear-gradient(155deg,#22201d,#151719 59%);
+ }
+ .heroPortrait{position:absolute;inset:0 .15rem auto auto;width:46%;max-width:190px;height:clamp(8.4rem,37vw,10rem);min-height:0;pointer-events:none}
+ .heroPortraitImage{object-fit:cover;object-position:center 4%;filter:brightness(.91) saturate(.79);mask-image:linear-gradient(#000 58%,transparent 97%)}
+ .systemDiagram{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;background:none;display:grid;
+  grid-template-columns:1fr;gap:0;margin:0;filter:none;padding:var(--plate-edge) var(--plate-edge) .25rem;color:#f0e9dd;
+ }
  .systemDiagram>div{position:relative;inset:auto;width:auto;height:auto;overflow:visible;opacity:1;pointer-events:auto}
- .diagramInput,.diagramOutput{display:flex;flex-direction:row;gap:.65rem;min-height:44px;padding:.65rem .8rem;border-radius:6px;background:#17191b;text-align:center;justify-content:center;font-size:.86rem}
+ .diagramInput,.diagramOutput{
+  gap:.5rem;display:flex;flex-direction:row;min-height:0;padding:0;border:0;border-radius:0;
+  background:none;text-align:left;justify-content:flex-start;
+  font-size:clamp(.61rem,2.55vw,.72rem);letter-spacing:.08em;text-transform:uppercase;
+ }
+ .diagramInput{width:55%!important;line-height:1.25;color:#eed3a6;min-height:2rem}
+ .diagramInput svg,.diagramOutput svg{width:1.25rem;height:1.25rem}
  .diagramInput br,.diagramOutput br{display:none}
- .diagramInput::after,.diagramOutput::before{display:none}
- .systemStack{width:94%!important;justify-self:center;filter:drop-shadow(0 6px 12px #0006)}
- .stackTop{min-height:5rem;gap:.25rem;padding:.7rem 1rem;margin-bottom:0;background:linear-gradient(145deg,#232323,#5d472b);border:1px solid #e2b974;border-radius:8px 8px 0 0;box-shadow:inset 0 1px 0 #ffdc9c66;transform:none;font-size:1rem}
- .stackTop::before,.stackTop::after{display:none}
- .stackTop svg{width:1.7em;height:1.7em}
- .stackLayer{min-height:42px;padding:.6rem .9rem;gap:.65rem;font-size:.88rem;background:linear-gradient(110deg,#24211c,#423521);border-color:#a88a585e}
- .stackBase{height:8px;margin-inline:-2%;border-radius:0 0 4px 4px}
- .systemDiagram::after{display:none}
- .proofStrip{gap:.85rem 0}
-}
-
-/* Keep the phone composition compact without shrinking readable labels. */
-@media(max-width:640px){
- .heroPortrait{height:clamp(160px,49vw,230px)}
- .heroVisual{margin-top:.75rem}
- .systemDiagram{gap:.35rem;margin:-.65rem 0 .65rem}
- .diagramInput,.diagramOutput{min-height:40px;padding:.4rem .65rem}
- .stackTop{min-height:3.5rem;padding:.45rem .75rem;flex-direction:row;gap:.65rem}
- .stackLayer{min-height:36px;padding:.4rem .75rem}
+ .diagramInput::after,.diagramOutput::before,.systemDiagram::after{display:none}
+ .systemStack{display:grid;width:100%;justify-self:stretch;filter:none}
+ .stackTop{
+  justify-self:start;max-width:57%;min-height:clamp(4.9rem,20vw,6.5rem);
+  padding:.35rem .2rem .65rem .75rem;gap:0;align-items:center;justify-content:flex-start;flex-direction:row;
+  margin:0 0 .4rem .55rem;border:0;border-left:1px solid #c19a61a1;border-radius:0;
+  background:none;box-shadow:none;transform:none;color:#ffdea1;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.24rem,5.5vw,1.75rem);line-height:1.02;font-weight:600;
+ }
+ .stackTop::before,.stackTop::after,.stackTop svg,.stackBase{display:none}
+ .stackLayer{
+  position:relative;min-height:32px;gap:.5rem;padding:.35rem .25rem;justify-content:flex-start;
+  border:0;border-top:1px solid var(--plate-line);border-radius:0;box-shadow:none;
+  background:none;font-size:clamp(.8125rem,3.2vw,.88rem);line-height:1.25;
+ }
+ .stackLayer svg{width:1rem;height:1rem;color:#e5ba73}
+ .diagramOutput{min-height:2.15rem;padding:.3rem .25rem;border-top:1px solid var(--plate-line);color:#e9c781}
  .proofStrip{padding-block:.75rem;gap:.6rem 0}
  .aboutContent{padding-block:1.45rem}
 }
 @media(max-width:380px){
- .heroPortrait{height:155px}
  .contentColumn{padding-top:1.1rem}
  .mainDesc{margin-bottom:.75rem}
 }

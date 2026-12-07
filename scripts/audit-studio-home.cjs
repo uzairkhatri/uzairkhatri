@@ -53,8 +53,13 @@ async function assertBookingActivation(page, calls) {
  const browser=await chromium.launch();
  fs.mkdirSync('studio-preview',{recursive:true});
  try{
- for(const [width,height,label] of [[1536,1024,'reference'],[1440,900,'desktop'],[390,844,'mobile'],[375,812,'mobile-375'],[320,740,'small-mobile']]){
-   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+ for(const [width,height,label] of [[1536,1024,'reference'],[1440,900,'desktop'],[430,932,'mobile-430'],[390,844,'mobile'],[375,812,'mobile-375'],[320,740,'small-mobile']]){
+   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:width===430?3:width<=640?2:1,reducedMotion:'reduce'});
+   const portraitRequests=[];
+   page.on('request',req=>{
+     const path=new URL(req.url()).pathname;
+     if(req.resourceType()==='image' && /hero-portrait(?:-\d+)?\.webp$/.test(path)) portraitRequests.push(path);
+   });
    await page.goto(origin+'/?analytics=off',{waitUntil:'load'});
    await page.evaluate(()=>document.fonts.ready);
    const visual=page.locator('[data-studio-renderer="agentic-system"]');
@@ -68,7 +73,7 @@ async function assertBookingActivation(page, calls) {
    assert.match(await proofCard.innerText(),/Choose what to build/);
    assert.equal(await proofCard.getAttribute('aria-label'),"A business challenge leads to choosing what to build: AI architecture, automation and orchestration, or business systems and integration, toward measurable business impact.");
    assert.match(await proofCard.innerText(),/Automation & Orchestration/);
-   assert.match(await proofCard.innerText(),/Business Impact/);
+   assert.match(await proofCard.innerText(),/Business Impact/i);
    assert.ok((await portrait.getAttribute('src')).endsWith('/img/profile/hero-portrait.webp'),'Original existing portrait only');
    assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
    assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/Based in Karachi · working remotely/);
@@ -90,6 +95,15 @@ async function assertBookingActivation(page, calls) {
    const cardBox=await proofCard.boundingBox(), callBox=await heroCall.boundingBox(), auditBox=await audit.boundingBox();
    assert.ok(await portrait.isVisible());
    assert.ok(await portrait.evaluate(img=>img.complete&&img.naturalWidth>0));
+   const source=await portrait.evaluate(img=>({path:new URL(img.currentSrc).pathname, rendered:img.getBoundingClientRect().width, dpr:devicePixelRatio}));
+   if(width<=640){
+     const assetWidth=Number(source.path.match(/hero-portrait-(320|640)\.webp$/)?.[1]);
+     assert.ok(assetWidth>=Math.ceil(source.rendered*source.dpr),'Use enough image pixels for the rendered portrait at device DPR');
+     assert.ok(portraitRequests.includes(source.path),'Browser loaded the selected mobile portrait');
+     assert.ok(portraitRequests.every(path=>path.endsWith('/hero-portrait-320.webp')||path.endsWith('/hero-portrait-640.webp')),'No full-size portrait transfer on phones');
+   } else {
+     assert.ok(source.path.endsWith('/hero-portrait.webp'),'Desktop still paints the same portrait asset');
+   }
    assert.ok(cardBox.width>0 && cardBox.height>0,'Diagram has visible geometry');
    assert.ok(callBox.y+callBox.height<=height && auditBox.y+auditBox.height<=height,'Both hero CTAs above fold');
    const leadBox=await lead.boundingBox(), visualBox=await visual.boundingBox();
@@ -129,10 +143,10 @@ async function assertBookingActivation(page, calls) {
    const about=await page.locator('#about').boundingBox();
    assert.ok(strip.y>=cardBox.y+cardBox.height-2,'Credibility strip follows proof');
    assert.ok(about.y>=strip.y+strip.height-2,'About follows credibility strip');
-   if([1440,390,375].includes(width)){
+   if(width===1440||width<=640){
      const nav=page.getByRole('navigation',{name:'Primary navigation'});
      const menu=nav.locator('details');
-     if(width<=390) await menu.locator('summary').click();
+     if(width<=640) await menu.locator('summary').click();
      const navCall=nav.getByRole('link',{name:/Discuss Your Challenge/}).filter({visible:true});
      assert.equal(await navCall.count(),1);
      assert.equal(await navCall.getAttribute('href'),bookingUrl);
