@@ -72,7 +72,14 @@ export default function Landing(){
           </div>
           <div className={styles.heroVisual} data-studio-renderer="agentic-system">
             <div className={styles.heroPortrait}>
-              <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} priority className={styles.heroPortraitImage} sizes="(max-width: 1000px) 85vw, 48vw" />
+              <picture>
+                <source
+                  media="(max-width: 640px)"
+                  srcSet={`${withBasePath("/img/profile/hero-portrait-320.webp")} 320w, ${withBasePath("/img/profile/hero-portrait-640.webp")} 640w`}
+                  sizes="(max-width: 375px) 150px, (max-width: 430px) 166px, 190px"
+                />
+                <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} loading="eager" fetchPriority="high" className={styles.heroPortraitImage} />
+              </picture>
             </div>
             <figure className={styles.systemDiagram} aria-label="A business challenge leads to choosing what to build: AI architecture, automation and orchestration, or business systems and integration, toward measurable business impact.">
               <div className={styles.diagramInput}><LineIcon name="spark"/><span>Business <br/>Challenge</span></div>

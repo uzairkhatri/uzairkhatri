@@ -42,7 +42,9 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             const portrait=art.locator('img');
             if (!(await portrait.isVisible()) || !(await portrait.evaluate(img=>img.complete && img.naturalWidth>0))) issues.push('Hero portrait missing or unloaded');
             const diagram=art.getByRole('figure');
-            if (!(await diagram.isVisible()) || !/Choose what to build/.test(await diagram.innerText()) || !/Business Impact/.test(await diagram.innerText())) issues.push('Architecture diagram missing');
+            const diagramCopy=await diagram.innerText();
+            // The editorial phone styling renders the impact label uppercase.
+            if (!(await diagram.isVisible()) || !/Choose what to build/.test(diagramCopy) || !/Business Impact/i.test(diagramCopy)) issues.push('Architecture diagram missing');
             if (!(await page.getByRole('link',{name:'See how I’ve solved similar problems',exact:true}).isVisible())) issues.push('Selected work CTA missing');
             const height = await page.evaluate(()=>document.documentElement.scrollHeight);
             if (height > (width<=640?5400:4200)) issues.push('Homepage height exceeds approved credibility layout budget: '+height);
