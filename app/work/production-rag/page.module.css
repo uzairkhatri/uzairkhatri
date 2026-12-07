@@ -305,3 +305,38 @@
 
 /* Site-wide heading style: serif, matching the homepage. */
 .title,.heading{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:-.03em}
+
+.architecture picture{display:block}
+.phoneArchitecture{display:none}
+@media(max-width:640px){
+  .hero{padding-top:1.4rem;padding-bottom:.15rem}
+  .heroGrid{gap:0}
+  .hero .inner{padding-bottom:.35rem}
+  .chips{margin-top:.8rem;gap:.15rem .4rem}
+  .architecture{display:none}
+  .phoneArchitecture{
+    display:block;
+    margin:1rem clamp(1rem,4.4vw,4rem) .25rem;
+    padding:.9rem 1rem;
+    border:1px solid #b89b6750;
+    border-radius:10px;
+    background:#121a1f;
+  }
+  .phoneArchitecture figcaption{
+    color:#e8c68d;
+    font-weight:700;
+    font-size:1rem;
+    line-height:1.35;
+  }
+  .phoneArchitecture ol{
+    list-style:decimal-leading-zero;
+    margin:.55rem 0;
+    padding-left:1.65rem;
+  }
+  .phoneArchitecture li{padding:.45rem 0 .45rem .2rem;border-bottom:1px solid #b89b6733}
+  .phoneArchitecture li::marker{color:#e8c68d;font-size:.82rem}
+  .phoneArchitecture li strong{display:block;font-size:.95rem}
+  .phoneArchitecture li span,.phoneArchitecture p{color:#d1ccc3;font-size:.9rem;line-height:1.45}
+  .phoneArchitecture p{margin:.65rem 0 0}
+  .phoneArchitecture p strong{color:#f2f1eb}
+}

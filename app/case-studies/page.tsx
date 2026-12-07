@@ -26,6 +26,7 @@ export default function CaseStudies() {
       secondaryLabel="Discuss a similar challenge"
       secondaryHref={BOOKING_URL}
       stats={[{value:"Recall@5 + MRR",label:"Retrieval quality made measurable in the public RAG reference"},{value:"CI gate",label:"Evaluation thresholds can block retrieval regressions"},{value:"Enterprise",label:"Core-system experience in regulated insurance"}]}
+      phoneSectionLabel="Jump to selected work"
       sectionEyebrow="Selected engagements"
       sectionTitle="Different systems. The same standard of engineering judgment."
       sectionIntro="Public engineering references sit alongside selected client work. Confidential details are kept out; the focus is architecture, responsibility, and production evidence."

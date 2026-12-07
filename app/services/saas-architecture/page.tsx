@@ -51,6 +51,7 @@ export default function SaaSArchitectureServicePage() {
           { value: "Outbox", label: "Atomic event publishing decoupled from HTTP latency" },
           { value: "Incremental", label: "Strangler-fig evolution without risky big-bang rewrites" },
         ]}
+        phoneSectionLabel="Jump to infrastructure capabilities"
         sectionEyebrow="SaaS Infrastructure Capabilities"
         sectionTitle="Preventing concurrency failure before scaling revenue volume."
         sectionIntro="I design backend foundations that protect transactional correctness and deployment velocity under heavy burst concurrency."

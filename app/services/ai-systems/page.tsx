@@ -50,6 +50,7 @@ export default function AISystemsServicePage() {
           { value: "ACL First", label: "Pre-retrieval document & tenant permission filtering" },
           { value: "Eval Gated", label: "Retrieval and answer-support checks before release" },
         ]}
+        phoneSectionLabel="Jump to engagement options"
         sectionEyebrow="Core Engagement Pillars"
         sectionTitle="Four architectural engagements designed around reliability boundaries."
         sectionIntro="Select the engagement model matched to your current bottleneck: risk triage, multi-agent workflow orchestration, high-concurrency backend hardening, or fractional architecture leadership."

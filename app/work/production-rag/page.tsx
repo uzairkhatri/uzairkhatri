@@ -9,7 +9,8 @@ import Footer from "@/components/Footer";
 
 const url = "https://uzairkhatri.com/work/production-rag/";
 const repo = "https://github.com/uzairkhatri/production-rag-reference";
-const architecture = "https://raw.githubusercontent.com/uzairkhatri/production-rag-reference/main/docs/assets/architecture.svg";
+// Identical desktop artwork from production-rag-reference/docs/assets/architecture.svg.
+const architecture = withBasePath("/img/rag/reference-architecture.svg");
 const image = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
@@ -48,9 +49,18 @@ export default function ProductionRagCaseStudy() {
     <TechArticleJsonLd title="Production RAG: From Prototype to Measurable Production Architecture" description="A public engineering reference for production-oriented retrieval-augmented generation with measurable retrieval quality and operational controls." url={url} image={image} />
     <SubPageNav extraLinks={[{ label: "GitHub", href: repo, external: true }]} />
 
-    <header className={styles.hero}><div className={`${styles.inner} ${styles.heroGrid}`}><div><p className={styles.eyebrow}>Engineering reference / Production RAG</p><h1 className={styles.title}>The answer sounds right. Can your system prove it?</h1><p className={styles.lead}>A convincing answer can still be wrong. I built this public, local engineering reference to show how retrieval quality, source evidence and release gates can be tested before a knowledge assistant is exposed to real customers. It is not a deployed customer system.</p><div className={styles.chips}><span className={styles.chip}>FastAPI</span><span className={styles.chip}>Lexical retrieval</span><span className={styles.chip}>Reranking</span><span className={styles.chip}>Recall@5 + MRR</span><span className={styles.chip}>CI quality gate</span></div></div><div className={styles.architecture}><img src={architecture} alt="Production RAG reference architecture" /></div></div></header>
+    <header className={styles.hero}><div className={`${styles.inner} ${styles.heroGrid}`}><div><p className={styles.eyebrow}>Engineering reference / Production RAG</p><h1 className={styles.title}>The answer sounds right. Can your system prove it?</h1><p className={styles.lead}>A convincing answer can still be wrong. I built this public, local engineering reference to show how retrieval quality, source evidence and release gates can be tested before a knowledge assistant is exposed to real customers. It is not a deployed customer system.</p><div className={styles.chips}><span className={styles.chip}>FastAPI</span><span className={styles.chip}>Lexical retrieval</span><span className={styles.chip}>Reranking</span><span className={styles.chip}>Recall@5 + MRR</span><span className={styles.chip}>CI quality gate</span></div></div><div className={styles.architecture}><picture><source media="(max-width:640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" /><img src={architecture} alt="Production RAG reference architecture" /></picture></div></div></header>
     <CaseSummary risk="An AI assistant can sound right and still be wrong, and nobody notices when its answers get worse." built="A public, local engineering reference: lexical retrieval and reranking, source citations, confidence abstention and Recall@5 / MRR quality gates in CI." protects="It shows how a release can be blocked when retrieval quality drops. It is a reference for evaluation patterns, not a deployed customer system." />
 
+    <figure className={styles.phoneArchitecture}>
+      <figcaption>How the reference handles a question</figcaption>
+      <ol>
+        <li><strong>Retrieve</strong><span>Find relevant passages with lexical search.</span></li>
+        <li><strong>Rerank</strong><span>Sort the candidates by relevance.</span></li>
+        <li><strong>Answer or abstain</strong><span>Return cited excerpts; abstain if retrieval finds no evidence.</span></li>
+      </ol>
+      <p><strong>Before release:</strong> Recall@5 and MRR thresholds can fail the CI check.</p>
+    </figure>
     <section className={styles.section} aria-labelledby="rag-risks">
       <div className={styles.inner}>
         <p className={styles.eyebrow}>The business pre-mortem</p>
