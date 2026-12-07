@@ -50,7 +50,12 @@ export default function ProductionRagCaseStudy() {
     <SubPageNav extraLinks={[{ label: "GitHub", href: repo, external: true }]} />
 
     <header className={styles.hero}><div className={`${styles.inner} ${styles.heroGrid}`}><div><p className={styles.eyebrow}>Engineering reference / Production RAG</p><h1 className={styles.title}>The answer sounds right. Can your system prove it?</h1><p className={styles.lead}>A convincing answer can still be wrong. I built this public, local engineering reference to show how retrieval quality, source evidence and release gates can be tested before a knowledge assistant is exposed to real customers. It is not a deployed customer system.</p><div className={styles.chips}><span className={styles.chip}>FastAPI</span><span className={styles.chip}>Lexical retrieval</span><span className={styles.chip}>Reranking</span><span className={styles.chip}>Recall@5 + MRR</span><span className={styles.chip}>CI quality gate</span></div></div><div className={styles.architecture}><picture><source media="(max-width:640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" /><img src={architecture} alt="Production RAG reference architecture" /></picture></div></div></header>
-    <CaseSummary risk="An AI assistant can sound right and still be wrong, and nobody notices when its answers get worse." built="A public, local engineering reference: lexical retrieval and reranking, source citations, confidence abstention and Recall@5 / MRR quality gates in CI." protects="It shows how a release can be blocked when retrieval quality drops. It is a reference for evaluation patterns, not a deployed customer system." />
+    <CaseSummary
+      risk="An AI assistant can sound right and still be wrong, and nobody notices when its answers get worse."
+      built="A public, local engineering reference: lexical retrieval and reranking, source citations, confidence abstention and Recall@5 / MRR quality gates in CI."
+      protects="It shows how a release can be blocked when retrieval quality drops. It is a reference for evaluation patterns, not a deployed customer system."
+      inquiryCue="Does your AI cite the right source but give the wrong answer?"
+    />
 
     <figure className={styles.phoneArchitecture}>
       <figcaption>How the reference handles a question</figcaption>
