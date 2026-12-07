@@ -111,6 +111,14 @@ async function assertBookingActivation(page, calls) {
    if(width<=640) assert.ok(visualBox.y-(auditBox.y+auditBox.height)<64,'No unexplained gap between mobile CTAs and hero art');
    if(width<=1000) assert.ok(auditBox.y+auditBox.height<=cardBox.y+1,'Both CTAs above diagram');
    if(width<=640){
+     const masthead=page.getByRole('navigation',{name:'Primary navigation'});
+     const menuBox=await masthead.locator('summary').boundingBox();
+     const taglineRight=await masthead.locator('a small').evaluate(el=>{
+       const range=document.createRange();
+       range.selectNodeContents(el);
+       return Math.max(...Array.from(range.getClientRects(),rect=>rect.right));
+     });
+     assert.ok(menuBox && taglineRight<=menuBox.x-2,'Masthead tagline cannot overlap the mobile menu');
      const labels=proofCard.locator('div').filter({hasText:/^(AI Architecture|Automation & Orchestration|Business Systems & Integration)$/});
      assert.equal(await labels.count(),3);
      for(const label of await labels.all()){

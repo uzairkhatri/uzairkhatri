@@ -400,6 +400,8 @@
  .mainDesc{margin-bottom:.75rem}
 }
 
+@media(max-width:360px){.brandName small{white-space:normal;line-height:1.35}}
+
 /* Keep longer approved CTA labels out of the desktop diagram's left edge. */
 @media(min-width:1120px){
  .ctaGroup{max-inline-size:76%;flex-wrap:nowrap}
