@@ -147,10 +147,32 @@ async function assertBookingActivation(page, calls) {
    assert.ok(await page.locator('#contact h2').evaluate(el=>getComputedStyle(el).fontFamily.includes('Bodoni Moda')));
    const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(geometry.scroll<=geometry.width+2,'No horizontal overflow');
-   const strip=await page.getByLabel('Experience and areas of expertise').boundingBox();
+   const strip=page.getByLabel('Experience and areas of expertise');
+   const fieldNote=page.getByRole('article',{name:'One sale could pay twice.'});
    const about=await page.locator('#about').boundingBox();
-   assert.ok(strip.y>=cardBox.y+cardBox.height-2,'Credibility strip follows proof');
-   assert.ok(about.y>=strip.y+strip.height-2,'About follows credibility strip');
+   if(width<=640){
+     assert.equal(await strip.isVisible(),false,'Generic capability band is replaced on phones');
+     assert.ok(await fieldNote.isVisible(),'Real Savyour proof appears on phones');
+     const fieldBox=await fieldNote.boundingBox();
+     const fieldLink=fieldNote.getByRole('link',{name:'Read the Savyour case study'});
+     const linkBox=await fieldLink.boundingBox();
+     const gap=fieldBox.y-(visualBox.y+visualBox.height);
+     assert.ok(gap>=-2&&gap<=40,'Field note follows the hero with no large gap');
+     assert.ok(fieldBox.height<=235,'Proof remains compact on phones');
+     assert.ok(about.y>=fieldBox.y+fieldBox.height-2,'Proof precedes the About section');
+     assert.ok(linkBox.height>=44 && linkBox.width>=200,'Case link has a large tap target');
+     await fieldLink.click();
+     await page.waitForURL(url=>url.pathname.endsWith('/work/savyour/'),{timeout:8000});
+     assert.match(await page.locator('h1').innerText(),/Savyour/,'The field note opens the live case-study route');
+     console.log('Savyour field note: '+label+' PASS '+JSON.stringify({top:Math.round(fieldBox.y),height:Math.round(fieldBox.height),gap:Math.round(gap)}));
+     await page.goBack({waitUntil:'load'});
+     await page.evaluate(()=>window.scrollTo(0,0));
+   } else {
+     assert.equal(await fieldNote.isVisible(),false,'Existing desktop has no added proof panel');
+     const stripBox=await strip.boundingBox();
+     assert.ok(stripBox.y>=cardBox.y+cardBox.height-2,'Desktop credibility strip follows proof');
+     assert.ok(about.y>=stripBox.y+stripBox.height-2,'About follows desktop credibility strip');
+   }
    if(width===1440||width<=640){
      const nav=page.getByRole('navigation',{name:'Primary navigation'});
      const menu=nav.locator('details');
