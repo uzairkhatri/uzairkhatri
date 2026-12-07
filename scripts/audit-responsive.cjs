@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const { verifyAuditRequestAnchor } = require('./audit-request-anchor.cjs');
+const { verifyAuditReviewForm } = require('./audit-review-form.cjs');
 const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
 (async () => {
   const sitemap = await fetch(origin + '/sitemap.xml');
@@ -13,6 +14,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
   fs.mkdirSync('responsive-results', { recursive: true });
   try {
     await verifyAuditRequestAnchor(browser, origin);
+    if (['127.0.0.1', 'localhost', '[::1]'].includes(new URL(origin).hostname)) await verifyAuditReviewForm(browser, origin);
     for (const width of [320,360,390,412,430,768,1024,1440]) {
       const page = await browser.newPage({ viewport: {width,height:900}, reducedMotion:'reduce' });
       for (const path of paths) {
@@ -93,11 +95,13 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             if(!(await obituary.getByRole('link',{name:'Read the relevant framework'}).getAttribute('href')).endsWith('/evaluating-ai-prototype-production-readiness/')) issues.push('Obituary framework link incorrect');
             if(await page.locator('#failure-examples article').count()!==5) issues.push('Missing failure examples');
             if((await page.locator('#readiness-tool pre').innerText()).trim() !== 'git clone https://github.com/uzairkhatri/production-ai-readiness\ncd production-ai-readiness\npython -m pip install -e .\nproduction-ai-readiness audit examples/sample-ai-app') issues.push('CLI quick start mismatch');
-            await page.locator('#request-audit select[name="engagementType"]').selectOption('Implementation & Advisory (Custom Quote)');
+            await pricing.locator('a[href="#request-audit"]').last().click();
+            if(await page.locator('#request-audit select[name="engagementType"]').inputValue()!=='Implementation & Advisory (Custom Quote)') issues.push('Custom pricing CTA did not preselect implementation');
             await obituary.getByRole('link',{name:'Request a $250 Pre-Mortem',exact:true}).click();
             await page.waitForURL(url=>url.hash==='#request-audit',{timeout:5000});
             if(await page.locator('#request-audit select[name="engagementType"]').inputValue()!=='Production Architecture Pre-Mortem ($250 Flat)') issues.push('Obituary CTA did not preselect paid review');
-            await page.locator('#request-audit select[name="engagementType"]').selectOption('Implementation & Advisory (Custom Quote)');
+            await pricing.locator('a[href="#request-audit"]').last().click();
+            if(await page.locator('#request-audit select[name="engagementType"]').inputValue()!=='Implementation & Advisory (Custom Quote)') issues.push('Custom pricing CTA did not preselect implementation');
             await hero.getByRole('link',{name:/Request a \$250 Pre-Mortem/}).click();
             await page.waitForURL(url=>url.hash==='#request-audit',{timeout:5000});
             if (!(await page.locator('#request-audit form').isVisible())) issues.push('Paid audit request form must remain accessible');

@@ -850,3 +850,21 @@
     contain-intrinsic-size: none;
   }
 }
+
+
+.formProblem { margin-top: 14px; }
+.formHint, .formOffer { margin: 8px 0 0; color: #c7cecf; font-size: .85rem; line-height: 1.5; }
+.formOffer { margin-top: 16px; }
+.formOffer strong { color: var(--audit-gold-bright); }
+.formContext { margin: 12px 0; border: 1px solid rgba(161,184,185,.26); border-radius: 6px; }
+.formContext summary { min-height: 44px; align-content: center; cursor: pointer; padding: 10px 12px; color: #e7eaea; font-size: .88rem; line-height: 1.4; }
+.formContext summary:focus-visible { outline: 2px solid var(--audit-gold); outline-offset: 2px; border-radius: inherit; }
+.formContextBody { display: grid; gap: 14px; padding: 12px; border-top: 1px solid rgba(161,184,185,.18); }
+.formContextBody fieldset { margin: 0; }
+
+@media (max-width: 640px) {
+  .formSection label, .formSection legend { font-size: .9rem; line-height: 1.35; }
+  .formSection input:not(.honeypot), .formSection select, .formSection textarea { min-height: 44px; font-size: 1rem; min-width: 0; }
+  .formSection textarea { min-height: 96px; }
+  .formSection .stackOptions button { min-height: 44px; font-size: .8rem; }
+}

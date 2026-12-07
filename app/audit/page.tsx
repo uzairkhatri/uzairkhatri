@@ -861,6 +861,13 @@ function AuditDashboard() {
   );
 }
 
+const engagementOptions = [
+  { value: "Production Architecture Pre-Mortem ($250 Flat)", label: "$250 Pre-Mortem", optionLabel: "Production Architecture Pre-Mortem ($250 Flat)" },
+  { value: "30-Minute Architecture Discovery Call ($0)", label: "Free discovery call", optionLabel: "30-Minute Architecture Discovery Call ($0 — Verbal Triage)" },
+  { value: "Senior Engineering Role / Recruiter Inquiry", label: "Recruiter inquiry", optionLabel: "Senior Engineering Role / Recruiter Inquiry (Full-time / Contract)" },
+  { value: "Implementation & Advisory (Custom Quote)", label: "Implementation & Advisory (Custom Quote)", optionLabel: "Implementation & Advisory (Custom Quote)" },
+];
+
 export default function AuditPage() {
   const [selectedStacks, setSelectedStacks] = useState<string[]>([]);
   const [form, setForm] = useState({
@@ -876,6 +883,7 @@ export default function AuditPage() {
   const [deliveryRef, setDeliveryRef] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const sending = useRef(false);
+  const requestType = engagementOptions.find(({ value }) => value === form.engagementType)?.label ?? form.engagementType;
 
   const toggleStack = (stack: string) =>
     setSelectedStacks((current) =>
@@ -892,12 +900,12 @@ export default function AuditPage() {
     if (sending.current) return;
     const trimmedEmail = form.email.trim();
     if (!form.name.trim() || !form.description.trim()) {
-      setErrorMessage("Please enter your name and system or problem details.");
+      setErrorMessage("Please enter your name and tell me what keeps going wrong.");
       setStatus("error");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMessage("Please enter a valid work or contact email address.");
+      setErrorMessage("Please enter a valid email address.");
       setStatus("error");
       return;
     }
@@ -913,7 +921,8 @@ export default function AuditPage() {
     setErrorMessage("");
     setDeliveryRef("");
 
-    const message = `[ARCHITECTURE ENGAGEMENT INQUIRY]\nType: ${form.engagementType}\nCompany: ${form.company || "N/A"}\nStage: ${form.stage || "N/A"}\nStack: ${selectedStacks.join(", ") || "N/A"}\n\n${form.description.trim().slice(0, 3500)}`;
+    const stage = form.stage || "Not provided";
+    const message = `[ARCHITECTURE ENGAGEMENT INQUIRY]\nType: ${form.engagementType}\nCompany: ${form.company || "N/A"}\nStage: ${stage}\nStack: ${selectedStacks.join(", ") || "N/A"}\n\n${form.description.trim().slice(0, 3500)}`;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
 
@@ -927,7 +936,7 @@ export default function AuditPage() {
           name: form.name.trim().slice(0, 100),
           email: trimmedEmail.slice(0, 100),
           company: form.company.trim().slice(0, 100),
-          stage: form.stage,
+          stage,
           stack: selectedStacks.join(", "),
           bottleneck: form.engagementType,
           message,
@@ -1148,69 +1157,64 @@ export default function AuditPage() {
               <div className={styles.sectionHeading}>
                 <div className={styles.formLabel}>Get Started</div>
                 <h2>Request Your Architecture Review</h2>
-                <p>Select your preferred engagement level. All submissions are kept strictly confidential.</p>
+                <p>Tell me what’s going wrong. You don’t need to know the technical cause.</p>
               </div>
               <form onSubmit={submitAudit} aria-busy={status === "submitting"}>
                 <input className={styles.honeypot} name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form._gotcha} onChange={(e) => update("_gotcha", e.target.value)}/>
                 <div className={styles.formGrid}>
-                  <label>Your Name <b>*</b>
-                    <input required name="name" autoComplete="name" maxLength={100} disabled={status === "submitting"} value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Alex Vance"/>
+                  <label>Your name <b aria-hidden="true">*</b>
+                    <input required name="name" autoComplete="name" maxLength={100} disabled={status === "submitting"} value={form.name} onChange={(e) => update("name", e.target.value)} />
                   </label>
-                  <label>Work Email <b>*</b>
-                    <input required type="email" name="email" autoComplete="email" maxLength={100} disabled={status === "submitting"} value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="alex@company.com"/>
-                  </label>
-                  <label>Company / Product URL
-                    <input name="company" autoComplete="organization" maxLength={100} disabled={status === "submitting"} value={form.company} onChange={(e) => update("company", e.target.value)} placeholder="company.com or app name"/>
-                  </label>
-                  <label>Current Stage
-                    <select name="stage" disabled={status === "submitting"} value={form.stage} onChange={(e) => update("stage", e.target.value)}>
-                      <option value="">Select stage</option>
-                      <option>Idea / Planning</option>
-                      <option>Prototype / MVP</option>
-                      <option>Staging / Pre-launch</option>
-                      <option>Production with users</option>
-                    </select>
+                  <label>Email <b aria-hidden="true">*</b>
+                    <input required type="email" name="email" autoComplete="email" maxLength={100} disabled={status === "submitting"} value={form.email} onChange={(e) => update("email", e.target.value)} />
                   </label>
                 </div>
-
-                <div style={{ marginTop: "16px" }}>
-                  <label style={{ fontSize: "0.82rem", fontWeight: "700", color: "var(--audit-gold-bright)", display: "block", marginBottom: "8px" }}>
-                    Engagement Type <b>*</b>
-                    <select
-                      name="engagementType"
-                      disabled={status === "submitting"}
-                      value={form.engagementType}
-                      onChange={(e) => update("engagementType", e.target.value)}
-                      style={{ width: "100%", height: "46px", background: "#0a1012", border: "1px solid rgba(255, 255, 255, 0.15)", borderRadius: "6px", color: "#ffffff", padding: "0 14px", marginTop: "4px" }}
-                    >
-                      <option value="Production Architecture Pre-Mortem ($250 Flat)">Production Architecture Pre-Mortem ($250 Flat)</option>
-                      <option value="30-Minute Architecture Discovery Call ($0)">30-Minute Architecture Discovery Call ($0 — Verbal Triage)</option>
-                      <option value="Senior Engineering Role / Recruiter Inquiry">Senior Engineering Role / Recruiter Inquiry (Full-time / Contract)</option>
-                      <option value="Implementation & Advisory (Custom Quote)">Implementation &amp; Advisory (Custom Quote)</option>
-                    </select>
-                  </label>
-                </div>
-
-                <fieldset style={{ marginTop: "16px" }}>
-                  <legend>Current Stack &amp; Frameworks <span>(select all that apply)</span></legend>
-                  <div className={styles.stackOptions}>
-                    {stacks.map((stack) => (
-                      <button type="button" key={stack} aria-pressed={selectedStacks.includes(stack)} onClick={() => toggleStack(stack)}>
-                        {selectedStacks.includes(stack) ? "✓" : "~"} {stack}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <label className={styles.fullLabel}>
-                  Tell me about your system &amp; what you’re looking to review or build <b>*</b>
-                  <textarea required name="description" maxLength={3500} disabled={status === "submitting"} value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="e.g. We’re deploying an agentic LangGraph workflow and experiencing latency spikes on tool calls, plus need a pre-launch sanity check..."/>
+                <label className={styles.formProblem}>What keeps going wrong in your business?<b aria-hidden="true">*</b>
+                  <textarea required name="description" aria-describedby="audit-problem-hint" maxLength={3500} disabled={status === "submitting"} value={form.description} onChange={(e) => update("description", e.target.value)} />
                 </label>
+                <p className={styles.formHint} id="audit-problem-hint">Describe one recurring problem, what happens, and who it affects.</p>
+                <p className={styles.formOffer} aria-live="polite">Request type: <strong>{requestType}</strong></p>
 
+                <details className={styles.formContext}>
+                  <summary>Add company or technical details (optional)</summary>
+                  <div className={styles.formContextBody}>
+                    <div className={styles.formGrid}>
+                      <label>Company or product website
+                        <input name="company" autoComplete="organization" maxLength={100} disabled={status === "submitting"} value={form.company} onChange={(e) => update("company", e.target.value)} />
+                      </label>
+                      <label>Current stage
+                        <select name="stage" disabled={status === "submitting"} value={form.stage} onChange={(e) => update("stage", e.target.value)}>
+                          <option value="">Select stage</option>
+                          <option>Idea / Planning</option>
+                          <option>Prototype / MVP</option>
+                          <option>Staging / Pre-launch</option>
+                          <option>Production with users</option>
+                        </select>
+                      </label>
+                    </div>
+                    <label>Change request type
+                      <select name="engagementType" disabled={status === "submitting"} value={form.engagementType} onChange={(e) => update("engagementType", e.target.value)}>
+                        {engagementOptions.map(({ value, optionLabel }) => <option key={value} value={value}>{optionLabel}</option>)}
+                      </select>
+                    </label>
+                    <fieldset>
+                      <legend>Current stack and frameworks (optional)</legend>
+                      <div className={styles.stackOptions}>
+                        {stacks.map((stack) => (
+                          <button type="button" key={stack} aria-pressed={selectedStacks.includes(stack)} disabled={status === "submitting"} onClick={() => toggleStack(stack)}>
+                            {selectedStacks.includes(stack) ? "✓" : "~"} {stack}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                  </div>
+                </details>
+
+                <p className={styles.formHint}>Sending this form is a request only. No payment is taken.</p>
                 {status === "error" && <p className={styles.formError} role="alert">{errorMessage || "The request could not be sent. Please email hello@uzairkhatri.com."}</p>}
                 
                 <button className={styles.submitButton} disabled={status === "submitting"}>
-                  {status === "submitting" ? "Submitting…" : "Submit Review Request →"}
+                  {status === "submitting" ? "Submitting…" : "Send review request →"}
                 </button>
                 
                 <div className={styles.formProof}>
