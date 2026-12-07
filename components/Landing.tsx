@@ -98,6 +98,12 @@ export default function Landing(){
           <div className={styles.proofStrip} aria-label="Experience and areas of expertise">
             {proof.map(p=><div key={p.title}><LineIcon name={p.icon}/><div><strong>{p.title}</strong><span>{p.detail}</span></div></div>)}
           </div>
+          <article className={styles.mobileFieldNote} aria-labelledby="mobile-field-note-heading">
+            <p className={styles.fieldNoteLabel}>Field note <span aria-hidden="true">/</span> Savyour</p>
+            <h2 id="mobile-field-note-heading">One sale could pay twice.</h2>
+            <p className={styles.fieldNoteCopy}>A partner can resend the same sale. At Savyour, I designed a check that recognizes the retry before the wallet balance changes.</p>
+            <a href={withBasePath("/work/savyour/")}>Read the Savyour case study <span aria-hidden="true">→</span></a>
+          </article>
         </div>
         <div className={styles.heroMetaLine}><span>Based in Karachi · working remotely</span><span><strong>14+</strong> years of production engineering</span></div>
       </section>
