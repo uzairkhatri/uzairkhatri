@@ -63,21 +63,21 @@ export default function Landing(){
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
             <p className={styles.eyebrow}>AI SOLUTIONS ARCHITECT / TECHNOLOGY ADVISOR</p>
-            <h1 className={styles.h1}>You bring the business challenge.<em>I design the intelligent system.</em></h1>
-            <p className={styles.mainDesc}>AI architecture, automation, and software systems designed to solve complex business problems with clarity, control, and measurable outcomes.</p>
+            <h1 className={styles.h1}>Bring me a <em>business problem.</em></h1>
+            <p className={styles.mainDesc}>Too much work gets done by hand. Approvals get stuck. An AI pilot works in the demo, but nobody trusts it with real customers. I help you find what’s causing the problem and decide what’s worth building, whether that’s AI, simpler automation, or a fix to the system you already have.</p>
             <div className={styles.ctaGroup}>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Discuss Your Challenge <span aria-hidden="true">↗</span></a>
-              <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_selected_work">Explore Selected Work</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Talk through your problem <span aria-hidden="true">↗</span></a>
+              <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_selected_work">See how I’ve solved similar problems</a>
             </div>
           </div>
           <div className={styles.heroVisual} data-studio-renderer="agentic-system">
             <div className={styles.heroPortrait}>
               <Image src={withBasePath("/img/profile/hero-portrait.webp")} alt="Uzair Khatri" width={1200} height={1500} priority className={styles.heroPortraitImage} sizes="(max-width: 1000px) 85vw, 48vw" />
             </div>
-            <figure className={styles.systemDiagram} aria-label="Business challenge flows through agentic AI architecture, automation and integration to measurable business impact">
+            <figure className={styles.systemDiagram} aria-label="A business challenge leads to choosing what to build: AI architecture, automation and orchestration, or business systems and integration, toward measurable business impact.">
               <div className={styles.diagramInput}><LineIcon name="spark"/><span>Business <br/>Challenge</span></div>
               <div className={styles.systemStack}>
-                <div className={styles.stackTop}><LineIcon name="people"/>Agentic AI System</div>
+                <div className={styles.stackTop}><LineIcon name="people"/>Choose what to build</div>
                 <div className={styles.stackLayer}><LineIcon name="layers"/>AI Architecture</div>
                 <div className={styles.stackLayer}><LineIcon name="bolt"/>Automation &amp; Orchestration</div>
                 <div className={styles.stackLayer}><LineIcon name="code"/>Business Systems &amp; Integration</div>

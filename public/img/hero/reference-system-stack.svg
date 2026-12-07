@@ -38,7 +38,7 @@
  <path d="M258 75 444 8Q450 5 457 8L628 75Q639 82 628 89L457 156Q450 159 443 156L258 89Q247 82 258 75Z" fill="#a97e42" stroke="#edc580"/>
  <path d="M258 69 444 4Q450 1 457 4L628 69Q639 76 628 83L457 150Q450 153 443 150L258 83Q247 76 258 69Z" fill="url(#top)" stroke="url(#edge)" stroke-width="2"/>
  <path d="M258 83 443 150Q450 153 457 150L628 83" fill="none" stroke="#ffda90" stroke-width="4" opacity=".6" filter="url(#glow)"/>
- <use href="#network" transform="translate(434 35)"/><text x="450" y="98" text-anchor="middle" fill="#fff5e4" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20">Agentic AI System</text>
+ <use href="#network" transform="translate(434 35)"/><text x="450" y="98" text-anchor="middle" fill="#fff5e4" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20">Choose what to build</text>
 </g>
 <g font-family="Inter,Arial,sans-serif" fill="#f3eee6" font-size="15">
  <rect x="8" y="129" width="177" height="69" rx="12" fill="#18191a" stroke="#9c8256"/>

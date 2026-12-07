@@ -383,3 +383,9 @@
  .contentColumn{padding-top:1.1rem}
  .mainDesc{margin-bottom:.75rem}
 }
+
+/* Keep longer approved CTA labels out of the desktop diagram's left edge. */
+@media(min-width:1120px){
+ .ctaGroup{max-inline-size:76%;flex-wrap:nowrap}
+ .btnPrimary,.btnSecondary{flex:0 1 auto;min-inline-size:0}
+}
