@@ -9,7 +9,8 @@ import Footer from "@/components/Footer";
 
 const url = "https://uzairkhatri.com/work/production-rag/";
 const repo = "https://github.com/uzairkhatri/production-rag-reference";
-const architecture = "https://raw.githubusercontent.com/uzairkhatri/production-rag-reference/main/docs/assets/architecture.svg";
+// Identical desktop artwork from production-rag-reference/docs/assets/architecture.svg.
+const architecture = withBasePath("/img/rag/reference-architecture.svg");
 const image = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
@@ -52,13 +53,13 @@ export default function ProductionRagCaseStudy() {
     <CaseSummary risk="An AI assistant can sound right and still be wrong, and nobody notices when its answers get worse." built="A public, local engineering reference: lexical retrieval and reranking, source citations, confidence abstention and Recall@5 / MRR quality gates in CI." protects="It shows how a release can be blocked when retrieval quality drops. It is a reference for evaluation patterns, not a deployed customer system." />
 
     <figure className={styles.phoneArchitecture}>
-      <figcaption>How a question becomes a checked answer</figcaption>
+      <figcaption>How the reference handles a question</figcaption>
       <ol>
         <li><strong>Retrieve</strong><span>Find relevant passages with lexical search.</span></li>
         <li><strong>Rerank</strong><span>Sort the candidates by relevance.</span></li>
-        <li><strong>Answer or abstain</strong><span>Return excerpts with citations; abstain when evidence is missing.</span></li>
+        <li><strong>Answer or abstain</strong><span>Return cited excerpts; abstain if retrieval finds no evidence.</span></li>
       </ol>
-      <p><strong>Before release:</strong> Recall@5 and MRR can block a retrieval regression in CI.</p>
+      <p><strong>Before release:</strong> Recall@5 and MRR thresholds can fail the CI check.</p>
     </figure>
     <section className={styles.section} aria-labelledby="rag-risks">
       <div className={styles.inner}>

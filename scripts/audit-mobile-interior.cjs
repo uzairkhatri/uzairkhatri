@@ -71,13 +71,13 @@ async function listed(page, width, [path, jumpName, cardUrl, primary]) {
 }
 async function rag(page, width) {
   const path = '/work/production-rag/';
-  const desktopArt = (url) => url.endsWith('/docs/assets/architecture.svg');
+  const desktopArt = (url) => url.endsWith('/img/rag/reference-architecture.svg');
   const requests = [];
   page.on('request', (req) => { if (desktopArt(req.url())) requests.push(req.url()); });
   await page.goto(origin + path + '?analytics=off', { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   await noOverflow(page);
-  const figure = page.locator('figure').filter({ hasText: 'How a question becomes a checked answer' });
+  const figure = page.locator('figure').filter({ hasText: 'How the reference handles a question' });
   const summary = page.getByRole('region', { name: '30-second summary' });
   const diagram = page.getByRole('img', { name: 'Production RAG reference architecture', includeHidden: true });
   if (width < 641) {
@@ -100,6 +100,7 @@ async function rag(page, width) {
     assert.equal(await figure.isVisible(), false);
     assert.ok(await diagram.isVisible(), 'Desktop retains its artwork');
     assert.ok(requests.length > 0, 'Desktop still requests original graphic');
+    assert.ok(await diagram.evaluate((img) => img.complete && img.naturalWidth > 0), 'Desktop graphic must decode');
     await capture(page, width, path, 'top');
   }
 }
