@@ -42,6 +42,10 @@ jobs:
         run: node scripts/audit-decision-desk.cjs
       - name: Verify approved static desktop and mobile hero
         run: node scripts/audit-studio-home.cjs
+      - name: Verify phone-first service and case study layouts
+        env:
+          MOBILE_INTERIOR_CAPTURES: mobile-interior-preview
+        run: node scripts/audit-mobile-interior.cjs
       - name: Upload compact homepage previews
         if: always()
         uses: actions/upload-artifact@v4
@@ -56,6 +60,7 @@ jobs:
         with:
           name: studio-editorial-preview
           path: |
+            mobile-interior-preview/
             responsive-results/390--services-ai-systems-.png
             responsive-results/1440--services-ai-systems-.png
             responsive-results/390--case-studies-.png
