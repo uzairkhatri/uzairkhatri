@@ -51,6 +51,7 @@ export default function AIAgentsServicePage() {
           { value: "Least Privilege", label: "Explicit policy gates before any state-changing write" },
           { value: "Isolated", label: "Separate failure queues & token budgets per worker" },
         ]}
+        phoneSectionLabel="Jump to agent deliverables"
         sectionEyebrow="Agent Engineering Deliverables"
         sectionTitle="How I take agents from fragile scripts to deterministic pipelines."
         sectionIntro="I design agentic systems around explicit memory boundaries, typed Pydantic/JSON contracts, rate-limit backpressure, and human approval for consequential actions."

@@ -18,6 +18,7 @@ type FeaturedLandingProps = {
   secondaryLabel?: string;
   secondaryHref?: string;
   stats: Stat[];
+  phoneSectionLabel?: string;
   sectionEyebrow: string;
   sectionTitle: string;
   sectionIntro?: string;
@@ -48,6 +49,7 @@ export default function FeaturedLanding({
   secondaryLabel,
   secondaryHref,
   stats,
+  phoneSectionLabel,
   sectionEyebrow,
   sectionTitle,
   sectionIntro,
@@ -59,8 +61,22 @@ export default function FeaturedLanding({
   closingTitle,
   closingText,
 }: FeaturedLandingProps) {
+  const evidence = (
+    <>
+      <p className={styles.proof}>{proof}</p>
+
+      <div className={styles.stats}>
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
   return (
-    <main className={styles.page}>
+    <main className={phoneSectionLabel ? `${styles.page} ${styles.phonePrioritized}` : styles.page}>
       <SubPageNav />
 
       {/* Section 1: Hero Dossier */}
@@ -92,16 +108,14 @@ export default function FeaturedLanding({
                 ) : null}
               </div>
 
-              <p className={styles.proof}>{proof}</p>
-
-              <div className={styles.stats}>
-                {stats.map((stat) => (
-                  <div key={stat.label}>
-                    <strong>{stat.value}</strong>
-                    <span>{stat.label}</span>
-                  </div>
-                ))}
-              </div>
+              {phoneSectionLabel ? (
+                <>
+                  <a className={styles.phoneJump} href="#featured-list">
+                    {phoneSectionLabel} <span aria-hidden="true">↓</span>
+                  </a>
+                  <div className={styles.desktopEvidence}>{evidence}</div>
+                </>
+              ) : evidence}
             </div>
           </div>
         </div>
@@ -115,7 +129,7 @@ export default function FeaturedLanding({
             <div className={styles.sectionInner}>
               <p className={styles.darkEyebrow}>{sectionEyebrow}</p>
               <div className={styles.sectionHeading}>
-                <h2>{sectionTitle}</h2>
+                <h2 id={phoneSectionLabel ? "featured-list" : undefined} tabIndex={phoneSectionLabel ? -1 : undefined}>{sectionTitle}</h2>
                 {sectionIntro ? <p>{sectionIntro}</p> : null}
               </div>
               <div className={styles.cardGrid}>
@@ -132,6 +146,7 @@ export default function FeaturedLanding({
                   </article>
                 ))}
               </div>
+              {phoneSectionLabel && <div className={styles.phoneEvidence}>{evidence}</div>}
             </div>
           </div>
         </div>

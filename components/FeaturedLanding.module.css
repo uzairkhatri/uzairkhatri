@@ -936,3 +936,38 @@
 .closingInner{background:radial-gradient(ellipse at 80% 5%,#30271e,#17191b 75%);border-color:#b89b6744}
 .primary{background:#e8c68d;border-color:#e8c68d;color:#17130e}
 @media(max-width:640px){.hero h1{font-size:clamp(2.1rem,8vw,3rem);line-height:1.08}.hero{padding-block:1.6rem 1rem}.closingInner{padding:1rem}.comparisonTable th,.comparisonTable td{padding:.65rem .6rem;font-size:.78rem}}
+
+/* On phones, lead with the available work and offers. Evidence follows the list. */
+.desktopEvidence{display:contents}
+.phoneJump,.phoneEvidence{display:none}
+@media(max-width:640px){
+  .phonePrioritized .desktopEvidence{display:none}
+  .phonePrioritized .hero{padding-block:1.3rem .6rem}
+  .phonePrioritized .eyebrowRow{margin-bottom:.7rem}
+  .phonePrioritized .intro{margin-top:.85rem;line-height:1.55}
+  .phonePrioritized .actions{margin-top:1.1rem;gap:.55rem}
+  .phonePrioritized .primary,.phonePrioritized .secondary{min-height:44px}
+  .phoneJump{
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    min-height:44px;
+    color:#e8c68d;
+    font-size:.86rem;
+    font-weight:650;
+    text-decoration:underline;
+    text-underline-offset:.21em;
+  }
+  /* The native jump target must have its real layout on a cold page. */
+  .page.phonePrioritized > .lightSection{padding-top:1rem;content-visibility:visible}
+  .phonePrioritized .sectionHeading{margin:.45rem 0 .8rem;padding-bottom:.3rem;border-bottom:0;gap:.5rem}
+  .phonePrioritized .sectionHeading h2{font-size:clamp(1.45rem,6vw,1.8rem);overflow-wrap:anywhere}
+  .phonePrioritized .cardBody{padding:1rem 0 .85rem}
+  .phonePrioritized .card h3{margin-bottom:.4rem}
+  .phonePrioritized .card a{min-height:44px;padding:0;margin-top:.3rem}
+  .phoneEvidence{display:block;padding-top:.85rem}
+  .phoneEvidence .proof{margin-top:.45rem}
+  .phoneEvidence .stats{margin-top:1rem}
+  .phoneEvidence .stats div{padding-block:.6rem}
+  .phoneEvidence .stats strong{font-size:1.05rem}
+}

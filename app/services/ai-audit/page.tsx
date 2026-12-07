@@ -51,6 +51,7 @@ export default function AIAuditServicePage() {
           { value: "Code + Evals", label: "Agreed proposed diffs and reproducible failure tests" },
           { value: "Cost Clarity", label: "Per-workflow token & cloud unit-cost breakdown" },
         ]}
+        phoneSectionLabel="Jump to diagnostic scope"
         sectionEyebrow="Diagnostic Scope"
         sectionTitle="Four structural areas stress-tested across your stack."
         sectionIntro="I review agreed failure paths across prompt inputs, retrieval filters, backend execution and unit economics."
