@@ -1,14 +1,16 @@
 import styles from "./CaseSummary.module.css";
+import { withBasePath } from "./siteLinks";
 
 interface CaseSummaryProps {
   risk: string;
   built: string;
   protects: string;
   detailHref?: string;
+  inquiryCue?: string;
 }
 
 /** 30-second summary for executives, with a jump link for engineers. */
-export default function CaseSummary({ risk, built, protects, detailHref = "#engineering" }: CaseSummaryProps) {
+export default function CaseSummary({ risk, built, protects, detailHref = "#engineering", inquiryCue }: CaseSummaryProps) {
   return (
     <section className={styles.wrap} aria-label="30-second summary">
       <div className={styles.inner}>
@@ -27,6 +29,12 @@ export default function CaseSummary({ risk, built, protects, detailHref = "#engi
             <p>{protects}</p>
           </div>
         </div>
+        {inquiryCue && (
+          <a className={styles.inquiry} href={withBasePath("/audit/#request-audit")}>
+            <span className={styles.inquiryCue}>{inquiryCue}</span>
+            <span className={styles.inquiryAction}>Request a $250 Pre-Mortem <span aria-hidden="true">→</span></span>
+          </a>
+        )}
         <a className={styles.jump} href={detailHref}>
           For engineers: jump to the architecture detail ↓
         </a>

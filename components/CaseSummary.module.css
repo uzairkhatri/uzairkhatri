@@ -11,3 +11,28 @@
 .protects{border-top:3px solid #7fd39a}.protects span{color:#7fd39a}
 .jump{display:inline-flex;min-height:44px;align-items:center;margin-top:.4rem;color:#e8b960;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.cell+.cell{border-left:0;border-top:1px solid #b89b6733}.risk,.built,.protects{border-top-width:0;border-left:3px solid}.risk{border-left-color:#ef6b5f}.built{border-left-color:#e8b960}.protects{border-left-color:#7fd39a}}
+
+/* Optional contextual next step: distinct from both the proof and the engineer jump. */
+.inquiry{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:44px;
+  gap:.4rem 1rem;
+  margin-top:.7rem;
+  padding:.65rem .9rem;
+  border:1px solid #b89b6760;
+  border-inline-start:2px solid #e8b960;
+  border-radius:7px;
+  color:#e6e1da;
+  background:#e8b9600b;
+  font-size:.88rem;
+  line-height:1.4;
+  text-decoration:none;
+}
+.inquiryCue{min-width:0;overflow-wrap:anywhere}
+.inquiryAction{color:#ebc986;font-weight:700}
+.inquiry:hover,.inquiry:focus-visible{background:#e8b96018}
+.inquiry:hover .inquiryAction,.inquiry:focus-visible .inquiryAction{text-decoration:underline;text-underline-offset:3px}
+.inquiry:focus-visible{outline:2px solid #ebc986;outline-offset:3px}
+@media(max-width:640px){.inquiry{display:grid;justify-content:stretch}}

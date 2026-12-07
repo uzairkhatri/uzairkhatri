@@ -46,6 +46,8 @@ jobs:
         env:
           MOBILE_INTERIOR_CAPTURES: mobile-interior-preview
         run: node scripts/audit-mobile-interior.cjs
+      - name: Verify case study links go straight to the paid inquiry form
+        run: node scripts/audit-case-inquiry.cjs
       - name: Upload compact homepage previews
         if: always()
         uses: actions/upload-artifact@v4
