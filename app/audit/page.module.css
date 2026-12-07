@@ -840,3 +840,13 @@
   .auditCard li { font-size: .8125rem; line-height: 1.4; }
   .topoHudFinding { font-size: .8125rem; }
 }
+
+/* Native fragment navigation needs real section heights, not the global
+   offscreen placeholders. Do this only on a phone with the request targeted;
+   the initial render and the content after the form still skip offscreen work. */
+@media (max-width: 640px) {
+  .page main:has(> .formSection:target) > section:is(:has(~ .formSection), .formSection) {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}

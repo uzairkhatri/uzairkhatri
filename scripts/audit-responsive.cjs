@@ -1,6 +1,7 @@
 // Run against the built static site or an explicitly selected public origin.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
+const { verifyAuditRequestAnchor } = require('./audit-request-anchor.cjs');
 const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
 (async () => {
   const sitemap = await fetch(origin + '/sitemap.xml');
@@ -11,6 +12,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
   const results = [];
   fs.mkdirSync('responsive-results', { recursive: true });
   try {
+    await verifyAuditRequestAnchor(browser, origin);
     for (const width of [320,360,390,412,430,768,1024,1440]) {
       const page = await browser.newPage({ viewport: {width,height:900}, reducedMotion:'reduce' });
       for (const path of paths) {
