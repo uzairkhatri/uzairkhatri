@@ -124,7 +124,7 @@ const directoryDestinations = [
   { href: "/services/ai-agents/", label: "AI Agent Systems" },
   { href: "/services/saas-architecture/", label: "Scalable SaaS Architecture" },
   { href: "/services/ai-audit/", label: "AI Architecture Audit" },
-  { href: "/audit/", label: "Free Technical Audit" },
+  { href: "/audit/", label: "$250 Architecture Pre-Mortem" },
   { href: "/strategy-call/", label: "Strategy Call" },
   { href: "/ai-playbook/", label: "Enterprise AI Playbook" },
   { href: "/library/", label: "The Problem Library Hub" },
