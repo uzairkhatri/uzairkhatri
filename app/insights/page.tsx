@@ -68,6 +68,68 @@ const articles = [
   },
 ];
 
+const libraryGuides = [
+  {
+    slug: "reduce-operational-costs",
+    title: "How to Reduce Operational Costs Without Reducing the Workforce",
+  },
+  {
+    slug: "growth-outpaces-software",
+    title: "What to Do When Business Growth Outpaces Existing Software",
+  },
+  {
+    slug: "evaluating-ai-prototype-production-readiness",
+    title: "How to Decide Whether an AI Prototype Is Ready for Production",
+  },
+  {
+    slug: "ai-or-conventional-automation",
+    title: "Should You Use AI or Conventional Automation?",
+  },
+  {
+    slug: "why-software-delivery-slows-down",
+    title: "Why Software Teams Take Too Long to Deliver Features",
+  },
+  {
+    slug: "turning-business-data-into-decisions",
+    title: "Turning Business Data Into Better Decisions",
+  },
+  {
+    slug: "first-10000-ai-investment",
+    title: "Where Should a Business Spend Its First $10,000 on AI?",
+  },
+  {
+    slug: "integrate-ai-without-replacing-software",
+    title: "How to Integrate AI Without Replacing Existing Software",
+  },
+  {
+    slug: "technology-costs-growing-faster-than-business",
+    title: "Why Technology Costs Grow Faster Than Your Business",
+  },
+  {
+    slug: "ai-idea-to-reliable-product",
+    title: "How to Turn an AI Idea Into a Reliable Product",
+  },
+  {
+    slug: "duplicate-payments-webhook-retries",
+    title: "Why Your System Pays the Same Customer Twice",
+  },
+  {
+    slug: "double-booking-race-conditions",
+    title: "Why Two Customers Can Book the Same Slot (and Both Get Charged)",
+  },
+];
+
+const directoryDestinations = [
+  { href: "/services/ai-systems/", label: "Production AI Systems" },
+  { href: "/services/ai-agents/", label: "AI Agent Systems" },
+  { href: "/services/saas-architecture/", label: "Scalable SaaS Architecture" },
+  { href: "/services/ai-audit/", label: "AI Architecture Audit" },
+  { href: "/audit/", label: "Free Technical Audit" },
+  { href: "/strategy-call/", label: "Strategy Call" },
+  { href: "/ai-playbook/", label: "Enterprise AI Playbook" },
+  { href: "/library/", label: "The Problem Library Hub" },
+];
+
 export default function InsightsHub() {
   return (
     <div className={styles.page}>
@@ -116,6 +178,40 @@ export default function InsightsHub() {
             </a>
           ))}
         </div>
+
+        <section className={styles.directoryBlock} aria-label="Services, Strategy and Problem Library Directory">
+          <div className={styles.directoryHeader}>
+            <p className={styles.hubEyebrow}>Architecture Services &amp; Strategy</p>
+            <h2 className={styles.directoryTitle}>Core Engagement &amp; Evaluation Pages</h2>
+            <p className={styles.directoryLead}>
+              Direct entry points to production architecture services, diagnostic audits, and operational problem guides.
+            </p>
+          </div>
+          <div className={styles.directoryLinks}>
+            {directoryDestinations.map((dest) => (
+              <a key={dest.href} href={withBasePath(dest.href)} className={styles.directoryPill}>
+                {dest.label} →
+              </a>
+            ))}
+          </div>
+
+          <div className={styles.directoryHeader}>
+            <p className={styles.hubEyebrow}>The Problem Library</p>
+            <h2 className={styles.directoryTitle}>Operational &amp; Architecture Field Guides</h2>
+          </div>
+          <div className={styles.libraryList}>
+            {libraryGuides.map((guide) => (
+              <a
+                key={guide.slug}
+                href={withBasePath(`/library/${guide.slug}/`)}
+                className={styles.libraryLink}
+              >
+                <span>{guide.title}</span>
+                <span className={styles.libraryArrow} aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
       </main>
 
       <Footer />
