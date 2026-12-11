@@ -85,7 +85,7 @@ Multi-agent engineering workflow with specialized roles and explicit verificatio
 
 I submitted [open-telemetry/opentelemetry-python-contrib#5111](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5111) to ensure Psycopg2 tracing remains active when applications pass a custom `cursor_factory` per cursor.
 
-The contribution includes focused regression coverage, package-level validation, a changelog entry, and Linux Foundation CLA completion. See the linked upstream PR for its current review status.
+The contribution included focused regression coverage, package-level validation, a changelog entry, and Linux Foundation CLA completion. The pull request was closed on 27 November 2026 without being merged.
 
 > I list upstream work by its real status: submitted while under review, merged only after maintainers merge it.
 
@@ -119,7 +119,6 @@ Architecture context is available in the [case studies](https://uzairkhatri.com/
 ## Now
 
 - Improving the production RAG and event-platform reference architectures
-- Contributing a Psycopg2 instrumentation fix to OpenTelemetry Python Contrib
 - Researching a second upstream contribution without duplicating active work
 - Writing about production AI architecture, evaluation, and reliability
 
