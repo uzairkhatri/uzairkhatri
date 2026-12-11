@@ -33,7 +33,7 @@ export default function CaseStudyAuditCTA({
           className={styles.primaryBtn}
           data-source="case_study_booking"
         >
-          <span>Book 30-Min Discovery Call (Free)</span>
+          <span>Book a free 30-minute call</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
         <a

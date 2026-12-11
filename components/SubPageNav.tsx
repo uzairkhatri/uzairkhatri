@@ -15,10 +15,10 @@ export default function SubPageNav({backHref=withBasePath("/"),backLabel="Uzair 
   return <nav className={styles.topNav} aria-label="Section navigation">
     <div className={styles.inner}>
       <a href={backHref} className={styles.back}><span aria-hidden="true">&larr;</span>{backLabel}</a>
-      <div className={styles.topNavRight}>{renderLinks()}<a href={CV_URL} data-source="subpage_nav">CV</a><a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.topNavCta} data-booking-direct data-source="subpage_nav">Book a call &rarr;</a></div>
+      <div className={styles.topNavRight}>{renderLinks()}<a href={CV_URL} data-source="subpage_nav">CV</a><a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.topNavCta} data-booking-direct data-source="subpage_nav">Book a free call &rarr;</a></div>
       <details className={styles.mobileMenu}>
         <summary aria-label="Navigation menu">Menu <span aria-hidden="true">+</span></summary>
-        <div className={styles.menuPanel}>{renderLinks()}<a href={CV_URL} data-source="subpage_nav">CV</a><a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="subpage_nav">Book a call &rarr;</a></div>
+        <div className={styles.menuPanel}>{renderLinks()}<a href={CV_URL} data-source="subpage_nav">CV</a><a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="subpage_nav">Book a free call &rarr;</a></div>
       </details>
     </div>
   </nav>

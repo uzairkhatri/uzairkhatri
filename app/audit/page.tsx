@@ -1000,7 +1000,7 @@ export default function AuditPage() {
             <p>Send me one AI or architecture problem. Within 48 hours of scope acceptance, receipt of complete materials and confirmed availability, you get 3–5 pages of prioritized findings and recommended fixes, plus a 30-minute walkthrough with your team. No source code needed. Fixed $250.</p>
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="#request-audit" onClick={requestPreMortem}>Request a $250 Pre-Mortem <span>→</span></a>
-              <a className={styles.secondaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Not sure yet? Book a free 30-min call</a>
+              <a className={styles.secondaryButton} href={BOOKING_URL} target="_blank" rel="noreferrer">Not sure yet? Book a free 30-minute call</a>
             </div>
             <div className={styles.heroProof}><span><b>♢</b>Confidential Review</span><span><b>ϟ</b>Fixed-Scope Pre-Mortem</span><span><b>▥</b>Actionable Recommendations</span></div>
           </div>
@@ -1078,7 +1078,7 @@ export default function AuditPage() {
                 <li>Clear next-step recommendation (no written deliverable)</li>
               </ul>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={`${styles.secondaryButton} ${styles.tierCta}`}>
-                Book a 30-Minute Discovery Call &rarr;
+                Book a free 30-minute call &rarr;
               </a>
             </article>
 

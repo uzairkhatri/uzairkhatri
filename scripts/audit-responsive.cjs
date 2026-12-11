@@ -59,7 +59,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             const nav=page.getByRole('navigation',{name:'Primary navigation',exact:true});
             const menu=nav.locator('details');
             if(await menu.isVisible()) await menu.locator('summary').click();
-            const expected=['Home','About','Work','Services','Insights',...(await menu.isVisible()?['CV']:[]),'Discuss Your Challenge'];
+            const expected=['Home','About','Work','Services','Insights',...(await menu.isVisible()?['CV']:[]),'Book a free call'];
             const actual=await nav.locator('a:visible').evaluateAll(els=>els.slice(1).map(el=>el.textContent.trim().replace(/\s*[↗→]\s*$/,'')));
             if(JSON.stringify(actual)!==JSON.stringify(expected)) issues.push('Homepage menu order: '+JSON.stringify(actual));
             if(await menu.isVisible()) await menu.locator('summary').click();
@@ -138,7 +138,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             if(width<=1180) await menu.locator('summary').click();
             const expected=['Services','Case Studies','Problem Library','$250 Pre-Mortem','About'];
             const actual=await nav.locator('a:visible').evaluateAll(els=>els.slice(1).map(el=>el.textContent.trim().replace(/\s*[↗→]\s*$/,'')));
-            if(JSON.stringify(actual.slice(0,5))!==JSON.stringify(expected)||JSON.stringify(actual.slice(-2))!==JSON.stringify(['CV','Book a call'])) issues.push('Internal navigation order: '+JSON.stringify(actual));
+            if(JSON.stringify(actual.slice(0,5))!==JSON.stringify(expected)||JSON.stringify(actual.slice(-2))!==JSON.stringify(['CV','Book a free call'])) issues.push('Internal navigation order: '+JSON.stringify(actual));
             if(width<=1180) await menu.locator('summary').click();
             await page.evaluate(()=>window.scrollTo(0,0));
           } catch (error) { issues.push('Editorial navigation: '+error.message); }

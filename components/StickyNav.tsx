@@ -84,9 +84,9 @@ export default function StickyNav() {
         rel="noreferrer"
         data-source="sticky_nav"
       >
-        <span className={styles.ctaTextPrimary}>Book Discovery Call</span>
+        <span className={styles.ctaTextPrimary}>Book a free call</span>
         <span className={styles.ctaTextHover} aria-hidden="true">
-          Book Discovery Call
+          Book a free call
         </span>
       </a>
     </motion.nav>

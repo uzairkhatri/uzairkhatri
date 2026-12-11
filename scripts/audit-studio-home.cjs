@@ -66,8 +66,8 @@ async function assertBookingActivation(page, calls) {
    const proofCard=visual.getByRole('figure');
    const portrait=visual.locator('img');
    const intro=page.locator('header section[aria-label="Introduction"]');
-   const lead=intro.getByText("Too much work gets done by hand. Approvals get stuck. An AI pilot works in the demo, but nobody trusts it with real customers. I help you find what’s causing the problem and decide what’s worth building, whether that’s AI, simpler automation, or a fix to the system you already have.",{exact:true});
-   assert.equal((await page.locator('h1').textContent()).replace(/\s+/g,' ').trim(),'Bring me a business problem.');
+   const lead=intro.getByText("I’m Uzair Khatri, an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. I help CTOs and founders decide what’s worth building, whether that’s AI, simpler automation or a fix to the system they already have, then build the version that survives production.",{exact:true});
+   assert.equal((await page.locator('h1').textContent()).replace(/\s+/g,' ').trim(),'AI that holds up with real customers.');
    assert.ok(await lead.isVisible(),'Approved supporting copy is visible');
    assert.ok(await proofCard.isVisible());
    assert.match(await proofCard.innerText(),/Choose what to build/);
@@ -82,7 +82,7 @@ async function assertBookingActivation(page, calls) {
    assert.equal(await page.locator('#about img').count(),0,'Approved text-only About');
    assert.equal(await page.locator('#about figure').count(),0);
    assert.equal(await page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Insights',exact:true}).count(),0,'Homepage footer omits the redundant Insights link; crawlability is verified separately');
-   const heroCall=intro.getByRole('link',{name:'Talk through your problem',exact:true});
+   const heroCall=intro.getByRole('link',{name:'Book a free 30-minute call',exact:true});
    assert.ok(await heroCall.isVisible());
    const contactCall=page.locator('#contact').getByRole('link',{name:/Book a free 30-minute call/});
    assert.equal(await heroCall.getAttribute('href'),bookingUrl);
@@ -177,7 +177,7 @@ async function assertBookingActivation(page, calls) {
      const nav=page.getByRole('navigation',{name:'Primary navigation'});
      const menu=nav.locator('details');
      if(width<=640) await menu.locator('summary').click();
-     const navCall=nav.getByRole('link',{name:/Discuss Your Challenge/}).filter({visible:true});
+     const navCall=nav.getByRole('link',{name:/Book a free call/}).filter({visible:true});
      assert.equal(await navCall.count(),1);
      assert.equal(await navCall.getAttribute('href'),bookingUrl);
      const ladderCall=page.locator('#services a[data-source="home_ladder"]').filter({hasText:'30-minute call'});

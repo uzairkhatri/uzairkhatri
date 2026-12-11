@@ -24,7 +24,7 @@ export default function CaseStudies() {
       proof="My role sits at the point where product ambition meets technical reality: setting boundaries, choosing tradeoffs, and helping teams ship systems they can operate."
       primaryLabel="View the Production RAG case study"
       primaryHref={withBasePath("/work/production-rag/")}
-      secondaryLabel="Discuss a similar challenge"
+      secondaryLabel="Book a free 30-minute call"
       secondaryHref={BOOKING_URL}
       stats={[{value:"Recall@5 + MRR",label:"Retrieval quality made measurable in the public RAG reference"},{value:"CI gate",label:"Evaluation thresholds can block retrieval regressions"},{value:"Enterprise",label:"Core-system experience in regulated insurance"}]}
       phoneSectionLabel="Jump to selected work"
