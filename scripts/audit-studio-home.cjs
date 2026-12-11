@@ -66,7 +66,7 @@ async function assertBookingActivation(page, calls) {
    const proofCard=visual.getByRole('figure');
    const portrait=visual.locator('img');
    const intro=page.locator('header section[aria-label="Introduction"]');
-   const lead=intro.getByText("Too much work gets done by hand. Approvals get stuck. An AI pilot works in the demo, but nobody trusts it with real customers. I help you find what’s causing the problem and decide what’s worth building, whether that’s AI, simpler automation, or a fix to the system you already have.",{exact:true});
+   const lead=intro.getByText("I’m Uzair Khatri, an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. I help CTOs and founders decide what’s worth building, whether that’s AI, simpler automation or a fix to the system they already have, then build the version that survives production.",{exact:true});
    assert.equal((await page.locator('h1').textContent()).replace(/\s+/g,' ').trim(),'AI that holds up with real customers.');
    assert.ok(await lead.isVisible(),'Approved supporting copy is visible');
    assert.ok(await proofCard.isVisible());
