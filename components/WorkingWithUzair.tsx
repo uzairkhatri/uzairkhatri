@@ -42,7 +42,7 @@ export default function WorkingWithUzair() {
                 target="_blank" 
                 rel="noreferrer"
               >
-                Book 30-Min Architecture Call &rarr;
+                Book a free 30-minute call &rarr;
               </a>
               <a href={withBasePath("/services/ai-systems/")} className={styles.secondaryCta}>
                 Review engagement models &darr;

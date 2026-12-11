@@ -76,7 +76,7 @@ const engagementTiers: EngagementTier[] = [
       "An engineer-to-engineer conversation to review your system context, surface the primary bottleneck or failure risk, and agree on an appropriate next step.",
     scopeNote:
       "Verbal call only — no written report, architecture map, or code review is included.",
-    ctaText: "Book a 30-Minute Discovery Call",
+    ctaText: "Book a free 30-minute call",
     ctaHref: BOOKING_URL,
     isExternal: true,
     featured: false,

@@ -189,7 +189,7 @@ export default function FeaturedLanding({
               <p>{closingText}</p>
             </div>
             <div className={styles.closingActions}>
-              <a className={styles.primary} href={BOOKING_URL} target="_blank" rel="noreferrer">Book a 30-minute call<ArrowIcon /></a>
+              <a className={styles.primary} href={BOOKING_URL} target="_blank" rel="noreferrer">Book a free 30-minute call<ArrowIcon /></a>
               <a className={styles.email} href={EMAIL_URL}>Email Uzair</a>
             </div>
           </div>

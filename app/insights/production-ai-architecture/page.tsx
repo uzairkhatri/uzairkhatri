@@ -173,7 +173,7 @@ export default function ProductionAiArchitectureArticle() {
               and engineer deterministic cloud backends that survive real customer scale.
             </p>
             <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.articleCtaBtn}>
-              Book a 30-Minute Architecture Review
+              Book a free 30-minute call
             </a>
           </div>
         </div>

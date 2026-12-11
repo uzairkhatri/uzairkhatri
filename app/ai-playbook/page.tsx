@@ -20,7 +20,7 @@ export default function AIPlaybook() {
     title={<>A prototype proves possibility. Production demands <em>evidence.</em></>}
     intro="Use this framework to evaluate an AI agent, RAG platform, or intelligent workflow before customers and operations depend on it."
     proof="The central question is not whether the model can produce a good answer. It is whether the complete system can produce acceptable outcomes repeatedly, safely, and at a known cost."
-    primaryLabel="Discuss your production plan"
+    primaryLabel="Book a free 30-minute call"
     primaryHref={BOOKING_URL}
     secondaryLabel="See architecture services"
     secondaryHref={withBasePath("/services/ai-systems/")}

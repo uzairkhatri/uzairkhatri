@@ -47,14 +47,14 @@ export default function Landing(){
           <div className={styles.desktopLinks}>
             {links.map(([label,href])=><a key={href} href={withBasePath(href)} aria-current={href === "/" ? "page" : undefined}>{label}</a>)}
             
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Discuss Your Challenge ↗</a>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Book a free call ↗</a>
           </div>
           <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}>
             <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
             <div className={styles.menuPanel}>
               {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={closeMenu}>{label}</a>)}
               <a href={CV_URL} data-source="hero_mobile_menu" onClick={closeMenu}>CV</a>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="hero_mobile_menu" onClick={closeMenu}>Discuss Your Challenge ↗</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="hero_mobile_menu" onClick={closeMenu}>Book a free call ↗</a>
             </div>
           </details>
         </nav>
@@ -62,11 +62,11 @@ export default function Landing(){
       <section className={styles.heroSection} aria-label="Introduction">
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
-            <p className={styles.eyebrow}>AI SOLUTIONS ARCHITECT / TECHNOLOGY ADVISOR</p>
-            <h1 className={styles.h1}>Bring me a <em>business problem.</em></h1>
-            <p className={styles.mainDesc}>Too much work gets done by hand. Approvals get stuck. An AI pilot works in the demo, but nobody trusts it with real customers. I help you find what’s causing the problem and decide what’s worth building, whether that’s AI, simpler automation, or a fix to the system you already have.</p>
+            <p className={styles.eyebrow}>BRING ME A BUSINESS PROBLEM.</p>
+            <h1 className={styles.h1}>AI that holds up <em>with real customers.</em></h1>
+            <p className={styles.mainDesc}>I’m Uzair Khatri, an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. I help CTOs and founders decide what’s worth building, whether that’s AI, simpler automation or a fix to the system they already have, then build the version that survives production.</p>
             <div className={styles.ctaGroup}>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Talk through your problem <span aria-hidden="true">↗</span></a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
               <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_selected_work">See how I’ve solved similar problems</a>
             </div>
           </div>
@@ -116,7 +116,12 @@ export default function Landing(){
             <div className={styles.journey} aria-label="How I work">
               {journey.map(j=><article key={j.title}><LineIcon name={j.icon}/><div><h3>{j.title}</h3><p>{j.detail}</p></div></article>)}
             </div>
-            <div className={styles.aboutActions}><a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work ↗</a></div>
+            <div className={styles.aboutActions}>
+              <a href={withBasePath("/case-studies/")} data-source="about_case_studies">Explore selected work ↗</a>
+              <a href={withBasePath("/library/duplicate-payments-webhook-retries/")} data-source="about_library">Why a system pays the same customer twice ↗</a>
+              <a href={withBasePath("/library/evaluating-ai-prototype-production-readiness/")} data-source="about_library">Is your AI prototype ready for production? ↗</a>
+              <a href={withBasePath("/library/ai-or-conventional-automation/")} data-source="about_library">AI or conventional automation? ↗</a>
+            </div>
           </div>
         </div>
       </section>

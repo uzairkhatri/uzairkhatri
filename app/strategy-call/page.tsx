@@ -20,7 +20,7 @@ export default function StrategyCall() {
     title={<>Bring one hard problem. Leave with a <em>clearer direction.</em></>}
     intro="This is a focused verbal conversation for founders, CTOs, product leaders, and engineering hiring teams dealing with an AI workflow, architecture bottleneck, or senior hiring decision."
     proof="No generic pitch and no written deliverable promised—we spend 30 minutes testing assumptions, bottlenecks, and the clearest next move."
-    primaryLabel="Choose a time on Calendly"
+    primaryLabel="Book a free 30-minute call"
     primaryHref={BOOKING_URL}
     secondaryLabel="Explore $250 Architecture Pre-Mortem"
     secondaryHref={withBasePath("/audit/")}
