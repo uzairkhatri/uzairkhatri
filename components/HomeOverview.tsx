@@ -12,7 +12,7 @@ const work = [
   {title:"AI search platform",risk:"Analysts pasting prompts into chatbots by hand, every week",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
   {title:"ClassFlow",risk:"Hours of manual tutor dispatch and spreadsheet payouts",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
   {title:"Production RAG",risk:"No reliable way to tell when answers get worse",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
-  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Static CLI checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
+  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Public CLI reference: static checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
 ];
 const ladder = [
   {price:"Free",name:"30-minute call",desc:"Talk through the problem and leave with a clear next step.",href:BOOKING_URL,external:true},
@@ -48,7 +48,7 @@ export default function HomeOverview(){
     </section>
     <section id="work" className={styles.work} aria-labelledby="selected-work-heading">
       <span id="experience" aria-hidden="true"/>
-      <div className={styles.workHeader}><h2 id="selected-work-heading">Systems I’ve built.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
+      <div className={styles.workHeader}><h2 id="selected-work-heading">Selected work and engineering proof.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
       <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={w.href.startsWith("http")?w.href:withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><em className={styles.risk}><b>Risk</b>{w.risk}</em><span className={styles.fixLine}><b>Fix</b>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
     </section>
   </div>;
