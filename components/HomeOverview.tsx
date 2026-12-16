@@ -48,7 +48,7 @@ export default function HomeOverview(){
     </section>
     <section id="work" className={styles.work} aria-labelledby="selected-work-heading">
       <span id="experience" aria-hidden="true"/>
-      <div className={styles.workHeader}><h2 id="selected-work-heading">Selected work and engineering proof.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
+      <div className={styles.workHeader}><h2 id="selected-work-heading">Systems I’ve built.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
       <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={w.href.startsWith("http")?w.href:withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><em className={styles.risk}><b>Risk</b>{w.risk}</em><span className={styles.fixLine}><b>Fix</b>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
     </section>
   </div>;

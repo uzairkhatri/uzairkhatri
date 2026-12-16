@@ -30,17 +30,19 @@ export default function CaseSummary({ risk, built, protects, detailHref = "#engi
             <p>{protects}</p>
           </div>
         </div>
-        {evidence && (
-          <p className={styles.evidence}>
-            <strong>Evidence and limits:</strong> {evidence.text}{" "}
-            {evidence.href && <a href={evidence.href}>See verification and limitations</a>}
-          </p>
-        )}
         {inquiryCue && (
           <a className={styles.inquiry} href={withBasePath("/audit/#request-audit")}>
             <span className={styles.inquiryCue}>{inquiryCue}</span>
             <span className={styles.inquiryAction}>Request a $250 Pre-Mortem <span aria-hidden="true">→</span></span>
           </a>
+        )}
+        {/* After the approved inquiry CTA: the CTA must directly follow the summary grid. */}
+        {evidence && (
+          <p className={styles.evidence}>
+            <strong>Evidence and limits:</strong> {evidence.text}{" "}
+            {/* After the approved inquiry CTA: the CTA must directly follow the summary grid. */}
+        {evidence.href && <a href={evidence.href}>See verification and limitations</a>}
+          </p>
         )}
         <a className={styles.jump} href={detailHref}>
           For engineers: jump to the architecture detail ↓
