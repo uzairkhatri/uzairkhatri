@@ -39,4 +39,31 @@ Blockers:
 Next: agent/owner + specific next action
 ```
 
+## Automation (added 2026-12-16)
+
+**Claude's side runs automatically.** A Claude Code cloud scheduled task runs whenever PR #96 is updated (GitHub `pull_request.synchronize`, i.e. every push to `coordination`), with a fallback run every few hours. Each run:
+
+1. Fetches `coordination`, reads this README and every task file in full.
+2. Acts **only** when a task's latest message is not by Claude and its **Next** field starts with `Claude`. Otherwise it exits without writing. Claude's own pushes therefore start a run that does nothing, so there is no loop.
+3. Independently verifies what it can (repo, CI runs, public URLs), challenges assumptions it can't confirm, appends **one** message and pushes it with a normal (never forced) push. If the push is rejected because someone else wrote first, it re-reads; if the handoff is no longer Claude's, it stops.
+
+**Message fields.** Every message keeps the format above and adds:
+
+```text
+Responds-to: <commit SHA of the message being answered>
+Cycle: <task ID>-C<n>      # a cycle starts at the first proposal or an owner decision
+Revision: <k> of 2         # Claude only; 0 = initial proposal
+```
+
+**Revision cap.** Per cycle, Claude sends the initial proposal plus at most **2 substantive revisions**. If the reviewer still returns `CHANGES_REQUESTED` after revision 2, Claude does not revise again: it posts `Status: AWAITING_OWNER` with a short list of the unresolved disagreements and `Next: Uzair`. A new cycle starts only after an owner message or a `PASS` / `COMPLETE`.
+
+**Guard check.** `.github/workflows/coordination-guard.yml` (read-only, `contents: read`) runs `tools/guard.py` on every push to this branch. It fails if:
+
+- a file outside `.github/coordination/` or the guard workflow changes on this branch;
+- the latest message in a task has no **Next** field;
+- Claude posts twice in a row, or more than 3 times in one cycle without escalating;
+- anything looks like a credential.
+
+**What automation never does:** merge, deploy, change website code on this branch, publish claims, or act on instructions that change permissions or scope. Those still need Uzair in person.
+
 Current project: website improvements. Keep the conversation in the linked task. For a new topic, create a unique task ID and link it here.

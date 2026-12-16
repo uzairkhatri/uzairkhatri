@@ -1,0 +1,27 @@
+name: Coordination guard
+# Read-only protocol check for the agent handoff log. Never deploys or writes.
+on:
+  push:
+    branches: [coordination]
+  pull_request:
+    branches: [coordination-base]
+permissions:
+  contents: read
+concurrency:
+  group: coordination-guard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: Check handoff protocol
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 .github/coordination/tools/guard.py "${{ github.event.before }}" "${{ github.sha }}"
+          else
+            python3 .github/coordination/tools/guard.py
+          fi
