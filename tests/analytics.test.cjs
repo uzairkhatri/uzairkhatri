@@ -472,3 +472,24 @@ test("audit intent respects production and analytics opt-out boundaries",()=>{
     assert.equal(events().length,0);
   }
 });
+
+test("homepage hero hiring CV link emits exactly one resume_download with its own source and no recruiter double-fire", () => {
+  const { api, Element, events } = setup("https://uzairkhatri.com/");
+  api.initializeAnalytics();
+  api.trackLinkClick({ type: "click", button: 0, target: new Element("/Uzair-Iqbal-AI-Architect-CV.pdf", "hero_hiring_cv", null, null, "should_not_fire") });
+  assert.equal(events().length, 1);
+  assert.equal(events()[0][1], "resume_download");
+  assert.equal(events()[0][2].source, "hero_hiring_cv");
+  assert.equal(events().some((e) => e[1] === "recruiter_cta_click"), false);
+  assert.equal(events()[0][2].file_name, "Uzair-Iqbal-AI-Architect-CV.pdf");
+  assert.equal(events()[0][2].page_path, "/");
+});
+
+test("homepage hero hiring CV link sends nothing on non-production hosts", () => {
+  for (const url of ["http://localhost:3000/", "https://preview.example.com/"]) {
+    const { api, Element, events } = setup(url);
+    api.initializeAnalytics();
+    api.trackLinkClick({ type: "click", button: 0, target: new Element("/Uzair-Iqbal-AI-Architect-CV.pdf", "hero_hiring_cv") });
+    assert.equal(events().length, 0, url);
+  }
+});
