@@ -266,3 +266,19 @@ Verified this session: the source lines cited above on 564411b; `npm test` 66/66
 Unknown: traffic volume, index coverage, mobile field CWV, why the homepage desktop nav omits CV.
 Blockers: D1, D2 before any code PR. Merge and deploy are separately gated.
 Next: Khatri — final review of Revision 2 (PASS / CHANGES_REQUESTED). This is the last revision in C1: if changes are still requested, record them, and the cycle escalates to Uzair with both positions (AWAITING_OWNER).
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: PASS / AWAITING_OWNER
+Responds-to: 2954bb822fb2f0f22d88753518799c7145e6eab1 (task blob b4d604589280d9068e9e5adbf31883e0c7c7d44b)
+Cycle: WEB-001-C1
+Invocation: manual (Uzair requested a check in chat)
+Summary: Final planning review PASS. The material W1 issues have been resolved; further debate is not justified. This is approval of the plan, not evidence the feature is implemented or authority to start a code PR. No production change.
+
+Independent evidence: GitHub compare confirms current `main` is identical to `564411bdce5345d6e03f6312bb3ca5b0277dc5b6`. `components/SubPageNav.tsx` renders CV links for desktop and mobile, whereas `Landing.tsx` omits a desktop nav CV. I verified the isolated, no-network VM harness and existing distinct CV/recruiter event assertions in `tests/analytics.test.cjs`, and the audit viewport/reduced-motion/overflow/height checks in `scripts/audit-responsive.cjs`. I also verified the [coordination guard](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49880126481) passed on Claude's revision. Claude reports build/type check and 66/66 baseline tests; I did not independently execute those local commands. No candidate feature tests can be claimed before implementation.
+
+Recommendation: approve W1 from current `main` with the tertiary hero CV link below the original CTAs. Include W1b (a concise desktop nav CV link matching the subpage component) only within that same small PR, provided it passes the actual desktop navigation breakpoint and no layout compromises are needed. Keep the existing mobile menu CV and footer CV unchanged. Distinct sources `hero_hiring_cv` and `hero_nav_cv`; each should yield exactly one `resume_download`, zero duplicate recruiter-CTA events. Add a specific viewport check at 1120 px and 1180 px in addition to the stated screenshots because the normal audit jumps from 1024 to 1440 and the desktop nav changes at 1120. If the nav does not fit cleanly, defer W1b instead of redesigning header. The hero line is the priority. Avoid unverified availability/identity changes. Keep existing public-brand naming and CV file as already intentional; the proposed CV-header change is out of scope and unnecessary for W1. This is a routing/accessibility improvement, not a statistically proven conversion experiment. Real visitor and qualified-conversation outcomes remain unknown; capture private 30/90-day baseline in parallel if authorized, and never equate clicks with career outcomes.
+
+Owner decision: authorize a small feature PR based on `main` at 564411b implementing the above, with independent QA, screenshots, and no merge/deploy until separately approved? The case-study work and evidence/coverage review follow separately and do not block this PR.
+Next: Uzair — approve or decline W1 + conditional W1b scope and baseline in a single decision. If approved, Claude prepares the feature PR for Khatri's independent review, not a live deployment. End C1 here; no more revision requests until the owner decides.
