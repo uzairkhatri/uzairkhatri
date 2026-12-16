@@ -226,6 +226,7 @@ export default function SavyourCaseStudy() {
         risk="On mega-sale days like 11.11, retried webhooks, racing balance updates and slow bank gateways could pay customers twice or leave balances nobody can explain."
         built="Idempotent webhook ingestion, an immutable double-entry ledger, two-tier caching and a payout queue with retries and operator escalation."
         protects="The ledger records cashback and payout activity, while idempotent ingestion is designed to prevent repeat credits from webhook retries."
+        evidence={{ text: "The documented controls are architectural evidence. Duplicate-credit incidents, reconciliation exceptions and payout time are proposed measurement criteria, not verified historical results." }}
         inquiryCue="Could one retry pay a customer twice?"
       />
 
