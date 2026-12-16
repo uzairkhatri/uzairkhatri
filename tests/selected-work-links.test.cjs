@@ -65,3 +65,42 @@ test("Enterprise workflow story links business risks, documented controls and re
   assert.match(page,/not additional claims/);
   assert.match(page,/fixed-scope \$250 Pre-Mortem/);
 });
+
+
+test("selected work separates engineering references and exposes evidence boundaries without making new client claims", () => {
+  const root = path.join(__dirname, "..");
+  const read = (file) => readFileSync(path.join(root, file), "utf8");
+  const home = read("components/HomeOverview.tsx");
+  const summary = read("components/CaseSummary.tsx");
+  const savyour = read("app/work/savyour/page.tsx");
+  const insurance = read("app/work/efu-life/page.tsx");
+  const rag = read("app/work/production-rag/page.tsx");
+
+  assert.match(home, /Selected work and engineering proof\./);
+  assert.match(home, /Public RAG reference with evaluation gates in CI/);
+  assert.match(home, /Public CLI reference: static checks/);
+  assert.match(summary, /evidence\s*&&/);
+  assert.match(summary, /Evidence and limits:/);
+  assert.match(savyour, /proposed measurement criteria, not verified historical results/);
+  assert.match(insurance, /No independently verified approval-time or cost-saving figures are reported/);
+  assert.match(rag, /18 answerable synthetic questions, reported Recall@5 was 0\.9444 and MRR was 0\.9167/);
+  assert.match(rag, /5 of 6 unsupported questions were correctly rejected, one was not/);
+  assert.match(rag, /authored fixtures, not customer accuracy results/);
+  assert.match(rag, /href: "#rag-verification"/);
+  assert.equal((rag.match(/id="rag-verification"/g) || []).length, 1);
+
+  if (existsSync(path.join(root, "out", "index.html"))) {
+    const page = (slug) => read("out/" + slug + "/index.html");
+    const main = read("out/index.html");
+    assert.match(main, /Selected work and engineering proof\./);
+    for (const slug of ["work/savyour", "work/efu-life", "work/production-rag"]) {
+      const html = page(slug);
+      assert.match(html, /Evidence and limits:/);
+    }
+    const ragHtml = page("work/production-rag");
+    assert.match(ragHtml, /18 answerable synthetic questions/);
+    assert.match(ragHtml, /not customer accuracy results/);
+    assert.match(ragHtml, /href="#rag-verification"/);
+    assert.match(ragHtml, /id="rag-verification"/);
+  }
+});
