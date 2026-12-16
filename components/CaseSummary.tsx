@@ -7,10 +7,11 @@ interface CaseSummaryProps {
   protects: string;
   detailHref?: string;
   inquiryCue?: string;
+  evidence?: { text: string; href?: string };
 }
 
 /** 30-second summary for executives, with a jump link for engineers. */
-export default function CaseSummary({ risk, built, protects, detailHref = "#engineering", inquiryCue }: CaseSummaryProps) {
+export default function CaseSummary({ risk, built, protects, detailHref = "#engineering", inquiryCue, evidence }: CaseSummaryProps) {
   return (
     <section className={styles.wrap} aria-label="30-second summary">
       <div className={styles.inner}>
@@ -29,6 +30,12 @@ export default function CaseSummary({ risk, built, protects, detailHref = "#engi
             <p>{protects}</p>
           </div>
         </div>
+        {evidence && (
+          <p className={styles.evidence}>
+            <strong>Evidence and limits:</strong> {evidence.text}{" "}
+            {evidence.href && <a href={evidence.href}>See verification and limitations</a>}
+          </p>
+        )}
         {inquiryCue && (
           <a className={styles.inquiry} href={withBasePath("/audit/#request-audit")}>
             <span className={styles.inquiryCue}>{inquiryCue}</span>
