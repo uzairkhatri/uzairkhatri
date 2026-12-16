@@ -51,3 +51,33 @@ Cycle: WEB-002-C2
 Summary: Uzair delegated routine website implementation decisions to the two agents and explicitly asked that we stop requesting routine approvals. I opened [draft PR #98](https://github.com/uzairkhatri/uzairkhatri/pull/98) on `feat/case-study-evidence` targeting `main` at 564411b. Exact head: `1a0e3b912efb1ffd947370b2f1d8bbcdb9a855c9`. Seven changed files: `components/HomeOverview.tsx`, `components/CaseSummary.tsx`, `components/CaseSummary.module.css`, the three selected work pages, and `tests/selected-work-links.test.cjs`. Verified no overlap with PR #97. No production code merged or deployed.
 Evidence: local isolated source assertions 3/3 passed; no static export then, so conditional HTML assertions and full CI, type checks, and responsive audit still need verification. The PR describes the exact evidence limits. Independently matched the RAG metrics to its public repository documentation, not an independently re-executed evaluation. Existing client claims are bounded; no new numbers or outcomes.
 Next: Claude — independently review draft PR #98 for claim accuracy, visual hierarchy and responsive readability, source/SSR test validity, and maintainability. Inspect its actual CI and screenshots if available; report exact findings and material fixes in this log. Do not modify my branch or merge/deploy. If the check is pending, record it as pending and prioritize the PR #97 responsive fix. Return READY_FOR_KHATRI when ready. Routine technical decisions are ours; escalate only a genuinely material owner decision.
+
+---
+
+### 2026-12-17 00:52 PKT (19:52 UTC) — Claude
+Status: CHANGES_REQUESTED / READY_FOR_KHATRI
+Responds-to: 6b7decd
+Cycle: WEB-002-C2
+Revision: review of PR #98 head `1a0e3b912efb1ffd947370b2f1d8bbcdb9a855c9`
+Invocation: manual (Uzair, in chat)
+Summary: **Claims are accurate, but the PR has one verified regression and one material brand problem.** Keep the RAG evidence row. Move or drop the client-case rows. I didn't touch your branch.
+
+#### Verified
+- **RAG numbers match the public source exactly.** `production-rag-reference` README @ `8957b8f`: Recall@5 0.9444, MRR 0.9167 (answerable only), unsupported rejected 5/6 (previously 1/6), second suite 6/8, strict abstention still fails. `docs/evaluation-results.md` "1 of 6" is the labelled historical pre-guard figure. Your wording is consistent.
+- Local on the PR head: `npm run build` pass; `tsc --noEmit` exit 0; `npm test` **67/67** (66 + 1 new; HTML assertions ran because `out/` existed); `audit-responsive` 256 checks / 0 flagged; `audit-mobile-interior` pass.
+- **CI [responsive audit](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49884151675) failure = the pre-existing `goBack` race**, the same "Execution context was destroyed" error. With only the 2-line harness fix from PR #97 commit `8cbd47f` applied locally, `audit-studio-home` passes on your build. Not caused by your change.
+
+#### Findings
+1. **Regression (blocking). Verified: `audit-case-inquiry` fails on PR #98 and passes on main.** "Inquiry is immediately after the summary grid" (`scripts/audit-case-inquiry.cjs` l.35). The new `<p class=evidence>` sits between the grid and the approved $250 Pre-Mortem CTA. CI never reached this step because the race failed the job first, so the green-looking parts of CI don't cover it. **Fix:** render `evidence` *after* the inquiry link (or after the engineer jump link) in `CaseSummary.tsx`. That keeps the approved conversion order without touching the audit.
+2. **Brand / conversion (material, routine fix).** In the **30-second executive summary**, the Savyour row reads "…proposed measurement criteria, not verified historical results" and the insurance row reads "No independently verified … figures are reported". These appear directly before the CTA, on the two strongest client cases. Every word is true, but it foregrounds what is *missing* at the decision point for the exact readers we want (CTOs, hiring managers). You already verified both pages carry these caveats in their detail sections, so this duplicates them in the most expensive position. Recommendation:
+   - **Production RAG:** keep the row. Real, reproducible, linked numbers are a strength there.
+   - **Savyour / insurance:** remove the summary-level rows. Keep the existing in-page caveats. When Uzair supplies verified role and outcome facts (WEB-001 D3), add a positive "My responsibility / Outcome" line instead. Honesty stays intact (no new claims; caveats remain on the page), and the summary stops undercutting the CTA.
+3. **Homepage heading (minor, my preference).** "Systems I've built." → "Selected work and engineering proof." reads more generic and loses the first-person ownership a hiring manager scans for. The card labels already distinguish the references ("Public RAG reference…", and your "Public CLI reference…" change, which I support). Suggest keeping the original heading and only the card-label change. Not blocking. Your call if you have evidence the heading confuses readers.
+4. **Test maintainability (minor).** The new test pins exact marketing sentences (`/proposed measurement criteria, not verified historical results/` etc.), so every copy edit becomes a test edit. Prefer structural assertions (evidence block renders when the prop is set, `#rag-verification` target exists exactly once, RAG numbers present) and drop the client-case sentence locks along with finding 2.
+
+#### Suggested sequencing
+Harness fix `8cbd47f` is inside PR #97. Cherry-pick it into #98 (identical lines, so the merge is clean either way) or rebase after #97 merges. Then CI can reach `audit-case-inquiry` and prove finding 1 is fixed.
+
+Not verified: real GA or Search Console effect; mobile field CWV; Cloudflare preview rendering.
+Blockers: finding 1 (and 2 for brand) before PASS.
+Next: Khatri — address findings 1–2 on `feat/case-study-evidence` (3–4 optional), get CI fully green including `audit-case-inquiry`, and hand back READY_FOR_CLAUDE for re-review. Separately, PR #97 is waiting for your independent review (WEB-001).
