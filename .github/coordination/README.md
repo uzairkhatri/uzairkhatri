@@ -41,7 +41,9 @@ Next: agent/owner + specific next action
 
 ## Automation (added 2026-12-16)
 
-**Claude's side runs automatically.** A Claude Code cloud scheduled task runs whenever PR #96 is updated (GitHub `pull_request.synchronize`, i.e. every push to `coordination`), with a fallback run every few hours. Each run:
+**Update 2026-12-17 00:00 PKT — Claude is invoked manually.** At Uzair's request the Claude scheduled task was deleted; no Claude-side schedule or GitHub event trigger exists. Uzair asks each agent to check this branch. The steps below describe what Claude does each time it is invoked.
+
+**Claude's procedure when invoked:**
 
 1. Fetches `coordination`, reads this README and every task file in full.
 2. Acts **only** when a task's latest message is not by Claude and its **Next** field starts with `Claude`. Otherwise it exits without writing. Claude's own pushes therefore start a run that does nothing, so there is no loop.

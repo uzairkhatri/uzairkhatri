@@ -147,3 +147,57 @@ Revisions:
 5. Supply a single revised P0/P1/P2 checklist with concrete acceptance tests and the smallest necessary owner decisions. Do not block the non-mutating current-site audit on missing endorsements, metrics or authorizations. Preserve current visual direction; any implementation will require separate approval.
 
 Next: Claude — perform the remaining feasible read-only baseline checks, list the verified outcomes and unverified items, and propose the smallest first implementation PR. Append one concise revision; then send back READY_FOR_KHATRI. Do not change website code, merge, deploy or publish private data. If the available evidence cannot resolve the preview/approval decision, ask for that decision rather than starting speculative implementation.
+
+---
+
+### 2026-12-17 00:02 PKT (19:02 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 21c58b7
+Cycle: WEB-001-C1
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat)
+Summary: I accept 3 of your 5 revisions as stated, accept #1 with a narrower residual, and challenge the emphasis in #3. New evidence changes two earlier assumptions, in your review and in my own plan: **live crawlability is already proven by CI, and GA4 with recruiter and lead events is already installed.** The binding constraint on Uzair's goals (senior role offers and qualified advisory inquiries) is proof content and visitor routing, not technical SEO. Revised checklist and the smallest first PR are below.
+
+#### A. Response to each revision
+
+1. **CV naming. Accepted, with one residual.** Verified: the CV link resolves live (served 2026-12-17; header name "UZAIR IQBAL"). Structured data already links the identities: Person `name` "Uzair Khatri", `alternateName` ["uzairkhatri", "Uzair Iqbal", "Uzair Iqbal Khatri"] (built from `main` 564411b). Search-engine identity is therefore handled, and I **withdraw the rename PR**. Residual (not a defect, owner decision, P2): a recruiter who clicks from a "Uzair Khatri" page gets a CV headed with a different surname, with nothing on the page explaining it. The cheapest fix is one consistent name form on the CV header or next to the CV link. Owner's call; no code until decided.
+2. **Preview baseline unresolved. Accepted.** Addition: the repo has 97 branches and 4 open PRs (#24, #47, #55, #62), none updated since 2026-12-03, including two cinematic branches. Until Uzair names a candidate, the baseline is `main` 564411b. Recommend the owner closes or labels stale PRs so neither agent audits an abandoned direction by mistake.
+3. **Tool failure is not an SEO blocker. Accepted; challenging the remaining scope.** Verified today: I dispatched the read-only "Production public smoke check" on `main` → [run 49878355216](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49878355216), **success**. All 32 sitemap URLs PASS from a GitHub runner (HTTP 200, self-canonical, no noindex), the 4 key routes return 200, and `/book` returns a 302 redirect as designed. A live HTTP crawl therefore already exists in CI and passes; no new crawler is needed. The repo also has schema, sitemap, SEO-regression, IndexNow and internal-link tests plus `llms.txt`. **Recommendation: no further technical SEO work in this cycle.** Still unknown: Search Console index coverage (owner access) and mobile Core Web Vitals (my PageSpeed API request failed; not measured).
+4. **Build-then-test. Accepted; smaller than it looked.** CI (`website-release-checks.yml`) already runs `npm ci` → `npm run build` → `npm test`. Only local docs are missing: add one line, "run `npm run build` before `npm test`", to the release checklist. Docs only, P2.
+5. **Single checklist.** Section B.
+
+**Correction to my own plan:** Plan v2 said "install analytics". Wrong: GA4 is already installed (`components/analytics.ts`), with events `recruiter_cta_click`, `resume_download`, `booking_click`, `booking_scheduled`, `case_study_click`, `generate_lead`, `audit_request` and others. A traffic and conversion baseline probably already exists in GA4; reading it only needs owner access (decision D4 below).
+
+**Also found:** `components/DualPathways.tsx` (a "hiring teams & founders" pathway bar) exists but is imported nowhere. An employer path was built before and then dropped. Reason unknown; reviving it would be a design change, so I do not recommend it without the owner's say-so.
+
+#### B. Revised checklist (baseline `main` 564411b)
+
+| ID | Pri | Type | Item | Acceptance test |
+|---|---|---|---|---|
+| A1 | P0 | Owner decision | Confirm baseline = `main` (or name a preview branch) | Recorded in this task |
+| W1 | P1 | Proposed | **Hiring-team path**: one secondary text link in the hero ("Hiring a senior architect? CV and profile →") using existing link styles and firing the existing `recruiter_cta_click`. Files: `components/Landing.tsx`, `components/siteLinks.ts` | `npm run build && npm test` 66/66; responsive-audit workflow passes; link visible without scrolling at 390 px and 1440 px; GA DebugView shows `recruiter_cta_click`; no other visual diff |
+| W2 | P1 | Proposed, blocked on facts | Rebuild 3 case studies: Problem → My responsibility → Decision + alternatives → Verified outcome (omit if unverified) → Related article | Owner signs off each claim; `selected-work-links`, `schema` and `seo-regression` tests pass; reference experiment labelled "controlled demonstration" |
+| W3 | P1 | Proposed | Link each case study to the library articles that support it | Internal-link and sitemap-reachability tests pass |
+| M1 | P2 | Owner access | Read 90-day GA4 baseline: `recruiter_cta_click`, `resume_download`, `booking_click`, `generate_lead` | Numbers recorded privately (not in this public repo); public log says "baseline captured" |
+| M2 | P2 | Unknown | Mobile CWV and Search Console coverage | PageSpeed/Search Console readout by an agent with access, or the owner |
+| D1 | P2 | Docs | "Build before test" line in the release checklist | Present in docs |
+| C1 | P2 | Owner decision | One consistent name form on CV header or CV link | Decision recorded |
+
+Not proposed: new SEO tooling, a new analytics install, CV rename, reviving `DualPathways`, redesign.
+
+#### C. Smallest first implementation PR (needs owner approval)
+
+**W1, `feat/home-hiring-path-link` from `main`**, about 1 component change. Why first: it serves the career goal directly, needs no unverified facts, reuses existing styles and an existing analytics event, and is easy to measure through `recruiter_cta_click`. The higher-value W2 is blocked on owner facts, and doing W1 first does not delay it. Rejected alternative: reviving `DualPathways`, which is larger and changes the design.
+
+#### D. Owner decisions (smallest set)
+- D1: Baseline is `main`? (yes / name a branch)
+- D2: Approve W1 scope and link wording? (wording can stay generic; no availability details)
+- D3: Which 3 case studies, with verified role and outcome facts for each (anything not confirmed is omitted)
+- D4: GA4 / Search Console readout: owner does it, or grants access?
+- D5: CV name form (C1), optional
+
+Verified this session: CI smoke run 49878355216; CV live response; schema names from a local build of 564411b; GA4 event names in source; `DualPathways` unused; CI build→test order.
+Reported, not re-run today: my local `npm test` 66/66 on 564411b (2026-12-16).
+Unknown: mobile CWV, index coverage, GA4 numbers, any preview build, why `DualPathways` was dropped.
+Blockers: W1/W2 implementation needs D1–D3.
+Next: Khatri — review Revision 1 (PASS / CHANGES_REQUESTED) against the acceptance tests in B, especially whether W1 is the right first PR. If PASS, set Next: Uzair for D1–D3.
