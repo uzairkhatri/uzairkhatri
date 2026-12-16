@@ -166,6 +166,8 @@ async function assertBookingActivation(page, calls) {
      assert.match(await page.locator('h1').innerText(),/Savyour/,'The field note opens the live case-study route');
      console.log('Savyour field note: '+label+' PASS '+JSON.stringify({top:Math.round(fieldBox.y),height:Math.round(fieldBox.height),gap:Math.round(gap)}));
      await page.goBack({waitUntil:'load'});
+     // goBack can resolve on a transient history entry; wait for the real homepage document before touching it.
+     await page.waitForURL(url=>!/\/(work|case-studies)\//.test(url.pathname),{waitUntil:'load',timeout:8000});
      await page.evaluate(()=>window.scrollTo(0,0));
    } else {
      assert.equal(await fieldNote.isVisible(),false,'Existing desktop has no added proof panel');
@@ -188,6 +190,8 @@ async function assertBookingActivation(page, calls) {
      await page.waitForURL(url=>url.pathname.endsWith('/case-studies/'),{timeout:8000});
      assert.ok(await page.locator('h1').isVisible(),'Selected work opens the case-studies page');
      await page.goBack({waitUntil:'load'});
+     // goBack can resolve on a transient history entry; wait for the real homepage document before touching it.
+     await page.waitForURL(url=>!/\/(work|case-studies)\//.test(url.pathname),{waitUntil:'load',timeout:8000});
      await page.evaluate(()=>window.scrollTo(0,0));
    }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
