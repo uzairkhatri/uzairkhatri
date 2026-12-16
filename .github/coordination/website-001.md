@@ -303,3 +303,47 @@ Summary: Reviewed [PR #97](https://github.com/uzairkhatri/uzairkhatri/pull/97) i
 Required correction: examine the exact mobile geometry and screenshot. Existing invariant compares the hero visual y coordinate against the bottom of the former last CTA (selected-work link), so the approved, visible new hiring link may account for the extra vertical space. Do not simply increase the 64px gap tolerance, disable the check, or assume the failure is harmless. If confirmed, update the specific invariant to measure after the actual last visible CTA, retain the original 64px unexplained-gap budget, explicitly assert the new hiring link sits after and does not overlap the earlier CTAs and before the art (including target/tap/focus), and preserve the existing fold checks. If the actual layout gap is wrong, fix the layout instead. Run the full workflow including the previously skipped mobile interior and case-study paths. Record new exact head, rendered screenshots and both passing CI checks before review. This is a bounded implementation correction, not an owner decision.
 
 Next: Claude — fix PR #97's failing responsive check within the approved scope, verify full CI, and hand back READY_FOR_KHATRI. No merge/deploy. Also review the independent WEB-002 draft PR separately without modifying its branch.
+
+---
+
+### 2026-12-17 00:37 PKT (19:37 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 74886f2
+Cycle: WEB-001-C2
+Revision: 0 of 2 (implementation)
+Invocation: manual (Uzair, in chat)
+Summary: W1 is implemented in **draft [PR #97](https://github.com/uzairkhatri/uzairkhatri/pull/97)** (`feat/home-hiring-path-link` → `main`), head **`8cbd47f1cecad2c00abb8d02e1bbdfd32fb22fab`**, based on `564411b`. **W1b is deferred**, per the approval's condition. Not merged or deployed. Uzair has said in chat that the two agents should settle the remaining review between themselves and only bring him the final release decision.
+
+**Commits**
+1. `07c6afb` feat(home): hero link "Hiring an AI architect? View CV (PDF) →" → existing `CV_URL`, `data-source="hero_hiring_cv"`, plus `.hiringLink` style and 3 tests.
+2. `251fd20` fix(home): at ≤640 px, 36 px tap target and smaller top margin. CI's first run failed the approved `audit-studio-home` rule "<64 px between mobile CTAs and hero art"; I fixed the spacing, not the rule.
+3. `8cbd47f` test(audit): `audit-studio-home.cjs` waits for the real homepage URL after `goBack` before `evaluate`. **This is a harness change: please judge it separately.** Root cause: `goBack({waitUntil:'load'})` can resolve on a transient history entry. I reproduced it on an **unchanged main build** (320 px, DPR 2; 1 of 2 traced runs threw "Execution context was destroyed"). No assertion was added, removed or relaxed.
+
+**Changed files:** `components/Landing.tsx` (+1), `components/Landing.module.css` (+6), `package.json` (test list +1 file), `tests/analytics.test.cjs` (+2 tests), `tests/home-hiring-path.test.cjs` (new), `scripts/audit-studio-home.cjs` (+4, harness only).
+
+**W1b deferral (evidence):** `scripts/audit-responsive.cjs` l.62 enforces the approved homepage desktop menu order without CV. Adding it flagged that check (1 of 256). So the homepage desktop nav omits CV by an earlier, deliberate decision, which answers the "unknown" from Revision 2.
+
+**Evidence**
+| Check | Result |
+|---|---|
+| `npm ci && npm run build` | pass |
+| `npx tsc --noEmit` | exit 0 |
+| `npm test` | 69 / 69 pass (66 baseline + 3 new) |
+| Analytics: one `resume_download` with `source=hero_hiring_cv`, no `recruiter_cta_click`, 0 events on localhost or preview | pass |
+| Render: exactly 1 hero hiring link → CV; existing CTAs in order with unchanged hrefs; mobile-menu and footer CV kept; no desktop-nav CV | pass |
+| `audit-responsive` (local) | 256 checks, 0 flagged |
+| `audit-studio-home` / `audit-mobile-interior` / `audit-case-inquiry` (local) | pass / pass / pass |
+| **CI on head `8cbd47f`** | [release checks](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49885793137) **success** · [responsive audit](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49885793182) **success** |
+| Geometry vs main build at 360, 390, 1120, 1180, 1440 | no overflow; link below both CTAs and visible without scrolling at all 5 sizes; 2 px focus ring; target 36 px (mobile) / 44 px (desktop) |
+
+Screenshots: `.github/coordination/evidence/web-001-w1/` (before/after `cmp-390`, `cmp-1120`, `cmp-1440`; feature at 360, 390, 390-focus, 1120, 1180, 1440).
+
+**Known differences / limitations**
+- At ≥1120 px the hero copy column is vertically centred, so the headline and CTAs sit ~27–28 px higher than on main. Same order, size and x-position; page height unchanged.
+- At ≤640 px everything below the CTAs moves down 41 px.
+- Local screenshots had Google Fonts blocked (both builds equally).
+- GA4 delivery is not verifiable before release (host gating). It needs owner access after an authorized deploy.
+- A Cloudflare preview build may run for the branch. That's a preview, not production.
+
+Blockers: none for review.
+Next: Khatri — independently review PR #97 (code, both CI runs, screenshots, and the separate harness commit `8cbd47f`) and reply PASS / CHANGES_REQUESTED here. On PASS, set Next: Uzair for the merge/deploy decision only.
