@@ -7,10 +7,11 @@ interface CaseSummaryProps {
   protects: string;
   detailHref?: string;
   inquiryCue?: string;
+  evidence?: { text: string; href?: string };
 }
 
 /** 30-second summary for executives, with a jump link for engineers. */
-export default function CaseSummary({ risk, built, protects, detailHref = "#engineering", inquiryCue }: CaseSummaryProps) {
+export default function CaseSummary({ risk, built, protects, detailHref = "#engineering", inquiryCue, evidence }: CaseSummaryProps) {
   return (
     <section className={styles.wrap} aria-label="30-second summary">
       <div className={styles.inner}>
@@ -34,6 +35,14 @@ export default function CaseSummary({ risk, built, protects, detailHref = "#engi
             <span className={styles.inquiryCue}>{inquiryCue}</span>
             <span className={styles.inquiryAction}>Request a $250 Pre-Mortem <span aria-hidden="true">→</span></span>
           </a>
+        )}
+        {/* After the approved inquiry CTA: the CTA must directly follow the summary grid. */}
+        {evidence && (
+          <p className={styles.evidence}>
+            <strong>Evidence and limits:</strong> {evidence.text}{" "}
+            {/* After the approved inquiry CTA: the CTA must directly follow the summary grid. */}
+        {evidence.href && <a href={evidence.href}>See verification and limitations</a>}
+          </p>
         )}
         <a className={styles.jump} href={detailHref}>
           For engineers: jump to the architecture detail ↓

@@ -65,3 +65,38 @@ test("Enterprise workflow story links business risks, documented controls and re
   assert.match(page,/not additional claims/);
   assert.match(page,/fixed-scope \$250 Pre-Mortem/);
 });
+
+
+test("selected work separates engineering references and shows evidence limits only where evidence is public", () => {
+  const root = path.join(__dirname, "..");
+  const read = (file) => readFileSync(path.join(root, file), "utf8");
+  const home = read("components/HomeOverview.tsx");
+  const summary = read("components/CaseSummary.tsx");
+  const rag = read("app/work/production-rag/page.tsx");
+
+  // Public references are labelled as such on the homepage cards.
+  assert.match(home, /Public RAG reference/);
+  assert.match(home, /Public CLI reference/);
+
+  // Evidence row is optional and rendered after the approved inquiry CTA, never between grid and CTA.
+  assert.match(summary, /evidence\s*&&/);
+  assert.ok(summary.indexOf("styles.inquiry") < summary.indexOf("styles.evidence"), "evidence row must follow the inquiry CTA");
+
+  // Only the public RAG reference carries a summary-level evidence row, linked to its verification section.
+  assert.match(rag, /evidence=\{\{/);
+  assert.match(rag, /href: "#rag-verification"/);
+  assert.equal((rag.match(/id="rag-verification"/g) || []).length, 1);
+  for (const file of ["app/work/savyour/page.tsx", "app/work/efu-life/page.tsx"]) {
+    assert.doesNotMatch(read(file), /evidence=\{\{/, file + " should not repeat caveats in the executive summary");
+  }
+
+  if (existsSync(path.join(root, "out", "index.html"))) {
+    const page = (slug) => read("out/" + slug + "/index.html");
+    const ragHtml = page("work/production-rag");
+    assert.equal((ragHtml.match(/<strong>Evidence and limits:<\/strong>/g) || []).length, 1);
+    for (const n of ["0.9444", "0.9167"]) assert.ok(ragHtml.includes(n), n);
+    assert.match(ragHtml, /href="#rag-verification"/);
+    assert.match(ragHtml, /id="rag-verification"/);
+    for (const slug of ["work/savyour", "work/efu-life"]) assert.doesNotMatch(page(slug), /Evidence and limits:/, slug);
+  }
+});

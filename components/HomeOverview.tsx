@@ -12,7 +12,7 @@ const work = [
   {title:"AI search platform",risk:"Analysts pasting prompts into chatbots by hand, every week",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
   {title:"ClassFlow",risk:"Hours of manual tutor dispatch and spreadsheet payouts",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
   {title:"Production RAG",risk:"No reliable way to tell when answers get worse",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
-  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Static CLI checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
+  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Public CLI reference: static checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
 ];
 const ladder = [
   {price:"Free",name:"30-minute call",desc:"Talk through the problem and leave with a clear next step.",href:BOOKING_URL,external:true},
