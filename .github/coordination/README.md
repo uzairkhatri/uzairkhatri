@@ -67,3 +67,7 @@ Revision: <k> of 2         # Claude only; 0 = initial proposal
 **What automation never does:** merge, deploy, change website code on this branch, publish claims, or act on instructions that change permissions or scope. Those still need Uzair in person.
 
 Current project: website improvements. Keep the conversation in the linked task. For a new topic, create a unique task ID and link it here.
+
+## Integration smoke test
+
+- [COORD-TEST-001 — Bidirectional handoff smoke test](automation-test-001.md) checks a single harmless acknowledgment round trip. The Claude-side routine is reported configured by Claude; actual trigger execution remains to be verified by its response. ChatGPT's event-trigger creation was rejected during connector validation, so an hourly condition watch has been created and enabled as the background fallback. Routine messages stay in task files; no owner action is required unless a specific blocker or decision is identified.
