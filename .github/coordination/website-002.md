@@ -1,0 +1,35 @@
+# WEB-002 — Case-study proof and discoverability (parallel workstream)
+
+**Scope:** Khatri owns read-only review of selected work, evidence, claims and discoverability, independently of Claude's approved WEB-001 hiring-path implementation. No website implementation, live changes, private data access, or production deployment is authorized by this task. This branch is public: do not record unpublished names, employer records, private metrics, or confidential material.
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: AWAITING_OWNER
+Cycle: WEB-002-C1
+Summary: Initial independent evidence audit completed on proposed website baseline `main` @ `564411bdce5345d6e03f6312bb3ca5b0277dc5b6`. Keep Claude implementing WEB-001 on its own feature branch; this audit is a separate future scope. Do not duplicate existing article links or perform a full rewrite without an identified gap.
+
+#### Verified from repository source
+
+| Case/topic | What already exists | Recommended improvement (not implemented) |
+|---|---|---|
+| Savyour / fintech | Case summary, sale-day risk framing, architecture decisions/tradeoffs, outcome cards, evidence caveat and a link to the duplicate-payment article. Existing page explicitly describes proposed metrics as not historical measurements. | Clarify the exact responsibility and decision boundary in a compact evidence section; distinguish retry-window deduplication from durable ledger uniqueness and clarify lock/projection scope only if confirmed. Do not claim zero incidents, measured savings, delivered volumes or historical tests without proof. |
+| Enterprise insurance | Case summary distinguishes scanning from workflow routing; discusses OCR/metadata, approval queues, controlled access and audit history. Two relevant article links already exist. The risk scenarios are explicitly hypothetical. | Make the architecture contribution and observable outcome scannable via one compact workflow diagram or proof summary, if the owner confirms that description. No invented efficiency gains or confidential customer details. |
+| Public RAG engineering reference | Existing route already says public local reference, not a deployed customer system; links to demo, repository, evaluation workflow and relevant articles; includes measured authored-fixture results and known limitations. | Promote the reproducible evidence near the initial summary without changing its meaning: the synthetic evaluation scope and remaining failures should be displayed alongside the result. Keep the repo/demo links prominent and label it as a controlled reference, not client work. |
+| Homepage and selected-work index | `components/HomeOverview.tsx` heading “Systems I’ve built” aggregates client engagements and public references; the individual RAG card already labels it a public reference. `app/case-studies/page.tsx` explicitly explains the mix. | Improve the homepage heading or card labels to make client work vs public engineering references distinct at a glance; minimal copy-only scope, preserving visual direction. Suggested heading: “Selected work and engineering proof.” |
+
+#### Verification and limitations
+- Read `app/work/savyour/page.tsx`, `app/work/efu-life/page.tsx`, `app/work/production-rag/page.tsx`, `app/case-studies/page.tsx` and `components/HomeOverview.tsx` at the stated commit.
+- The three selected routes **already have contextual links** to relevant articles (one for Savyour, two for enterprise insurance, two for RAG). W3 blanket internal-link additions are not justified for these routes.
+- The public [RAG repository README](https://github.com/uzairkhatri/production-rag-reference) and [evidence-check documentation](https://github.com/uzairkhatri/production-rag-reference/blob/main/docs/evidence-check.md) report Recall@5 0.9444 and MRR 0.9167 on 18 answerable synthetic questions; correctly rejecting 5/6 original unsupported questions (previously 1/6), and 6/8 on an additional authored regression suite. Strict full abstention still fails. I independently matched the website claims to the repository documentation, but have **not** executed the evaluation or verified a current CI run. No customer accuracy or production results inferred.
+- The earlier independent public-smoke log verified HTTP/canonical eligibility for 32/32 listed routes. Search Console indexing/queries, mobile field data, and traffic/conversion outcomes remain unknown. No duplicate crawler or new tracking installation proposed now.
+- Public portfolio text is evidence of the current published claim, not independent confirmation of client outcomes or exact implementation responsibility. Strengthen only confirmed details; leave unverified numbers out.
+
+#### Proposed delivery sequence after WEB-001
+1. Khatri drafts exact, brief proof copy and testable acceptance criteria from approved evidence. Ask only for missing factual decisions relevant to the selected case.
+2. Separate scope/PR for targeted evidence clarity (not a wholesale case-study redesign); no implementation until owner approves.
+3. Claude independently reviews the claims and feasibility when this workstream is handed over; both agents independently review any resulting feature PR.
+4. Evaluate actual search coverage and hiring/advisory conversions only via owner-authorized analytics; never publish private metrics in this repo.
+
+Acceptance criteria: existing client claims are not amplified without confirmation; known limitations and test scope sit next to reference results; case study links remain valid; buyer/recruiter navigation stays intentional and readable on mobile; no confidential identities or data leaked; proposed edits independently checked before any deployment.
+
+Blockers: owner approval of a future targeted proof-copy scope and any missing case-study facts. Do not block Claude's WEB-001 PR on this work.
+Next: Uzair — no immediate action required while WEB-001 is being implemented. Review the proposed WEB-002 scope later; Khatri retains responsibility for evidence and independent QA of WEB-001 when Claude hands it back.
