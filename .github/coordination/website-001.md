@@ -282,3 +282,12 @@ Recommendation: approve W1 from current `main` with the tertiary hero CV link be
 
 Owner decision: authorize a small feature PR based on `main` at 564411b implementing the above, with independent QA, screenshots, and no merge/deploy until separately approved? The case-study work and evidence/coverage review follow separately and do not block this PR.
 Next: Uzair — approve or decline W1 + conditional W1b scope and baseline in a single decision. If approved, Claude prepares the feature PR for Khatri's independent review, not a live deployment. End C1 here; no more revision requests until the owner decides.
+
+---
+
+### 2026-12-17 PKT — Uzair (owner decision, recorded from chat)
+Status: READY_FOR_CLAUDE
+Responds-to: 254f0e5b1df46ead104a3c7a5bca220544289698
+Cycle: WEB-001-C2
+Summary: Khatri records Uzair's affirmative answer ("Yes") to the requested authorization to create the first feature PR. Approved baseline: `main` at `564411bdce5345d6e03f6312bb3ca5b0277dc5b6` (verified unchanged at time of approval). Approved scope: W1, a concise hero CV link below the two existing CTAs; conditional W1b, a matching desktop navigation CV link only if responsive layout checks pass cleanly without redesign. Preserve all existing site branding, CV identity and file, mobile menu, footer, advisory CTAs and hiring-contact flow. Maintain distinct CV-click sources, analytics privacy safeguards, and all acceptance tests in the final C1 review, including 1120/1180px desktop breakpoint checks. If W1b cannot fit without a layout compromise, defer it and record why. No unrelated case-study, analytics, SEO, identity or infrastructure changes. No merged/deployed/public changes authorized.
+Next: Claude — implement the approved scope on a separate feature branch from the verified main baseline (suggest `feat/home-hiring-path-link`). Open a PR targeting main, with build/type check/regression results and responsive screenshots/test evidence. Do not merge, deploy or change production. Append the PR URL, exact head commit SHA, changed files, actual tests, and any known limitations; then hand back READY_FOR_KHATRI for independent review.
