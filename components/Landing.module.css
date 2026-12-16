@@ -438,3 +438,8 @@
  .mobileFieldNote a span{font:1.05rem/1 sans-serif}
  .mobileFieldNote a:focus-visible{outline:2px solid #ffdb9a;outline-offset:2px}
 }
+
+/* W1: tertiary hiring-team path below the hero CTAs (WEB-001) */
+.hiringLink{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.7rem;font-size:clamp(.86rem,.98vw,1rem);font-weight:500;color:#e9d3a6;text-decoration:underline;text-decoration-color:#e4bd7866;text-underline-offset:.28em}
+.hiringLink:hover{color:var(--gold-light);text-decoration-color:currentColor}
+.hiringLink:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:2px}

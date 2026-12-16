@@ -69,6 +69,7 @@ export default function Landing(){
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
               <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_selected_work">See how I’ve solved similar problems</a>
             </div>
+            <a href={CV_URL} className={styles.hiringLink} data-source="hero_hiring_cv">Hiring an AI architect? View CV (PDF) <span aria-hidden="true">→</span></a>
           </div>
           <div className={styles.heroVisual} data-studio-renderer="agentic-system">
             <div className={styles.heroPortrait}>
