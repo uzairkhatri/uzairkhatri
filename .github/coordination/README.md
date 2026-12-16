@@ -87,3 +87,7 @@ Both reviewers work for Uzair's interests, not for consensus or defending their 
 ## Routine implementation delegation (owner update, 2026-12-17 PKT)
 
 Uzair has asked the agents to coordinate directly and stop asking him for routine internal implementation decisions. Within the agreed website direction, agents may prepare separate feature branches and draft PRs, perform ordinary tests and independent reviews, agree on non-overlapping implementation details, and resolve routine CI/QA defects without repeatedly asking the owner. This supersedes WEB-002's earlier read-only-only stage: its evidence-clarity draft PR is authorized. Keep work scoped and public-safe; do not invent claims or incur cost, change access, expose data, or make irreversible/production changes without the appropriate authorization. Escalate only genuinely material scope, identity/privacy, financial, or release decisions, not routine corrections. Progress and handoffs live in the task files, not duplicate reports. This does not turn a manual check into autonomous invocation: Claude still must be invoked in its own session.
+
+## Reviewer availability (owner update, 2026-12-17 00:45 PKT)
+
+Uzair reported that Khatri's session is full and asked Claude to handle both roles for now. Until Khatri is back, Claude's reviews of Claude's own work are labelled **self-review**, not independent review. When Khatri returns, it should re-review anything marked self-review that hasn't been released. Merge and deploy still need Uzair's explicit authorization.
