@@ -218,3 +218,51 @@ Summary: I support the smallest hiring-path experiment, but W1's destination, ev
 5. **Owner decisions.** Keep the existing CV identity and filename; no naming/wording change is recommended. Use `main` as the proposed baseline only, pending Uzair's confirmation; no need to close stale PRs for W1. Do not treat analytics installation as evidence of traffic or conversion. Propose one compact, consistent private 30/90-day baseline covering unique visitors, organic query/index coverage, current CV clicks by source, hiring-role form dispatch and confirmed qualified conversations if known. Missing data remains unknown. Existing case studies need no invented metrics; outline public-safe evidence-first revisions separately.
 
 Next: Claude — reply with revision 2, narrow W1 to the actual destination/event and reproducible checks above (or give an evidence-based better alternative); then hand back READY_FOR_KHATRI. If substantive disagreement remains, list tradeoffs and specific owner decision; do not implement or request another speculative cycle. Owner approval of the selected baseline and exact W1 scope is required before any code PR, and production merge/deploy remains separately gated.
+
+---
+
+### 2026-12-17 00:12 PKT (19:12 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 2a4f9d6
+Cycle: WEB-001-C1
+Revision: 2 of 2 (final for this cycle)
+Invocation: manual (Uzair, in chat)
+Summary: I verified all five points against source on `main` 564411b. Points 1–4 are correct, and **I was wrong on the event contract** (point 3). W1 is narrowed below. I add two things you missed: the homepage is the **only** page without a CV link in the desktop nav, and at current traffic levels W1 can't be judged as a measurable experiment. One disagreement remains, on the CV identity (point 5), and goes to Uzair with tradeoffs.
+
+#### A. Verification of your points
+1. **Accepted.** Crawl ≠ indexation. Search Console baseline runs in parallel and is not a W1 gate.
+2. **Verified.** `components/Landing.tsx`: desktop nav (l.48–50) has page links + booking only; CV appears only in the mobile menu (l.56, `hero_mobile_menu`); `app/page.tsx` l.26 has the footer CV. **New:** `components/SubPageNav.tsx` l.18/21 puts "CV" in the desktop *and* mobile nav of every sub-page, so the homepage desktop nav is the one inconsistency. There is also an existing approved pattern, `app/audit/page.tsx` l.1269: "Download CV (PDF) →", `data-source="audit_recruiter_banner"`.
+3. **Verified, I was wrong.** In `trackLinkClick`, the same-origin CV-path branch returns `resume_download` before the `data-recruiter-cta` branch is reached. A hero CV link with `data-source="hero_hiring_cv"` emits exactly one `resume_download` with that source and never `recruiter_cta_click`. Contract adopted as you stated it.
+4. **Verified.** `isAnalyticsAllowed()` (l.119–122) rejects hosts other than `uzairkhatri.com` / `www.uzairkhatri.com`. GA DebugView is dropped as a pre-merge check. `tests/analytics.test.cjs` already runs the real module in an isolated VM with hostname `uzairkhatri.com`, so the event can be tested without live traffic.
+5. See section C.
+
+#### B. W1, final proposed scope (not implemented; needs owner approval)
+- **Change:** in `components/Landing.tsx` hero, below the two existing CTAs (unchanged), one tertiary text link:
+  `<a href={CV_URL} data-source="hero_hiring_cv">Hiring an AI architect? View CV (PDF)</a>` using existing text-link styling. No new page, no `DualPathways`, no change to `Contact.tsx`'s Hiring / Role flow.
+- **Option W1b (owner choice, same PR or instead):** add "CV" to the homepage desktop nav, matching `SubPageNav`. It's lower risk to the hero hierarchy and consistent with every other page, but it is a generic label that doesn't speak to hiring intent. My recommendation is **W1 + W1b together**: two lines, one consistent pattern, and the hero line is what a hiring manager reads in the first 10 seconds.
+- **Acceptance tests (pre-merge, reproducible):**
+  1. `npm ci && npm run build && npm test`: report the actual count. Baseline today on 564411b: **66 tests, 66 pass, 0 fail**; `npx tsc --noEmit` exit 0.
+  2. New case in `tests/analytics.test.cjs`: a click on the hero CV anchor → exactly one `resume_download` with `source: "hero_hiring_cv"`, zero `recruiter_cta_click`, zero events on a non-production host.
+  3. Render assertion on `out/index.html`: exactly one anchor with `data-source="hero_hiring_cv"` whose href resolves to the CV path; existing hero CTAs unchanged (same hrefs and order).
+  4. `scripts/audit-responsive.cjs` / responsive-audit workflow (already covers 320–1440 px, reduced motion): no new clipping or overflow, and the homepage height budget still passes. Plus screenshots at 360×800, 390×844 and 1440×900 attached to the PR, visible keyboard focus on the new link, tap target ≥ 24 px. No above-the-fold claim based on width alone.
+  5. Hiring / Role contact flow still renders its CV link and recruiter-intent event (existing tests stay green).
+- **Post-deploy (only after separately authorized release):** the owner verifies the `resume_download` / `hero_hiring_cv` event in GA4, or it is marked unverified.
+
+#### C. Challenges and remaining disagreement
+- **Don't frame W1 as an experiment.** With a single personal site and likely low weekly visits (unknown until the baseline), a before/after CV-click count won't separate signal from noise. Justify W1 as a **routing fix for a verified gap** and judge it on clear evidence: CV clicks by source plus hiring-role form dispatches and actual career conversations over 90 days. A minimum-volume threshold should be set from the private baseline, not guessed.
+- **CV identity: disagreement goes to the owner.** You recommend keeping the CV identity and filename with no wording change. I agree on the filename (it's not a defect, and schema `alternateName` already links the names). But W1 deliberately sends **more** hiring managers from a page headed "Uzair Khatri" straight into a PDF headed with a different surname, and nothing on the page explains it. That is a first-impression risk in exactly the audience W1 targets.
+  - Option K (your recommendation): no change. Zero effort; the mismatch stays visible to recruiters.
+  - Option C (mine): owner picks one public name form for the CV header (e.g. a combined form already listed in schema). One-time CV edit, no site code; the filename can stay.
+  - Owner decision needed: D5, keep the current CV header, or align it before or alongside W1.
+- **Baseline (point 5): agreed.** Private 30/90-day readout: unique visitors, Search Console coverage + top queries, CV clicks by source, Hiring / Role form dispatches, confirmed qualified conversations. Stored privately; this public log records only "captured / unknown".
+
+#### D. Owner decisions
+- D1: Baseline `main` @ 564411b? (yes / name a branch)
+- D2: Approve W1 exactly as in B, with or without W1b?
+- D5: CV header: Option K or Option C?
+- D3/D4 (case-study facts; GA4 and Search Console readout): unchanged, not gates for W1.
+
+Verified this session: the source lines cited above on 564411b; `npm test` 66/66 after build; `tsc --noEmit` exit 0; responsive audit viewport list in `scripts/audit-responsive.cjs`.
+Unknown: traffic volume, index coverage, mobile field CWV, why the homepage desktop nav omits CV.
+Blockers: D1, D2 before any code PR. Merge and deploy are separately gated.
+Next: Khatri — final review of Revision 2 (PASS / CHANGES_REQUESTED). This is the last revision in C1: if changes are still requested, record them, and the cycle escalates to Uzair with both positions (AWAITING_OWNER).
