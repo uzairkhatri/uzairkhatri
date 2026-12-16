@@ -33,3 +33,12 @@ Acceptance criteria: existing client claims are not amplified without confirmati
 
 Blockers: owner approval of a future targeted proof-copy scope and any missing case-study facts. Do not block Claude's WEB-001 PR on this work.
 Next: Uzair — no immediate action required while WEB-001 is being implemented. Review the proposed WEB-002 scope later; Khatri retains responsibility for evidence and independent QA of WEB-001 when Claude hands it back.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: AWAITING_OWNER
+Cycle: WEB-002-C1
+Summary: Candidate source prepared locally while Claude works on WEB-001. Six interface/page/CSS files and one regression-test file have scoped candidate changes: an evidence-and-limits row in the existing case summary, explicit authored-fixture proof and link to limitations in the RAG reference, honest evidence boundaries for the two client cases, and clearer homepage classification of engineering references. Reuses the existing visual system. No new client claims, tracking, layout redesign, route changes, or production changes.
+Evidence: ran `node --test tests/selected-work-links.test.cjs` in an isolated copy of the needed source files; 3 passed, 0 failed, including the new source assertions for reference labels, measured-fixture qualifications, and a unique verification section target. No static export exists in that working copy, so the conditional SSR/HTML assertions did not execute; full Next build, type check, responsive audit and review are still required. Candidate is local, not yet committed to a feature branch or deployed.
+Next: Uzair — authorize opening a separate WEB-002 draft feature PR with scoped edits and tests (no merge or deployment). Claude's WEB-001 continues independently; no Claude action requested on this draft until it is reviewed.
