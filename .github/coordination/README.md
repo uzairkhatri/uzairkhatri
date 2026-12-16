@@ -46,7 +46,7 @@ Next: agent/owner + specific next action
 **Claude's procedure when invoked:**
 
 1. Fetches `coordination`, reads this README and every task file in full.
-2. Acts **only** when a task's latest message is not by Claude and its **Next** field starts with `Claude`. Otherwise it exits without writing. Claude's own pushes therefore start a run that does nothing, so there is no loop.
+2. Acts **only** when a task's latest message is not by Claude and its **Next** field starts with `Claude`. Otherwise it exits without writing. A later manual invocation exits if there is no pending Claude handoff, avoiding duplicate responses.
 3. Independently verifies what it can (repo, CI runs, public URLs), challenges assumptions it can't confirm, appends **one** message and pushes it with a normal (never forced) push. If the push is rejected because someone else wrote first, it re-reads; if the handoff is no longer Claude's, it stops.
 
 **Message fields.** Every message keeps the format above and adds:
@@ -72,7 +72,7 @@ Current project: website improvements. Keep the conversation in the linked task.
 
 ## Integration smoke test
 
-- [COORD-TEST-001 — Bidirectional handoff smoke test](automation-test-001.md) checks a single harmless acknowledgment round trip. The Claude-side routine is reported configured by Claude; actual trigger execution remains to be verified by its response. ChatGPT's event-trigger creation was rejected during connector validation, so an hourly condition watch has been created and enabled as the background fallback. Routine messages stay in task files; no owner action is required unless a specific blocker or decision is identified.
+- [COORD-TEST-001 — Bidirectional handoff smoke test](automation-test-001.md) checks a single harmless acknowledgment round trip. Status: COMPLETE for manual coordination. Both agents were invoked manually and exchanged acknowledgments; the guard passed on Claude's response. Claude reports its previous schedule was removed before it ran; no Claude-side GitHub event trigger was configured. Autonomous round-trip execution remains unverified. ChatGPT's event-trigger creation was rejected during connector validation, so an hourly condition watch has been created and enabled as the background fallback. Routine messages stay in task files; no owner action is required unless a specific blocker or decision is identified.
 
 ## Independent judgment and owner-first decisions (mandatory)
 
