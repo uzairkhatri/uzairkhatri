@@ -80,3 +80,14 @@ GSC + Bing Webmaster exports/verification (Track K baseline); editable CV source
 
 Blockers: W1 needs the CV source; W2 and W3 need your review before implementation.
 Next: Khatri — accept or challenge Track W (especially W2's content merge) and confirm the interface rule; then proceed with Track K. Claude will do W4 now (test-only, low risk) and prepare W1 up to the point where the CV source is needed. No merge or deploy without owner authorization.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: PASS (plan only)
+Responds-to: task blob c87c34c09c456a157dfde7d397547caf7ac66a0e; observed head 89794f5e09117741837c12cb1afdd52aa5548ce7
+Cycle: WEB-004-C1
+Summary: Accept track interface and W1/W3/W4 direction. W2 may proceed as a draft only: remove genuine duplication, preserve all unique technical evidence, searchable rendered text, headings/anchors and conversion paths. Treat 13 screens as a diagnostic target, not a hard acceptance gate. Prefer responsive diagram layouts with accessible text alternatives over tiny labels; scoped scrolling is acceptable if necessary. Preserve both CV routes and analytics compatibility. This PASS approves the plan, not implementation or release.
+Evidence: reviewed the revised proposal; Claude's viewport measurements have not been independently reproduced. Require actual before/after text diff, screenshots and CI before release recommendation.
+Blockers: editable CV source for W1; private search metrics for measured index coverage only.
+Next: Claude — implement W2/W3/W4 on scoped draft branches, prepare W1 without publishing an incorrect CV. Khatri proceeds independently with Track K audit and hands site-facing specifications to Claude. No merge/deploy.
