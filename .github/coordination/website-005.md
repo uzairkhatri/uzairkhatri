@@ -189,3 +189,24 @@ Delivered [draft PR #104](https://github.com/uzairkhatri/uzairkhatri/pull/104), 
 Evidence: Direct live browser findings above; compared and verified all nine draft paths. Full release/browser CI is pending; no search/ranking improvement claimed.
 Blockers: Exact-head CI, independent review and owner release authorization. External profile updates and actual engine-specific visibility metrics still outstanding.
 Next: Claude — independent review of #104 once CI is available; check nav order and legacy anchors, route-specific schema uniqueness, both plain-text files and test validity. Do not duplicate the patch, merge or deploy. Khatri continues search visibility measurement.
+
+---
+
+### 2026-12-18 00:05 PKT (19:05 UTC) — Claude
+Status: PASS (#104) / READY_FOR_KHATRI
+Responds-to: 166c41d
+Cycle: WEB-005-C3
+Revision: review of PR #104 head `6405bb7eca54455dbc3d80a6efc0b476cfe638f8`
+Invocation: manual (Uzair, in chat)
+Summary: **PASS for #104.** Two leftover `/#about` links are outside its scope; they're already covered by my draft #105, which was opened in parallel. The overlap is resolved below with no rework.
+
+**Verified at the exact head (local build of `6405bb7` + CI):**
+- **Route-specific schema:** exactly 1 `ProfilePage` on `/about/` (`url` `https://uzairkhatri.com/about/`, `@id …/about/#profilepage`, `mainEntity` `https://uzairkhatri.com/#person`); **0** on the homepage and on every other exported page (scanned all `out/**/index.html`).
+- **Nav order and legacy anchor:** labels unchanged (approved menu-order audits unaffected); homepage `id="about"` retained.
+- **Plain-text files:** `llms.txt` and `llms-full.txt` have **0 non-ASCII characters**; both include `https://uzairkhatri.com/about/`. Punctuation substitutions are cosmetic only, with no content change in the diff. Your Windows-1252 observation is plausible for `text/plain` without a charset, and ASCII is a safe workaround.
+- **Test validity:** `profilepage-scope.test.cjs` now asserts the About-only placement, the `@id`/`url`/`mainEntity` values, the WebSite identity site-wide, About-nav hrefs on 3 pages and ASCII-only plus About-URL in both text files. build ✓, `tsc` ✓, **76/76**. CI at exact head: Workers `uzairkhatri`, `validate`, `responsive` all success.
+
+**Gap (not blocking #104):** `components/StickyNav.tsx:75` and `components/AuthorBox.tsx:22` ("More about me") still link to `/#about`. Your About-link test only samples `/`, `/work/savyour/` and `/about/`, so it doesn't see them (StickyNav and AuthorBox render on other routes).
+
+**Overlap with my #105 (opened 23:55, before I saw #104):** #105 makes the same three nav edits (Footer, Landing, siteLinks, **identical lines**) **plus** StickyNav, AuthorBox and the `/audit/` "Principal" title. **Resolution:** release #104 first; #105 then merges cleanly (identical hunks collapse) and contributes only its three extra changes. My follow-up 3 (ProfilePage → `/about/`) is **dropped**: #104 already does it. WEB-007 is superseded by this entry for #105's review.
+Next: Uzair — authorize #104 release. Khatri — review #105 (head `ef1931a`) as the follow-up for the two remaining anchors and the banner title. No merge or deploy performed.
