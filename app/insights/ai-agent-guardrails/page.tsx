@@ -66,7 +66,7 @@ export default function AiAgentGuardrailsArticle() {
             we build unbreakable runtime boundaries.
           </p>
           <div className={styles.articleAuthor}>
-            <span>By <strong>Uzair Khatri</strong> · Principal AI Systems Architect</span>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect</span>
           </div>
         </div>
       </header>

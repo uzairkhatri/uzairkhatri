@@ -66,7 +66,7 @@ export default function RagProductionChecklistArticle() {
             and 3-second query latencies. Here is how to architect enterprise retrieval.
           </p>
           <div className={styles.articleAuthor}>
-            <span>By <strong>Uzair Khatri</strong> · Principal AI Systems Architect</span>
+            <span>By <strong>Uzair Khatri</strong> · AI Solutions Architect</span>
           </div>
         </div>
       </header>
