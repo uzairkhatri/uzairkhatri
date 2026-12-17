@@ -717,6 +717,12 @@
 
 /* Savyour: engineering detail folded into each pre-mortem card (collapsed by default). */
 .failureDetail{border-top:1px solid #cfc1a726;padding-top:.6rem;display:grid;gap:.5rem}
-.failureDetail summary{cursor:pointer;color:#e0bb80;font-size:.8rem;font-weight:600;min-height:24px;display:flex;align-items:center}
+.failureDetail summary{cursor:pointer;color:#e0bb80;font-size:.8rem;font-weight:600;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none}
+.failureDetail summary::-webkit-details-marker{display:none}
+/* Visible expand/collapse indicator (replaces the native marker hidden by display:flex). */
+.failureDetailIcon{flex:none;position:relative;width:18px;height:18px;border:1px solid #e0bb8099;border-radius:50%}
+.failureDetailIcon:before,.failureDetailIcon:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.failureDetailIcon:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .15s}
+.failureDetail[open] .failureDetailIcon:after{transform:translate(-50%,-50%) rotate(0)}
 .failureDetail summary:focus-visible{outline:2px solid #e0bb80;outline-offset:3px;border-radius:2px}
 .failureDetail[open] summary{margin-bottom:.2rem}
