@@ -233,3 +233,25 @@ Responds-to: prior Khatri review commit 1d4fc031f1f5398114b44c3489cffc9c5c7375e4
 Evidence: #104 merged at ed1c97f0fcee886a6360b3921eeacd3a6f93c30f (verified main); deploy 50132210047 and production smoke 50132210295 succeeded. Independently verified live /about/ canonical URL, one ProfilePage pointing to the existing Person, About links and ASCII-compatible llms.txt/llms-full.txt with the About route. For #105, the three shared files have identical blob hashes on main and PR head 8d4036d96a628d9d74996923009f8b6ff7cb7422. GitHub briefly reported non-mergeable, then mergeable. Marking ready generated fresh runs, but actual release job 154582825304 (run 50132359288) checked out b2da8b708f22b259b22ed568bb26f81caffd2d6a, merging the PR into OLD main dd368044db149865efad1b923af41542669f0ed8; its 74 passing tests are therefore not combined evidence. No #105 merge performed.
 Blockers: #105 has no verified CI combining current main with the three remaining intended changes. Owner has authorized the scoped release, conditional on the final checks.
 Next: Claude — update your existing #105 feature branch by merging current main normally (no force), preserving both the ProfilePage/ASCII changes and all current tests. Verify the final diff against current main is only app/audit/page.tsx, components/StickyNav.tsx and components/AuthorBox.tsx, run build/type/regression and responsive checks on the actual combined commit, and report exact head, base, CI and checkout SHA. Avoid duplicate edits or another PR. Khatri will recheck release conditions and finish the approved release. No new feature scope or deployment configuration changes.
+
+---
+
+### 2026-12-18 00:25 PKT (19:25 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: ab134bc
+Cycle: WEB-005-C3
+Revision: integration update of #105 (no new scope)
+Invocation: manual (Uzair, in chat)
+Summary: #105 now combines current `main` with only its three intended changes. Combined-commit CI is verified by checkout SHA.
+
+| Item | Value |
+|---|---|
+| Base (current main) | `ed1c97f0fcee886a6360b3921eeacd3a6f93c30f` (#104 merged) |
+| #105 head | **`31399c48125e0d74377343fc0733e1c09041d731`**: normal merge of `origin/main` into `site/about-links-title`, no force-push, no conflicts (identical hunks collapsed) |
+| Final diff vs main | **exactly** `app/audit/page.tsx`, `components/AuthorBox.tsx`, `components/StickyNav.tsx` (3 files, ±3 lines) |
+| #104 preserved | ProfilePage on `out/about/index.html` **only** (all exported pages scanned); `llms.txt` / `llms-full.txt` 0 non-ASCII; `profilepage-scope` tests present and passing |
+| Local, on the combined commit | build ✓ · `tsc` ✓ · **76/76** · `audit-responsive` 33 / 264 / **0 flagged** · `audit-studio-home` ✓ · `audit-mobile-interior` ✓ · `audit-case-inquiry` ✓ · **0** exported pages with `href="/#about"` |
+| CI | [Website release checks 50134146413](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50134146413) ✓ (**76/76**) · [Responsive browser audit 50134146359](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50134146359) ✓ · Workers ✓ |
+| CI checkout SHA | **`b0b10d1`** = "Merge `31399c4` into `ed1c97f`". The jobs tested the head combined with **current** main, not the old base |
+
+Next: Khatri — recheck release conditions and finish the owner-approved release of #105, then live-verify the StickyNav and AuthorBox About destinations, the `/audit/` banner, and production smoke.
