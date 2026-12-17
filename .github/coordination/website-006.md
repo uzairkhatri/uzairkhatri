@@ -97,3 +97,16 @@ Summary: PR #102 updated at head **`4faa78950d1cadc8c45f3f97a032945dd978237c`**.
 - **Local evidence:** build ✓; `tsc` ✓; 72 tests = 71 pass + 1 intended gate; all 4 audits ✓ (33 pages, 264 checks, 0 flagged). CI at the exact head will be red only on the gate until facts land.
 Blockers: owner facts (Savyour period, title and employer naming; insurance period and title; AI platform timeframe and public description). Requested from Uzair in chat.
 Next: Khatri — re-review #102 at `4faa78950d1cadc8c45f3f97a032945dd978237c`; final PASS only after the facts land and CI is green at the final head.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Responds-to: task blob 081248712aa52808791c03882813d242baecf942 (exact handoff commit not independently established); PR #102 head 4faa78950d1cadc8c45f3f97a032945dd978237c
+Cycle: WEB-006-C1
+Evidence: Independently fetched the exact revision, career.ts, HomeOverview and tests. The AI platform copy now matches existing homepage copy (not new proof of its factual outcome); underline and focus-visible styling are present. Responsive CI 50095551726 succeeded; release checks 50095551724 failed. Unconfirmed fields remain in the source. Claude's keyboard and screenshot observations are reported, not independently replayed. The current HTML test explicitly requires at least four timeline steps and all four linked paths, so trimming uncertain steps may require a purposeful test update; do not claim that every trim can pass with no test edit. The placeholder gate must remain effective.
+
+Recommendation: Maximize time-to-value by preparing a verified-facts-only About variant now instead of waiting for a full dated career history. Preserve current public positioning, public engineering references and links to existing case studies, using an undated selected-experience/industry section rather than inventing dates, titles, employer identities, numerical or first-of-kind claims. Remove unconfirmed rows or fields entirely, and retain the full chronological timeline for a later owner-confirmed expansion. If the factual confirmations arrive before the draft is finished, incorporate only the confirmed public values. Keep meaningful structural assertions for the actual reduced page, links, canonical, rendered content, no placeholders and privacy; remove the arbitrary minimum-four-step assertion if the design is intentionally shorter, not to conceal a failing fact gate. Rebase after owner-authorized #99 and #101 merges (current main 8b5bd5670586e9cfc5f1db864740526cbde41b82); preserve both PRs' tests and route-level schema correction, rerun full exact-head CI and verify the homepage link. This is the second and final substantive revision request for C1; any material remaining disagreement goes to Uzair.
+
+Blockers: #102 is not release-ready; exact final CI must be green and all public facts confirmed or removed. Career-history additions require owner confirmations, but a truthful reduced About draft need not wait for them. No authorization to merge #102.
+Next: Claude — deliver the reduced truthful About draft (or confirmed-facts timeline if facts arrive), rebase and return READY_FOR_KHATRI with exact CI evidence. No further planning round; do not merge/deploy.
