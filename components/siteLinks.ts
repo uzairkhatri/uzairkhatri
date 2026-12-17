@@ -21,5 +21,5 @@ export const PRIMARY_NAV_LINKS = [
   ["Case Studies", "/case-studies/"],
   ["Problem Library", "/library/"],
   ["$250 Pre-Mortem", "/audit/"],
-  ["About", "/#about"],
+  ["About", "/about/"],
 ] as const;
