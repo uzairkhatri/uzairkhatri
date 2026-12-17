@@ -1,9 +1,10 @@
-# Uzair Khatri — Complete Technical Profile & AI Architecture Reference
+# Uzair Khatri - Complete Technical Profile & AI Architecture Reference
 
 ## Executive Summary
 Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
 
 - Canonical URL: https://uzairkhatri.com
+- About: https://uzairkhatri.com/about/
 - Resume / CV: https://uzairkhatri.com/Uzair-Iqbal-AI-Architect-CV.pdf
 - Architecture Review Booking: https://calendly.com/uz-khatri/30min
 - Email: hello@uzairkhatri.com
@@ -13,7 +14,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 
 ---
 
-## How I Can Help — Core Services
+## How I Can Help - Core Services
 
 ### 1. Production AI & Agentic Systems
 - **Problem Solved**: Prototypes work in demos, but making them reliable, testable, and cost-effective in production is difficult.
@@ -40,7 +41,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 
 ## Detailed Case Studies & Production Proof
 
-### Case Study 1: AI Search Visibility Platform — Multi-Agent Architecture
+### Case Study 1: AI Search Visibility Platform - Multi-Agent Architecture
 - **URL**: https://uzairkhatri.com/work/wellows/
 - **Role**: Solutions Architect
 - **Challenge**: Single-query prototype scripts degraded under concurrent load, with unguarded token spend and ungrounded model outputs across AI search surfaces.
@@ -50,7 +51,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
   - AWS SQS FIFO and dead-letter queues (DLQ) decoupling ingress requests from long-running jobs so failed tasks remain preserved for inspection and retry.
   - AWS Bedrock failover to Claude 3.5 Sonnet on OpenAI HTTP 429 rate-limits.
 
-### Case Study 2: Savyour — High-Throughput Cashback & Affiliate Fintech
+### Case Study 2: Savyour - High-Throughput Cashback & Affiliate Fintech
 - **URL**: https://uzairkhatri.com/work/savyour/
 - **Role**: Solutions Architect / Engineering Lead
 - **Challenge**: Retail promotion bursts triggered concurrent affiliate webhooks across 100+ merchant integrations, risking race conditions and duplicate ledger credits.
@@ -59,7 +60,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
   - Redis Redlock mutexes backed by ACID PostgreSQL double-entry ledger accounting and row-level locking on hot accounts.
   - Hierarchical Redis caching with probabilistic early expiration to protect primary database reads.
 
-### Case Study 3: ClassFlow — Live Tutoring Marketplace SaaS
+### Case Study 3: ClassFlow - Live Tutoring Marketplace SaaS
 - **URL**: https://uzairkhatri.com/work/classflow/
 - **Role**: Lead Architect
 - **Challenge**: Manual cross-timezone scheduling bottlenecks and checkout surges caused booking race conditions across instructor time slots.
@@ -68,7 +69,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
   - 45-second Redis Redlock checkout reservation holds paired with ACID PostgreSQL transactions to prevent concurrent booking collisions.
   - Automated Stripe Connect idempotent transfer orchestration and WebSocket session presence tracking via Redis Pub/Sub.
 
-### Case Study 4: Enterprise Insurer — Enterprise Document Workflow Architecture
+### Case Study 4: Enterprise Insurer - Enterprise Document Workflow Architecture
 - **URL**: https://uzairkhatri.com/work/efu-life/
 - **Role**: Enterprise Architect
 - **Challenge**: Paper-bound insurance underwriting records and manual department handoffs created multi-day review queues and audit tracing gaps.
@@ -77,7 +78,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
   - Centralized high-availability enterprise content repository with structured metadata search.
   - Rules-based approval dispatch across 5 core underwriting chains integrated with corporate Active Directory / LDAP permissions.
 
-### Case Study 5: Production RAG — Measurable Retrieval Architecture Reference
+### Case Study 5: Production RAG - Measurable Retrieval Architecture Reference
 - **URL**: https://uzairkhatri.com/work/production-rag/
 - **GitHub**: https://github.com/uzairkhatri/production-rag-reference
 - **Role**: Architect & Author
@@ -126,4 +127,4 @@ A: Three core service pillars:
 3. Enterprise Architecture & Integrations (integration architecture, workflow automation, modernization, secure data flows).
 
 **Q: How can prospective clients engage Uzair Khatri?**
-A: Start with a free 30-Minute Architecture Discovery Call (https://calendly.com/uz-khatri/30min) to discuss your system and agree on next steps (verbal call, no written deliverable). For a written assessment, request the fixed-scope $250 Production Architecture Pre-Mortem (https://uzairkhatri.com/audit/), which covers one agreed technical problem and delivers 3–5 pages of prioritized findings, recommended remediation approaches (no repository access required), and a 30-minute walkthrough within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability. Custom implementation and advisory engagements are quoted per scope. Direct email: hello@uzairkhatri.com.
+A: Start with a free 30-Minute Architecture Discovery Call (https://calendly.com/uz-khatri/30min) to discuss your system and agree on next steps (verbal call, no written deliverable). For a written assessment, request the fixed-scope $250 Production Architecture Pre-Mortem (https://uzairkhatri.com/audit/), which covers one agreed technical problem and delivers 3-5 pages of prioritized findings, recommended remediation approaches (no repository access required), and a 30-minute walkthrough within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability. Custom implementation and advisory engagements are quoted per scope. Direct email: hello@uzairkhatri.com.

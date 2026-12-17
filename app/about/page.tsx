@@ -3,7 +3,7 @@ import styles from "../work/wellows/page.module.css";
 import own from "./page.module.css";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, ProfilePageJsonLd } from "@/components/JsonLd";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
 import { career, industries } from "./career";
 
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className={styles.page}>
+      <ProfilePageJsonLd />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://uzairkhatri.com/" },

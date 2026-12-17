@@ -1,17 +1,18 @@
-# Uzair Khatri — AI Solutions Architect & Technology Advisor
+# Uzair Khatri - AI Solutions Architect & Technology Advisor
 
 > AI Solutions Architect and Technology Advisor helping businesses diagnose operational bottlenecks, build reliable AI systems, and scale software.
 
 - Website: https://uzairkhatri.com
+- About: https://uzairkhatri.com/about/
 - Full Documentation: https://uzairkhatri.com/llms-full.txt
 - Booking: https://calendly.com/uz-khatri/30min
 - Email: hello@uzairkhatri.com
 - LinkedIn: https://www.linkedin.com/in/uzair-khatri
 - GitHub: https://github.com/uzairkhatri
 - DEV Community: https://dev.to/uzairkhatri
-- Location: Karachi (PKT / UTC+5) • Available for Dubai / GCC (GST) and Global Remote Engagements
+- Location: Karachi (PKT / UTC+5) | Available for Dubai / GCC (GST) and Global Remote Engagements
 
-## How I Can Help — Core Services
+## How I Can Help - Core Services
 
 ### 1. Production AI & Agentic Systems
 - **Focus**: AI agent orchestration, RAG architectures, evaluation, guardrails, failure recovery, and LLM cost controls.
@@ -67,7 +68,7 @@ Business-first architectural guidance for founders, CTOs and operations leaders.
 
 ## Ways We Can Work Together
 
-- **30-Minute Architecture Discovery Call (Free · 30 Min)**: Initial conversation to understand your system architecture, identify critical bottlenecks or failure risks, and agree on an appropriate next step (verbal call, no written deliverable). Booking: https://calendly.com/uz-khatri/30min
-- **Production Architecture Pre-Mortem ($250 Flat Fee)**: Fixed-scope review of one agreed technical problem delivering 3–5 pages of prioritized findings (Risk Priority Matrix P0/P1/P2), recommended remediation approaches (no repository access required), and a 30-minute walkthrough within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability. Details: https://uzairkhatri.com/audit/
+- **30-Minute Architecture Discovery Call (Free | 30 Min)**: Initial conversation to understand your system architecture, identify critical bottlenecks or failure risks, and agree on an appropriate next step (verbal call, no written deliverable). Booking: https://calendly.com/uz-khatri/30min
+- **Production Architecture Pre-Mortem ($250 Flat Fee)**: Fixed-scope review of one agreed technical problem delivering 3-5 pages of prioritized findings (Risk Priority Matrix P0/P1/P2), recommended remediation approaches (no repository access required), and a 30-minute walkthrough within 48 hours after scope acceptance, receipt of complete materials, and confirmed availability. Details: https://uzairkhatri.com/audit/
 - **Implementation & Advisory (Custom Quote)**: Hands-on backend delivery, production AI system implementation, architecture remediation, and ongoing advisory based on agreed milestones.
 - Direct Email: hello@uzairkhatri.com

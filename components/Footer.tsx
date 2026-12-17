@@ -9,7 +9,7 @@ const navLinks = [
   { label: "$250 Pre-Mortem", href: withBasePath("/audit/") },
   { label: "Strategy Call", href: withBasePath("/strategy-call/") },
   { label: "Playbook", href: withBasePath("/ai-playbook/") },
-  { label: "About", href: withBasePath("/#about") },
+  { label: "About", href: withBasePath("/about/") },
 ];
 
 const connectLinks = [
