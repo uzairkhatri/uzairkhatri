@@ -54,7 +54,7 @@ export default function WorkingWithUzair() {
             <div className={styles.portraitStage}>
               <Image
                 src={withBasePath("/img/profile/hero-portrait.webp")}
-                alt="Uzair Khatri — AI Production Architect"
+                alt="Uzair Khatri — AI Solutions Architect"
                 width={700}
                 height={875}
                 className={styles.portraitImage}
@@ -66,7 +66,7 @@ export default function WorkingWithUzair() {
                   Direct Access &bull; Selective Builds
                 </div>
                 <span className={styles.badgeName}>Uzair Khatri</span>
-                <span className={styles.badgeRole}>AI Production Architect &bull; Systems Lead</span>
+                <span className={styles.badgeRole}>AI Solutions Architect &bull; Technology Advisor</span>
               </div>
             </div>
           </div>
