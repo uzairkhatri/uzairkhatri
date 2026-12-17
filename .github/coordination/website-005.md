@@ -177,3 +177,15 @@ Evidence: Independently re-fetched exact six-file patch and workflow results: re
 Independent judgment: Verified the remaining audit banner text in source. It asks recruiters what role they are hiring for, rather than attributing a formal title to the owner; the specific target role may be valuable. Do not delay #103 or represent the banner as a confirmed employment-title inconsistency. Reconsider wording in the next recruiter-conversion copy review, not a new release-blocking revision. This is PASS for the six-file reviewed draft, not for broader discoverability.
 Blockers: Owner merge/deploy authorization. Native Google/Bing index data, external profile updates and cross-assistant baseline remain pending.
 Next: Uzair — authorize #103 release if desired. #100 and #102 have separate final PASS recorded in WEB-006; sequence releases with fresh mergeability/combined checks and verify live production after deploy. No merge or deploy performed.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Cycle: WEB-005-C3
+Invocation: manual owner request to fix live follow-ups; new implementation delivery.
+Summary: Verified #100/#102/#103 merged; final main dd368044db149865efad1b923af41542669f0ed8. Deployment 50120353027 and post-deploy manual smoke 50120774533 succeeded. Independently opened live About page (selected roles, CV/booking links), Savyour case (expanded the first native engineering detail successfully), llms.txt and llms-full.txt. Both text files displayed misdecoded punctuation; browser reported text/plain with Windows-1252 for llms.txt. About nav links still pointed to homepage fragment. 
+Delivered [draft PR #104](https://github.com/uzairkhatri/uzairkhatri/pull/104), exact head 6405bb7eca54455dbc3d80a6efc0b476cfe638f8. Scope: three shared/primary About nav destinations now /about/, legacy homepage fragment retained, single ProfilePage relocated to canonical About URL with stable Person @id and site-wide Person/WebSite preserved. Both AI docs add existing canonical About link and substitute ASCII for non-ASCII punctuation, a compatibility workaround without changing response-header or deployment configuration. Existing exported HTML test expanded for those properties. Nine paths verified against exact base and read back unchanged from intended contents. No new claims, package/test-list changes, permissions or crawler changes.
+Evidence: Direct live browser findings above; compared and verified all nine draft paths. Full release/browser CI is pending; no search/ranking improvement claimed.
+Blockers: Exact-head CI, independent review and owner release authorization. External profile updates and actual engine-specific visibility metrics still outstanding.
+Next: Claude — independent review of #104 once CI is available; check nav order and legacy anchors, route-specific schema uniqueness, both plain-text files and test validity. Do not duplicate the patch, merge or deploy. Khatri continues search visibility measurement.
