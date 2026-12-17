@@ -153,16 +153,19 @@ const saleDayFailures = [
   {
     title: "The same order pays out twice",
     risk: "Merchant networks retry webhooks unpredictably and sometimes deliver them out of order. Without protection, each retry credits the customer's wallet again, and that is real money leaving the business.",
+    engineering: 0,
     prevented: "Verifying each partner's signature and checking an idempotency key before anything is processed. Within the configured retry window, recognized duplicates receive an \u201calready done\u201d reply rather than reprocessing.",
   },
   {
     title: "Balances drift and nobody can explain why",
     risk: "Cashback is credited while the same user is withdrawing to their bank. Without strict accounting, balances slowly diverge, and finding where money went means manual database forensics.",
+    engineering: 1,
     prevented: "An immutable double-entry ledger: every balance is the sum of recorded credits and debits, and nothing is ever overwritten.",
   },
   {
     title: "The database melts at peak",
     risk: "A popular brand's commission rate changes mid-sale, its cached value expires, and hundreds of requests hit the database at the same moment.",
+    engineering: 2,
     prevented: "Two-tier caching that refreshes popular values early and lets only one worker rebuild a missing entry.",
   },
   {
@@ -173,6 +176,7 @@ const saleDayFailures = [
   {
     title: "Cashback is paid for cancelled orders",
     risk: "A user collects cashback and then returns the purchase, so the business pays a reward for a sale that never happened.",
+    engineering: 3,
     prevented: "Holding cashback in stages (Pending, Verified, Cleared) until the merchant's return window has closed.",
   },
 ];
@@ -256,11 +260,24 @@ export default function SavyourCaseStudy() {
                   <span className={styles.defenseLabel}>Architectural defense</span>
                   <p>{f.prevented}</p>
                 </div>
+                {"engineering" in f && typeof f.engineering === "number" && (
+                  <details className={styles.failureDetail}>
+                    <summary>Engineering detail: {failureModes[f.engineering].title}</summary>
+                    <div className={styles.failureRow}>
+                      <span className={styles.failureLabel}>Financial risk</span>
+                      <p>{failureModes[f.engineering].impact}</p>
+                    </div>
+                    <div className={styles.failureRow}>
+                      <span className={styles.defenseLabel}>Implementation</span>
+                      <p>{failureModes[f.engineering].defense}</p>
+                    </div>
+                  </details>
+                )}
               </article>
             ))}
           </div>
           <p className={styles.sectionDesc} style={{ marginTop: "1.5rem" }}>
-              The sections below document each defense in engineering detail. For the business version of the first
+              The sections below document the operating constraints, decisions and architecture behind these defenses. For the business version of the first
               failure, read{" "}
               <a href={withBasePath("/library/duplicate-payments-webhook-retries/")}>
                 Why Your System Pays the Same Customer Twice
@@ -388,36 +405,6 @@ export default function SavyourCaseStudy() {
               Double-entry accounting enforced. Balance queries derive state from the sum of signed credit/debit
               entries across auditable ledger accounts rather than mutable balance columns.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-label="Failure modes and defenses">
-        <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>Failure modes & defenses</p>
-          <h2 className={styles.sectionTitle}>
-            How architectural controls address financial edge cases.
-          </h2>
-          <p className={styles.sectionDesc}>
-            Financial ledgers cannot rely on optimistic assumptions. These scenarios illustrate the risks addressed by the architectural controls.
-          </p>
-          <div className={styles.failureGrid}>
-            {failureModes.map((f) => (
-              <article className={styles.failureCard} key={f.tag}>
-                <div className={styles.failureHeader}>
-                  <span className={styles.failureTag}>{f.tag}</span>
-                  <h3>{f.title}</h3>
-                </div>
-                <div className={styles.failureRow}>
-                  <span className={styles.failureLabel}>Financial Risk</span>
-                  <p>{f.impact}</p>
-                </div>
-                <div className={styles.failureRow}>
-                  <span className={styles.defenseLabel}>Architectural Defense</span>
-                  <p>{f.defense}</p>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>

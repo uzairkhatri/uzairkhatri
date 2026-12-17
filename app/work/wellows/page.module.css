@@ -714,3 +714,9 @@
 
 /* Site-wide heading style: serif, matching the homepage. */
 .heroTitle,.sectionTitle,.sectionTitleLight{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:-.03em}
+
+/* Savyour: engineering detail folded into each pre-mortem card (collapsed by default). */
+.failureDetail{border-top:1px solid #cfc1a726;padding-top:.6rem;display:grid;gap:.5rem}
+.failureDetail summary{cursor:pointer;color:#e0bb80;font-size:.8rem;font-weight:600;min-height:24px;display:flex;align-items:center}
+.failureDetail summary:focus-visible{outline:2px solid #e0bb80;outline-offset:3px;border-radius:2px}
+.failureDetail[open] summary{margin-bottom:.2rem}
