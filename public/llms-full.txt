@@ -9,6 +9,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 - Email: hello@uzairkhatri.com
 - LinkedIn: https://www.linkedin.com/in/uzair-khatri
 - GitHub: https://github.com/uzairkhatri
+- DEV Community: https://dev.to/uzairkhatri
 
 ---
 
@@ -85,6 +86,14 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
   - Two lexical scoring signals (token overlap and token-frequency cosine similarity), lexical reranking, source citations and synthetic Recall@5/MRR regression gates. No dense embeddings or vector database in the current reference. The original synthetic suite reports Recall@5 0.9444 and MRR 0.9167 for answerable questions, and 5/6 unsupported questions rejected after the limited value-evidence guard. These are repository-reported fixture results, not production accuracy. Local reference lacks authentication, tenant isolation, rate limits and durable storage.
 
 ---
+
+## Architecture Insights & Engineering Essays
+
+- [Architecture Insights & Engineering Essays](https://uzairkhatri.com/insights/): Technical articles by Uzair Khatri on production AI, agent guardrails, retrieval engineering and evaluation.
+- [Why AI Projects Work in Demos but Fail in Production](https://uzairkhatri.com/insights/production-ai-architecture/): Production failure risks including compounding errors, schema drift, rate limits and unpredictable costs.
+- [Deterministic Guardrails for Probabilistic Agents: Pydantic, Circuit Breakers & Dead-Letter Queues](https://uzairkhatri.com/insights/ai-agent-guardrails/): Runtime boundaries, schema validation, circuit breakers, state checkpoints and dead-letter queues.
+- [Beyond Naive Vector Search: The Production RAG Architecture Checklist](https://uzairkhatri.com/insights/rag-production-checklist/): A retrieval design checklist covering chunking, hybrid search, reranking and latency budgets.
+- [Evaluating Multi-Agent Systems in Production Without Burning Your API Budget](https://uzairkhatri.com/insights/ai-agent-evaluation/): Deterministic checks, trajectory scoring and cost-aware regression evaluation.
 
 ## The Problem Library
 
