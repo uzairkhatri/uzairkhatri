@@ -444,3 +444,8 @@
 .hiringLink:hover{color:var(--gold-light);text-decoration-color:currentColor}
 .hiringLink:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:2px}
 @media(max-width:640px){.hiringLink{min-height:36px;margin-top:.3rem;font-size:.86rem}}
+
+/* Inline link in the About lead ("14+ years" -> /about/): must be identifiable as a link without relying on focus. */
+.aboutLead a{color:#e9d3a6;text-decoration:underline;text-decoration-color:#e4bd7880;text-underline-offset:.22em;text-decoration-thickness:1px}
+.aboutLead a:hover{color:var(--gold-light);text-decoration-color:currentColor}
+.aboutLead a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;border-radius:2px}
