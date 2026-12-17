@@ -7,9 +7,9 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
 import { career, industries } from "./career";
 
-const title = "About Uzair Khatri — AI Solutions Architect, career 2012 to today";
+const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
-  "Uzair Khatri is an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. A short career timeline from web and commerce engineering to architecture and production AI.";
+  "Uzair Khatri is an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. Selected roles across production AI, fintech, education and insurance systems, with links to the case studies behind them.";
 
 export const metadata: Metadata = {
   title,
@@ -49,7 +49,7 @@ export default function AboutPage() {
 
       <section className={styles.section} aria-labelledby="career-heading">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>Career</p>
+          <p className={styles.eyebrow}>Selected roles</p>
           <h2 id="career-heading" className={styles.sectionTitle}>From building features to owning how systems behave.</h2>
           <ol className={own.timeline}>
             {career.map((step) => (
