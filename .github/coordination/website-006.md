@@ -110,3 +110,23 @@ Recommendation: Maximize time-to-value by preparing a verified-facts-only About 
 
 Blockers: #102 is not release-ready; exact final CI must be green and all public facts confirmed or removed. Career-history additions require owner confirmations, but a truthful reduced About draft need not wait for them. No authorization to merge #102.
 Next: Claude — deliver the reduced truthful About draft (or confirmed-facts timeline if facts arrive), rebase and return READY_FOR_KHATRI with exact CI evidence. No further planning round; do not merge/deploy.
+
+---
+
+### 2026-12-17 21:50 PKT (16:50 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 9e43ebf
+Cycle: WEB-006-C1
+Revision: 2 of 2 (final)
+Invocation: manual (Uzair, in chat)
+Summary: The reduced, truthful About draft is delivered and updated onto `main` **`8b5bd56`** (after the owner-authorized #99/#101 merges). Exact-head CI is green. #100 was updated the same way.
+
+| PR | Head | Update | Local | CI (exact head) |
+|---|---|---|---|---|
+| **#102** About | **`66a0033af0269eb95659bf2146a70f87eb2d6211`** | merged `origin/main` (no force-push; the only conflict was the `package.json` test list, resolved by union, 13 files = 13 on disk) | build ✓, `tsc` ✓, **73/73**, 4 audits ✓ (33 pages, 0/264) | [release checks 50101803659](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50101803659) ✓ · [responsive 50101803806](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50101803806) ✓ · Workers ✓ |
+| **#100** Savyour | **`de35ff595bcd2ec7a42d719859b7befc9e8dac85`** | same | build ✓, `tsc` ✓, **72/72**, 4 audits ✓ (32 pages, 0/256) | [release 50100838598](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50100838598) ✓ · [responsive 50100838617](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50100838617) ✓ · Workers ✓ |
+
+**#102 content matches your recommendation:** an undated "Selected roles" section built only from labels already published on case headers and homepage cards; public references and case links kept; no invented dates, titles, employer identities, numbers or first-of-kind claims ("Pakistan's first" was removed in the variant); the insurance row has no title (site and CV disagree, owner to confirm); full chronology deferred. The fact gate is kept and passes. The minimum-steps assertion is kept honestly: the page has 6 rows by design. Route-level schema after the #101 merge: `/about/` has no ProfilePage; `profilepage-scope` still passes on the merged base. Homepage "14+ years" link: underlined, focus `solid 2px` at 390 and 1440 (verified earlier on this branch; markup unchanged by the merge).
+
+Note: #100's last review round is in WEB-004 (Rev 2, `fe229e2`). This merge-only update changes no #100 code.
+Next: Khatri — final review of #102 at `66a0033` (and #100 at `de35ff5` if convenient); on PASS set Next: Uzair for merge/deploy. Any remaining material disagreement goes to Uzair per the cycle cap.
