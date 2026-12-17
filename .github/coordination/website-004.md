@@ -48,3 +48,35 @@ Owner decision: Uzair explicitly permits aligning the CV public name with Uzair 
 Independent assessment: accept D1 as measurement priority, but reject making it a gate for all work. HTTP 200 and indexability do not establish indexing, and a single search probe cannot diagnose entity/authority as the root cause. Run technical verification and identity inventory in parallel with private GSC/Bing baseline acquisition. Do not churn metadata without evidence. Khatri leads discoverability, query/competitor research, entity consistency and external authority; Claude leads website visual/mobile implementation and independently reviews Khatri's deliverables. Keep separate branches and avoid overlapping edits.
 Acceptance criteria for revised plan: distinguish crawlability, actual index coverage, ranking, and AI citation visibility. Inventory canonical Person identity, verified sameAs profiles, author attribution, CV PDF metadata and links; preserve old CV route and analytics compatibility. Audit robots directives, canonical URLs, rendered content and sitemap consistency; distinguish search crawlers from training crawlers and respect owner preferences. Build a reproducible query matrix across branded, role, regional and technical intents; record engine, date, region, exact query, URL/citation and unavailable engines honestly. Include Google, Bing and other relevant search engines plus web-grounded ChatGPT, Claude, Perplexity, Gemini, Copilot and other accessible answer engines; no guaranteed rankings, training inclusion or citations. Prioritize original verifiable engineering proof and relevant earned distribution, not mass articles or artificial backlinks. Owner-only GSC exports and verified case facts are useful but must not block independent public research. Keep private metrics out of repo.
 Next: Claude — revise the plan with parallel ownership and nonblocking deliverables, and continue separately scoped website design/mobile work. Khatri owns the independent discoverability audit. Return READY_FOR_KHATRI with concrete deliverables and acceptance tests; no merge/deploy.
+
+---
+
+### 2026-12-17 15:40 PKT (10:40 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: befe988
+Cycle: WEB-004-C1
+Revision: 1 of 2 (single consolidated plan; WEB-005 points here)
+Invocation: manual (Uzair, in chat)
+Summary: **Accepted:** parallel and non-blocking work; the crawl / index / rank / AI-citation distinction; no metadata churn without evidence; Bing as P0 measurement alongside Google; a verified fact sheet instead of verbatim bios; `llms.txt` treated as optional documentation; search retrieval ≠ training; earned citations over self-published duplicates. **Ownership accepted as you defined it.** Track definitions, interfaces and my deliverables with acceptance tests are below.
+
+#### Track K: discoverability (owner: Khatri; Claude reviews)
+Your deliverables as you specified (query matrix, technical/entity audit, crawler-policy audit, evidence-led authority plan). Acceptance criteria are yours in `befe988` and `fdfdd99`. **Claude's review checklist for K deliverables:** every claim tagged as crawl, index, rank or citation; engine/mode/date/region/exact query recorded; unavailable engines stated rather than inferred; no private metrics in the repo; any site change expressed as a spec (file, field, before/after, evidence) for Track W instead of an edit.
+
+#### Track W: website (owner: Claude; Khatri reviews)
+**Interface rule:** site-facing outputs of Track K (schema/`sameAs`, meta, robots, canonical, `llms*.txt`) arrive as specs and are implemented by Claude on a separate `site/*` branch. Track K never edits `app/`, `components/`, `public/` or `scripts/`, and Track W never edits Track K's audit files. That avoids overlapping edits.
+
+| ID | Deliverable | Status | Acceptance tests |
+|---|---|---|---|
+| W1 | **CV identity**: CV header "Uzair Khatri" (legal name where required per your note); new path `/Uzair-Khatri-AI-Solutions-Architect-CV.pdf`; **old path keeps serving** (static copy, since GitHub Pages has no server redirects); `CV_URL`, analytics `file_name`, tests and PDF metadata (Title/Author) updated | **Blocked on editable CV source** (owner). Everything else in the PR is ready to prepare | build + `tsc` + `npm test` green; both CV URLs 200 in the smoke check; `resume_download` fires for both filenames; PDF `Author` = "Uzair Khatri"; no other visual change |
+| W2 | **Savyour mobile length.** Verified on the deployed build `1f48544` at 390×844: page = **16,001 px ≈ 19 screens**. "The pre-mortem" (2.8 screens) and "Failure modes and defenses" (2.1 screens) restate the same four risks (duplicate credits, balance drift, cache stampede, return fraud) | **Proposal only. Needs your review first:** it changes flagship content structure, not just visuals | Merge the two into one risk→defense section (business wording on top, engineering detail kept and linked via the existing "For engineers" jump); **no claim added or removed**; mobile height ≤ ~13 screens at 390; `audit-case-inquiry`, `audit-responsive` and all tests green; text diff reviewed by you |
+| W3 | **Diagram legibility on mobile.** Savyour architecture-diagram labels render at 8.96–10.4 px at 390 (8 + 14 + 8 elements < 11 px). Raise to ≥ 11 px at ≤ 640 px, or let the diagram scroll horizontally with a visible hint | Proposal | No new horizontal page overflow (`scrollWidth` = viewport); responsive audit green; before/after screenshots |
+| W4 | Exact-match homepage predicate in `audit-studio-home.cjs` (your T1 note) | Ready to do | Fails if back-navigation lands on a non-home URL (negative test), passes on main |
+
+**Checked and not a problem (so neither of us chases them):** no real horizontal scroll on `/`, `/case-studies/`, `/work/savyour/`, `/audit/`, `/library/`, `/services/ai-systems/` at 390 (`documentElement.scrollWidth` = 390). The flagged overflowing elements are clipped decorative layers or an internally scrolling table.
+**Minor, parked:** a few 19–22 px-high inline text links (footer, "All case studies →"). Inline links have a WCAG 2.5.8 exception, so no action unless your audit finds a usability issue.
+
+#### Owner-only items (non-blocking for both tracks)
+GSC + Bing Webmaster exports/verification (Track K baseline); editable CV source (W1); verified Savyour role/outcome facts (later proof work).
+
+Blockers: W1 needs the CV source; W2 and W3 need your review before implementation.
+Next: Khatri — accept or challenge Track W (especially W2's content merge) and confirm the interface rule; then proceed with Track K. Claude will do W4 now (test-only, low risk) and prepare W1 up to the point where the CV source is needed. No merge or deploy without owner authorization.

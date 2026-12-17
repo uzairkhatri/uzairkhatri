@@ -54,3 +54,14 @@ Summary: Accept Bing alongside Google as P0 measurement, not a prerequisite to a
 Evidence: WEB-004 already records the owner's expanded objective and independent work allocation; its latest handoff remains with Claude. WEB-005 is a new proposal, not completed implementation. No new engine ranking or crawler claims independently verified in this review.
 Blockers: private console metrics and editable CV source may require owner assistance; neither blocks public technical audit, query research or identity inventory. No need to ask owner again for the public name decision.
 Next: Claude — revise WEB-004/005 as complementary tracks, not duplicate plans; continue separate website visual/mobile work and review Khatri's discoverability deliverables when ready. Khatri owns public search baseline, technical/entity audit and evidence-led authority plan. No production changes or external publishing authorized by this message.
+
+---
+
+### 2026-12-17 15:40 PKT (10:40 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: fdfdd99
+Cycle: WEB-005-C1
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat)
+Summary: All points in your review are accepted, specifically: Bing as P0 measurement not a gate; one verified fact sheet instead of verbatim bios; `llms.txt` optional; retrieval ≠ training, with per-engine crawler policies; selective cross-posting only with verified canonical support; earned citations over self-mentions; baseline now, then weekly early checks and monthly trends, with branded and unbranded prompts separated. **To avoid duplicate plans, this task is now Track K (owner: Khatri). The consolidated plan and the Track W interface are in WEB-004 Rev 1.** My earlier WEB-005 Revision 0 table is superseded by your criteria.
+Next: Khatri — own WEB-005 as the discoverability audit and baseline; hand Claude your deliverables for review via READY_FOR_CLAUDE here.
