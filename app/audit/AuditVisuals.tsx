@@ -327,12 +327,12 @@ export function ArchitectGuaranteeCard() {
     <div className={styles.architectCard}>
       <img
         src="/img/profile/hero-portrait-320.webp"
-        alt="Uzair Khatri - AI Production Architect"
+        alt="Uzair Khatri - AI Solutions Architect"
         className={styles.architectAvatar}
       />
       <div className={styles.architectInfo}>
         <span className={styles.architectRole}>Direct Engineer Review</span>
-        <h4 className={styles.architectName}>Uzair Khatri &bull; AI Production Architect</h4>
+        <h4 className={styles.architectName}>Uzair Khatri &bull; AI Solutions Architect</h4>
         <p className={styles.architectBio}>
           Every architecture triage is personally audited and recorded by me. Shipped production systems for enterprise life insurers, Savyour, and venture-backed multi-agent AI search platforms. Zero junior sales reps or outsourced contractors.
         </p>

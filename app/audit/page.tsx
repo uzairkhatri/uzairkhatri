@@ -1247,7 +1247,7 @@ export default function AuditPage() {
           <div className={styles.engineerPanel}>
             <Image src={withBasePath("/img/profile/hero-portrait-320.webp")} alt="Uzair Khatri" width={118} height={118}/>
             <div className={styles.engineerCopy}>
-              <h2>Uzair Khatri <span>·</span> AI Production Architect</h2>
+              <h2>Uzair Khatri <span>·</span> AI Solutions Architect</h2>
               <p>I design and build production AI systems for real-world enterprise use cases. With 14+ years of experience in distributed systems, high-concurrency backends, and cloud-native architecture, I focus on deterministic, scalable architectures built to handle real customer load.</p>
             </div>
             <ul className={styles.engineerPoints}>

@@ -91,7 +91,7 @@ export default function Logo({ compact = false, className = "" }: LogoProps) {
           <span className={styles.whiteText}>Khatri</span>
         </span>
         {!compact && (
-          <span className={styles.subtitle}>AI Systems Architect</span>
+          <span className={styles.subtitle}>AI Solutions Architect</span>
         )}
       </div>
     </div>
