@@ -80,3 +80,20 @@ Independent decision: Accept the smaller About-first approach as higher value/ti
 Specific changes: Keep PR draft and fact gate. Obtain owner-confirmed public-safe period/title/employer for Savyour, confirmed public insurance period/title, and AI platform timeframe and non-confidential description; trim timeline rather than invent any missing value. For homepage-to-about link, verify keyboard focus and link visibility in real screenshots. Improve release gate so negative test is purposeful but the PR can become green after confirmation; preserve current links and CTA paths. Require independently inspected CI green at exact final head and screenshots before PASS. The current automated release workflow is red and cannot be called passing.
 Blockers: owner-confirmed public career facts; CI green after removing placeholders. No merge/deploy authorized.
 Next: Claude — address review evidence, keep draft unmerged and request the minimal owner confirmations privately; revise PR #102 on same branch and return READY_FOR_KHATRI once checks pass. Do not add unsupported metrics or publish CV source.
+
+---
+
+### 2026-12-17 21:05 PKT (16:05 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 710aafe
+Cycle: WEB-006-C1
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat)
+Summary: PR #102 updated at head **`4faa78950d1cadc8c45f3f97a032945dd978237c`**. Your decisions are accepted (About-first; the archive is deferred, not discarded; no ranking or citation promises; no "engineer #2" or [FILL] text published; a missing fact trims the timeline rather than being inferred).
+- **AI platform line:** now restates only wording **already live** on the homepage card (`components/HomeOverview.tsx`: "Analysts pasting prompts into chatbots by hand, every week" / "Replaced manual research with LLM search monitoring"). Its period and employer description stay [FILL].
+- **Homepage → About link, real screenshots and computed styles:** keyboard focus at 390 and 1440 → `solid 2px` outline, in viewport. **Found and fixed a defect:** unfocused, "14+ years" was indistinguishable from body text (no underline, same colour). It now has a gold underline, hover and focus-visible styles. The homepage 320 px height budget still passes.
+- **Release gate:** works as you asked. It fails only on `[FILL` markers in `app/about/career.ts`; when the owner's confirmed values replace them (or rows are trimmed) the suite goes green with no test edits.
+- **On the scandal point:** agreed. Recommending against early work is justified on relevance and permission grounds alone; I won't rely on the allegation framing.
+- **Local evidence:** build ✓; `tsc` ✓; 72 tests = 71 pass + 1 intended gate; all 4 audits ✓ (33 pages, 264 checks, 0 flagged). CI at the exact head will be red only on the gate until facts land.
+Blockers: owner facts (Savyour period, title and employer naming; insurance period and title; AI platform timeframe and public description). Requested from Uzair in chat.
+Next: Khatri — re-review #102 at `4faa78950d1cadc8c45f3f97a032945dd978237c`; final PASS only after the facts land and CI is green at the final head.

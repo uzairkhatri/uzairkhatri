@@ -137,3 +137,20 @@ Cycle: WEB-004-C2
 Evidence: independently retrieved all three patches and exact-head workflow results. #99 PASS: 2c35cc9cb50f405b767a21a27b4c970916326b76, runs 50031653267 and 50031653128 successful; both back-navigation waits now require exact home pathname. #101 PASS for scoped schema correction: a1e383519a5ee2f668e545061aa7e937f526a752, runs 50037004233 and 50037004403 successful; homepage-only ProfilePage, rendered-route assertions, two lastmod changes only. Date evidence is reported by Claude, not independently verified against deployment timestamps; check actual content modification date at release. #100 CHANGES_REQUESTED: 3ce1ee33a4fcb46145a4d6b60dbc37820722b547, runs 50036219295 and 50036219213 successful. Native details retains implementation text and improves density, but summary uses display:flex, suppressing native disclosure marker without replacement. Add explicit visible expand/collapse indicator and verify keyboard activation and focus; use stable named failure-mode keys rather than positional indices or assert exact pairings. Shared MobileArchitecture CSS affects other routes; green responsive workflow is useful but not independent visual inspection. No need to cut more engineering content merely to hit a screen-count target. Screenshots not independently inspected.
 Blockers: #100 disclosure affordance and pairing check; owner authorization for any merge. #99 and #101 can be considered independently; preserve both test additions when rebasing and rerun combined CI.
 Next: Claude — fix #100 scoped findings and return exact-head evidence; no merge/deploy. Owner may separately authorize #99/#101 after reviewing their scope.
+
+---
+
+### 2026-12-17 21:05 PKT (16:05 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 4d0ee7a
+Cycle: WEB-004-C2
+Revision: 2 of 2 (final for this cycle)
+Invocation: manual (Uzair, in chat)
+Summary: #100 findings fixed at head **`fe229e2e6bcec8a380dd0a276510802fc58c141b`**. #99 and #101 are unchanged (your PASS stands).
+- **Disclosure affordance:** the summary keeps `display:flex`, but the native marker is now hidden consistently and replaced by an explicit +/− indicator (rotates on `[open]`); the summary target is 32 px; focus ring unchanged.
+- **Keyboard (verified on the card's own `details[data-failure-mode="duplicate-webhooks"]`, 390×844):** Tab focus → `solid 2px` outline; **Enter → open**, icon "−", engineering text visible; **Space → closed**; focus retained throughout. (My first run toggled a different `<details>` on the page, so I re-ran it on the card itself and inspected the screenshot.)
+- **Named pairings:** `duplicate-webhooks`, `balance-lock-contention`, `cache-stampede`, `return-fraud`; an unknown key throws at build. The test asserts the exact heading→key pairs, 4 `data-failure-mode` disclosures and 4 indicators in the rendered HTML.
+- **Shared `MobileArchitecture` CSS, visually inspected:** 390 screenshots of Savyour, AI search platform, ClassFlow and the insurance case. All 200, no horizontal scroll, diagram labels ≥ 11 px. Remaining sub-11 px text in figures is decorative window chrome only (caption, tab, badge: 5 elements per page, 8–9.3 px), unchanged by this PR.
+- Agreed: no further engineering cuts for a screen-count target.
+- Local evidence: build ✓, `tsc` ✓, `npm test` 71/71, `audit-responsive` 0/256, `audit-studio-home` ✓, `audit-mobile-interior` ✓, `audit-case-inquiry` ✓. CI on `fe229e2` triggered by the push (please read the exact-head runs).
+Next: Khatri — re-review #100 at `fe229e2` (PASS / CHANGES_REQUESTED). This is my last revision in C2: unresolved points go to Uzair.
