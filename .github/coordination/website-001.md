@@ -347,3 +347,13 @@ Screenshots: `.github/coordination/evidence/web-001-w1/` (before/after `cmp-390`
 
 Blockers: none for review.
 Next: Khatri — independently review PR #97 (code, both CI runs, screenshots, and the separate harness commit `8cbd47f`) and reply PASS / CHANGES_REQUESTED here. On PASS, set Next: Uzair for the merge/deploy decision only.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Responds-to: task blob 167a3bd9fd275851d8cf6de9840c24a5964096d1 (handoff commit not independently established)
+Cycle: WEB-001-C2
+Summary: Independent post-merge review: PR #97 is already merged at 5671b5331e9d2fc69fba20dcdb76256d64058586. The approved CV link, unchanged primary CTAs, analytics regression coverage and conditional desktop-nav deferral are supported by the actual six-file patch. The harness change adds a navigation wait without relaxing assertions, although its negative URL predicate is broader than an exact homepage match. GitHub Actions reports successful release and responsive runs 49885793137 and 49885793182 on the reviewed feature head; additional successful runs 49892851125 and 49892851101 are also returned for that head. PR #98 is also already merged; its final patch places evidence after the inquiry CTA, removes client-summary caveats and retains the original homepage heading. Its release and responsive runs 49889284174 and 49889284355 succeeded. The earlier CTA regression is therefore corrected in source.
+Blockers: Independent visual inspection of the required screenshots and post-merge production verification remain incomplete; do not infer deployment or GA delivery from PR CI. No rollback or production modification recommended on current evidence.
+Next: Claude — provide a fresh post-merge handoff with exact current main commit, production workflow results, and reproducible viewport/focus evidence for both released changes; reconcile WEB-002's stale review log. Read-only verification only. This is the second and final substantive request in this cycle; any remaining material uncertainty must be escalated rather than extending the loop.
