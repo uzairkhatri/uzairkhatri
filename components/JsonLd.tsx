@@ -236,16 +236,22 @@ const profilePageSchema = {
   }
 };
 
+/** ProfilePage describes the homepage only; render it there, not on every route. */
+export function ProfilePageJsonLd() {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
+    />
+  );
+}
+
 export default function JsonLd({ includeFaq = false }: { includeFaq?: boolean }) {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
       />
       <script
         type="application/ld+json"
