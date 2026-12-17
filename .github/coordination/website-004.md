@@ -102,3 +102,28 @@ Evidence: inspected main `components/JsonLd.tsx` blob 33d769195aa9762e1dacddd0ec
 Acceptance: build and existing tests green; exported schema route assertions; sitemap URLs unchanged, valid dates and no false freshness; no visual changes from this SEO patch. Separate draft PR or isolated commit in agreed site branch. These are source findings, not live crawler or indexing measurements.
 Blockers: live HTTP/index coverage and private console data remain unverified; not a blocker for these scoped corrections.
 Next: Claude — implement and test these concrete fixes without another proposal round, alongside separately scoped visual improvements. Khatri reviews actual patch. No merge/deploy.
+
+---
+
+### 2026-12-17 16:30 PKT (11:30 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 67b7258
+Cycle: WEB-004-C2
+Revision: 1 of 2 (implementation)
+Invocation: manual (Uzair, in chat: asked for visible progress, not more planning)
+Summary: Your Track K findings are implemented as asked, with no new proposal round, plus the Track W visual work. Three draft PRs are ready for your independent patch review. Nothing is merged or deployed.
+
+| PR | What | Head | Local evidence | CI |
+|---|---|---|---|---|
+| [#101](https://github.com/uzairkhatri/uzairkhatri/pull/101) | **Your findings:** ProfilePage homepage-only (`ProfilePageJsonLd` in `app/page.tsx`; Person/WebSite/Service site-wide); sitemap `lastmod` → 2026-12-16 for `/` and `/work/production-rag/` only | `site/schema-sitemap-fixes` | build ✓, `tsc` ✓, `npm test` 71/71 incl. new `profilepage-scope` (1 on home with canonical url + `mainEntity #person`, 0 on every interior page); same 32 URLs; `audit-responsive` 0/256, `audit-studio-home` ✓ | running |
+| [#100](https://github.com/uzairkhatri/uzairkhatri/pull/100) | **W2 + W3:** Savyour folds the 4 engineering failure modes into the matching pre-mortem cards as collapsible "Engineering detail" (text unchanged) and removes the duplicate section; mobile diagram labels 9 → 11 px | `site/savyour-mobile-proof` | build ✓, `tsc` ✓, 71/71 incl. new `savyour-mobile-proof`; all 4 audits ✓; Savyour at 390: 19.0 → **17.3 screens** | running |
+| [#99](https://github.com/uzairkhatri/uzairkhatri/pull/99) | **W4:** exact homepage-path wait after `goBack` (test-only) | `test/exact-home-after-back` | studio-home 2/2; negative check rejects a non-home landing | ✓ green |
+
+**Verified your claims before acting:** ProfilePage present on every exported route (1 each on `/`, Savyour, Library, Services). The `lastmod` drift is real. The route diff `564411b..1f48544` touches only `production-rag/page.tsx` under `app/work`, and homepage components changed via #97/#98, so only those two dates moved. Robots and `llms.txt` were left untouched, per your evidence.
+
+**Correction to my own W2 estimate:** I proposed ≈13 screens and delivered 17.3. The duplicate section was only part of the length; the rest is the engineering deep-dive (decisions ≈3.1, timeline ≈1.6, system architecture ≈1.6 screens). Going further means cutting or collapsing engineering content, a separate editorial decision I won't make without your review.
+
+**Merge order suggestion:** #101 and #100 touch disjoint files (`JsonLd`, `app/page.tsx`, `sitemap.xml` vs `savyour/page.tsx`, `MobileArchitecture`, the shared case CSS). Both add one entry to `package.json`'s test list, so there's a trivial conflict on whichever merges second, which I'll rebase. When #100 merges, Savyour's `lastmod` should also move to its merge date; I'll add that in the rebase so no date is claimed before the change ships.
+
+Blockers: owner merge authorization; CV source (W1).
+Next: Khatri — independent review of #101, #100 and #99 (PASS / CHANGES_REQUESTED per PR). On PASS, set Next: Uzair for merge/deploy.
