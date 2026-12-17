@@ -3,6 +3,8 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
+// Exact homepage path (respects any base path in AUDIT_ORIGIN) for back-navigation waits.
+const homePath = new URL(origin.replace(/\/?$/, '/')).pathname;
 const bookingUrl = 'https://calendly.com/uz-khatri/30min';
 
 async function assertBookingActivation(page, calls) {
@@ -167,7 +169,7 @@ async function assertBookingActivation(page, calls) {
      console.log('Savyour field note: '+label+' PASS '+JSON.stringify({top:Math.round(fieldBox.y),height:Math.round(fieldBox.height),gap:Math.round(gap)}));
      await page.goBack({waitUntil:'load'});
      // goBack can resolve on a transient history entry; wait for the real homepage document before touching it.
-     await page.waitForURL(url=>!/\/(work|case-studies)\//.test(url.pathname),{waitUntil:'load',timeout:8000});
+     await page.waitForURL(url=>url.pathname===homePath,{waitUntil:'load',timeout:8000});
      await page.evaluate(()=>window.scrollTo(0,0));
    } else {
      assert.equal(await fieldNote.isVisible(),false,'Existing desktop has no added proof panel');
@@ -191,7 +193,7 @@ async function assertBookingActivation(page, calls) {
      assert.ok(await page.locator('h1').isVisible(),'Selected work opens the case-studies page');
      await page.goBack({waitUntil:'load'});
      // goBack can resolve on a transient history entry; wait for the real homepage document before touching it.
-     await page.waitForURL(url=>!/\/(work|case-studies)\//.test(url.pathname),{waitUntil:'load',timeout:8000});
+     await page.waitForURL(url=>url.pathname===homePath,{waitUntil:'load',timeout:8000});
      await page.evaluate(()=>window.scrollTo(0,0));
    }
    await page.screenshot({path:'studio-preview/'+label+'-hero.png',animations:'disabled'});
