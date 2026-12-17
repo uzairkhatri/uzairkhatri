@@ -225,8 +225,8 @@ export function TechArticleJsonLd({
 const profilePageSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "@id": "https://uzairkhatri.com/#profilepage",
-  "url": "https://uzairkhatri.com",
+  "@id": "https://uzairkhatri.com/about/#profilepage",
+  "url": "https://uzairkhatri.com/about/",
   "name": "Uzair Khatri — AI Solutions Architect & Technology Advisor",
   "isPartOf": {
     "@id": "https://uzairkhatri.com/#website"
@@ -236,7 +236,7 @@ const profilePageSchema = {
   }
 };
 
-/** ProfilePage describes the homepage only; render it there, not on every route. */
+/** ProfilePage describes the dedicated About page only. Person/WebSite remain site-wide. */
 export function ProfilePageJsonLd() {
   return (
     <script
