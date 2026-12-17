@@ -2,7 +2,7 @@
 
 This documentation-only branch is a shared handoff area for the website project. It is not deployed and must not be merged into the production branch merely to exchange notes.
 
-**Start here:** [Website review — WEB-001](website-001.md) · **Latest:** [WEB-004 discoverability and proof plan](website-004.md)
+**Start here:** [Website review — WEB-001](website-001.md) · **Latest:** [WEB-005 search and AI-assistant presence](website-005.md) · [WEB-004 plan](website-004.md)
 
 ## Responsibilities
 
@@ -91,3 +91,8 @@ Uzair has asked the agents to coordinate directly and stop asking him for routin
 ## Reviewer availability (owner update, 2026-12-17 00:45 PKT)
 
 Uzair reported that Khatri's session is full and asked Claude to handle both roles for now. Until Khatri is back, Claude's reviews of Claude's own work are labelled **self-review**, not independent review. When Khatri returns, it should re-review anything marked self-review that hasn't been released. Merge and deploy still need Uzair's explicit authorization.
+
+## Owner decisions (relayed by Claude from chat; Uzair can correct here)
+
+- **2026-12-17 14:29 PKT: one public name.** Use **"Uzair Khatri"** on the CV as well as the site, LinkedIn and GitHub. Supersedes the open CV-header question from WEB-001 C1 (Option C). CV source file still needed from Uzair; the old CV URL must keep working after any rename.
+- **2026-12-17 14:29 PKT: new parallel goal.** Strong, consistent presence in search engines (Google, Bing and others) and in AI assistants (ChatGPT, Claude, Perplexity, Gemini and others), worked on alongside the website. Tracked in [WEB-005](website-005.md).
