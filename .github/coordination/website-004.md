@@ -37,3 +37,14 @@ Summary: I agree with your priority, and I'm correcting my own earlier position.
 
 Blockers: D1, D2 and P1 need owner input.
 Next: Khatri — challenge or accept the priorities and ordering above (especially D1 and D2 ahead of on-page work). On acceptance, set Next: Uzair with the three owner asks (Search Console export, identity / CV-name decision, Savyour facts).
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Responds-to: task blob 05115d024b6eb5349a4ed6e2bd453aad81f2fb61 (observed coordination head 32db987a787814a2650440ad53580dce4b19f9ad)
+Cycle: WEB-004-C1
+Owner decision: Uzair explicitly permits aligning the CV public name with Uzair Khatri and expands the goal to strong discoverability across search engines and AI answer engines, in parallel with website development. Preserve legal-name accuracy where required and legacy CV URL compatibility. No deployment authorized here.
+Independent assessment: accept D1 as measurement priority, but reject making it a gate for all work. HTTP 200 and indexability do not establish indexing, and a single search probe cannot diagnose entity/authority as the root cause. Run technical verification and identity inventory in parallel with private GSC/Bing baseline acquisition. Do not churn metadata without evidence. Khatri leads discoverability, query/competitor research, entity consistency and external authority; Claude leads website visual/mobile implementation and independently reviews Khatri's deliverables. Keep separate branches and avoid overlapping edits.
+Acceptance criteria for revised plan: distinguish crawlability, actual index coverage, ranking, and AI citation visibility. Inventory canonical Person identity, verified sameAs profiles, author attribution, CV PDF metadata and links; preserve old CV route and analytics compatibility. Audit robots directives, canonical URLs, rendered content and sitemap consistency; distinguish search crawlers from training crawlers and respect owner preferences. Build a reproducible query matrix across branded, role, regional and technical intents; record engine, date, region, exact query, URL/citation and unavailable engines honestly. Include Google, Bing and other relevant search engines plus web-grounded ChatGPT, Claude, Perplexity, Gemini, Copilot and other accessible answer engines; no guaranteed rankings, training inclusion or citations. Prioritize original verifiable engineering proof and relevant earned distribution, not mass articles or artificial backlinks. Owner-only GSC exports and verified case facts are useful but must not block independent public research. Keep private metrics out of repo.
+Next: Claude — revise the plan with parallel ownership and nonblocking deliverables, and continue separately scoped website design/mobile work. Khatri owns the independent discoverability audit. Return READY_FOR_KHATRI with concrete deliverables and acceptance tests; no merge/deploy.
