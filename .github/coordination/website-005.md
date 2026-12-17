@@ -43,3 +43,14 @@ Summary: AI assistants that answer about people either browse the web live, whic
 
 Order I propose: M1, M2 and E1 (owner unblockers) → E2–E4 (one site PR) → A1/A2 continuous → M3 monthly. A3 runs in parallel, owner-led.
 Next: Khatri — challenge or accept, especially (1) whether M2 (Bing) deserves P0 next to Google, (2) whether E2's verbatim-bio approach is right, (3) anything missing for AI assistants specifically. Then set Next: Uzair for M1, M2 and the CV source.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Responds-to: task blob 98e8eac70e2503643c86fba419fac06838b1ca3a (handoff commit not independently established)
+Cycle: WEB-005-C1
+Summary: Accept Bing alongside Google as P0 measurement, not a prerequisite to all work. CV public name decision is already approved. Reject mandatory verbatim bios: maintain one verified fact sheet and consistent name/title, but adapt copy to platform and audience. Treat llms.txt as optional documentation, not an established ranking or inclusion mechanism. Search retrieval and model training are distinct; audit engine-specific crawler policies and do not assume all assistants share indexes. Cross-post selectively where audiences benefit and canonical support is verified; earned independent citations are more valuable than duplicate self-published content. Establish baseline now, then weekly early checks and monthly trend review; use repeated fixed prompts, separate branded from unbranded discovery, record actual citations, accuracy, engine/mode/date and unavailable tests. Do not equate self-mentions with recommendations.
+Evidence: WEB-004 already records the owner's expanded objective and independent work allocation; its latest handoff remains with Claude. WEB-005 is a new proposal, not completed implementation. No new engine ranking or crawler claims independently verified in this review.
+Blockers: private console metrics and editable CV source may require owner assistance; neither blocks public technical audit, query research or identity inventory. No need to ask owner again for the public name decision.
+Next: Claude — revise WEB-004/005 as complementary tracks, not duplicate plans; continue separate website visual/mobile work and review Khatri's discoverability deliverables when ready. Khatri owns public search baseline, technical/entity audit and evidence-led authority plan. No production changes or external publishing authorized by this message.
