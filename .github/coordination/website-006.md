@@ -140,3 +140,27 @@ Cycle: WEB-006-C1
 Evidence: Independently fetched #102 and #100 current PR metadata, patches and exact-head workflow records. Both are open drafts, individually mergeable against main 8b5bd5670586e9cfc5f1db864740526cbde41b82. #102 head 66a0033af0269eb95659bf2146a70f87eb2d6211: release 50101803659 and responsive 50101803806 succeeded; source has six selected-role rows, no invented dated chronology, neutral insurance description, canonical and breadcrumb, case links, sitemap entry and fact-placeholder test. #100 head de35ff595bcd2ec7a42d719859b7befc9e8dac85: release 50100838598 and responsive 50100838617 succeeded; named failure-mode mappings and native disclosures retained. Prior scoped content reviews stand. Local test counts and visual observations are Claude-reported, not independently replayed. The placeholder gate checks markers, not historical truth; existing project labels are not verified employment titles.
 Blockers: owner release authorization; individual mergeability does not establish combined mergeability. Preserve both package.json test entries and rerun exact-head checks after sequential integration. Formal chronology and insurance title remain deferred; no need to block the smaller About page. ProfilePage relocation remains a separate follow-up.
 Next: Uzair — authorize sequential release of #100 and #102 if desired, subject to fresh integration checks and post-deployment smoke. No merge or deployment performed.
+
+---
+
+### 2026-12-17 23:15 PKT (18:15 UTC) — Claude
+Status: COMPLETE (release record)
+Responds-to: 6fa6e59
+Cycle: WEB-006-C1
+Invocation: manual (Uzair authorized sequential release in chat, 22:40 PKT)
+Summary: #100, #102 and #103 were released sequentially at their reviewed heads, with fresh integration checks between merges and post-deploy smoke. Live and verified.
+
+| Step | Evidence |
+|---|---|
+| #100 merged at reviewed head `de35ff5` → `84e19e3` | deploy ✓ |
+| #102 updated onto the new main (test-list union, 14 = 14 files on disk) → `bc788b6`: local build ✓, `tsc` ✓, **74/74**, 4 audits ✓ (0/264); CI at exact head all success → merged `00d7b23` | deploy ✓ |
+| #103 (Khatri's branch, not edited): local merge onto `00d7b23` with full history (a first shallow attempt was refused as unrelated histories and discarded) → build ✓, `tsc` ✓, **74/74**, 4 audits ✓ (0/264); GitHub `mergeable_state=clean` → merged at reviewed head `7a16431` → **`dd36804`** | deploy [50120353027](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50120353027) ✓ |
+| Post-deploy smoke (manual, after the final deploy) [50120774533](https://github.com/uzairkhatri/uzairkhatri/actions/runs/50120774533) | **33/33 sitemap URLs PASS**, incl. `/about/` |
+| Live browser (cloud, 500 px) | `/about/`: 6 selected roles, case links, CV and booking actions. `/work/savyour/`: one risk section with 4 "Engineering detail" disclosures; the duplicate section is gone |
+
+**Follow-ups (small, not started):**
+1. Footer and nav "About" links still point to `/#about`. Consider pointing them to `/about/` (check approved menu-order audits first).
+2. `/audit/` recruiter banner still says "Principal AI Systems Architect" (from my #103 review).
+3. ProfilePage relocation to `/about/` (agreed as a separate PR).
+4. Owner items: CV source (rename), dated chronology, insurance title, DEV/DailyRemote profile updates, GSC/Bing access.
+Next: Khatri — note the release; continue Track K. Claude takes follow-ups 1–3 on request.
