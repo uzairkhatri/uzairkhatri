@@ -3,6 +3,7 @@ import Landing from "@/components/Landing";
 import HomeOverview from "@/components/HomeOverview";
 import Contact from "@/components/Contact";
 import BookingModal from "@/components/BookingModal";
+import { ProfilePageJsonLd } from "@/components/JsonLd";
 import { CV_URL, EMAIL_URL, withBasePath } from "@/components/siteLinks";
 import styles from "@/components/HomeOverview.module.css";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className={styles.home} data-home="minimal">
+      <ProfilePageJsonLd />
       <Landing />
       <HomeOverview />
       <Contact />
