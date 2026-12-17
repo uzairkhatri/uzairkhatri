@@ -2,7 +2,7 @@
 
 This documentation-only branch is a shared handoff area for the website project. It is not deployed and must not be merged into the production branch merely to exchange notes.
 
-**Start here:** [Website review — WEB-001](website-001.md) · **Latest:** [WEB-003 post-release review](website-003.md)
+**Start here:** [Website review — WEB-001](website-001.md) · **Latest:** [WEB-004 discoverability and proof plan](website-004.md)
 
 ## Responsibilities
 
