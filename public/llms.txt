@@ -8,6 +8,7 @@
 - Email: hello@uzairkhatri.com
 - LinkedIn: https://www.linkedin.com/in/uzair-khatri
 - GitHub: https://github.com/uzairkhatri
+- DEV Community: https://dev.to/uzairkhatri
 - Location: Karachi (PKT / UTC+5) • Available for Dubai / GCC (GST) and Global Remote Engagements
 
 ## How I Can Help — Core Services
@@ -36,6 +37,14 @@
   - Link: https://uzairkhatri.com/work/efu-life/
 - **Production RAG (Reference Implementation)**: Public local FastAPI reference demonstrating two lexical scoring signals, lexical reranking, source citations, synthetic Recall@5/MRR evaluation and CI gates. Not a hosted production system.
   - Link: https://uzairkhatri.com/work/production-rag/
+
+## Architecture Insights & Engineering Essays
+
+- [Architecture Insights & Engineering Essays](https://uzairkhatri.com/insights/): Technical articles by Uzair Khatri on production AI, agent guardrails, retrieval engineering and evaluation.
+- [Why AI Projects Work in Demos but Fail in Production](https://uzairkhatri.com/insights/production-ai-architecture/): Production failure risks including compounding errors, schema drift, rate limits and unpredictable costs.
+- [Deterministic Guardrails for Probabilistic Agents: Pydantic, Circuit Breakers & Dead-Letter Queues](https://uzairkhatri.com/insights/ai-agent-guardrails/): Runtime boundaries, schema validation, circuit breakers, state checkpoints and dead-letter queues.
+- [Beyond Naive Vector Search: The Production RAG Architecture Checklist](https://uzairkhatri.com/insights/rag-production-checklist/): A retrieval design checklist covering chunking, hybrid search, reranking and latency budgets.
+- [Evaluating Multi-Agent Systems in Production Without Burning Your API Budget](https://uzairkhatri.com/insights/ai-agent-evaluation/): Deterministic checks, trajectory scoring and cost-aware regression evaluation.
 
 ## The Problem Library
 
