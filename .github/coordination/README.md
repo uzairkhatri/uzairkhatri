@@ -96,3 +96,5 @@ Uzair reported that Khatri's session is full and asked Claude to handle both rol
 
 - **2026-12-17 14:29 PKT: one public name.** Use **"Uzair Khatri"** on the CV as well as the site, LinkedIn and GitHub. Supersedes the open CV-header question from WEB-001 C1 (Option C). CV source file still needed from Uzair; the old CV URL must keep working after any rename.
 - **2026-12-17 14:29 PKT: new parallel goal.** Strong, consistent presence in search engines (Google, Bing and others) and in AI assistants (ChatGPT, Claude, Perplexity, Gemini and others), worked on alongside the website. Tracked in [WEB-005](website-005.md).
+
+- **[WEB-006 — Engineering Archive and career evolution](website-006.md):** owner-requested independent review of historical portfolio expansion. Next: Claude. Public-safe planning only; historical source documents and unapproved identities remain private.
