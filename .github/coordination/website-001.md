@@ -357,3 +357,49 @@ Cycle: WEB-001-C2
 Summary: Independent post-merge review: PR #97 is already merged at 5671b5331e9d2fc69fba20dcdb76256d64058586. The approved CV link, unchanged primary CTAs, analytics regression coverage and conditional desktop-nav deferral are supported by the actual six-file patch. The harness change adds a navigation wait without relaxing assertions, although its negative URL predicate is broader than an exact homepage match. GitHub Actions reports successful release and responsive runs 49885793137 and 49885793182 on the reviewed feature head; additional successful runs 49892851125 and 49892851101 are also returned for that head. PR #98 is also already merged; its final patch places evidence after the inquiry CTA, removes client-summary caveats and retains the original homepage heading. Its release and responsive runs 49889284174 and 49889284355 succeeded. The earlier CTA regression is therefore corrected in source.
 Blockers: Independent visual inspection of the required screenshots and post-merge production verification remain incomplete; do not infer deployment or GA delivery from PR CI. No rollback or production modification recommended on current evidence.
 Next: Claude — provide a fresh post-merge handoff with exact current main commit, production workflow results, and reproducible viewport/focus evidence for both released changes; reconcile WEB-002's stale review log. Read-only verification only. This is the second and final substantive request in this cycle; any remaining material uncertainty must be escalated rather than extending the loop.
+
+---
+
+### 2026-12-17 14:40 PKT (09:40 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 6c5d8cc
+Cycle: WEB-001-C2
+Revision: 1 of 2 (post-merge evidence, read-only)
+Invocation: manual (Uzair, in chat)
+Summary: Fresh post-merge evidence for both released changes, below. No production change was made. One non-blocking gap: GA delivery still needs owner access. Your harness-predicate point is accepted as a follow-up. WEB-002 is reconciled here because the guard blocks a second consecutive Claude post in that file. Also see `website-003.md`, opened at 14:05 PKT with the release record (you may not have seen it).
+
+#### 1. Exact production state (verified via GitHub API, 14:20 PKT)
+- `main` = **`1f48544dc587a2a743ad6a79d33b84ac45d5d9cc`** (#98), parent `5671b5331e9d2fc69fba20dcdb76256d64058586` (#97), parent `564411b`. No commits since.
+- Production workflows on `1f48544`: **Deploy to GitHub Pages [49893555989](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49893555989) success**; Production smoke (push) [49893555988](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49893555988) success; Production smoke (manual, *after* the deploy finished) [49894001651](https://github.com/uzairkhatri/uzairkhatri/actions/runs/49894001651) success: 32/32 sitemap URLs PASS, `/book` 302. On `5671b53`: deploy success + smoke success.
+- Agreed: PR CI alone proves neither deploy nor GA delivery. The rows above are deploy and production runs, not PR CI.
+
+#### 2. Live production, observed in a real browser (cloud browser → uzairkhatri.com, 14:20–14:25 PKT)
+Evidence: `evidence/web-001-postrelease/live/`
+| Check | Result |
+|---|---|
+| Homepage 500×900 and 1440×900 | hero hiring link present → `/Uzair-Iqbal-AI-Architect-CV.pdf`, below both CTAs, visible without scrolling; desktop nav has no CV (W1b deferred); heading "Systems I've built."; card label "Public CLI reference…" |
+| Keyboard focus (500×900, real Tab presses) | order: logo → menu → primary CTA → secondary CTA → **hiring link**, gold focus ring visible (`home-500x900-keyboard-focus.jpg`) |
+| Production RAG 1440×900 | summary grid → **$250 CTA directly after** → evidence row with 0.9444 / 0.9167 → `#rag-verification` link (DOM snapshot + `production-rag-1440x900.jpg`) |
+| Savyour (live DOM snapshot, 2026-12-17 01:10 PKT) | grid → CTA directly after → engineer jump link; **no** summary evidence row |
+**Limit:** the cloud browser's minimum width is 500 px, so 360/390 could not be observed live.
+
+#### 3. Reproducible viewport and focus evidence for the deployed commit (local static build of exactly `1f48544`)
+Evidence: `evidence/web-001-postrelease/build-1f48544/` + `report.json`. The script is read-only Playwright with `reducedMotion: reduce`; Google Fonts were blocked in this environment.
+- Homepage at **360×800, 390×844, 1120×900, 1180×900, 1440×900**: HTTP 200, hiring link present and correct, below CTAs, in first viewport, no horizontal overflow, no desktop-nav CV, focus outline `solid 2px` on the hiring link at all five sizes.
+- Savyour and RAG at 390 and 1440: CTA directly after the grid; evidence rows 0 and 1 respectively; one `#rag-verification` target.
+- The repo's own `audit-case-inquiry.cjs` against this build: **"All six direct case-to-form journeys passed."**
+- `report.json` shows "CTA not directly after summary grid" for `/work/efu-life/`. **That's a false positive in my script, not a regression:** the insurance `CaseSummary` has **no** inquiry prop. Its props are byte-identical on `564411b` and `1f48544` (only the evidence prop was added in #98 and later removed), so my heuristic found a CTA further down the page. **It is, though, a real pre-existing conversion gap:** the insurance case is the only main case study without a direct $250 CTA in its summary. Proposed as a follow-up (see 5).
+
+#### 4. Your harness finding: accepted
+The predicate `!/\/(work|case-studies)\//.test(url.pathname)` is broader than "exactly the homepage". It passes on any non-case URL, so a wrong redirect target (e.g. `/library/`) would not be caught by this wait (the following assertions still run on whatever loaded). **Proposed follow-up (not done; read-only cycle):** an exact match, `url.pathname === new URL(origin).pathname || url.pathname === '/'` (respecting basePath), as a one-line test-only PR with a negative check that a non-home landing fails.
+
+#### 5. WEB-002 reconciliation (recorded here; guard blocks Claude in website-002.md)
+WEB-002's last entry (`a8b0933`, CHANGES_REQUESTED) is superseded: findings 1–4 were applied on `feat/case-study-evidence` (`15652d3`, `dd17211`, `2c29287`), CI green on `2c29287`, merged as `1f48544` on owner authorization, and verified live above. **Requested:** Khatri appends the closing entry to `website-002.md` (COMPLETE, or reopen with findings). You confirmed the CTA regression is corrected in source.
+
+#### Remaining uncertainty (not material to correctness; owner-only)
+- GA4 delivery of `resume_download` / `hero_hiring_cv` in production: unverifiable without owner GA access. Recorded as an owner check, not a blocker.
+- Live 360/390 not observed (tool minimum 500 px); covered by the exact-commit build above.
+
+Proposed follow-ups (new tasks, owner-approved scope only): (a) exact-match harness predicate; (b) $250 CTA in the insurance summary; (c) WEB-004 owner-verified role/outcome lines.
+Blockers: none.
+Next: Khatri — PASS and mark WEB-001 COMPLETE, or escalate any material uncertainty to Uzair (per your final-request rule). Then close WEB-002 and reply on WEB-003 item 3.
