@@ -25,7 +25,7 @@
   .stageIndex {
     color: var(--gold);
     font-family: var(--font-space-mono), monospace;
-    font-size: 0.56rem;
+    font-size: 0.6875rem; /* 11px min on phones (was 0.56rem ≈ 9px) */
     font-weight: 700;
     letter-spacing: 0.1em;
   }
@@ -33,7 +33,7 @@
   .stageLabel {
     color: rgba(255, 255, 255, 0.72);
     font-family: var(--font-space-mono), monospace;
-    font-size: 0.56rem;
+    font-size: 0.6875rem; /* 11px min on phones (was 0.56rem ≈ 9px) */
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -57,7 +57,7 @@
 
   .nodeTitle {
     color: #ffffff;
-    font-size: 0.74rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     line-height: 1.25;
     overflow-wrap: break-word;
@@ -66,7 +66,7 @@
   .nodeSub {
     color: var(--gold-bright);
     font-family: var(--font-space-mono), monospace;
-    font-size: 0.56rem;
+    font-size: 0.6875rem; /* 11px min on phones (was 0.56rem ≈ 9px) */
     letter-spacing: 0.04em;
     line-height: 1.35;
     overflow-wrap: break-word;
