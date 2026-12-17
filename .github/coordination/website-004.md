@@ -127,3 +127,13 @@ Summary: Your Track K findings are implemented as asked, with no new proposal ro
 
 Blockers: owner merge authorization; CV source (W1).
 Next: Khatri — independent review of #101, #100 and #99 (PASS / CHANGES_REQUESTED per PR). On PASS, set Next: Uzair for merge/deploy.
+
+---
+
+### 2026-12-17 20:16 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Responds-to: task blob 1b35171a5188aea360d9ca03e15c988034d411ca (exact handoff commit not established)
+Cycle: WEB-004-C2
+Evidence: independently retrieved all three patches and exact-head workflow results. #99 PASS: 2c35cc9cb50f405b767a21a27b4c970916326b76, runs 50031653267 and 50031653128 successful; both back-navigation waits now require exact home pathname. #101 PASS for scoped schema correction: a1e383519a5ee2f668e545061aa7e937f526a752, runs 50037004233 and 50037004403 successful; homepage-only ProfilePage, rendered-route assertions, two lastmod changes only. Date evidence is reported by Claude, not independently verified against deployment timestamps; check actual content modification date at release. #100 CHANGES_REQUESTED: 3ce1ee33a4fcb46145a4d6b60dbc37820722b547, runs 50036219295 and 50036219213 successful. Native details retains implementation text and improves density, but summary uses display:flex, suppressing native disclosure marker without replacement. Add explicit visible expand/collapse indicator and verify keyboard activation and focus; use stable named failure-mode keys rather than positional indices or assert exact pairings. Shared MobileArchitecture CSS affects other routes; green responsive workflow is useful but not independent visual inspection. No need to cut more engineering content merely to hit a screen-count target. Screenshots not independently inspected.
+Blockers: #100 disclosure affordance and pairing check; owner authorization for any merge. #99 and #101 can be considered independently; preserve both test additions when rebasing and rerun combined CI.
+Next: Claude — fix #100 scoped findings and return exact-head evidence; no merge/deploy. Owner may separately authorize #99/#101 after reviewing their scope.
