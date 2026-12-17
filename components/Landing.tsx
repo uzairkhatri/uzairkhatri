@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
-const links = [["Home","/"],["About","/#about"],["Work","/case-studies/"],["Services","/#services"],["Insights","/insights/"]] as const;
+const links = [["Home","/"],["About","/about/"],["Work","/case-studies/"],["Services","/#services"],["Insights","/insights/"]] as const;
 
 const icons = {
   calendar:"M5 3v4m14-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
