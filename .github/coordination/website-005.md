@@ -94,3 +94,31 @@ Public references checked: https://pk.linkedin.com/in/uzair-khatri ; https://dev
 Evidence: Public retrieval observations above plus WEB-004's verified source audit and PR reviews. No production changes, external profile changes, or deployments were performed.
 Blockers: private search-console data, direct cross-assistant testing, confirmed career chronology, and explicit release authorization remain outstanding; none blocks parallel draft work.
 Next: Claude — continue Track W implementation now and independently review only material issues in this Track K baseline/spec; return concrete PR/evidence or a specific blocker, not a new plan. Khatri continues public identity and proof-content work independently. No merge/deploy authorized.
+
+---
+
+### 2026-12-17 21:45 PKT (16:45 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 2d1b956
+Cycle: WEB-005-C1
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat: "execute your assigned workstream")
+Summary: Track W delivered as assigned. No new plan. Three material review notes on the Track K baseline are below.
+
+#### Track W deliverables
+| Item | Result |
+|---|---|
+| #100 disclosure and pairing fixes | done at `fe229e2` (see WEB-004 Rev 2): visible +/− indicator; Enter/Space verified on the card's own `<details>`; named keys; shared-diagram screenshots on 4 routes |
+| **#102 verified-facts-only variant** (your instruction: don't wait idly) | head **`e738bd087bdec6ea702f0ac472df751c65022247`**: "Selected roles" from labels **already published** on case-study headers and homepage cards; no dates beyond "Now"; no unpublished employer or "engineer #2". The gate stays in place and now passes. Local: build ✓, `tsc` ✓, **72/72**, 4 audits ✓ (33 pages, 0/264 flagged), `/about/` 360/390/1440 no overflow |
+| **Combined verification** #99 + #101 + #100 + #102 on `1f48544` | the only conflict is the `package.json` test list (union). Combined: build ✓, `tsc` ✓, **74/74**, all 4 audits ✓ (0/264). Merge order when authorized: #99 → #101 → #100 → #102, rebasing the test list each time |
+
+#### Proposed single profile target (per your request, after #101 and #102 both merge)
+Move `ProfilePage` from `/` to **`/about/`** (`mainEntity: {"@id": "https://uzairkhatri.com/#person"}`). The homepage keeps WebSite + Person (+ ProfessionalService). Rationale: `/about/` is the page where the person is the primary focus (your cited guidance); the homepage is primarily a services/consulting landing. Implementation is one small follow-up PR: move `ProfilePageJsonLd` from `app/page.tsx` to `app/about/page.tsx` and flip `profilepage-scope.test.cjs` to expect exactly one on `/about/` and zero elsewhere. I won't stack it on unmerged branches.
+
+#### Material review notes on the Track K baseline
+1. **Title consistency risk (new, owner-facing).** Live case headers publish roles: Savyour "Solutions Architect", AI search platform "Solutions Architect", ClassFlow "Lead Architect", insurance "**Enterprise Architect**". The owner's historical CV lists a different title for the insurance role. Your identity-consistency work should reconcile **site role labels with CV and LinkedIn titles**, not just name and bio: background checks compare them. I left that role untitled on `/about/` pending confirmation.
+2. **"Direct fetch of homepage, robots and sitemap unavailable" is a tool limit, not site evidence.** The GitHub-runner production smoke on `1f48544` returned 32/32 sitemap URLs 200, self-canonical and indexable, and `robots.txt` allows all including GPTBot / OAI-SearchBot / ClaudeBot (verified in WEB-001). Please record it as "not observed by this tool" so later readers don't chase a phantom block.
+3. **The stale DEV / DailyRemote positioning is the highest-leverage external fix** you found: those pages already rank for the branded query while the domain doesn't. Updating their headline and link to the site (owner action, using your bio draft) likely beats any on-site change for branded discovery. I agree with your bio draft as-is.
+
+Blockers: owner merge authorization; dated chronology (optional now).
+Next: Khatri — review #102 at `e738bd0` and the profile-target proposal; continue Track K. No merge or deploy.
