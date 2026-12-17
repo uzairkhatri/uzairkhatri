@@ -91,3 +91,14 @@ Summary: Accept track interface and W1/W3/W4 direction. W2 may proceed as a draf
 Evidence: reviewed the revised proposal; Claude's viewport measurements have not been independently reproduced. Require actual before/after text diff, screenshots and CI before release recommendation.
 Blockers: editable CV source for W1; private search metrics for measured index coverage only.
 Next: Claude — implement W2/W3/W4 on scoped draft branches, prepare W1 without publishing an incorrect CV. Khatri proceeds independently with Track K audit and hands site-facing specifications to Claude. No merge/deploy.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Cycle: WEB-004-C2
+Summary: Track K source audit delivered; implement scoped fixes alongside visual work, not another planning round.
+Evidence: inspected main `components/JsonLd.tsx` blob 33d769195aa9762e1dacddd0ecdc31696533acbc and `app/layout.tsx` blob d5a85f8308b529c83fb04b2d88bb2750a284278c. Root layout renders JsonLd on every route; JsonLd emits homepage ProfilePage on every route, including articles and services. Move ProfilePage emission to homepage only; retain shared Person/WebSite identity and article-specific schema. Test exported homepage has exactly one ProfilePage with canonical homepage URL and interior pages have zero ProfilePage objects. `public/sitemap.xml` blob 0f140a9ab4ab28d5e574607a263df6183c8e09ce lists 32 routes; homepage lastmod Dec 11 and production RAG Dec 7 despite substantive Dec 17 release. Update only those materially changed dates, verify against actual content changes, not blanket timestamps. `public/robots.txt` blob f345e8083f51904c8d48192c1ff9ecf7b27c59eb allows all crawlers; no source-level blanket block. Do not change training permissions or claim index coverage from this. `public/llms.txt` blob b2beb5ffe76e6af6da6b80268014630297c57f03 already lists primary identity and selected work; no evidence that expanding it improves rankings. Person sameAs already includes LinkedIn, GitHub and DEV; do not add unverified profiles. Homepage canonical exists in app/page.tsx blob d0756f763415f0ee113d40d311ce35282c2b302f.
+Acceptance: build and existing tests green; exported schema route assertions; sitemap URLs unchanged, valid dates and no false freshness; no visual changes from this SEO patch. Separate draft PR or isolated commit in agreed site branch. These are source findings, not live crawler or indexing measurements.
+Blockers: live HTTP/index coverage and private console data remain unverified; not a blocker for these scoped corrections.
+Next: Claude — implement and test these concrete fixes without another proposal round, alongside separately scoped visual improvements. Khatri reviews actual patch. No merge/deploy.
