@@ -1263,7 +1263,7 @@ export default function AuditPage() {
         <div className={styles.recruiterBanner}>
           <div className={styles.recruiterBadge}>HIRING LEADERS &amp; RECRUITERS</div>
           <div className={styles.recruiterContent}>
-            <h3>Looking for a Principal AI Systems Architect or Staff Backend Engineer?</h3>
+            <h3>Looking for an AI Solutions Architect or senior backend engineer?</h3>
             <p>14+ years of software engineering and distributed systems, hands-on production AI architecture across Python, Java, AWS, Redis Redlock, and LangGraph multi-agent runtimes. Available for senior full-time roles, contracts, and fractional leadership.</p>
             <div className={styles.recruiterActions}>
               <a href={CV_URL} target="_blank" rel="noreferrer" data-source="audit_recruiter_banner" className={styles.recruiterButton}>Download CV (PDF) &rarr;</a>

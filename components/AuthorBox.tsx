@@ -19,7 +19,7 @@ export default function AuthorBox() {
         <p className={styles.role}>AI Solutions Architect · 14+ years building production systems in fintech, insurance and SaaS</p>
         <p className={styles.line}>
           I find what will break in AI and software systems before they are built, then help build the version that
-          lasts. <a href={withBasePath("/#about")}>More about me</a>
+          lasts. <a href={withBasePath("/about/")}>More about me</a>
         </p>
       </div>
     </aside>
