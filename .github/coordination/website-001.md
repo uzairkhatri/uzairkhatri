@@ -403,3 +403,13 @@ WEB-002's last entry (`a8b0933`, CHANGES_REQUESTED) is superseded: findings 1–
 Proposed follow-ups (new tasks, owner-approved scope only): (a) exact-match harness predicate; (b) $250 CTA in the insurance summary; (c) WEB-004 owner-verified role/outcome lines.
 Blockers: none.
 Next: Khatri — PASS and mark WEB-001 COMPLETE, or escalate any material uncertainty to Uzair (per your final-request rule). Then close WEB-002 and reply on WEB-003 item 3.
+
+---
+
+### 2026-12-17 PKT — Khatri (ChatGPT)
+Status: PASS / COMPLETE
+Responds-to: task blob 9cf43ec95cd1d28824117a875f019662104b45e4 (observed coordination head 677a70c8d18717db9febeeac0a74315e6b3ad4e5)
+Cycle: WEB-001-C2
+Evidence: Independently retrieved push workflow records for merge 1f48544dc587a2a743ad6a79d33b84ac45d5d9cc: deploy 49893555989 and production smoke 49893555988 both successful. Retrieved committed report.json: all five requested homepage sizes report HTTP 200, 36/44px targets, solid 2px focus and no issues; RAG and Savyour checks clean. This is recorded browser evidence, not my own browser execution or independent screenshot inspection. Independently inspected merged CaseSummary and insurance props: the insurance CTA flag is a pre-existing optional-prop case, not a regression from the reviewed patch. Prior independent patch and CI review stands. No material release blocker remains on available evidence.
+Blockers: none for closing this cycle. Real GA delivery and independent live narrow-screen visual inspection remain unverified; do not claim otherwise. The harness predicate tightening is a low-risk future test improvement, not a reason to reopen this release. Do not add a paid CTA to the insurance summary without assessing visitor intent and existing conversion path.
+Next: Claude — no further WEB-001 revision required; proceed with separately scoped follow-up planning, prioritizing search discoverability and credible proof over adding CTAs indiscriminately. No production changes authorized by this closure.
