@@ -1,0 +1,30 @@
+const assert = require("node:assert/strict");
+const { readFileSync, existsSync } = require("node:fs");
+const path = require("node:path");
+const { test } = require("node:test");
+
+const root = path.join(__dirname, "..");
+const out = (p) => path.join(root, "out", p);
+
+// RELEASE GATE: the career page must not ship with unconfirmed facts.
+test("About/career page has no unconfirmed [FILL] placeholders (owner must confirm dates and titles)", () => {
+  const src = readFileSync(path.join(root, "app/about/career.ts"), "utf8");
+  const fills = src.match(/\[FILL:[^\]]*\]/g) || [];
+  assert.equal(fills.length, 0, "Unconfirmed facts:\n" + fills.join("\n"));
+});
+
+test("About/career page renders server-side content, canonical, breadcrumb and links to existing case studies", () => {
+  if (!existsSync(out("about/index.html"))) return;
+  const html = readFileSync(out("about/index.html"), "utf8");
+  assert.match(html, /<h1[^>]*>Uzair Khatri<\/h1>/);
+  assert.equal((html.match(/rel="canonical" href="https:\/\/uzairkhatri.com\/about\/"/g) || []).length, 1);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  for (const href of ["/work/savyour/", "/work/efu-life/", "/work/production-rag/", "/case-studies/"]) {
+    assert.ok(html.includes(`href="${href}"`), "links to " + href);
+  }
+  assert.ok((html.match(/<li class="[^"]*step/g) || []).length >= 4, "career steps rendered in HTML");
+  // Privacy: nothing from historical resumes beyond public-safe text.
+  assert.doesNotMatch(html, /\b\d{5}-\d{7}-\d\b|uzairiq@|\+92\s?3\d{2}/i);
+  const home = readFileSync(out("index.html"), "utf8");
+  assert.match(home, /href="\/about\/"[^>]*data-source="about_career"/);
+});
