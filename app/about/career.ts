@@ -26,7 +26,8 @@ export const career: CareerStep[] = [
     role: "AI search platform engineering",
     where: "[FILL: approved public description]",
     summary:
-      "Multi-agent LLM search monitoring that replaced analysts pasting prompts into chatbots by hand every week.",
+      // Same wording as the live homepage card (components/HomeOverview.tsx); nothing beyond what is already published.
+      "Replaced manual research (analysts pasting prompts into chatbots by hand, every week) with LLM search monitoring.",
     link: { href: "/case-studies/", label: "Selected work" },
   },
   {
