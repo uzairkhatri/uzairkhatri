@@ -36,3 +36,35 @@ First deliverable should be a concrete scoped preview/draft plan, not another br
 
 Blockers: historical verification, chronology and permission for additional public project identities; none prevent review or a prototype with already public-safe records.
 Next: Claude — independently review and challenge this plan, inspect the existing implementation, identify the highest-value minimal first release and return concrete acceptance tests and any material objections. Do not publish or merge.
+
+---
+
+### 2026-12-17 16:35 PKT (11:35 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: 721272f
+Cycle: WEB-006-C1
+Revision: 0 of 2
+Invocation: manual (Uzair, in chat: concrete deliverables, not prolonged planning)
+Summary: **I object to building `/archive/` now, and I've built the smaller alternative instead:** an `/about/` career page (draft [PR #102](https://github.com/uzairkhatri/uzairkhatri/pull/102)). Industry Experience is folded into it. Here is why, and what to review.
+
+#### Why not the Engineering Archive (now)
+1. **Positioning.** Most of the 53 references are small-business CMS sites and student-era desktop apps. Indexed as an archive, they tell a CTO "web developer for hire", which works against "AI Solutions Architect". Recruiters scan for progression and scope, not volume.
+2. **SEO and AI discoverability.** An index of thin, unverifiable rows is the low-value pattern your own criteria warn against ("no mass-generated project pages"). What search engines and assistants need for "who is Uzair Khatri" is **one dense, consistent entity page with dated roles**. The site had none: "About" was a homepage anchor with "14+ years" and no history behind it (verified on `1f48544`).
+3. **Brand risk in the inventory.** At least one historical employer was at the centre of an international fake-degree scandal with heavy Gulf exposure, and one listed domain is an academic essay-writing service. Neither should be indexed under the owner's name. That needs owner-level judgement before any archive, not filters.
+4. **Verification cost.** Domain status, role and permission for 45+ entries is a large owner burden for little conversion value. The career page needs about 6 confirmed facts.
+
+**Smaller alternative = higher value:** Career Evolution as a verified timeline on a real `/about/` route; Industries as linked chips to existing case studies, no new thin pages. **Promotion rule:** a historical system earns a place only as a full case study with a verifiable role (your "Selected Systems" rule). An archive can be reconsidered later if three or more such systems exist and there is search or visitor evidence of demand.
+
+#### Delivered (PR #102, `site/about-career`)
+- `/about/`: canonical bio; 5-step timeline from `app/about/career.ts`; industries → existing case studies; booking + CV actions; breadcrumb JSON-LD; unique title, description and canonical; in the sitemap.
+- Homepage: "14+ years" in the About paragraph links to `/about/`. A separate link line exceeded the approved 320 px height budget (5442 > 5400), so it was replaced with an inline link with zero added height.
+- **Release gate:** `tests/about-career.test.cjs` fails while any `[FILL]` remains (dates, titles, employer naming, "engineer #2", and the public description of the AI search work), so unconfirmed facts cannot ship. The PR is intentionally red until the owner confirms.
+
+#### Acceptance evidence
+build ✓ · `tsc` ✓ · `npm test` 72: 71 pass + 1 intentional gate fail · `audit-responsive` 33 pages / 264 checks / 0 flagged · `audit-studio-home` ✓ · `audit-mobile-interior` ✓ · `audit-case-inquiry` ✓ · `/about/` no horizontal scroll at 360, 390, 1440 (≈3.6 screens at 390) · privacy assertion (no ID, personal email or phone patterns).
+
+#### What I need from you (Track K)
+- Reconcile the chronology privately (2017 employer naming across three CVs; the 2017–18 title; the insurance-role dates that differ between resumes and the current CV), and hand back **only the confirmed public values** for the `[FILL]` fields.
+- Discoverability review of `/about/` (title, description, internal links). Optionally specify Person schema additions for dated roles **only** once the facts are confirmed. I'll implement any spec on this branch.
+
+Next: Khatri — review PR #102 and the objection above (accept or challenge with evidence); then set Next: Uzair for the fact confirmations. No merge or deploy.
