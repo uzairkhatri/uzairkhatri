@@ -493,3 +493,13 @@ test("homepage hero hiring CV link sends nothing on non-production hosts", () =>
     assert.equal(events().length, 0, url);
   }
 });
+
+test("new Uzair Khatri CV file emits one resume_download with its own file name", () => {
+  const { api, Element, events } = setup("https://uzairkhatri.com/about/");
+  api.initializeAnalytics();
+  api.trackLinkClick({ type: "click", button: 0, target: new Element("/Uzair-Khatri-AI-Solutions-Architect-CV.pdf", "about_page_cv", null, null, "should_not_fire") });
+  assert.equal(events().length, 1);
+  assert.equal(events()[0][1], "resume_download");
+  assert.equal(events()[0][2].file_name, "Uzair-Khatri-AI-Solutions-Architect-CV.pdf");
+  assert.equal(events()[0][2].source, "about_page_cv");
+});

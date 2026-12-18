@@ -294,10 +294,12 @@ export function trackLinkClick(event: MouseEvent) {
 
   // 3. Explicit non-CV recruiter CTAs (never double-fire on CV links)
   const recruiterAction = anchor.getAttribute("data-recruiter-cta");
-  const cvPath = `${BASE_PATH}/Uzair-Iqbal-AI-Architect-CV.pdf`;
-  if (destination.origin === window.location.origin && destination.pathname === cvPath) {
+  // Current CV plus the legacy file name, which stays published so old links keep working.
+  const cvFiles = ["Uzair-Khatri-AI-Solutions-Architect-CV.pdf", "Uzair-Iqbal-AI-Architect-CV.pdf"];
+  const cvFile = cvFiles.find((f) => destination.pathname === `${BASE_PATH}/${f}`);
+  if (destination.origin === window.location.origin && cvFile) {
     trackEvent("resume_download", {
-      file_name: "Uzair-Iqbal-AI-Architect-CV.pdf",
+      file_name: cvFile,
       source,
       page_path: window.location.pathname,
     });
