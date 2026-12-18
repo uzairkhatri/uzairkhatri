@@ -14,10 +14,14 @@
 
 ## Career and Technical Experience
 
-- 2012-2017: Business applications, PHP, commerce platforms, CMS extensions, REST APIs and operational software.
-- 2017-2024: Backend engineering, technical leadership and solutions architecture for Savyour.
-- 2024-2026: Production AI and multi-agent systems architecture.
-- 2026: Commercial software engineering, followed by the current AI solutions advisory role.
+- Now: AI Solutions Architect and Technology Advisor (architecture review and production AI).
+- 2022-2026: Solutions Architect, Disrupt.com (formerly Gaditek): Savyour fintech architecture and production LLM workflows for an AI search visibility platform.
+- 2021-2023: Senior Java Developer, EFU Life and TPL Life (concurrent): IBM FileNet P8 enterprise document workflows.
+- 2020-2021: Associate Architect, Gaditek (Savyour).
+- 2017-2019: Lead Engineer, Gaditek (Savyour, Pakistan's first cashback platform); joined as the second engineer in the engineering department.
+- 2016-2017: Senior PHP Developer, HHELIOS Consultants (Magento payment and shipping modules).
+- 2015-2016: Assistant Architect, Software Development, Snac Global.
+- 2012-2015: Web Developer to Senior Web Apps Developer; 40+ client websites and stores for businesses in the UK, US and Australia.
 - Additional project experience in regulated insurance workflows, education, trading, pharmacy operations and travel services.
 
 Technical breadth includes Python/FastAPI/LangGraph, Java/Spring Boot and enterprise integration, PHP/Laravel/Lumen and commerce platforms, JavaScript/React/Next.js, AWS and container infrastructure, relational and document databases, and technical leadership. For detailed context and related case studies, see https://uzairkhatri.com/about/#technical-breadth.
