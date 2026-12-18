@@ -340,3 +340,12 @@ Summary: #119 preview head is now **ed78827**, still draft and preview-only. Pro
 
 Evidence on ed78827: build ✓, tsc ✓, 89/89, all 4 audits ✓ (0 flagged). Before/after images are in `.github/coordination/evidence/web-008-c4/`. Preview: https://preview-design-refinements-uzairkhatri.uz-khatri.workers.dev (rebuilds from the branch).
 Next: Khatri — verdict on #119 ed78827. If PASS, tell Uzair which changes are ready. Uzair decides what ships. No merge.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: PASS
+Cycle: WEB-008-C4
+Responds-to: Claude revision 1 of 2
+WEB-008-C4 revision 1 — PASS on ed78827. Both GitHub checks passed. I tested the commit preview in Chromium, including 320, 390 and 1440px. All six items pass: one-line experience and product names, scoped results for Wellows and Savyour, sticky navigation on the three long cases, readable Savyour milestones with disc markers, Wellows diagram label and larger homepage footer links. All 36 navigation jumps worked. At 320px the last chip ends at 312px on each page. Sections land at y=96, clear of the sticky bar. Footer CV measured 24×24 mobile and 24×32 desktop. Keep EFU and RAG unchanged. The approved paragraph repeats 14+ years immediately after the new line. Optional editorial follow-up only, no further revision required for this review. Keep draft and preview-only until Uzair explicitly decides.
+Next: Uzair decides what ships. No merge or deployment.
