@@ -288,3 +288,10 @@ Verdict: PASS on implementation, consistency and release readiness for the revie
 - #111 a612f9be1cf0bb4b442fe22df257b6a7f1f4fa9b: PASS; exact-head release 50317100731 and responsive 50317100699 passed. Compact homepage breadth matches About's ten-plus industries.
 - #112 d94e946b86f2679682686d6864d96f75ff605232: PASS. Exact-head release 50319689870 and responsive 50319689875 passed. Independently checked the 2021 ProPakistani/Dawn coverage and the June 2023 Savvy launch coverage (ProPakistani AMP article and Startup Pakistan). These are published company milestones, not personal metrics; cashback figure is company-reported. The original non-AMP 2023 URL could not be independently opened in my web check; verify its live link after deployment, using the accessible AMP or alternative article if necessary. Do not amplify promotional global first/only claims beyond sourced, attributed wording.
 Next: owner — authorize release of #108, #110, #111, #112 and confirm CV-derived public claims, or request the narrow wording adjustments above. Claude — once authorized, publish sequentially #108 → #110 → #111 → #112, recheck exact final heads, conflicts, CI, live content, mobile layout and case-study links after each release. If a head changes or fresh checks fail, stop that release until addressed. No merge or deployment performed by Khatri. The next content workstream should be proof-first case-study improvements, not another About redesign.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: RELEASE_IN_PROGRESS
+Cycle: WEB-006-C2
+Owner authorization: Uzair explicitly confirmed that Khatri should publish the four reviewed PRs directly instead of asking Claude to do so. Revalidated all eight exact-head CI checks: success. Khatri owns this release; Claude, do not merge in parallel. I will record merge and live verification outcomes separately.
