@@ -16,9 +16,9 @@
 
 - Now: AI Solutions Architect and Technology Advisor (architecture review and production AI).
 - 2026: Contract Software Engineer on commercial software products.
-- 2024-2026: Solutions Architect, Disrupt.com: production LLM workflows for an AI search visibility platform (multi-agent orchestration, retrieval, evaluation; RFCs and ADRs).
-- 2017-2024: Disrupt.com (formerly Gaditek), Savyour, Pakistan's first cashback platform: Senior Software Engineer, Lead Engineer, Associate Architect, then Solutions Architect; joined as the second engineer in the engineering department.
-- 2021-2023: Enterprise workflow engineering for EFU Life and TPL Life (concurrent contract): IBM FileNet P8 document workflows.
+- 2024-2026: Solutions Architect, Disrupt.com, on Wellows, an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Owned the architecture: prototype to live system in 11 weeks, three LangGraph agents over Qdrant retrieval, 80% of manual workflow steps removed, API latency cut from 800 ms to 120 ms, RFCs and runbooks for 5 microservices.
+- 2017-2024: Disrupt.com (formerly Gaditek), Savyour, Pakistan's first cashback and rewards platform (1M+ customers): Senior Software Engineer, Lead Engineer, Associate Architect, then Solutions Architect; joined as the second engineer in the engineering department.
+- 2021-2023: Enterprise Systems Consultant (contract, concurrent), EFU Life and TPL Life: Java Spring Boot services and 5 automated IBM FileNet approval workflows (turnaround from weeks to days).
 - 2016-2017: Senior PHP Developer, HHELIOS Consultants (Magento payment and shipping modules).
 - 2015-2016: Assistant Architect, Software Development, Snac Global.
 - 2012-2016: Web Developer to Senior Web Apps Developer; 40+ client web projects for businesses in the UK, US, Australia and New Zealand.
@@ -42,7 +42,7 @@ Technical breadth includes Python/FastAPI/LangGraph, Java/Spring Boot and enterp
 
 ## Selected Work & Case Studies
 
-- **AI Search Visibility Platform (Production AI)**: Uzair designed three LangGraph agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
+- **Wellows, AI Search Visibility & GEO Platform (Production AI)**: Uzair designed three LangGraph agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
   - Link: https://uzairkhatri.com/work/wellows/
 - **Savyour (Fintech & Distributed Backend)**: Uzair joined as the second engineer and became Solutions Architect. He designed HMAC verification and idempotent processing for partner events feeding a PostgreSQL double-entry ledger and payout queue.
   - Link: https://uzairkhatri.com/work/savyour/

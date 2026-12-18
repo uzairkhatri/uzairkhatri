@@ -19,6 +19,7 @@ const personSchema = {
     "Business Problem Diagnosis",
     "Architecture Pre-Mortems",
     "Agentic AI Workflows",
+    "AI Search Visibility & Generative Engine Optimization (GEO)",
     "LangGraph StateGraph Orchestration",
     "Web Development",
     "Next.js App Router & React 19",

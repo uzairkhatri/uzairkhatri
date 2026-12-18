@@ -9,7 +9,7 @@ const services = [
 const work = [
   {title:"Savyour",risk:"Retried webhooks could pay the same wallet twice on sale day",detail:"Cashback ledger designed to protect against duplicate credits",href:"/work/savyour/"},
   {title:"Enterprise workflows",risk:"Paper handoffs stalled insurance approval chains",detail:"Approval work moved into digital workflows.",href:"/work/efu-life/"},
-  {title:"AI search platform",risk:"Analysts pasting prompts into chatbots by hand, every week",detail:"Replaced manual research with LLM search monitoring",href:"/work/wellows/"},
+  {title:"Wellows",risk:"Analysts pasting prompts into chatbots by hand, every week",detail:"AI search visibility & GEO: 80% fewer manual steps",href:"/work/wellows/"},
   {title:"ClassFlow",risk:"Hours of manual tutor dispatch and spreadsheet payouts",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
   {title:"Production RAG",risk:"No reliable way to tell when answers get worse",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
   {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Public CLI reference: static checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},

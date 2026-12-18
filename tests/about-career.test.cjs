@@ -29,7 +29,7 @@ test("About/career page renders server-side content, canonical, breadcrumb and l
   assert.match(html, /I started building software in 2012/);
   assert.match(html, /aria-label="Experience at a glance"/);
   assert.match(html, /second engineer in the engineering department/);
-  assert.doesNotMatch(html, /Wellows/, "no unapproved product name on About");
+  assert.match(html, /Wellows, AI search visibility &amp; Generative Engine Optimization \(GEO\) platform/, "Wellows named with its positioning (owner decision 2026-12-18)");
   assert.match(html, /Senior Software Engineer → Lead Engineer → Associate Architect → Solutions Architect/);
   assert.match(html, /Selected projects across other industries/);
   for (const example of ["school administration software", "trading software", "pharmacy medicine inventory", "travel-agency ticketing"]) {

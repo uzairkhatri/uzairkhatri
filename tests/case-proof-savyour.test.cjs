@@ -10,5 +10,4 @@ test("Savyour case study shows the owner's role progression with sourced public 
   assert.match(html, /second engineer in its engineering department/);
   for (const src of ["propakistani.pk/2021/06/17", "dawn.com/news/1656976", "propakistani.pk/2023/06/02"]) assert.ok(html.includes(src), "source linked: " + src);
   assert.match(html, /not personal performance figures/);
-  assert.doesNotMatch(html, /Wellows/);
 });
