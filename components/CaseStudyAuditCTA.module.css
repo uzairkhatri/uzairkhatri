@@ -162,3 +162,10 @@
     gap: 0.65rem;
   }
 }
+
+.hiringLine{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;margin:1rem 0 0;color:#b6c0c3;font-size:.92rem;line-height:1.4}
+.hiringLink{display:inline-flex;align-items:center;min-height:44px;color:#e0bb80;font-weight:600;text-decoration:underline;text-decoration-color:#e0bb8080;text-underline-offset:3px}
+.hiringLink:hover{text-decoration-color:#e0bb80}
+.hiringLink:focus-visible{outline:2px solid #e0bb80;outline-offset:3px;border-radius:2px}
+.hiringSep{color:#6f7b7e}
+@media (max-width:640px){.hiringLine{font-size:.88rem}.hiringLine>span:first-child{flex-basis:100%}}
