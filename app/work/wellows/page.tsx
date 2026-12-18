@@ -243,9 +243,10 @@ export default function AiSearchVisibilityCaseStudy() {
       </header>
 
       <CaseSummary
-        risk="A prototype built from disconnected scripts risked stalled audits and higher model costs when answers were malformed, providers rate-limited requests, or agents got stuck."
-        built="Three isolated AI agents on a shared retrieval layer, with schema-checked outputs, queued work, model-provider failover and token caps."
-        protects="Separate failure paths contain agent faults; schemas check dashboard inputs, and per-tenant caps help control model spend."
+        risk="Analysts repeated the same prompts across AI search engines each week and logged brand mentions in spreadsheets. A stalled request could hold up an entire audit."
+        built="I split citation monitoring, technical audits and drafting into three agents. I gave them a shared evidence store and moved long-running work into queues."
+        protects="The platform monitored citations continuously. If one agent stalled, the others could finish and the system could flag the report as partial."
+        showOutcome
       />
 
       <section className={styles.section} aria-label="The problem">
@@ -277,10 +278,7 @@ export default function AiSearchVisibilityCaseStudy() {
               cost controls.
             </p>
             <p>
-              <strong>Uzair&apos;s Architectural Mandate:</strong> As Solutions Architect, I was tasked with taking this ungrounded prototype
-              and engineering an enterprise-grade production platform where monitoring and remediation share one architectural spine:
-              three isolated agents with clear responsibilities, a shared vector retrieval layer, async task execution, typed API contracts,
-              and strict token cost ceilings.
+              As Solutions Architect, I had to keep the audit useful even when a provider timed out. I separated the work into agents but kept the evidence shared. A draft could then draw on the same sources that exposed a gap in the first place.
             </p>
           </div>
         </div>

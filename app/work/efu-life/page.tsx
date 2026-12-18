@@ -95,9 +95,10 @@ export default function EFULifeCaseStudy() {
       </header>
 
       <CaseSummary
-        risk="Insurance cases moved on paper. Scanning alone would not route records to the right approval queue, keep them private or show who changed what."
-        built="Document capture with OCR and metadata, a central repository, automated case routing with multi-tier approvals, Active Directory / LDAP access control and audit logging."
-        protects="Approval work moved into digital workflows with access controls and audit history."
+        risk="A scanned document could still sit in the wrong queue. Reviewers needed to know which case it belonged to, who could open it and whose approval came next."
+        built="I connected document capture to IBM FileNet and designed the routing rules for each approval stage. Directory permissions controlled who could see each record."
+        protects="Reviewers could open the indexed documents from a digital case, route it to the next approver and trace earlier actions in the audit history."
+        showOutcome
       />
 
       <section className={styles.section} aria-labelledby="efu-problem">

@@ -100,3 +100,24 @@ test("selected work separates engineering references and shows evidence limits o
     for (const slug of ["work/savyour", "work/efu-life"]) assert.doesNotMatch(page(slug), /Evidence and limits:/, slug);
   }
 });
+
+test("case summaries distinguish personal decisions from documented outcomes", () => {
+  const root = path.join(__dirname, "..");
+  const cases = {
+    "production-rag": /six synthetic questions/i,
+    "classflow": /45-second hold/i,
+    "efu-life": /audit history/i,
+    "wellows": /partial/i,
+  };
+  for (const [slug, evidence] of Object.entries(cases)) {
+    const source = readFileSync(path.join(root, "app/work", slug, "page.tsx"), "utf8");
+    const summary = source.match(/<CaseSummary[\s\S]*?\/>/)?.[0] || "";
+    assert.match(summary, /built="I /, slug);
+    assert.match(summary, /showOutcome/, slug);
+    assert.match(summary, evidence, slug);
+    if (existsSync(path.join(root, "out/index.html"))) {
+      const html = readFileSync(path.join(root, "out/work", slug, "index.html"), "utf8");
+      assert.match(html, /<span>What changed<\/span>/, slug);
+    }
+  }
+});
