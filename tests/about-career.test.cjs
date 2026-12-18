@@ -22,7 +22,12 @@ test("About/career page renders server-side content, canonical, breadcrumb and l
   for (const href of ["/work/savyour/", "/work/efu-life/", "/work/production-rag/", "/case-studies/"]) {
     assert.ok(html.includes(`href="${href}"`), "links to " + href);
   }
-  assert.ok((html.match(/<li class="[^"]*step/g) || []).length >= 4, "career steps rendered in HTML");
+  assert.ok((html.match(/<li class="[^"]*step/g) || []).length >= 7, "career milestones and selected projects rendered in HTML");
+  for (const period of ["2012–2017", "2017–2024", "2024–2026"]) {
+    assert.ok(html.includes(period), "career period visible: " + period);
+  }
+  assert.match(html, /I started building software in 2012/);
+  assert.match(html, /Selected projects across other industries/);
   // Privacy: nothing from historical resumes beyond public-safe text.
   assert.doesNotMatch(html, /\b\d{5}-\d{7}-\d\b|uzairiq@|\+92\s?3\d{2}/i);
   const home = readFileSync(out("index.html"), "utf8");
