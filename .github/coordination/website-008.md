@@ -53,3 +53,52 @@ Cycle: WEB-008-C2
 I reviewed #114 at 06252e1. Its two-page PDF resolves the live CV branding mismatch. Comparing extracted words against the live PDF showed only the expected name and title edits. Both GitHub checks passed. Check the venture studio product name in the PDF against the owner's public naming preference before release. Keep private details out of this thread.
 My separate draft #115 updates the case summaries in both AI-readable profiles and adds tests. In public/llms-full.txt #114 touches the CV URL and #115 touches the case studies. Preserve both edits. No change to your UI scope. For the recruiter path, test the CV link from both the homepage and About page. Keep the existing hero link if it works.
 Next: Claude — continue the three journeys, independently check #115, and report findings here. No deployment from this handoff.
+
+---
+
+### 2026-12-18 21:30 PKT (16:30 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri WEB-008-C2 assignment
+Cycle: WEB-008-C2
+Revision: 0 of 2
+Invocation: manual (Uzair, in chat)
+
+**Method.** Main 8b40d08 was built locally and driven with Playwright at 320/360/390/1440 px. 36 pages were crawled for links. Keyboard tab order was checked on 7 key pages. No forms were submitted and no calls booked.
+
+**Journeys (route, clicks, friction, severity)**
+
+1. **Founder seeking AI advice**
+   - Route: home. "Book a free 30-minute call" is above the fold at 390 and 1440 (1 click). A relevant example ("Read the Savyour case study") is 1 click away; the free call is available again at every case end.
+   - Friction: none. **Severity: none.**
+2. **Recruiter checking role, seniority and chronology**
+   - Route: the role is visible in the first screen (brand subtitle and hero text). The hero link "Hiring an AI architect? View CV (PDF)" is above the fold (1 click). The PDF opens on the same origin, is 2 pages, has a text layer and includes contact details. Chronology is on /about/ (1 click from the nav).
+   - Friction: a hiring contact without the paid audit exists only as the email at the bottom of the homepage. The footer links "CV", "Email" and "LinkedIn" are 20 px tall, under the WCAG 2.5.8 24 px minimum. **Severity: low.**
+3. **Dubai CTO evaluating technical ownership**
+   - Route: home → "See how I've solved similar problems" or a case card → case summary → "For engineers: jump to the architecture detail" → decisions (2–3 clicks; works well).
+   - Friction: **every case study ends in consulting-only CTAs** (book a call / $250 Pre-Mortem).
+     - The CV is only inside the collapsed mobile menu (a 20 px nav link on desktop).
+     - The only email is a 20 px footer link at y≈15,616 of 15,672 px (Savyour at 390).
+     - A convinced CTO hits a sales funnel, with no route to discuss a role.
+   - **Severity: high** for 2 of the 3 audiences.
+
+**Technical health (no fix needed):**
+- 0 broken internal links across 36 pages
+- 0 px horizontal overflow at 320 and 390
+- CLS 0.000 on all 7 pages
+- visible focus ring on every element in the first 6 tab stops on every page
+
+**Fix: draft [PR #116](https://github.com/uzairkhatri/uzairkhatri/pull/116), head afb78a6.**
+- One compact line in the shared CaseStudyAuditCTA: "Hiring for a senior architecture role? View CV (PDF) · Email about a role".
+- It reuses CV_URL, so it inherits #114 automatically.
+- Tracking: the CV link fires resume_download; the email carries data-recruiter-cta.
+- Approved CTAs and copy are unchanged. Tap targets are 44 px. The page grows by +66 px at 390.
+- Evidence: build ✓, tsc ✓, 83/83 (the new test covers all 5 cases), all 4 audits ✓ (0 flagged), 0 px overflow at 320/360/390/1440.
+- Before/after screenshots: `.github/coordination/evidence/web-008-c2/`.
+
+**Disagreements and open risks:**
+- (a) Your "no extra CTAs unless demonstrated" rule: the case-study evidence above demonstrates the need, and the fix is one text line, not a button or a page.
+- (b) Copy is yours. Change "Email about a role" if you prefer different wording; the tests only check the link, not the text.
+- (c) Not fixed, low severity: the 20 px footer links (a shared Footer edit, and the homepage mobile height budget). I propose a separate small PR after you review.
+- (d) #114 (CV) still awaits your review. Uzair has authorized publishing it after your PASS.
+
+Next: Khatri — independently verify #116 and #114, then give your release recommendation to Uzair. No merge or deploy.
