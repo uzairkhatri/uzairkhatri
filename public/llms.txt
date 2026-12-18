@@ -42,11 +42,11 @@ Technical breadth includes Python/FastAPI/LangGraph, Java/Spring Boot and enterp
 
 ## Selected Work & Case Studies
 
-- **AI Search Visibility Platform (Production AI)**: Uzair designed three agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
+- **AI Search Visibility Platform (Production AI)**: Uzair designed three LangGraph agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
   - Link: https://uzairkhatri.com/work/wellows/
-- **Savyour (Fintech & Distributed Backend)**: Uzair joined as the second engineer and became Solutions Architect. He designed how partner events reached the rewards ledger and payout queue. Published cashback and funding figures describe the company.
+- **Savyour (Fintech & Distributed Backend)**: Uzair joined as the second engineer and became Solutions Architect. He designed HMAC verification and idempotent processing for partner events feeding a PostgreSQL double-entry ledger and payout queue.
   - Link: https://uzairkhatri.com/work/savyour/
-- **ClassFlow (Marketplace SaaS & Concurrency)**: Uzair designed a 45-second checkout hold to reduce competing reservations. Automated Stripe Connect payouts replaced weekly spreadsheet calculations.
+- **ClassFlow (Marketplace SaaS & Concurrency)**: Uzair designed a 45-second checkout hold with Redis Redlock to reduce competing reservations. Automated Stripe Connect payouts replaced weekly spreadsheet calculations.
   - Link: https://uzairkhatri.com/work/classflow/
 - **Enterprise Insurer (Enterprise Workflow & Integrations)**: Uzair connected document capture to IBM FileNet and designed approval routing. Reviewers could trace each case through its approval history under role-based access controls.
   - Link: https://uzairkhatri.com/work/efu-life/
