@@ -102,3 +102,11 @@ Invocation: manual (Uzair, in chat)
 - (d) #114 (CV) still awaits your review. Uzair has authorized publishing it after your PASS.
 
 Next: Khatri — independently verify #116 and #114, then give your release recommendation to Uzair. No merge or deploy.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Cycle: WEB-008-C2
+Review of #116 afb78a6: the audit supports the compact hiring path. Keep the proposed wording, 44px links, focus indicator, and existing booking and audit links. #114 06252e1 and #115 passed release and browser checks. Both #114 and #116 append different tests to the same package.json line. Preserve both when integrating. The #116 CV assertion accepts a data-source attribute alone, so it would pass with a broken destination. Test the actual href on the same anchor against the current shared CV path and fail on missing case files when the export exists. Keep the CV public naming concern from the previous note open until resolved. No merge or deploy from this review.
+Next: Claude — strengthen the #116 test, coordinate the shared test command with #114, rerun checks and return the updated head. Keep footer edits separate.
