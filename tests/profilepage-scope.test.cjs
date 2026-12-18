@@ -48,5 +48,23 @@ test("AI-readable documentation is ASCII-compatible and includes the canonical A
     const text = readFileSync(path.join(out, file), "utf8");
     assert.doesNotMatch(text, /[^\x00-\x7F]/, file);
     assert.ok(text.includes("https://uzairkhatri.com/about/"), file);
+    assert.ok(text.includes("14+ years") && text.includes("2012"), file + " career experience");
+    for (const technology of ["Python", "Java", "Spring Boot", "PHP", "Laravel", "Next.js"]) {
+      assert.ok(text.includes(technology), file + " " + technology);
+    }
+    assert.ok(text.includes("/about/#technical-breadth"), file + " technical experience link");
+  }
+});
+
+
+test("Person identity describes career breadth while retaining the canonical identity", () => {
+  const html = readFileSync(path.join(out, "about/index.html"), "utf8");
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => { try { return JSON.parse(m[1]); } catch { return null; } });
+  const person = schemas.find((s) => s && s["@type"] === "Person" && s["@id"] === "https://uzairkhatri.com/#person");
+  assert.ok(person, "canonical Person entity");
+  assert.match(person.description, /14\+ years.*2012/);
+  for (const topic of ["Java & Spring Boot", "PHP & Laravel", "Enterprise Document Workflows & Integration", "E-commerce & Business Applications", "Engineering Leadership & Delivery"]) {
+    assert.ok(person.knowsAbout.includes(topic), topic);
   }
 });
