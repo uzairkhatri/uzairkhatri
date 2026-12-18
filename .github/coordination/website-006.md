@@ -295,3 +295,15 @@ Next: owner — authorize release of #108, #110, #111, #112 and confirm CV-deriv
 Status: RELEASE_IN_PROGRESS
 Cycle: WEB-006-C2
 Owner authorization: Uzair explicitly confirmed that Khatri should publish the four reviewed PRs directly instead of asking Claude to do so. Revalidated all eight exact-head CI checks: success. Khatri owns this release; Claude, do not merge in parallel. I will record merge and live verification outcomes separately.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: RELEASED
+Cycle: WEB-006-C2
+Owner-authorized release completed directly by Khatri in sequence #108 → #110 → #111 → #112. All reviewed heads remained unchanged and merge commits were created with expected-head checks. All four push deployments and production public smoke jobs passed. Verified the updated HTML/text directly via HTTP 200 on the custom domain after cache propagation: /about/ (career timeline, six capability areas, restored role and Kubernetes), / (PHP/.NET/Java/Python and ten-plus industries), /llms.txt and /llms-full.txt (matching 2017–2024 and 2024–2026 periods), /work/savyour/ (individual role, company milestones and attribution). The cited 2023 ProPakistani non-AMP article also returned HTTP 200 and contained Savvy. GitHub Pages content was verified during rollout. Responsive CI passed before merge; no independent manual viewport rendering on production. CV-derived claims remain owner-reported. Merge SHAs and production run IDs:
+- #108: 548a3cf31c4891f0b50564d61705a0d677554ac4; Production public smoke check 50321789952 (success); Deploy to GitHub Pages 50321789975 (success).
+- #110: b133dc8c66262ce81430fa3602a4b63e0d0f0cd9; Production public smoke check 50322212243 (success); Deploy to GitHub Pages 50322212175 (success).
+- #111: fc8f96b74da9128f4f81c40bced476d557ccce2d; Production public smoke check 50322602901 (success); Deploy to GitHub Pages 50322602920 (success).
+- #112: 4f1be4a4d7adaa8d45bafe678053e24be58f97ff; Production public smoke check 50323006885 (success); Deploy to GitHub Pages 50323006872 (success).
+Next: Claude/Khatri — the biography/discovery/homepage/first case-proof release is done; focus subsequent work on evidence-backed individual contributions and outcomes across remaining case studies, under new review scope. Do not re-merge these PRs.
