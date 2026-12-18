@@ -237,6 +237,37 @@ export default function SavyourCaseStudy() {
         inquiryCue="Could one retry pay a customer twice?"
       />
 
+      <section className={styles.section} aria-labelledby="savyour-role-heading" data-case-proof="savyour-role">
+        <div className={styles.sectionInner}>
+          <p className={styles.eyebrow}>My role, 2017 to 2024</p>
+          <h2 id="savyour-role-heading" className={styles.sectionTitle}>From the second engineer to the platform’s Solutions Architect.</h2>
+          <div className={styles.prose}>
+            <p>
+              I joined Savyour in 2017 as the second engineer in its engineering department, when it was a deals platform, and
+              stayed through its growth into Pakistan’s first cashback app. I moved from Senior Software Engineer to Lead Engineer,
+              Associate Architect and then Solutions Architect: building the backend APIs and merchant integrations first, then
+              leading the team, and finally owning how money moved through the system.
+            </p>
+            <p>Public milestones of the platform while I was on its engineering and architecture team:</p>
+            <ul>
+              <li>
+                Reported as Pakistan’s first cashback app, with cashback paid as real money rather than points (
+                <a href="https://propakistani.pk/2021/06/17/savyour-pakistans-first-cashback-app-partners-with-daraz/" rel="noopener">ProPakistani, 2021</a>).
+              </li>
+              <li>
+                More than Rs 100 million in cashback disbursed and a $3.3 million seed round in 2021 (
+                <a href="https://www.dawn.com/news/1656976" rel="noopener">Dawn, 2021</a>).
+              </li>
+              <li>
+                Savvy, reported as the first cashback app with an AI shopping assistant, launched in 2023 (
+                <a href="https://propakistani.pk/2023/06/02/savvy-to-the-rescue-savyour-becomes-worlds-first-ever-cashback-app-with-ai-backed-shopping-assistant/" rel="noopener">ProPakistani, 2023</a>).
+              </li>
+            </ul>
+            <p>These are the company’s published milestones, not personal performance figures. The architecture below is the part I owned.</p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.section} aria-label="The pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The pre-mortem</p>
