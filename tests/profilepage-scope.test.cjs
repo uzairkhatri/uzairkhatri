@@ -68,3 +68,17 @@ test("Person identity describes career breadth while retaining the canonical ide
     assert.ok(person.knowsAbout.includes(topic), topic);
   }
 });
+
+test("AI-readable career timeline matches the visible About timeline", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const careerSrc = fs.readFileSync(path.join(root, "app/about/career.ts"), "utf8");
+  const start = careerSrc.indexOf("export const career");
+  const end = careerSrc.indexOf("];", start);
+  const visible = [...careerSrc.slice(start, end).matchAll(/period: "([^"]+)"/g)].map((m) => m[1].replace(/–/g, "-"));
+  for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
+    const doc = fs.readFileSync(path.join(root, file), "utf8");
+    const listed = [...doc.matchAll(/^- (Now|\d{4}(?:-\d{4})?): /gm)].map((m) => m[1]);
+    assert.deepEqual(listed, visible, file + " timeline periods must equal About timeline periods, in order");
+  }
+});

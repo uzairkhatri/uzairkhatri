@@ -18,23 +18,23 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with 14+ years of
 
 Career milestones:
 - Now: AI Solutions Architect and Technology Advisor (architecture review and production AI).
-- 2022-2026: Solutions Architect, Disrupt.com (formerly Gaditek): Savyour fintech architecture and production LLM workflows for an AI search visibility platform.
-- 2021-2023: Senior Java Developer, EFU Life and TPL Life (concurrent): IBM FileNet P8 enterprise document workflows.
-- 2020-2021: Associate Architect, Gaditek (Savyour).
-- 2017-2019: Lead Engineer, Gaditek (Savyour, Pakistan's first cashback platform); joined as the second engineer in the engineering department.
+- 2026: Contract Software Engineer on commercial software products.
+- 2024-2026: Solutions Architect, Disrupt.com: production LLM workflows for an AI search visibility platform (multi-agent orchestration, retrieval, evaluation; RFCs and ADRs).
+- 2017-2024: Disrupt.com (formerly Gaditek), Savyour, Pakistan's first cashback platform: Senior Software Engineer, Lead Engineer, Associate Architect, then Solutions Architect; joined as the second engineer in the engineering department.
+- 2021-2023: Enterprise workflow engineering for EFU Life and TPL Life (concurrent contract): IBM FileNet P8 document workflows.
 - 2016-2017: Senior PHP Developer, HHELIOS Consultants (Magento payment and shipping modules).
 - 2015-2016: Assistant Architect, Software Development, Snac Global.
-- 2012-2015: Web Developer to Senior Web Apps Developer; 40+ client websites and stores for businesses in the UK, US and Australia.
+- 2012-2016: Web Developer to Senior Web Apps Developer; 40+ client websites and stores for businesses in the UK, US, Australia and New Zealand.
 
 Additional selected work includes regulated insurance document workflows and education platforms. Earlier business applications included school administration, trading and accounts, pharmacy operations and travel-agency records. These are historical project examples, not a claim of architecture-level engagements in every sector.
 
 Technical areas:
-- Production AI: Python, FastAPI, LangGraph, Qdrant, RAG and release evaluation.
+- Production AI: Python, FastAPI, LangGraph, CrewAI, MCP, Qdrant, RAG, OpenAI, Claude and Gemini APIs, and release evaluation.
 - Distributed backend: PHP, Laravel, Lumen, Redis, PostgreSQL, queues and transaction safety.
 - Enterprise integration: Java, Spring Boot, IBM FileNet, directory-based access control and REST APIs.
 - Full-stack commerce: JavaScript, React, Next.js, WordPress, Magento, OpenCart and earlier .NET development.
-- Cloud and data: AWS, SQS, Docker, Kubernetes, MySQL, MongoDB and Redis.
-- Engineering leadership: design reviews, ADRs, RFCs, mentoring, CI/CD and automated testing.
+- Cloud and data: AWS (ECS, Lambda, SQS, ElastiCache, API Gateway, CloudWatch), Docker, Kubernetes, GCP, Firebase, MySQL, MongoDB, Cassandra and Redis.
+- Engineering leadership: team leadership, mentoring, ADRs, RFCs, design and code reviews, CI/CD and automated testing.
 
 These technologies describe career breadth across roles and projects; each selected case study documents its own scope. See the canonical biography and career evidence at https://uzairkhatri.com/about/#technical-breadth.
 
