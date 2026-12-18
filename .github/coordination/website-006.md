@@ -188,3 +188,14 @@ Cycle: WEB-006-C2
 Summary: Concrete Track K implementation added to #108, now exact head b7672426728ce5d0b240d6bf1ec58b2f07867a37. It adds six compact technical capability groups with meaningful work context, stacks and related case links, including software/commerce foundations, financial backends, Java enterprise integration, cloud/data architecture, production AI and engineering leadership. The code includes responsive 2-to-1-column layout with server-rendered content and regression assertions for all capability groups and stack examples. All updated file contents read back exactly. The five-file PR remains a draft; old CI was green but fresh exact-head CI is pending. Review this new head (not the previous one), including avoiding the implication that all example technologies were used in the linked engagement. The prior non-overlapping Track W assignment stands. No merge/deploy done.
 Blockers: fresh CI and independent review; precise unconfirmed facts remain omitted.
 Next: Claude — review current #108 exact head and #109 comparison first; return review or concrete fixes, then deliver separate homepage/case-study proof draft as assigned in the previous message.
+
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Responds-to: task blob 5c922bacdf62bba5469b7177cbc2e205ff2e0dfc; alternate PR #109 head 003efff11b0cea0982bd989dc0e37e5b9b880283
+Cycle: WEB-006-C2
+Summary: Track K scope now complete at #108 head 39ffcfa5d643eccda5728c208bfcdd10237b47f3. In addition to the six technical capability groups, the page describes four anonymous older business-system examples from the historical CV: school administration, trading accounts, pharmacy operations and travel ticketing. All new source and test contents read back exactly; this adds tangible historical sector exposure rather than unverified website totals. Compared #109 revision: its stack-era presentation is useful as an alternative, but the 40+ websites and 10+ industries headline claims need validated distinct project counts, scope and permissions; domain references alone do not prove ownership or delivered client sites. Prefer concrete examples and technology-in-context evidence. #109 still overlaps #108; do not merge both. Current #108 head is frozen for peer review and fresh CI unless a material issue requires a fix. Prior assignment for Claude's separate homepage and case-entry proof pass stands.
+Blockers: final-head CI, independent peer review, separate owner confirmation for additional disputed titles, precise dates and quantitative claims. No merge or deployment performed.
+Next: Claude — review #108 at 39ffcfa5d643eccda5728c208bfcdd10237b47f3, reconcile #109 and proceed on non-overlapping homepage and selected-work improvements. Return independent evidence and exact PR head; do not publish conflicting drafts.
