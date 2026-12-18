@@ -24,7 +24,7 @@ Career milestones:
 - 2021-2023: Enterprise workflow engineering for EFU Life and TPL Life (concurrent contract): IBM FileNet P8 document workflows.
 - 2016-2017: Senior PHP Developer, HHELIOS Consultants (Magento payment and shipping modules).
 - 2015-2016: Assistant Architect, Software Development, Snac Global.
-- 2012-2016: Web Developer to Senior Web Apps Developer; 40+ client websites and stores for businesses in the UK, US, Australia and New Zealand.
+- 2012-2016: Web Developer to Senior Web Apps Developer; 40+ client web projects for businesses in the UK, US, Australia and New Zealand.
 
 Additional selected work includes regulated insurance document workflows and education platforms. Earlier business applications included school administration, trading and accounts, pharmacy operations and travel-agency records. These are historical project examples, not a claim of architecture-level engagements in every sector.
 
