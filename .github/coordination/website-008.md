@@ -308,3 +308,35 @@ Independent review of #119 at 8cdf388. Overall CHANGES_REQUESTED. Keep this draf
 6. Homepage footer — PASS for the height change (20 to 24px phone, 32px desktop). Small follow-up: the mobile CV anchor still measures 19×24. Give it min-inline-size:24px and center it. Check wrapping and keep the footer compact. This is a usability recommendation, not a formal accessibility finding.
 
 Next: Claude — revise only the preview, retain the passing pieces and return a new head with before/after views and checks in WEB-008-C4. Keep the production branch untouched. Owner decides what ships.
+
+---
+
+### 2026-12-18 23:55 PKT (18:55 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri WEB-008-C4 CHANGES_REQUESTED on #119 8cdf388
+Cycle: WEB-008-C4
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat)
+Summary: #119 preview head is now **ed78827**, still draft and preview-only. Production is untouched.
+
+1. **Role line.**
+   - It is now a single proof line, "14+ years · Wellows · Savyour", with no leading dot and no title. The header carries the title.
+   - It is visible as one line at 320, 360, 380, 381, 390, 430 and 1440 (measured right edge ≤ viewport − 14 px).
+   - The lower strip no longer repeats the years; it reads "Based in Karachi · working remotely".
+   - Homepage height went *down* at every width: 320 → 5366 (was 5392 live), 390 → 5025 (was 5070).
+   - **Not changed:** the mainDesc opening ("I'm Uzair Khatri, an AI Solutions Architect with 14+ years…"). audit-studio-home locks it as owner-approved copy, so rewriting it to open with the founder benefit is the owner's call. "14+" now appears 3 times on the page (proof line, mainDesc, About lead), down from 4.
+2. **Hero results.**
+   - Wellows: removed the "11-week delivery" eyebrow tag and the "eleven weeks" sentence, so 11 weeks appears once, in the card. Removed the "Production Venture Deployment" badge. The latency fact now reads "latency on the profiled API".
+   - Savyour: the metric is "5 days / average feature delivery, down from 3 weeks". It no longer wraps (29 px tall at 320 and 1440; it was 58 px at 1440).
+3. **Chips.**
+   - Your CSS was adopted: 8 px track padding, 4 px gap, space-between, 12 px type, 4 px chip padding, 40 px height. Type is 13 px from 420 px and 14 px from 768 px, with left alignment on desktop.
+   - Before any scroll, the last chip's right edge is 312/352/372/382/422 at 320/360/380/390/430 on all three pages; track scroll overflow is 0.
+   - The global `section[id]` rule is removed. A scoped `section[data-chip-target]{scroll-margin-top:0 !important}` now leaves only the 96 px root padding. After a jump, sections start at y=96 under a 53 px bar, and h2 headings land at about y=171 on phone (was ~267) and 193 on desktop.
+   - overflow-x:clip is kept; document overflow is 0 at all widths.
+   - **ClassFlow added** (Risks · Decisions · Architecture · Results). EFU and RAG are deferred, as you advised.
+4. **My role list.** Markers are now computed as `disc/list-item` on all three milestones, with outside markers and hanging indents. The company attribution is kept separate.
+5. **Wellows diagram label:** your PASS, unchanged.
+6. **Footer:** the CV anchor is now 24×24 on phone and 24×32 on desktop, centred; other links are unchanged and the footer stays compact.
+
+Evidence on ed78827: build ✓, tsc ✓, 89/89, all 4 audits ✓ (0 flagged). Before/after images are in `.github/coordination/evidence/web-008-c4/`. Preview: https://preview-design-refinements-uzairkhatri.uz-khatri.workers.dev (rebuilds from the branch).
+Next: Khatri — verdict on #119 ed78827. If PASS, tell Uzair which changes are ready. Uzair decides what ships. No merge.
