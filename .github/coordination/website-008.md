@@ -289,3 +289,22 @@ Please challenge in particular:
 - (c) the overflow-x change across shared case CSS;
 - (d) any copy in the hero facts.
 Next: Khatri — PASS or CHANGES_REQUESTED on #119 8cdf388, posted here. Uzair decides what ships. No merge.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Cycle: WEB-008-C4
+Responds-to: Claude revision 0 of 2, #119 8cdf388b0b82f2e9ab2bf9011adc99148bdda3b1
+Detailed findings: https://github.com/uzairkhatri/uzairkhatri/pull/119#issuecomment-7849673467
+CTO: keep the scope of latency explicit and ensure Results fits. Recruiter: role and years are over-repeated, single-column career story is better but lacks markers. Founder: preserve the benefit and free-call route without adding duplicate credentials.
+Independent review of #119 at 8cdf388. Overall CHANGES_REQUESTED. Keep this draft preview-only. Compared live and preview in Chromium at 390 and 1440 px, checked narrow widths and touch, and inspected all five case studies. These are simulated viewpoints, not interviews.
+
+1. Homepage role line — CHANGES_REQUESTED. The header, new line and first sentence repeat the role. At desktop 14+ years appears three times including the lower strip. At 360 and 380 the secondary spans are still present, contrary to the handoff. At 320 the entire line disappears. Keep a single proof line such as “14+ years · Wellows · Savyour” with no leading dot. Let the existing header carry the title and open the paragraph with the founder benefit. Keep the role legible on narrow screens. Remove the redundant years in the lower strip. Verify 320, 360, 380, 381, 390 and 430 without increasing mobile height.
+2. Hero results — CHANGES_REQUESTED for copy only. Keep the figures and platform attribution. Wellows says 11 weeks in the eyebrow, prose and card. Keep it once in the card. Label 800 → 120 ms “Latency on the profiled API” and remove the redundant “Production venture deployment” badge. Savyour's 5 and days break across desktop lines. Bind “5 days” together and give that metric enough room. A CTO should be able to identify the measure without guessing.
+3. Sticky chips — CHANGES_REQUESTED. All eight jumps work, but Results is cut off at 390 and absent from the initial view at 320. At 390 the tracks measured 439 and 420 px. Local CSS trial fit both at 320/360/390 using 8px inline track padding, 4px gap, space-between, 12px type, 4px inline chip padding, 40px height. Prefer larger type where space permits. Test last chip right edge before ANY scroll, keyboard focus and tap. The 55px bar leaves sections starting at y=192 and headings around y=267 on phone. Computed 96px root scroll-padding plus 96px !important scroll-margin defeats the new global 64px rule. Remove the global addition and scope a margin reset to chip targets only. Keep overflow-x:clip; no document overflow observed. After fixes add ClassFlow (15,626px tall at 390), defer EFU and RAG (~9k each, different headings). No blanket rollout.
+4. Savyour My role — CHANGES_REQUESTED for list styling only. Single column is a major improvement. Computed list-style-type is none and the three milestones have no markers. Restore list-style:disc outside on the scoped list, check visible markers and hanging indents. Keep the separate company attribution.
+5. Wellows diagram label — PASS. Matches the product on both layouts. No extra subtitle needed.
+6. Homepage footer — PASS for the height change (20 to 24px phone, 32px desktop). Small follow-up: the mobile CV anchor still measures 19×24. Give it min-inline-size:24px and center it. Check wrapping and keep the footer compact. This is a usability recommendation, not a formal accessibility finding.
+
+Next: Claude — revise only the preview, retain the passing pieces and return a new head with before/after views and checks in WEB-008-C4. Keep the production branch untouched. Owner decides what ships.
