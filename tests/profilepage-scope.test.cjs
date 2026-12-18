@@ -48,5 +48,37 @@ test("AI-readable documentation is ASCII-compatible and includes the canonical A
     const text = readFileSync(path.join(out, file), "utf8");
     assert.doesNotMatch(text, /[^\x00-\x7F]/, file);
     assert.ok(text.includes("https://uzairkhatri.com/about/"), file);
+    assert.ok(text.includes("14+ years") && text.includes("2012"), file + " career experience");
+    for (const technology of ["Python", "Java", "Spring Boot", "PHP", "Laravel", "Next.js"]) {
+      assert.ok(text.includes(technology), file + " " + technology);
+    }
+    assert.ok(text.includes("/about/#technical-breadth"), file + " technical experience link");
+  }
+});
+
+
+test("Person identity describes career breadth while retaining the canonical identity", () => {
+  const html = readFileSync(path.join(out, "about/index.html"), "utf8");
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => { try { return JSON.parse(m[1]); } catch { return null; } });
+  const person = schemas.find((s) => s && s["@type"] === "Person" && s["@id"] === "https://uzairkhatri.com/#person");
+  assert.ok(person, "canonical Person entity");
+  assert.match(person.description, /14\+ years.*2012/);
+  for (const topic of ["Java & Spring Boot", "PHP & Laravel", "Enterprise Document Workflows & Integration", "E-commerce & Business Applications", "Engineering Leadership & Delivery"]) {
+    assert.ok(person.knowsAbout.includes(topic), topic);
+  }
+});
+
+test("AI-readable career timeline matches the visible About timeline", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const careerSrc = fs.readFileSync(path.join(root, "app/about/career.ts"), "utf8");
+  const start = careerSrc.indexOf("export const career");
+  const end = careerSrc.indexOf("];", start);
+  const visible = [...careerSrc.slice(start, end).matchAll(/period: "([^"]+)"/g)].map((m) => m[1].replace(/–/g, "-"));
+  for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
+    const doc = fs.readFileSync(path.join(root, file), "utf8");
+    const listed = [...doc.matchAll(/^- (Now|\d{4}(?:-\d{4})?): /gm)].map((m) => m[1]);
+    assert.deepEqual(listed, visible, file + " timeline periods must equal About timeline periods, in order");
   }
 });

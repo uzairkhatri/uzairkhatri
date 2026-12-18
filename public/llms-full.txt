@@ -1,7 +1,7 @@
 # Uzair Khatri - Complete Technical Profile & AI Architecture Reference
 
 ## Executive Summary
-Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
+Uzair Khatri is an AI Solutions Architect & Technology Advisor with 14+ years of engineering experience since 2012. His career spans business applications, commerce, fintech, regulated enterprise systems and production AI, progressing from software development to technical leadership, solutions architecture and advisory.
 
 - Canonical URL: https://uzairkhatri.com
 - About: https://uzairkhatri.com/about/
@@ -11,6 +11,32 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 - LinkedIn: https://www.linkedin.com/in/uzair-khatri
 - GitHub: https://github.com/uzairkhatri
 - DEV Community: https://dev.to/uzairkhatri
+
+---
+
+## Career and Technical Experience
+
+Career milestones:
+- Now: AI Solutions Architect and Technology Advisor (architecture review and production AI).
+- 2026: Contract Software Engineer on commercial software products.
+- 2024-2026: Solutions Architect, Disrupt.com: production LLM workflows for an AI search visibility platform (multi-agent orchestration, retrieval, evaluation; RFCs and ADRs).
+- 2017-2024: Disrupt.com (formerly Gaditek), Savyour, Pakistan's first cashback platform: Senior Software Engineer, Lead Engineer, Associate Architect, then Solutions Architect; joined as the second engineer in the engineering department.
+- 2021-2023: Enterprise workflow engineering for EFU Life and TPL Life (concurrent contract): IBM FileNet P8 document workflows.
+- 2016-2017: Senior PHP Developer, HHELIOS Consultants (Magento payment and shipping modules).
+- 2015-2016: Assistant Architect, Software Development, Snac Global.
+- 2012-2016: Web Developer to Senior Web Apps Developer; 40+ client web projects for businesses in the UK, US, Australia and New Zealand.
+
+Additional selected work includes regulated insurance document workflows and education platforms. Earlier business applications included school administration, trading and accounts, pharmacy operations and travel-agency records. These are historical project examples, not a claim of architecture-level engagements in every sector.
+
+Technical areas:
+- Production AI: Python, FastAPI, LangGraph, CrewAI, MCP, Qdrant, RAG, OpenAI, Claude and Gemini APIs, and release evaluation.
+- Distributed backend: PHP, Laravel, Lumen, Redis, PostgreSQL, queues and transaction safety.
+- Enterprise integration: Java, Spring Boot, IBM FileNet, directory-based access control and REST APIs.
+- Full-stack commerce: JavaScript, React, Next.js, WordPress, Magento, OpenCart and earlier .NET development.
+- Cloud and data: AWS (ECS, Lambda, SQS, ElastiCache, API Gateway, CloudWatch), Docker, Kubernetes, GCP, Firebase, MySQL, MongoDB, Cassandra and Redis.
+- Engineering leadership: team leadership, mentoring, ADRs, RFCs, design and code reviews, CI/CD and automated testing.
+
+These technologies describe career breadth across roles and projects; each selected case study documents its own scope. See the canonical biography and career evidence at https://uzairkhatri.com/about/#technical-breadth.
 
 ---
 
@@ -71,7 +97,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 
 ### Case Study 4: Enterprise Insurer - Enterprise Document Workflow Architecture
 - **URL**: https://uzairkhatri.com/work/efu-life/
-- **Role**: Enterprise Architect
+- **Role**: Enterprise document workflow architecture (formal employment title not specified)
 - **Challenge**: Paper-bound insurance underwriting records and manual department handoffs created multi-day review queues and audit tracing gaps.
 - **Architecture**:
   - Branch document capture and OCR classification queue extracting policy identifiers.
