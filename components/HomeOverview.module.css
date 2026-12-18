@@ -82,3 +82,5 @@
  .service p{max-width:none}
  .footer{padding-block:1rem}
 }
+.footer nav a{display:inline-flex;align-items:center;min-height:32px}
+@media(max-width:640px){.footer nav{gap:.25rem 1rem}.footer nav a{min-height:24px}}

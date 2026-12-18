@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
 import CaseSummary from "@/components/CaseSummary";
+import CaseSectionNav from "@/components/CaseSectionNav";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -234,9 +235,9 @@ export default function AiSearchVisibilityCaseStudy() {
               Prototype to live business system in eleven weeks.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>Agent-level</strong> failure isolation</span>
-              <span><strong>Schema-checked</strong> agent outputs</span>
-              <span><strong>Token quotas</strong> and cycle limits</span>
+              <span><strong>11 weeks</strong> prototype to live system</span>
+              <span><strong>80%</strong> of manual workflow steps removed</span>
+              <span><strong>800 → 120 ms</strong> on the profiled API</span>
             </div>
             <p className={styles.heroLive}>
               <span className={styles.tag} style={{ borderColor: "rgba(212, 170, 103, 0.4)", color: "#d4aa67" }}>
@@ -248,6 +249,8 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </header>
 
+      <CaseSectionNav sections={[{ id: "problem", label: "Problem" }, { id: "decisions", label: "Decisions" }, { id: "architecture", label: "Architecture" }, { id: "results", label: "Results" }]} />
+
       <CaseSummary
         risk="Analysts repeated the same prompts across AI search engines each week and logged brand mentions in spreadsheets. A stalled request could hold up an entire audit."
         built="I split citation monitoring, technical audits and drafting into three agents. I gave them a shared evidence store and moved long-running work into queues."
@@ -255,7 +258,7 @@ export default function AiSearchVisibilityCaseStudy() {
         showOutcome
       />
 
-      <section className={styles.section} aria-label="The problem">
+      <section id="problem" className={styles.section} aria-label="The problem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>01 / Commercial Context &amp; The Problem</p>
           <h2 className={styles.sectionTitle}>
@@ -349,7 +352,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.sectionDark} aria-label="Architecture decisions">
+      <section id="decisions" className={styles.sectionDark} aria-label="Architecture decisions">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Architecture decisions</p>
           <h2 className={styles.sectionTitleLight}>
@@ -381,7 +384,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="System architecture">
+      <section id="architecture" className={styles.section} aria-label="System architecture">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>System architecture</p>
           <h2 className={styles.sectionTitle}>How the agents connect.</h2>
@@ -492,7 +495,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="Outcomes">
+      <section id="results" className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>What the architecture delivered.</h2>

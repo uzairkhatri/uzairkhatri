@@ -15,7 +15,7 @@ type ProjectVisualProps = {
 
 const visualData = {
   wellows: {
-    brand: "AI Search Platform",
+    brand: "Wellows",
     title: "Orchestration Pipeline & Guardrails",
     metric: "3 agents active",
     tabs: ["LangGraph Routing", "LlamaGuard", "LLM Evaluation Loop"]
