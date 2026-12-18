@@ -1,5 +1,5 @@
 import styles from "./CaseStudyAuditCTA.module.css";
-import { BOOKING_URL, withBasePath } from "./siteLinks";
+import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 
 interface CaseStudyAuditCTAProps {
   title?: string;
@@ -44,6 +44,22 @@ export default function CaseStudyAuditCTA({
           <span>Explore $250 Architecture Pre-Mortem</span>
         </a>
       </div>
+
+      <p className={styles.hiringLine} data-case-hiring-path="">
+        <span>Hiring for a senior architecture role?</span>{" "}
+        <a href={CV_URL} className={styles.hiringLink} data-source="case_study_hiring_cv">
+          View CV (PDF)
+        </a>
+        <span aria-hidden="true" className={styles.hiringSep}>·</span>
+        <a
+          href="mailto:hello@uzairkhatri.com?subject=Senior%20architecture%20role"
+          className={styles.hiringLink}
+          data-source="case_study_hiring_email"
+          data-recruiter-cta="case_study_hiring_email"
+        >
+          Email about a role
+        </a>
+      </p>
 
       <div className={styles.trustList}>
         <div className={styles.trustItem}>
