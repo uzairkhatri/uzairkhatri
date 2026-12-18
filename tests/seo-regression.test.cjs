@@ -87,3 +87,20 @@ test("SEO regression: robots.txt, llms.txt, and llms-full.txt expose discovery p
     assert.ok(llmsFull.includes(u), `llms-full.txt missing ${u}`);
   }
 });
+
+test("About and case studies have page-specific search and sharing metadata", () => {
+  for (const slug of ["about", "case-studies"]) {
+    const html = readFileSync(path.join(OUT, slug, "index.html"), "utf8");
+    const tags = html.match(/<meta\b[^>]*>/gi) || [];
+    const meta = (name) => tags.find(t => t.includes('="' + name + '"'))?.match(/content="([^"]+)"/)?.[1];
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1] || "";
+    assert.equal((title.match(/Uzair Khatri/g) || []).length, 1, slug);
+    for (const prefix of ["og", "twitter"]) {
+      assert.ok(meta(prefix + ":title")?.includes("Uzair Khatri"), slug);
+      assert.equal(meta(prefix + ":description"), meta("description"), slug);
+      const image = new URL(meta(prefix + ":image"));
+      assert.ok(existsSync(path.join(OUT, image.pathname)), image.pathname);
+    }
+    if (slug === "about") assert.ok(meta("description").includes("14+ years"));
+  }
+});
