@@ -68,13 +68,22 @@ export const selectedProjects: CareerStep[] = [
       "Moved paper-based insurance approval chains into digital workflows: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
     link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
   },
+  {
+    period: "Earlier work",
+    role: "Business applications & operations software",
+    where: "Selected historical desktop projects",
+    summary:
+      "Earlier project work included school administration software for accounts, inventory, reporting and notifications; trading software for sales, purchases and ledgers; pharmacy medicine inventory and transaction reporting; and travel-agency ticketing and customer records. These were business applications, not new flagship architecture case studies.",
+  },
 ];
 
 export const industries: { name: string; href?: string }[] = [
   { name: "Fintech & payments", href: "/work/savyour/" },
   { name: "Insurance & enterprise workflows", href: "/work/efu-life/" },
   { name: "Marketplaces & e-commerce" },
-  { name: "Business applications & operations" },
+  { name: "Trading & business operations" },
+  { name: "Pharmacy operations" },
+  { name: "Travel services" },
   { name: "Education platforms", href: "/work/classflow/" },
   { name: "Production AI & RAG", href: "/work/production-rag/" },
 ];
