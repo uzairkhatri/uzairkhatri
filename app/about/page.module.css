@@ -22,3 +22,9 @@
 .capabilityTitle{margin:0;color:#f2f1eb;font-size:1.08rem;line-height:1.35}
 .capabilityTools{margin:.5rem 0 .75rem;color:#e0bb80;font-size:.84rem;line-height:1.6;overflow-wrap:anywhere}
 @media (max-width:640px){.capabilities{grid-template-columns:1fr;gap:.7rem}.capability{padding:1rem}}
+.highlights{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.highlights li{border:1px solid #cfc1a733;border-radius:10px;padding:1rem 1.1rem;display:grid;gap:.35rem;align-content:start}
+.highlights strong{color:#e0bb80;font-size:2rem;line-height:1}
+.highlights span{color:#b6c0c3;font-size:.9rem;line-height:1.45}
+@media (max-width:900px){.highlights{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.highlights{gap:.6rem}.highlights li{padding:.85rem}.highlights strong{font-size:1.6rem}.highlights span{font-size:.82rem}}

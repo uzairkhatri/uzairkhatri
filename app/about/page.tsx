@@ -5,7 +5,7 @@ import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import { BreadcrumbJsonLd, ProfilePageJsonLd } from "@/components/JsonLd";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
-import { career, industries, selectedProjects, technicalBreadth, type CareerStep } from "./career";
+import { career, highlights, industries, selectedProjects, technicalBreadth, type CareerStep } from "./career";
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
@@ -68,6 +68,19 @@ export default function AboutPage() {
         </div>
       </header>
 
+      <section className={styles.section} aria-label="Experience at a glance">
+        <div className={styles.sectionInner}>
+          <ul className={own.highlights}>
+            {highlights.map((h) => (
+              <li key={h.label}>
+                <strong>{h.value}</strong>
+                <span>{h.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="career-heading">
         <div className={styles.sectionInner}>
           <h2 id="career-heading" className={styles.sectionTitle}>14+ years: from engineer to architect.</h2>
@@ -107,7 +120,7 @@ export default function AboutPage() {
       <section className={styles.section} aria-labelledby="industries-heading">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Industries</p>
-          <h2 id="industries-heading" className={styles.sectionTitle}>Where this experience comes from.</h2>
+          <h2 id="industries-heading" className={styles.sectionTitle}>Twelve industries, one habit: own how the system behaves.</h2>
           <ul className={own.industries}>
             {industries.map((i) => (
               <li key={i.name}>{i.href ? <a href={withBasePath(i.href)}>{i.name}</a> : i.name}</li>
