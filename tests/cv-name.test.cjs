@@ -12,6 +12,8 @@ test("public CV uses the name Uzair Khatri; the legacy URL serves the same file"
   try { text = execFileSync("pdftotext", [pub("Uzair-Khatri-AI-Solutions-Architect-CV.pdf"), "-"]).toString(); } catch { return; }
   assert.match(text, /UZAIR KHATRI/);
   assert.doesNotMatch(text, /UZAIR IQBAL|Uzair Iqbal/);
+  assert.doesNotMatch(text, /purchase value|PKR/i, "no internal daily purchase value in the public CV");
+  assert.match(text, /Wellows — AI Search Visibility & Generative Engine Optimization \(GEO\) Platform/);
 });
 test("site links point to the new CV file name", () => {
   const src = readFileSync(path.join(__dirname, "..", "components", "siteLinks.ts"), "utf8");
