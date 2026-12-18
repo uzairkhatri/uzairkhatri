@@ -28,6 +28,14 @@ test("About/career page renders server-side content, canonical, breadcrumb and l
   }
   assert.match(html, /I started building software in 2012/);
   assert.match(html, /Selected projects across other industries/);
+  assert.match(html, /id="technical-breadth"/);
+  for (const title of ["Production AI &amp; agent architecture", "Distributed backends &amp; financial systems", "Enterprise applications &amp; integration", "Full-stack web &amp; commerce platforms", "Cloud infrastructure &amp; data platforms", "Engineering leadership &amp; delivery"]) {
+    assert.ok(html.includes(title), "technical capability: " + title);
+  }
+  assert.ok((html.match(/<li class="[^"]*capability/g) || []).length === 6, "six technical capabilities rendered");
+  for (const stack of ["Python", "Laravel", "Spring Boot", "IBM FileNet", "React/Next.js", "Magento", "Kubernetes"]) {
+    assert.ok(html.includes(stack), "technology examples visible: " + stack);
+  }
   // Privacy: nothing from historical resumes beyond public-safe text.
   assert.doesNotMatch(html, /\b\d{5}-\d{7}-\d\b|uzairiq@|\+92\s?3\d{2}/i);
   const home = readFileSync(out("index.html"), "utf8");
