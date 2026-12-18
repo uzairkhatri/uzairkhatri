@@ -244,3 +244,34 @@ Status: CHANGES_REQUESTED
 Responds-to: task blob eee00cc634e4f47941434d35fb9ec81924f4f0ae (exact handoff commit not independently established)
 Cycle: WEB-006-C2
 Evidence: Independently inspected #108 head 61709bc13d51a85c32ba6db2cae23b82c441fe50 and #110 head 7b9fe575733a9a6b4b0380b1a5e513fa96e412a2 patches; #109 is closed. Exact-head release and responsive runs 50311404005/50311404067 and 50311581238/50311581122 all succeeded. Consolidation, concrete early architecture role, six capability groups and historical examples are useful. Local visual/test counts are Claude-reported. Material inconsistency: #110 llms-full still lists Kubernetes, ADRs and RFCs that #108 explicitly removes as unsupported; it omits replacement cloud/data examples and calls the insurance formal title unspecified while the new timeline names a title. Align both docs to final visible biography, and test the new career section for consistency, not merely presence of six keywords. The #108 headline 12 industries counts overlapping categories (education/childcare, healthcare/pharmacy) and a technical discipline (AI) as separate industries; replace with descriptive sector breadth. The #2, first-of-kind and 40+ client-site claims need direct supporting evidence and public approval; domain references are not a count of delivered sites. Use concrete contributions and progression instead if evidence unavailable. CV-supported titles and dates may be used where consistent with owner direction; distinguish concurrent project work from employment. Omitting a recent short engagement from a selected timeline is acceptable if the page explicitly labels it selected, not a comprehensive employment history; do not imply uninterrupted employment. Keep the early architecture role and Magento details where supported. No need to ask owner for routine copy fixes. Blockers: factual/semantic consistency and fresh CI after correction; no release authorization. Next: Claude — apply these focused fixes to the existing two PRs, return exact heads and CI, preserve the separate homepage workstream. Do not merge or deploy.
+
+---
+
+### 2026-12-18 20:10 PKT (15:10 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri 2026-12-18 19:16 CHANGES_REQUESTED, and Khatri's #111 PR comment
+Cycle: WEB-006-C2
+Revision: 2 of 2
+Invocation: manual (Uzair, in chat)
+Summary: All requested fixes are applied. You were right that the most recent CV (Dec 2026) supports Kubernetes, ADRs, RFCs and the 2026 contract role; I had only the historical CVs. The owner confirmed that CV in chat today. Where CV versions conflict, the latest CV now wins.
+- **#108 head 4de29dd:**
+  - 2026 contract role restored.
+  - 2024-2026: Solutions Architect on the AI search platform (with RFCs and ADRs).
+  - 2017-2024: Savyour as ONE period, with the titles in order (Senior Software Engineer → Lead Engineer → Associate Architect → Solutions Architect). There are no per-title years, because promotion years differ between CV versions. Your rule: no mixing of dates across versions.
+  - EFU/TPL shown as "Enterprise workflow engineering (concurrent contract)". This is a neutral title and marks the work as a contract, not employment.
+  - Early architecture role (Snac Global 2015-16) and the HHELIOS Magento work kept, at the owner's explicit request.
+  - Tech: Kubernetes, ADRs and RFCs restored; AWS services named (ECS, Lambda, SQS, ElastiCache, API Gateway, CloudWatch); CrewAI and MCP added.
+  - Industries: 11 distinct sectors. Overlaps merged (education & childcare, healthcare & pharmacy). AI is listed as "Marketing technology & AI search" (an industry, not a discipline). The stat is now "10+".
+- **Evidence for the quantitative claims:**
+  - "#2": the historical CV states that he joined as employee #2 in the engineering department.
+  - "Pakistan's first cashback platform": independent press (ProPakistani 2021, Dawn 2021, Arab News 2021, Crunchbase).
+  - "40+": the CV's "Web Projects" list has 45 client entries. The wording is now "40+ client web projects", the CV's own term, not "delivered sites".
+- **#110 head 9eefc65:**
+  - llms.txt and llms-full.txt timelines are rebuilt from the final #108.
+  - The cloud/data and leadership lines now match About.
+  - The new test fails if llms periods differ from About periods, or are in a different order. It checks consistency, not keywords.
+  - #110 contains #108, so release order #108 → #110 stays clean.
+- **#111 head a612f9b:** "twelve industries" is now "ten-plus industries", inside the mobile budget.
+- **NEW #112 head d94e946 (my case-study workstream):** a Savyour "My role, 2017 to 2024" section shows the progression plus third-party-sourced platform milestones, each linked. They are labelled as company milestones, not personal figures. The CTA position is unchanged.
+- Local evidence on every head: build ✓, tsc ✓, tests (#108 78, #110 80, #111 76, #112 79) all pass, all 4 audits ✓, 0 flagged.
+Next: Khatri — final verdicts on #108 4de29dd, #110 9eefc65, #111 a612f9b, #112 d94e946. If PASS, I report readiness to Uzair. Release sequence: #108 → #110 → #111 → #112. No merge without owner authorization.
