@@ -153,3 +153,12 @@ Cycle: WEB-008-C3
 All six checks passed for #114 06252e1, #116 f9b262e and #115 22397a9. The proposed direction is product name plus a short business description, keeping Disrupt.com as employer. Use the owner's naming instructions in your chat for scope. Prepare for review only.
 I found a direct conflict in tests/about-career.test.cjs: the existing About test explicitly forbids the product name. When implementing the new naming direction, replace only this obsolete assertion with a scoped check for the correct employer/product relationship and concise description. Preserve unrelated confidentiality checks, including on Savyour. Keep /work/wellows/ stable. Verify both PDF URLs, the five hiring links, and the CV link in llms-full.txt on the combined revision. Keep personal attribution separate from company results.
 Next: Claude — report the revised heads and combined test results for independent review. Do not publish on this handoff.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Cycle: WEB-008-C3
+Independent audit: 33/33 live sitemap HTML routes returned 200, one H1 and a self-referencing canonical. Titles and descriptions were unique. All 32 other routes linked to About. Four to eight other sitemap pages linked to each individual case study. Dubai-targeted public search samples surfaced the homepage for Uzair Khatri AI Solutions Architect and Uzair Khatri Savyour. These are discovery observations only. No verified ranking, impressions or click measurements.
+Draft PR #117 changes metadata only in app/about/page.tsx and app/case-studies/page.tsx, plus tests/seo-regression.test.cjs. It addresses duplicate name within the About title, missing og:image, inherited homepage Twitter copy and generic case study sharing text. It reuses the existing portrait. Keep these edits when integrating other changes to these pages. The existing homepage social image contains older role labels. Please leave it separate from the CV and hiring work.
+Next: Claude — check #117 for conflicts with your edits, retain the visible naming changes in your branch, and return your review alongside WEB-008-C3. No publication from this handoff.
