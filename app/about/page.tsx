@@ -5,7 +5,7 @@ import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import { BreadcrumbJsonLd, ProfilePageJsonLd } from "@/components/JsonLd";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
-import { career, industries } from "./career";
+import { career, industries, highlights, stackEras } from "./career";
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
@@ -48,6 +48,19 @@ export default function AboutPage() {
         </div>
       </header>
 
+      <section className={styles.section} aria-label="Experience at a glance">
+        <div className={styles.sectionInner}>
+          <ul className={own.highlights}>
+            {highlights.map((h) => (
+              <li key={h.label}>
+                <strong>{h.value}</strong>
+                <span>{h.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="career-heading">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Career · 2012 to now</p>
@@ -70,10 +83,30 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className={styles.section} aria-labelledby="stack-heading">
+        <div className={styles.sectionInner}>
+          <p className={styles.eyebrow}>Stack</p>
+          <h2 id="stack-heading" className={styles.sectionTitle}>Fourteen years, three generations of stack.</h2>
+          <div className={own.eras}>
+            {stackEras.map((era) => (
+              <div className={own.era} key={era.period}>
+                <p className={own.period}>{era.period}</p>
+                <h3 className={own.role}>{era.title}</h3>
+                <ul className={own.industries}>
+                  {era.tech.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="industries-heading">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Industries</p>
-          <h2 id="industries-heading" className={styles.sectionTitle}>Where this experience comes from.</h2>
+          <h2 id="industries-heading" className={styles.sectionTitle}>More than ten industries, one habit: own how the system behaves.</h2>
           <ul className={own.industries}>
             {industries.map((i) => (
               <li key={i.name}>{i.href ? <a href={withBasePath(i.href)}>{i.name}</a> : i.name}</li>

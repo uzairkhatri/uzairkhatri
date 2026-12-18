@@ -25,9 +25,9 @@ export const career: CareerStep[] = [
   {
     period: "2022 – 2026",
     role: "Solutions Architect",
-    where: "Disrupt.com (formerly Gaditek) · Savyour and Wellows",
+    where: "Disrupt.com (formerly Gaditek) · Savyour and an AI search visibility platform",
     summary:
-      "Architecture for Savyour's busiest sale days (idempotent partner webhooks, a double-entry rewards ledger, sale-day caching, a payout queue with operator escalation) and for Wellows, an AI search visibility platform that replaced weekly manual prompt research with LLM search monitoring.",
+      "Architecture for Savyour's busiest sale days (idempotent partner webhooks, a double-entry rewards ledger, sale-day caching, a payout queue with operator escalation) and for an AI search visibility platform that replaced weekly manual prompt research with LLM search monitoring.",
     link: { href: "/work/savyour/", label: "Savyour case study" },
   },
   {
@@ -74,10 +74,41 @@ export const career: CareerStep[] = [
   },
 ];
 
+export const highlights: { value: string; label: string }[] = [
+  { value: "14+", label: "years shipping production software, 2012 to now" },
+  { value: "10+", label: "industries, from fintech and insurance to healthcare and logistics" },
+  { value: "40+", label: "client websites and stores for businesses in the UK, US and Australia" },
+  { value: "3", label: "eras of stack: web and commerce, platforms and enterprise, cloud and AI" },
+];
+
+export const stackEras: { period: string; title: string; tech: string[] }[] = [
+  {
+    period: "2022 – now",
+    title: "Cloud, data and production AI",
+    tech: ["Python", "FastAPI", "Java Spring Boot", "AWS", "LangGraph", "CrewAI", "RAG pipelines", "OpenSearch", "OpenAI, Claude and Gemini APIs", "Evaluation in CI"],
+  },
+  {
+    period: "2016 – 2021",
+    title: "Platforms, fintech and enterprise",
+    tech: ["Laravel and Lumen", "Java", "IBM FileNet P8", "MySQL", "SQL Server", "MongoDB", "Redis", "Cassandra", "GCP and Firebase", "Docker", "Twilio and SendGrid"],
+  },
+  {
+    period: "2012 – 2016",
+    title: "Web, CMS and e-commerce",
+    tech: ["PHP", "CodeIgniter, Yii and CakePHP", "WordPress, Drupal and Joomla", "Magento and OpenCart", "ASP.NET and C#", "JavaScript and jQuery", "Payment and shipping modules"],
+  },
+];
+
 export const industries: { name: string; href?: string }[] = [
-  { name: "Fintech & payments", href: "/work/savyour/" },
-  { name: "Insurance & enterprise workflows", href: "/work/efu-life/" },
-  { name: "Marketplaces & e-commerce" },
-  { name: "Education platforms", href: "/work/classflow/" },
+  { name: "Fintech, payments & cashback", href: "/work/savyour/" },
+  { name: "Life insurance & enterprise workflows", href: "/work/efu-life/" },
+  { name: "Education & tutoring", href: "/work/classflow/" },
   { name: "Production AI & RAG", href: "/work/production-rag/" },
+  { name: "E-commerce & retail" },
+  { name: "Healthcare & clinics" },
+  { name: "Logistics & transportation" },
+  { name: "Childcare & schools" },
+  { name: "Travel" },
+  { name: "Professional services" },
+  { name: "Sports & community organisations" },
 ];
