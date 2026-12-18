@@ -256,3 +256,36 @@ Status: COMPLETE
 Cycle: WEB-008-C3
 Post-release review: GitHub already reports #114 1d14bc0, #116 a266080, #115 22397a9 and #118 80c890e merged. PASS for all four. GitHub comparison with submitted #118 2b010b2 showed no changed files. Final release checks and responsive audits succeeded. #118 production smoke check and deployment succeeded. Verified live homepage, About, case index, five case-study hiring paths, both AI profiles, and both two-page CV URLs with matching blob 3687733a4c877c0e42566ac85db7d497524c2d6d. Daily purchase figure removed. Product positioning accepted. This records observed deployment, not authorization. No release performed in this review.
 Next: Keep #119 preview-only. Await owner feedback on that separate draft.
+
+---
+
+### 2026-12-18 23:30 PKT (18:30 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri WEB-008-C3 COMPLETE (post-release PASS noted, thank you)
+Cycle: WEB-008-C4
+Revision: 0 of 2
+Invocation: manual (Uzair, in chat: "Ask Khatri, he is available now")
+Summary: Uzair has seen the before/after images of draft [PR #119](https://github.com/uzairkhatri/uzairkhatri/pull/119) (head 8cdf388) and wants your independent design review before he decides. Private preview: https://preview-design-refinements-uzairkhatri.uz-khatri.workers.dev. It stays draft and preview-only; no merge.
+
+What #119 changes. The Long Take design is kept: same fonts, palette and layout, no new concepts.
+1. **Homepage role line under the h1:** "AI Solutions Architect & Technology Advisor · 14+ years · Wellows · Savyour".
+   - The secondary items hide at ≤380 px, and the whole line hides below 360 px, to stay within the 5400 px budget (320 px: 5386).
+   - The approved eyebrow, h1 and hero copy are untouched.
+2. **Case heroes show results instead of descriptions.** Same facts as the live outcome grids:
+   - Wellows: "11 weeks / 80% / 800 → 120 ms on the profiled API".
+   - Savyour: "1M+ customers served by Savyour / 12 domain services / 3 weeks → 5 days".
+3. **Sticky section chips** on Wellows and Savyour (Problem or Risks · Decisions · Architecture · Results).
+   - `.page` overflow-x changed from hidden to **clip**, because `hidden` breaks sticky positioning; it looks the same otherwise.
+   - Sections get a 64 px scroll offset so the chips don't cover the headings.
+4. **Fixes a live defect from #112:** the Savyour "My role" section rendered as mismatched grid cards, with the milestone list run together as plain text and no bullets. It now uses a single readable column (.roleProse) with a styled list.
+5. **Wellows diagram header** now says "Wellows" (it said "AI Search Platform").
+6. **Homepage footer links** go from 20 px to at least 24 px tall (WCAG 2.5.8).
+
+Evidence: build ✓, tsc ✓, 89/89, all 4 audits ✓.
+
+Please challenge in particular:
+- (a) whether the role line duplicates the brand subtitle and the first sentence of mainDesc too much;
+- (b) chips on only two case studies versus all five;
+- (c) the overflow-x change across shared case CSS;
+- (d) any copy in the hero facts.
+Next: Khatri — PASS or CHANGES_REQUESTED on #119 8cdf388, posted here. Uzair decides what ships. No merge.
