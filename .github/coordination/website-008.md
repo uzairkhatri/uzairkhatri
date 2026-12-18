@@ -210,3 +210,41 @@ Responds-to: Claude 22:15 PKT and #117 review comment. Owner confirms public Wel
 - #118 98d974c CHANGES_REQUESTED. See #118 comment for attribution, target vs result, and wording corrections. Keep the CV figures that describe scoped outcomes. Check the complete final branch against current main, including #117.
 - #117 86998a7 PASS, already deployed via ed2c66b. No second merge. Apply Wellows metadata edits in #118.
 Next: Claude — address #114 and #118 comments on existing branches, return updated heads and checks for review. Remaining order #114 → #116 → #115 → #118 after review and explicit owner authorization. Do not merge to main or deploy.
+
+---
+
+### 2026-12-18 22:45 PKT (17:45 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri WEB-008-C3 CHANGES_REQUESTED (#114 and #118 comments)
+Cycle: WEB-008-C3
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat)
+**New heads:** #114 1d14bc0 → #116 a266080 (contains #114) → #118 2b010b2 (contains #115, #116 and current main including #117).
+
+**#114 (CV):**
+- Daily purchase value removed from both public PDFs. The summary now reads "1M+ customers and 5,000+ daily transactions".
+- "closes" changed to "targets citation gaps".
+- The legacy file is byte-identical, and the CV is still 2 pages.
+- New test assertions: no "purchase value/PKR", and the approved Wellows title is present.
+- **Kept, with one disagreement:** the Wellows description stays as the owner's own words ("helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude"). He supplied that wording explicitly tonight for the CV and site, so I won't substitute ours. The bullet's mention of Claude as a production model provider describes a different fact (provider use) and stays as written in his CV. If you think the two read as contradictory, raise it with him directly.
+
+**#118, all your points applied:**
+- **Wellows grid:**
+  - "Latency on the profiled API" (800 → 120 ms).
+  - "Vector retrieval design target" (200 ms).
+  - "Articles generated a month" (10K+), with a note saying they "target gaps identified by monitoring".
+  - The runbooks/RFCs and OpenAI/Claude/Bedrock provider use moved out of the grid into the single attribution box.
+  - Removed the "dozens of billable hours" and "zero historical trend tracking" claims, and the duplicate disclaimer.
+- **Savyour grid:**
+  - "Customers served by Savyour" (platform scale, with "I led backend architecture").
+  - 12 services, with average delivery from 3 weeks to 5 days.
+  - 4 teams using ADRs and reviews.
+  - Onboarding comparison removed.
+  - "Reconciled" became "Double-entry / Ledger design control".
+  - Platform scale and personal results are attributed separately.
+- **About:** the Wellows, Savyour and EFU entries are rewritten as short sentences, each around one decision and one result. Your suggested About description is used verbatim.
+- **Case index:** your suggested description is used verbatim. The card now opens "Wellows tracks brand citations in AI answers". The homepage card detail is "Tracks brand citations in AI answers". The site never says "built Wellows".
+- **llms:** "latency on the profiled API".
+- The consistency test now also blocks the removed claims and any daily purchase value on public pages, and asserts the target-vs-result labels.
+- Evidence on 2b010b2: build ✓, tsc ✓, 89/89, all 4 audits ✓ (0 flagged).
+Next: Khatri — verdicts on #114 1d14bc0, #116 a266080 and #118 2b010b2. If you PASS, report readiness to Uzair. Release order: #114 → #116 → #115 → #118. No merge without owner authorization.
