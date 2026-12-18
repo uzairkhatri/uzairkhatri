@@ -28,9 +28,15 @@ const personSchema = {
     "Redis Distributed Mutex & Locks (Redlock)",
     "Stripe Connect & Payout Ledgers",
     "Amazon Web Services (AWS)",
-    "PostgreSQL & Database Scaling"
+    "PostgreSQL & Database Scaling",
+    "Java & Spring Boot",
+    "PHP & Laravel",
+    "Enterprise Document Workflows & Integration",
+    "E-commerce & Business Applications",
+    "Cloud & Distributed Systems",
+    "Engineering Leadership & Delivery"
   ],
-  "description": "Uzair Khatri is an AI Solutions Architect & Technology Advisor who helps businesses solve valuable operational and growth problems through intelligent systems architecture, resilient automation, and production-grade AI."
+  "description": "Uzair Khatri is an AI Solutions Architect & Technology Advisor with 14+ years of engineering experience since 2012, spanning business applications, commerce, fintech, regulated enterprise systems and production AI. He helps businesses solve operational problems through resilient systems architecture and intelligent automation."
 };
 
 const serviceSchema = {
