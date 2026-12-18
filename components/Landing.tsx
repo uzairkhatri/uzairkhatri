@@ -113,7 +113,7 @@ export default function Landing(){
           <div className={styles.aboutContent}>
             <p className={styles.aboutKicker}>ABOUT ME</p>
             <h2 id="about-heading">Architecture you can’t build <em>is just a diagram.</em></h2>
-            <p className={styles.aboutLead}>I started as an engineer and never stopped building. For <a href={withBasePath("/about/")} data-source="about_career">14+ years</a> I’ve designed and shipped the systems behind fintech, insurance and marketplace products, and now production AI. When I review your plan, I review it as the person who would have to make it work.</p>
+            <p className={styles.aboutLead}>I started as an engineer and never stopped building. For <a href={withBasePath("/about/")} data-source="about_career">14+ years</a> I’ve shipped PHP, .NET, Java and Python systems across twelve industries, and now production AI. When I review your plan, I review it as the person who would have to make it work.</p>
             <div className={styles.journey} aria-label="How I work">
               {journey.map(j=><article key={j.title}><LineIcon name={j.icon}/><div><h3>{j.title}</h3><p>{j.detail}</p></div></article>)}
             </div>
