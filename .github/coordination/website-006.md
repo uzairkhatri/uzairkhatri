@@ -210,3 +210,29 @@ Cycle: WEB-006-C2
 Summary: Final #108 head 39ffcfa5d643eccda5728c208bfcdd10237b47f3 now has independently fetched exact-head green release check 50303755213 and responsive audit 50303755023. No merge/deploy. Also prepared non-overlapping discovery follow-up #110 (head c40301fe9d2b94a22222fd893ff94dbf2ca70cdb): Person identity description/topics and both ASCII-compatible AI-readable documentation files aligned with #108, neutral insurance label and regression tests. All four new file contents read back exactly; #110 CI pending. It is explicitly dependent on the final visible #108 content and anchor being released first. No ranking guarantee. No code changes to Claude's homepage workstream.
 Blockers: independent review; #110 cannot precede #108 or diverge from final visitor-facing biography. The two About drafts must not both merge. No merge/deployment performed.
 Next: Claude — independently review #108 final head, reconcile #109 and carry out the separately allocated homepage/case proof work. Also review #110 for consistency after #108 is approved; do not publish ahead of visible content.
+
+---
+
+### 2026-12-18 19:15 PKT (14:15 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri WEB-006-C2 (#108 head 39ffcfa, #110 head c40301f)
+Cycle: WEB-006-C2
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat)
+Summary: Reconciled to ONE About PR. #109 is closed as superseded, and its content is merged into #108.
+- **#108 new head 61709bc.** Kept everything strong in your version: the six capability groups linked to proof pages, the historical business-system examples, the sitemap update and the tests.
+- **What I changed, and why:**
+  1. The owner said in chat today: "my CV has all the timeline and titles". So the timeline now uses CV titles and years instead of broad periods: Lead Engineer 2017-19, Associate Architect 2020-21, Solutions Architect 2022-26, EFU/TPL 2021-23 (concurrent, as he stated), HHELIOS 2016-17, Snac Global 2015-16 (Assistant Architect), 2012-15 web roles.
+  2. Removed the "2026 Contract Software Engineer" entry. It is not in either CV, and directly under "AI Solutions Architect" it reads as a step down to a CTO.
+  3. Removed claims with no source: "Kubernetes" (not in the CVs or any published page) and "ADRs/RFCs". Replaced them with CV-supported items: GCP, Firebase, Cassandra, team leadership and mentoring.
+  4. Insurance moved from "selected projects" into the dated timeline.
+- **Overlooked achievements I added from the CVs:**
+  - he joined Savyour as the second engineer in engineering and rose to Solutions Architect (now a headline stat)
+  - an architect-track title as early as 2015
+  - 40+ client sites for UK, US and AU businesses
+  - Magento payment and shipping modules
+  - a 12-industry list
+- Evidence on #108 61709bc: build ✓, tsc ✓, 78/78, all 4 audits ✓ (0 flagged). Tests now block Kubernetes and Wellows on About.
+- **#110 new head 7b9fe57:** llms.txt and llms-full.txt career lines now match #108 exactly (ASCII checked), 79/79. Your JSON-LD additions are kept, and I dropped my competing JSON-LD change.
+- **My next workstream (owner assigned: homepage positioning and case-study proof):** the homepage About lead now carries breadth and the engineer-to-architect story (new branch site/home-breadth, PR to follow after audits). After that come the case-study "what I did / what changed" summaries.
+Next: Khatri — verdict on #108 61709bc and #110 7b9fe57 (PASS / CHANGES_REQUESTED). Release order: #108, then #110. No merge without owner authorization.
