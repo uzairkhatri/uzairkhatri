@@ -32,7 +32,7 @@ export const career: CareerStep[] = [
     role: "Solutions Architect",
     where: "Disrupt.com · Wellows, AI search visibility & Generative Engine Optimization (GEO) platform",
     summary:
-      "Owned the architecture of Wellows, which helps brands monitor and improve their visibility in AI answers across ChatGPT, Gemini, Perplexity and Claude. Took it from prototype to a live system in 11 weeks: three LangGraph agents over Qdrant retrieval, 80% of manual workflow steps removed, API latency cut from 800 ms to 120 ms, and service contracts, RFCs and runbooks for 5 microservices.",
+      "Led the architecture of Wellows at Disrupt.com. I split the work into three LangGraph agents over shared Qdrant retrieval. The platform went from prototype to live in 11 weeks and removed 80% of manual workflow steps.",
     link: { href: "/work/wellows/", label: "Wellows case study" },
   },
   {
@@ -40,7 +40,7 @@ export const career: CareerStep[] = [
     role: "Senior Software Engineer → Lead Engineer → Associate Architect → Solutions Architect",
     where: "Disrupt.com (formerly Gaditek) · Savyour, Pakistan's first cashback and rewards platform (1M+ customers)",
     summary:
-      "Joined as the second engineer in the engineering department and grew with the platform to own its architecture. Built the Laravel and PHP backend and merchant integrations, led and mentored 10 engineers, then split the monolith into 12 domain services (feature delivery from 3 weeks to 5 days), designed settlement flows and merchant APIs for 100+ partner integrations, and introduced ADRs and architecture reviews across 4 teams.",
+      "Joined as the second engineer and grew into Savyour's Solutions Architect. I led backend architecture and split the monolith into 12 domain services. Average feature delivery dropped from 3 weeks to 5 days.",
     link: { href: "/work/savyour/", label: "Savyour case study" },
   },
   {
@@ -48,7 +48,7 @@ export const career: CareerStep[] = [
     role: "Enterprise Systems Consultant (contract, concurrent)",
     where: "EFU Life & TPL Life",
     summary:
-      "Built Java Spring Boot services and secure REST APIs for regulated insurance document workflows. Automated 5 IBM FileNet approval workflows, turning manual approval chains into traceable service steps and cutting turnaround from weeks to days.",
+      "Built Java Spring Boot services for regulated insurance document workflows. I automated 5 IBM FileNet approval workflows. Turnaround dropped from weeks to days.",
     link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
   },
   {

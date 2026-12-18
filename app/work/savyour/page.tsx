@@ -133,8 +133,8 @@ const timeline = [
 const outcomes = [
   {
     value: "1M+",
-    label: "Customers on the platform I architected",
-    note: "5,000+ transactions a day, with settlement flows and merchant APIs serving 100+ partner integrations.",
+    label: "Customers served by Savyour",
+    note: "Platform scale: 5,000+ transactions a day. I led backend architecture, including settlement flows and merchant APIs for 100+ partner integrations.",
   },
   {
     value: "12",
@@ -143,13 +143,13 @@ const outcomes = [
   },
   {
     value: "4",
-    label: "Engineering teams working from ADRs and architecture reviews",
-    note: "Developer onboarding cut from 2 weeks to 10 days through documentation, CI/CD standards and team workflows.",
+    label: "Engineering teams using ADRs and architecture reviews",
+    note: "I introduced architecture decision records and design reviews across the teams.",
   },
   {
-    value: "Reconciled",
-    label: "Double-entry ledger balances",
-    note: "Paired credit and debit journal entries with atomic database transactions support detection and prevention of unrecorded balance mutations.",
+    value: "Double-entry",
+    label: "Ledger design control",
+    note: "Paired credit and debit journal entries in atomic database transactions, so every balance can be traced to recorded entries.",
   },
 ];
 
@@ -471,7 +471,7 @@ export default function SavyourCaseStudy() {
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>Business objectives and architectural controls.</h2>
           <p className={styles.sectionDesc}>
-            The architecture addresses duplicate-credit exposure, reconciliation effort and balance-read performance. The figures come from my record of the work as Solutions Architect (2023–2024); Savyour’s revenue and partner commercial terms are not shown.
+            The architecture addresses duplicate-credit exposure, reconciliation effort and balance-read performance. Platform scale describes Savyour; the engineering results are from my project record as Solutions Architect (2023–2024). Revenue and partner terms are not shown.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (

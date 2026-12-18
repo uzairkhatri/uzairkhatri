@@ -9,7 +9,7 @@ import { career, highlights, industries, selectedProjects, technicalBreadth, typ
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
-  "Follow Uzair Khatri’s 14+ years in software engineering, from early business applications to leading architecture at Savyour and designing production AI systems.";
+  "Follow Uzair Khatri’s 14+ years in engineering, from building Savyour’s rewards systems to leading AI architecture for Wellows at Disrupt.com.";
 const portrait = "https://uzairkhatri.com/img/profile/hero-portrait.png";
 
 export const metadata: Metadata = {

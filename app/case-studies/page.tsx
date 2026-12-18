@@ -7,7 +7,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 const image = "https://uzairkhatri.com/linkedin-featured/case-studies.jpg?v=20261126";
 
 const shareTitle = "Uzair Khatri | AI, Fintech and Insurance Case Studies";
-const description = "See how Uzair Khatri designed cashback ledgers, automated insurance approvals and built AI search monitoring. Explore the decisions and outcomes across five cases.";
+const description = "Explore Uzair Khatri’s work on Wellows AI search monitoring, Savyour’s cashback ledger and insurance approvals, plus a public retrieval evaluation.";
 
 export const metadata: Metadata = {
   title: "AI & Enterprise SaaS Case Studies",
@@ -36,7 +36,7 @@ export default function CaseStudies() {
       sectionIntro="Four project stories and one public engineering reference. The reference includes the test results and the cases that still fail."
       cards={[
         {eyebrow:"Engineering reference / Production RAG",title:"When should an AI assistant decline to answer?",text:"I tested an evidence check on six synthetic questions. It raised correct rejections from one to five. The public reference documents the remaining failure.",href:withBasePath("/work/production-rag/"),linkLabel:"Read engineering case study"},
-        {eyebrow:"Wellows / AI search visibility & GEO",title:"How do you track which brands AI recommends?",text:"I designed three agents to monitor citations, audit pages and draft changes from the same evidence. Continuous monitoring replaced weekly spreadsheet research.",href:withBasePath("/work/wellows/"),linkLabel:"Read full case study"},
+        {eyebrow:"Wellows / AI search visibility & GEO",title:"How do you track which brands AI recommends?",text:"Wellows tracks brand citations in AI answers. I designed three agents to monitor citations, audit pages and draft changes from the same evidence. Continuous monitoring replaced weekly spreadsheet research.",href:withBasePath("/work/wellows/"),linkLabel:"Read full case study"},
         {eyebrow:"EdTech SaaS / ClassFlow",title:"Two students want the last tutoring slot",text:"I designed a short reservation hold for checkout and automated instructor payouts through Stripe Connect, replacing weekly spreadsheet calculations.",href:withBasePath("/work/classflow/"),linkLabel:"Read full case study"},
         {eyebrow:"Fintech & Ledgers / Savyour",title:"What if a partner sends the same reward twice?",text:"I joined as the second engineer and became Solutions Architect. I designed how Savyour recorded partner events, credited rewards and queued payouts.",href:withBasePath("/work/savyour/"),linkLabel:"Read case study"},
         {eyebrow:"Regulated InsurTech / Core systems",title:"Getting an insurance file to the right approver",text:"I connected document capture, access rules and approval queues. Reviewers could follow a case from intake through each decision with an audit history.",href:withBasePath("/work/efu-life/"),linkLabel:"Read full case study"},

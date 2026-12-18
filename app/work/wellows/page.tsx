@@ -147,23 +147,18 @@ const outcomes = [
   },
   {
     value: "800 → 120 ms",
-    label: "API latency",
-    note: "Profiled slow paths, moved blocking work to queues and simplified service calls.",
+    label: "Latency on the profiled API",
+    note: "Profiled the slow paths of that API, moved blocking work to queues and simplified service calls.",
   },
   {
     value: "10K+",
-    label: "Articles a month through the remediation layer",
-    note: "Content generation and automated page fixes close the citation gaps the monitoring finds.",
+    label: "Articles generated a month by the remediation layer",
+    note: "Content generation and automated page fixes target gaps identified by monitoring.",
   },
   {
     value: "200 ms",
-    label: "Vector retrieval SLA held under production load",
-    note: "Qdrant retrieval layer shared by monitoring, auditing and drafting.",
-  },
-  {
-    value: "5",
-    label: "Microservices with service contracts, RFCs and runbooks",
-    note: "OpenAI and Claude in production with AWS Bedrock failover; AWS SQS with dead-letter isolation so failed jobs retry without blocking the pipeline.",
+    label: "Vector retrieval design target",
+    note: "The Qdrant retrieval layer shared by monitoring, auditing and drafting was built to this target under production load.",
   },
 ];
 
@@ -279,8 +274,8 @@ export default function AiSearchVisibilityCaseStudy() {
             </p>
             <p>
               Marketing agencies attempted to bridge this gap through manual audit spreadsheets—having junior analysts copy-paste hundreds
-              of prompts into multiple chatbots weekly. This manual approach was commercially unviable: it cost agencies dozens of billable
-              hours per client each month, provided zero historical trend tracking, and could not generate verified remediation advice.
+              of prompts into multiple chatbots weekly. The work was slow, hard to repeat consistently and could not produce
+              evidence-backed remediation advice.
             </p>
             <p>
               The venture had a clear commercial hypothesis: brands need automated visibility intelligence and automated remediation. The early
@@ -502,8 +497,7 @@ export default function AiSearchVisibilityCaseStudy() {
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>What the architecture delivered.</h2>
           <p className={styles.sectionDesc}>
-            Figures from my own record of the work as Solutions Architect (2024–2026). Revenue and customer data
-            belong to Disrupt.com and are not shown here.
+            Engineering results from moving Wellows from prototype to production.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (
@@ -517,7 +511,7 @@ export default function AiSearchVisibilityCaseStudy() {
 
           <div style={{ marginTop: "2.5rem", padding: "1.25rem 1.5rem", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(212, 170, 103, 0.2)", borderRadius: "8px", fontSize: "0.85rem", color: "#8e959b", lineHeight: "1.6" }}>
             <strong style={{ color: "#d4aa67", display: "block", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.75rem" }}>Evidence &amp; Boundary Disclosure</strong>
-            Wellows is a Disrupt.com product. I worked on it as an employee, as Solutions Architect from 2024 to 2026. The figures above are engineering results from my CV; commercial results such as revenue, customer names and acquisition costs belong to Disrupt.com and are not published here. Implementation details are limited to architecture patterns, not proprietary code or internal data.
+            Wellows is a Disrupt.com product; I was its Solutions Architect from 2024 to 2026. Figures are from my project record. Engineering scope also included service contracts, RFCs and runbooks for five microservices, and OpenAI and Claude in production with AWS Bedrock failover. Commercial results and internal data belong to Disrupt.com and are not published.
           </div>
         </div>
       </section>
