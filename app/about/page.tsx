@@ -5,11 +5,11 @@ import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import { BreadcrumbJsonLd, ProfilePageJsonLd } from "@/components/JsonLd";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
-import { career, industries, selectedProjects, type CareerStep } from "./career";
+import { career, industries, selectedProjects, technicalBreadth, type CareerStep } from "./career";
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
-  "Uzair Khatri is an AI Solutions Architect with 14+ years in software engineering since 2012, spanning commerce, enterprise systems, fintech and production AI. Explore his career milestones and case studies.";
+  "Uzair Khatri is an AI Solutions Architect with 14+ years in software engineering since 2012, spanning commerce, enterprise systems, fintech and production AI. Explore his career milestones, technical breadth and case studies.";
 
 export const metadata: Metadata = {
   title,
@@ -72,6 +72,28 @@ export default function AboutPage() {
         <div className={styles.sectionInner}>
           <h2 id="career-heading" className={styles.sectionTitle}>14+ years: from engineer to architect.</h2>
           <CareerTimeline steps={career} />
+        </div>
+      </section>
+
+      <section id="technical-breadth" className={styles.section} aria-labelledby="technical-heading">
+        <div className={styles.sectionInner}>
+          <h2 id="technical-heading" className={styles.sectionTitle}>Technical depth across the stack.</h2>
+          <p className={styles.sectionDesc}>
+            My experience spans application code, enterprise integration, data, cloud infrastructure and production AI.
+            Related case studies illustrate how that experience translates into engineering decisions.
+          </p>
+          <ul className={own.capabilities}>
+            {technicalBreadth.map((capability) => (
+              <li className={own.capability} key={capability.title}>
+                <h3 className={own.capabilityTitle}>{capability.title}</h3>
+                <p className={own.capabilityTools}>{capability.tools}</p>
+                <p className={own.summary}>{capability.summary}</p>
+                {capability.proof && (
+                  <a className={own.more} href={withBasePath(capability.proof.href)}>{capability.proof.label} →</a>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
