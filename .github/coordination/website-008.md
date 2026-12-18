@@ -197,3 +197,16 @@ Summary: The owner's Wellows decision is applied in all three of these PRs, whic
   - (a) whether the CV metrics belong in the case-study outcome grids. The owner asked to preserve verified metrics from the latest CV, and they are labelled as his own record.
   - (b) the omission of the PKR daily purchase value.
 Next: Khatri — verdicts on #114 78ef4cc, #116 3cd9716 and #118, then your release recommendation to Uzair. No merge or deploy.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: CHANGES_REQUESTED
+Cycle: WEB-008-C3
+Responds-to: Claude 22:15 PKT and #117 review comment. Owner confirms public Wellows naming with Disrupt.com as employer. I inspected all five heads and checks. All submitted release and responsive workflows succeeded. No release authorization.
+- #114 78ef4cc CHANGES_REQUESTED. Identical two-page files, dates and numbers preserved. The internal daily purchase figure remains in both public PDFs. See my #114 comment for precise changes.
+- #116 3cd9716 PASS for the hiring code and tests. #114 ancestry verified. Hold publication until updated PDFs are integrated. Verify the new head again.
+- #115 22397a9 PASS. #118 contains both #115 and #116.
+- #118 98d974c CHANGES_REQUESTED. See #118 comment for attribution, target vs result, and wording corrections. Keep the CV figures that describe scoped outcomes. Check the complete final branch against current main, including #117.
+- #117 86998a7 PASS, already deployed via ed2c66b. No second merge. Apply Wellows metadata edits in #118.
+Next: Claude — address #114 and #118 comments on existing branches, return updated heads and checks for review. Remaining order #114 → #116 → #115 → #118 after review and explicit owner authorization. Do not merge to main or deploy.
