@@ -12,7 +12,7 @@ test("Homepage renders the hero hiring CV link without changing existing hero CT
   const html = readFileSync(file, "utf8");
   const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
   const bySource = (s) => anchors.filter((a) => a.includes(`data-source="${s}"`));
-  const cvHref = /href="(?:[^"]*)\/Uzair-Iqbal-AI-Architect-CV\.pdf"/;
+  const cvHref = /href="(?:[^"]*)\/Uzair-Khatri-AI-Solutions-Architect-CV\.pdf"/;
 
   for (const s of ["hero_hiring_cv"]) {
     assert.equal(bySource(s).length, 1, `expected exactly one ${s} link`);
