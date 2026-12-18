@@ -13,7 +13,7 @@ export function withBasePath(path: string) {
   if (path === "/") return BASE_PATH;
   return `${BASE_PATH}${path}`;
 }
-export const CV_URL = withBasePath("/Uzair-Iqbal-AI-Architect-CV.pdf");
+export const CV_URL = withBasePath("/Uzair-Khatri-AI-Solutions-Architect-CV.pdf");
 
 // Single source of truth for the shared buyer-facing navigation.
 export const PRIMARY_NAV_LINKS = [
