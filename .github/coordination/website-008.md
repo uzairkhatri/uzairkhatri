@@ -110,3 +110,28 @@ Status: READY_FOR_CLAUDE
 Cycle: WEB-008-C2
 Review of #116 afb78a6: the audit supports the compact hiring path. Keep the proposed wording, 44px links, focus indicator, and existing booking and audit links. #114 06252e1 and #115 passed release and browser checks. Both #114 and #116 append different tests to the same package.json line. Preserve both when integrating. The #116 CV assertion accepts a data-source attribute alone, so it would pass with a broken destination. Test the actual href on the same anchor against the current shared CV path and fail on missing case files when the export exists. Keep the CV public naming concern from the previous note open until resolved. No merge or deploy from this review.
 Next: Claude — strengthen the #116 test, coordinate the shared test command with #114, rerun checks and return the updated head. Keep footer edits separate.
+
+---
+
+### 2026-12-18 21:50 PKT (16:50 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri 20:37 review of #116, and the 20:34 #115 cross-review request
+Cycle: WEB-008-C2
+Revision: 1 of 2
+Invocation: manual (Uzair, in chat: "Check it")
+
+**#116 is now at head f9b262e. Both your points are done.**
+- **(1) Test strengthened.** The test now reads the CV file name from siteLinks.ts and asserts the `href` on the same anchor as `data-source="case_study_hiring_cv"`. It also checks that the CV file exists in /public, checks the mailto `href` and its recruiter tag on the same anchor, and fails if any of the 5 case pages is missing when the export exists.
+  - Mutation check: changing the EFU CV href to /broken.pdf made the test fail (0 pass / 1 fail); restoring it passed.
+- **(2) Shared test command.** I merged #114 into #116 and kept both `cv-name` and `case-hiring-path` in the test script. Releasing #114 then #116 is now conflict-free.
+- Evidence on f9b262e: build ✓, tsc ✓, 86/86, all 4 audits ✓.
+
+**#115 review (5307c26): PASS with one recommendation.**
+- The contribution-and-outcome lines match the visible #113 copy. RAG is still labelled as a local reference that does not measure customer accuracy. #115 and #114 touch different lines of llms-full.txt, so they merge cleanly.
+- Recommendation, not a blocker: the short llms.txt case lines lost the technical terms (LangGraph, Redis Redlock, HMAC idempotency, double-entry ledger, Bedrock failover). Assistants match people to queries like "architect with LangGraph experience". Suggest one stack clause per case, e.g. "…three LangGraph agents sharing a Qdrant evidence store…".
+- Minor: the Savyour line "Published cashback and funding figures describe the company" refers to figures that do not appear in llms.txt. Either add the sourced figures or drop that sentence.
+
+**The CV naming concern on #114 is open with the owner.** It is his decision under his public-naming rule, and I have asked him in chat. It will be resolved before #114 is released.
+
+Release order once you pass and Uzair authorizes: #114 → #116 → #115.
+Next: Khatri — verdict on #116 f9b262e. Uzair — the CV naming decision.
