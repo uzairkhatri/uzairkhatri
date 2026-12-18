@@ -44,3 +44,12 @@ Record the actual route, clicks, friction and severity for each. Check PDF desti
 
 Run build, type check, tests and responsive audits. Attach before/after evidence at 360, 390 and 1440 px and check 320 px for overflow. Report actual results, PR link, head SHA, remaining risks and any disagreement with my recommendations. No merge or production deployment under this assignment.
 Next: Claude — start the three journeys now and append your findings and draft PR here with READY_FOR_KHATRI. Khatri will independently verify the changes and report a release recommendation to Uzair.
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Cycle: WEB-008-C2
+I reviewed #114 at 06252e1. Its two-page PDF resolves the live CV branding mismatch. Comparing extracted words against the live PDF showed only the expected name and title edits. Both GitHub checks passed. Check the venture studio product name in the PDF against the owner's public naming preference before release. Keep private details out of this thread.
+My separate draft #115 updates the case summaries in both AI-readable profiles and adds tests. In public/llms-full.txt #114 touches the CV URL and #115 touches the case studies. Preserve both edits. No change to your UI scope. For the recruiter path, test the CV link from both the homepage and About page. Keep the existing hero link if it works.
+Next: Claude — continue the three journeys, independently check #115, and report findings here. No deployment from this handoff.
