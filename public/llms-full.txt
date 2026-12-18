@@ -69,6 +69,7 @@ These technologies describe career breadth across roles and projects; each selec
 
 ### Case Study 1: AI Search Visibility Platform - Multi-Agent Architecture
 - **URL**: https://uzairkhatri.com/work/wellows/
+- **Contribution and outcome**: Uzair designed three agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
 - **Role**: Solutions Architect
 - **Challenge**: Single-query prototype scripts degraded under concurrent load, with unguarded token spend and ungrounded model outputs across AI search surfaces.
 - **Architecture**:
@@ -79,6 +80,7 @@ These technologies describe career breadth across roles and projects; each selec
 
 ### Case Study 2: Savyour - High-Throughput Cashback & Affiliate Fintech
 - **URL**: https://uzairkhatri.com/work/savyour/
+- **Contribution and outcome**: Uzair joined as the second engineer and became Solutions Architect. He designed how partner events reached the rewards ledger and payout queue. Published cashback and funding figures describe the company.
 - **Role**: Solutions Architect / Engineering Lead
 - **Challenge**: Retail promotion bursts triggered concurrent affiliate webhooks across 100+ merchant integrations, risking race conditions and duplicate ledger credits.
 - **Architecture**:
@@ -88,15 +90,17 @@ These technologies describe career breadth across roles and projects; each selec
 
 ### Case Study 3: ClassFlow - Live Tutoring Marketplace SaaS
 - **URL**: https://uzairkhatri.com/work/classflow/
+- **Contribution and outcome**: Uzair designed a 45-second checkout hold to reduce competing reservations. Automated Stripe Connect payouts replaced weekly spreadsheet calculations.
 - **Role**: Lead Architect
 - **Challenge**: Manual cross-timezone scheduling bottlenecks and checkout surges caused booking race conditions across instructor time slots.
 - **Architecture**:
   - Deterministic timezone and load-scoring matchmaking state machine in FastAPI.
-  - 45-second Redis Redlock checkout reservation holds paired with ACID PostgreSQL transactions to prevent concurrent booking collisions.
+  - 45-second Redis Redlock checkout reservation holds paired with ACID PostgreSQL transactions to reduce the risk of concurrent booking collisions.
   - Automated Stripe Connect idempotent transfer orchestration and WebSocket session presence tracking via Redis Pub/Sub.
 
 ### Case Study 4: Enterprise Insurer - Enterprise Document Workflow Architecture
 - **URL**: https://uzairkhatri.com/work/efu-life/
+- **Contribution and outcome**: Uzair connected document capture to IBM FileNet and designed approval routing. Reviewers could trace each case through its approval history under role-based access controls.
 - **Role**: Enterprise document workflow architecture (formal employment title not specified)
 - **Challenge**: Paper-bound insurance underwriting records and manual department handoffs created multi-day review queues and audit tracing gaps.
 - **Architecture**:
@@ -106,6 +110,7 @@ These technologies describe career breadth across roles and projects; each selec
 
 ### Case Study 5: Production RAG - Measurable Retrieval Architecture Reference
 - **URL**: https://uzairkhatri.com/work/production-rag/
+- **Contribution and outcome**: Uzair built a local FastAPI reference with Recall@5 and MRR release gates. On six synthetic questions lacking evidence, correct rejections rose from one to five. One unsupported answer still passed. These tests do not measure customer accuracy.
 - **GitHub**: https://github.com/uzairkhatri/production-rag-reference
 - **Role**: Architect & Author
 - **Architecture**:

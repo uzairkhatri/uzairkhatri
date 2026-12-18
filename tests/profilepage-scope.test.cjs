@@ -82,3 +82,12 @@ test("AI-readable career timeline matches the visible About timeline", () => {
     assert.deepEqual(listed, visible, file + " timeline periods must equal About timeline periods, in order");
   }
 });
+
+test("discovery profiles report project outcomes and distinguish synthetic evaluation", () => {
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    const doc = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "public", file), "utf8");
+    for (const term of ["weekly spreadsheet research", "second engineer and became Solutions Architect", "45-second checkout hold", "approval history", "six synthetic questions", "One unsupported answer still passed"]) {
+      assert.ok(doc.includes(term), file + " missing " + term);
+    }
+  }
+});

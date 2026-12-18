@@ -42,15 +42,15 @@ Technical breadth includes Python/FastAPI/LangGraph, Java/Spring Boot and enterp
 
 ## Selected Work & Case Studies
 
-- **AI Search Visibility Platform (Production AI)**: Co-engineered multi-agent search visibility & citation remediation engine using LangGraph state machines, shared Qdrant retrieval, and AWS SQS/DLQ queues with Bedrock failover.
+- **AI Search Visibility Platform (Production AI)**: Uzair designed three LangGraph agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
   - Link: https://uzairkhatri.com/work/wellows/
-- **Savyour (Fintech & Distributed Backend)**: Architected distributed mutex locking with Redis Redlock, idempotent HMAC webhook ingestion, Bloom deduplication, and PostgreSQL double-entry transaction ledger.
+- **Savyour (Fintech & Distributed Backend)**: Uzair joined as the second engineer and became Solutions Architect. He designed HMAC verification and idempotent processing for partner events feeding a PostgreSQL double-entry ledger and payout queue.
   - Link: https://uzairkhatri.com/work/savyour/
-- **ClassFlow (Marketplace SaaS & Concurrency)**: Architected timezone matchmaking state machine, Redis Redlock booking slot holds to prevent concurrent collisions, and Stripe Connect ledger reconciliation.
+- **ClassFlow (Marketplace SaaS & Concurrency)**: Uzair designed a 45-second checkout hold with Redis Redlock to reduce competing reservations. Automated Stripe Connect payouts replaced weekly spreadsheet calculations.
   - Link: https://uzairkhatri.com/work/classflow/
-- **Enterprise Insurer (Enterprise Workflow & Integrations)**: Architected automated OCR capture, centralized content indexing, rules-based underwriting dispatch, and Active Directory / LDAP governance across branch workflows.
+- **Enterprise Insurer (Enterprise Workflow & Integrations)**: Uzair connected document capture to IBM FileNet and designed approval routing. Reviewers could trace each case through its approval history under role-based access controls.
   - Link: https://uzairkhatri.com/work/efu-life/
-- **Production RAG (Reference Implementation)**: Public local FastAPI reference demonstrating two lexical scoring signals, lexical reranking, source citations, synthetic Recall@5/MRR evaluation and CI gates. Not a hosted production system.
+- **Production RAG (Reference Implementation)**: Uzair built a local FastAPI reference with Recall@5 and MRR release gates. On six synthetic questions lacking evidence, correct rejections rose from one to five. One unsupported answer still passed. These tests do not measure customer accuracy.
   - Link: https://uzairkhatri.com/work/production-rag/
 
 ## Architecture Insights & Engineering Essays
