@@ -1,7 +1,7 @@
 # Uzair Khatri - Complete Technical Profile & AI Architecture Reference
 
 ## Executive Summary
-Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 years of production engineering experience. He specializes in turning fragile AI prototypes into hardened, enterprise-grade production systems through multi-agent runtimes, deterministic guardrails, distributed lock safety, and scalable cloud infrastructure.
+Uzair Khatri is an AI Solutions Architect & Technology Advisor with 14+ years of engineering experience since 2012. His career spans business applications, commerce, fintech, regulated enterprise systems and production AI, progressing from software development to technical leadership, solutions architecture and advisory.
 
 - Canonical URL: https://uzairkhatri.com
 - About: https://uzairkhatri.com/about/
@@ -11,6 +11,28 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 - LinkedIn: https://www.linkedin.com/in/uzair-khatri
 - GitHub: https://github.com/uzairkhatri
 - DEV Community: https://dev.to/uzairkhatri
+
+---
+
+## Career and Technical Experience
+
+Career milestones:
+- 2012-2017: Software and commerce engineering, including business applications, PHP, REST APIs, CMS and Magento payment/shipping modules.
+- 2017-2024: Backend engineering and technical leadership through solutions architecture on Savyour.
+- 2024-2026: Production AI solutions architecture, agent orchestration, retrieval, evaluation and asynchronous workflows.
+- 2026: Commercial software engineering, followed by the current AI solutions architecture and advisory role.
+
+Additional selected work includes regulated insurance document workflows and education platforms. Earlier business applications included school administration, trading and accounts, pharmacy operations and travel-agency records. These are historical project examples, not a claim of architecture-level engagements in every sector.
+
+Technical areas:
+- Production AI: Python, FastAPI, LangGraph, Qdrant, RAG and release evaluation.
+- Distributed backend: PHP, Laravel, Lumen, Redis, PostgreSQL, queues and transaction safety.
+- Enterprise integration: Java, Spring Boot, IBM FileNet, directory-based access control and REST APIs.
+- Full-stack commerce: JavaScript, React, Next.js, WordPress, Magento, OpenCart and earlier .NET development.
+- Cloud and data: AWS, SQS, Docker, Kubernetes, MySQL, MongoDB and Redis.
+- Engineering leadership: design reviews, ADRs, RFCs, mentoring, CI/CD and automated testing.
+
+These technologies describe career breadth across roles and projects; each selected case study documents its own scope. See the canonical biography and career evidence at https://uzairkhatri.com/about/#technical-breadth.
 
 ---
 
@@ -71,7 +93,7 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with over 14 year
 
 ### Case Study 4: Enterprise Insurer - Enterprise Document Workflow Architecture
 - **URL**: https://uzairkhatri.com/work/efu-life/
-- **Role**: Enterprise Architect
+- **Role**: Enterprise document workflow architecture (formal employment title not specified)
 - **Challenge**: Paper-bound insurance underwriting records and manual department handoffs created multi-day review queues and audit tracing gaps.
 - **Architecture**:
   - Branch document capture and OCR classification queue extracting policy identifiers.
