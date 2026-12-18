@@ -1,9 +1,9 @@
 // Single source of truth for the public career section (WEB-006).
 // VERIFIED-ONLY VARIANT: every role label and summary below is already published on this
 // site (case-study headers and homepage cards) or is a neutral description of the work.
-// No dates beyond "Now", no employer names beyond published case studies, no metrics.
-// When the owner confirms dates and titles, add them here; any FILL placeholder marker
-// makes tests/about-career.test.cjs fail, so unconfirmed facts cannot ship.
+// Dated chronology from the owner's own CVs (2012 onward), reconciled with dates he stated
+// in Dec 2026 (Disrupt.com 2017-2026, EFU/TPL 2021-2023 concurrent). No metrics.
+// Any FILL placeholder marker makes tests/about-career.test.cjs fail.
 
 export type CareerStep = {
   period: string;
@@ -23,24 +23,30 @@ export const career: CareerStep[] = [
     link: { href: "/work/production-rag/", label: "Production RAG reference" },
   },
   {
-    period: "AI platforms",
+    period: "2022 – 2026",
     role: "Solutions Architect",
-    where: "AI search visibility platform",
+    where: "Disrupt.com (formerly Gaditek) · Savyour and Wellows",
     summary:
-      // Same wording as the live homepage card (components/HomeOverview.tsx).
-      "Replaced manual research (analysts pasting prompts into chatbots by hand, every week) with LLM search monitoring.",
-    link: { href: "/case-studies/", label: "Selected work" },
-  },
-  {
-    period: "Fintech",
-    role: "Solutions Architect",
-    where: "Savyour, fintech / cashback rewards",
-    summary:
-      "Architecture for a cashback platform's busiest days: idempotent partner-webhook ingestion, a double-entry rewards ledger, caching for sale-day peaks and a payout queue with operator escalation.",
+      "Architecture for Savyour's busiest sale days (idempotent partner webhooks, a double-entry rewards ledger, sale-day caching, a payout queue with operator escalation) and for Wellows, an AI search visibility platform that replaced weekly manual prompt research with LLM search monitoring.",
     link: { href: "/work/savyour/", label: "Savyour case study" },
   },
   {
-    period: "EdTech",
+    period: "2021 – 2023",
+    role: "Senior Java Developer, enterprise workflows",
+    where: "EFU Life & TPL Life (alongside Disrupt.com)",
+    summary:
+      "Moved paper-based insurance approval chains into digital workflows on IBM FileNet P8: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
+    link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
+  },
+  {
+    period: "2017 – 2021",
+    role: "Lead Engineer, then Associate Architect",
+    where: "Gaditek · Savyour, Pakistan's first cashback platform",
+    summary:
+      "Joined as the second engineer on the team. Built and led the platform's backend, mentored junior engineers and moved from feature delivery to owning the architecture.",
+  },
+  {
+    period: "Client work",
     role: "Lead Architect",
     where: "ClassFlow, live tutoring SaaS",
     summary:
@@ -48,19 +54,23 @@ export const career: CareerStep[] = [
     link: { href: "/work/classflow/", label: "ClassFlow case study" },
   },
   {
-    period: "Insurance",
-    role: "Enterprise document workflow architecture",
-    where: "Enterprise insurer",
-    summary:
-      "Moved paper-based insurance approval chains into digital workflows: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
-    link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
+    period: "2016 – 2017",
+    role: "Senior PHP Developer",
+    where: "HHELIOS Consultants",
+    summary: "Built end-to-end web applications, including their architecture and backend services.",
   },
   {
-    period: "Foundations",
-    role: "Web and commerce engineering",
-    where: "Early career",
+    period: "2015 – 2016",
+    role: "Assistant Architect, Software Development",
+    where: "Snac Global",
+    summary: "First architecture role: designing application structure and reusable components for the engineering team.",
+  },
+  {
+    period: "2012 – 2015",
+    role: "Web Developer to Senior Web Apps Developer",
+    where: "Social Hubris and Karachi software companies",
     summary:
-      "Building and maintaining client web applications and e-commerce systems. Where the habit of owning production behaviour, not just shipping features, started.",
+      "Started in web and e-commerce engineering, then RESTful services and data-heavy web applications. Where the habit of owning production behaviour, not just shipping features, started.",
   },
 ];
 

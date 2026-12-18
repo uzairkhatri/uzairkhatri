@@ -9,7 +9,7 @@ import { career, industries } from "./career";
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
-  "Uzair Khatri is an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. Selected roles across production AI, fintech, education and insurance systems, with links to the case studies behind them.";
+  "Uzair Khatri is an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. Career from 2012 to now across production AI, fintech, insurance, education and e-commerce systems, with links to the case studies behind them.";
 
 export const metadata: Metadata = {
   title,
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
       <section className={styles.section} aria-labelledby="career-heading">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>Selected roles</p>
+          <p className={styles.eyebrow}>Career · 2012 to now</p>
           <h2 id="career-heading" className={styles.sectionTitle}>From building features to owning how systems behave.</h2>
           <ol className={own.timeline}>
             {career.map((step) => (
