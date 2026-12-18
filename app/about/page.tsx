@@ -5,11 +5,11 @@ import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import { BreadcrumbJsonLd, ProfilePageJsonLd } from "@/components/JsonLd";
 import { BOOKING_URL, CV_URL, withBasePath } from "@/components/siteLinks";
-import { career, industries } from "./career";
+import { career, industries, selectedProjects, type CareerStep } from "./career";
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
-  "Uzair Khatri is an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. Selected roles across production AI, fintech, education and insurance systems, with links to the case studies behind them.";
+  "Uzair Khatri is an AI Solutions Architect with 14+ years in software engineering since 2012, spanning commerce, enterprise systems, fintech and production AI. Explore his career milestones and case studies.";
 
 export const metadata: Metadata = {
   title,
@@ -17,6 +17,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://uzairkhatri.com/about/" },
   openGraph: { title, description, url: "https://uzairkhatri.com/about/" },
 };
+
+function CareerTimeline({ steps }: { steps: CareerStep[] }) {
+  return (
+    <ol className={own.timeline}>
+      {steps.map((step) => (
+        <li className={own.step} key={step.period + step.role}>
+          <p className={own.period}>{step.period}</p>
+          <div>
+            <h3 className={own.role}>{step.role}</h3>
+            <p className={own.where}>{step.where}</p>
+            <p className={own.summary}>{step.summary}</p>
+            {step.link && (
+              <a className={own.more} href={withBasePath(step.link.href)}>{step.link.label} →</a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -36,9 +56,9 @@ export default function AboutPage() {
             <p className={styles.eyebrow}>About</p>
             <h1 className={styles.heroTitle}>Uzair Khatri</h1>
             <p className={styles.heroDesc}>
-              AI Solutions Architect and Technology Advisor. For 14+ years I have shipped the systems behind fintech,
-              insurance and marketplace products, and now production AI. I started as an engineer and never stopped
-              building, so when I review a plan I review it as the person who would have to make it work.
+              AI Solutions Architect and Technology Advisor. I started building software in 2012. For 14+ years I have
+              worked across business applications, commerce, fintech, enterprise systems and now production AI.
+              I still build, so when I review a plan I review it as the person who would have to make it work.
             </p>
             <div className={own.actions}>
               <a href={BOOKING_URL} className={own.primary} data-source="about_page_booking">Book a free 30-minute call</a>
@@ -50,23 +70,15 @@ export default function AboutPage() {
 
       <section className={styles.section} aria-labelledby="career-heading">
         <div className={styles.sectionInner}>
-          <p className={styles.eyebrow}>Selected roles</p>
-          <h2 id="career-heading" className={styles.sectionTitle}>From building features to owning how systems behave.</h2>
-          <ol className={own.timeline}>
-            {career.map((step) => (
-              <li className={own.step} key={step.period + step.role}>
-                <p className={own.period}>{step.period}</p>
-                <div>
-                  <h3 className={own.role}>{step.role}</h3>
-                  <p className={own.where}>{step.where}</p>
-                  <p className={own.summary}>{step.summary}</p>
-                  {step.link && (
-                    <a className={own.more} href={withBasePath(step.link.href)}>{step.link.label} →</a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <h2 id="career-heading" className={styles.sectionTitle}>14+ years: from engineer to architect.</h2>
+          <CareerTimeline steps={career} />
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="projects-heading">
+        <div className={styles.sectionInner}>
+          <h2 id="projects-heading" className={styles.sectionTitle}>Selected projects across other industries.</h2>
+          <CareerTimeline steps={selectedProjects} />
         </div>
       </section>
 
