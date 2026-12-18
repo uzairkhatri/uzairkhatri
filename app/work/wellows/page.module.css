@@ -731,7 +731,8 @@
 .roleProse{max-width:760px;border-top:1px solid rgba(255,255,255,.07);padding-top:1.5rem;color:#b4bcc7;font-size:1rem;line-height:1.7}
 .roleProse p{margin:0 0 1rem}
 .roleProse ul{margin:0 0 1rem;padding:1rem 1.25rem 1rem 2.4rem;background:#121a1f;border:1px solid #cfc1a726;border-radius:10px}
-.roleProse li{margin:.4rem 0;padding-left:.2rem}
+.roleProse ul{list-style:disc outside}
+.roleProse li{display:list-item;list-style:disc outside;margin:.4rem 0;padding-left:.2rem}
 .roleProse li::marker{color:#e0bb80}
 .roleProse a{color:#e0bb80;text-underline-offset:3px}
 .roleProse .roleNote{font-size:.85rem;color:#8e959b}

@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
 import CaseSummary from "@/components/CaseSummary";
+import CaseSectionNav from "@/components/CaseSectionNav";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -221,6 +222,8 @@ export default function ClassFlowCaseStudy() {
         </div>
       </header>
 
+      <CaseSectionNav sections={[{ id: "risks", label: "Risks" }, { id: "decisions", label: "Decisions" }, { id: "architecture", label: "Architecture" }, { id: "results", label: "Results" }]} />
+
       <CaseSummary
         risk="Two students could reach checkout for the same tutor and time slot. At week’s end, staff worked out instructor payouts by hand."
         built="I designed a 45-second hold on the tutor’s slot during checkout and an automated Stripe Connect payout workflow that checks for repeat requests."
@@ -228,7 +231,7 @@ export default function ClassFlowCaseStudy() {
         showOutcome
       />
 
-      <section className={styles.section} aria-label="The business pre-mortem">
+      <section id="risks" data-chip-target="" className={styles.section} aria-label="The business pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The pre-mortem</p>
           <h2 className={styles.sectionTitle}>Five ways a busy booking day could hurt the business.</h2>
@@ -282,7 +285,7 @@ export default function ClassFlowCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="Architecture decisions">
+      <section id="decisions" data-chip-target="" className={styles.section} aria-label="Architecture decisions">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Architecture decisions</p>
           <h2 className={styles.sectionTitleLight}>
@@ -314,7 +317,7 @@ export default function ClassFlowCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="System architecture">
+      <section id="architecture" data-chip-target="" className={styles.section} aria-label="System architecture">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>System architecture</p>
           <h2 className={styles.sectionTitle}>How the lifecycle components coordinate.</h2>
@@ -436,7 +439,7 @@ export default function ClassFlowCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="Outcomes">
+      <section id="results" data-chip-target="" className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>What changed in the documented workflows.</h2>

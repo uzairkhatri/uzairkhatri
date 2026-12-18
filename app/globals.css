@@ -1868,4 +1868,4 @@ main:not([data-home="minimal"]) > section:not(.hero-canvas) {
   --studio-gutter: clamp(1rem, 4vw, 4.25rem);
   --studio-shadow: 0 24px 70px rgba(0,0,0,.32);
 }
-section[id]{scroll-margin-top:64px}
+section[data-chip-target]{scroll-margin-top:0 !important}

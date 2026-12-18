@@ -450,9 +450,7 @@
 .aboutLead a:hover{color:var(--gold-light);text-decoration-color:currentColor}
 .aboutLead a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;border-radius:2px}
 
-.roleLine{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;margin:.9rem 0 .2rem;font-size:.95rem;color:#b6c0c3;letter-spacing:.01em}
-.roleLine strong{color:#e0bb80;font-weight:700}
-.roleLine span{display:inline-flex;align-items:center;gap:.75rem}
-.roleLine span::before{content:"";width:4px;height:4px;border-radius:50%;background:#e0bb8099}
-@media(max-width:640px){.roleLine{font-size:.82rem;margin:.55rem 0 0;gap:.2rem .6rem}.roleLine span{gap:.6rem}}
-@media(max-width:359px){.roleLine{display:none}}
+
+.roleLine{margin:.85rem 0 .15rem;font-size:.95rem;font-weight:650;letter-spacing:.02em;color:#e0bb80;white-space:nowrap}
+.roleLine span{margin:0 .45rem;color:#e0bb8099;font-weight:400}
+@media(max-width:640px){.roleLine{font-size:.88rem;margin:.55rem 0 0}}

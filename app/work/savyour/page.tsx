@@ -224,7 +224,7 @@ export default function SavyourCaseStudy() {
             <div className={styles.heroFacts}>
               <span><strong>1M+</strong> customers served by Savyour</span>
               <span><strong>12</strong> domain services split from the monolith</span>
-              <span><strong>3 weeks → 5 days</strong> average feature delivery</span>
+              <span><strong>5&nbsp;days</strong> average feature delivery, down from 3&nbsp;weeks</span>
             </div>
           </div>
           <ProjectVisual type="savyour" variant="hero" />
@@ -271,7 +271,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section id="risks" className={styles.section} aria-label="The pre-mortem">
+      <section id="risks" data-chip-target="" className={styles.section} aria-label="The pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The pre-mortem</p>
           <h2 className={styles.sectionTitle}>
@@ -356,7 +356,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section id="decisions" className={styles.section} aria-label="Architecture decisions">
+      <section id="decisions" data-chip-target="" className={styles.section} aria-label="Architecture decisions">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Architecture decisions</p>
           <h2 className={styles.sectionTitleLight}>
@@ -388,7 +388,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section id="architecture" className={styles.section} aria-label="System architecture">
+      <section id="architecture" data-chip-target="" className={styles.section} aria-label="System architecture">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>System architecture</p>
           <h2 className={styles.sectionTitle}>How the financial pipeline flows.</h2>
@@ -469,7 +469,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section id="results" className={styles.section} aria-label="Outcomes">
+      <section id="results" data-chip-target="" className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>Business objectives and architectural controls.</h2>
