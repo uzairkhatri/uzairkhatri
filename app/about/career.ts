@@ -73,7 +73,7 @@ export const selectedProjects: CareerStep[] = [
     role: "Business applications & operations software",
     where: "Selected historical desktop projects",
     summary:
-      "Earlier project work included school administration software for accounts, inventory, reporting and notifications; trading software for sales, purchases and ledgers; pharmacy medicine inventory and transaction reporting; and travel-agency ticketing and customer records. These were business applications, not new flagship architecture case studies.",
+      "Earlier project work included school administration software for accounts, inventory, reporting and notifications; trading software for sales, purchases and ledgers; pharmacy medicine inventory and transaction reporting; and travel-agency ticketing and customer records. This work gave me hands-on exposure to accounting, stock control, customer records and operational reporting.",
   },
 ];
 
