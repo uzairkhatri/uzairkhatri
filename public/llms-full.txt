@@ -19,9 +19,9 @@ Uzair Khatri is an AI Solutions Architect & Technology Advisor with 14+ years of
 Career milestones:
 - Now: AI Solutions Architect and Technology Advisor (architecture review and production AI).
 - 2026: Contract Software Engineer on commercial software products.
-- 2024-2026: Solutions Architect, Disrupt.com: production LLM workflows for an AI search visibility platform (multi-agent orchestration, retrieval, evaluation; RFCs and ADRs).
-- 2017-2024: Disrupt.com (formerly Gaditek), Savyour, Pakistan's first cashback platform: Senior Software Engineer, Lead Engineer, Associate Architect, then Solutions Architect; joined as the second engineer in the engineering department.
-- 2021-2023: Enterprise workflow engineering for EFU Life and TPL Life (concurrent contract): IBM FileNet P8 document workflows.
+- 2024-2026: Solutions Architect, Disrupt.com, on Wellows, an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Owned the architecture: prototype to live system in 11 weeks, three LangGraph agents over Qdrant retrieval, 80% of manual workflow steps removed, latency on the profiled API cut from 800 ms to 120 ms, RFCs and runbooks for 5 microservices.
+- 2017-2024: Disrupt.com (formerly Gaditek), Savyour, Pakistan's first cashback and rewards platform (1M+ customers): Senior Software Engineer, Lead Engineer, Associate Architect, then Solutions Architect; joined as the second engineer in the engineering department.
+- 2021-2023: Enterprise Systems Consultant (contract, concurrent), EFU Life and TPL Life: Java Spring Boot services and 5 automated IBM FileNet approval workflows (turnaround from weeks to days).
 - 2016-2017: Senior PHP Developer, HHELIOS Consultants (Magento payment and shipping modules).
 - 2015-2016: Assistant Architect, Software Development, Snac Global.
 - 2012-2016: Web Developer to Senior Web Apps Developer; 40+ client web projects for businesses in the UK, US, Australia and New Zealand.
@@ -67,7 +67,8 @@ These technologies describe career breadth across roles and projects; each selec
 
 ## Detailed Case Studies & Production Proof
 
-### Case Study 1: AI Search Visibility Platform - Multi-Agent Architecture
+### Case Study 1: Wellows - AI Search Visibility & Generative Engine Optimization (GEO) Platform
+- **Product**: Wellows, an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. A Disrupt.com product; Uzair was its Solutions Architect (2024-2026).
 - **URL**: https://uzairkhatri.com/work/wellows/
 - **Contribution and outcome**: Uzair designed three agents sharing a Qdrant evidence store. Continuous citation monitoring replaced weekly spreadsheet research. If one agent stalled, the others could finish with a partial report.
 - **Role**: Solutions Architect

@@ -25,7 +25,7 @@ const failureExamples = [
   { project:"ClassFlow", risk:"Stripe webhook retries or drops could disrupt payment processing or trigger duplicate payouts.", defense:"HMAC verification and an idempotent transactional outbox.", href:"/work/classflow/" },
   { project:"Savyour", risk:"Merchant webhook retries could credit the same cashback order twice.", defense:"HMAC verification and atomic Redis idempotency keys.", href:"/work/savyour/" },
   { project:"Savyour", risk:"A customer could collect cashback and then cancel the purchase.", defense:"A settlement state machine holds cashback in escrow until the return dispute window expires.", href:"/work/savyour/" },
-  { project:"AI search platform", risk:"A stuck agent could hang an entire evaluation pipeline.", defense:"Independent circuit breakers, saved checkpoints and partial results.", href:"/work/wellows/" },
+  { project:"Wellows", risk:"A stuck agent could hang an entire evaluation pipeline.", defense:"Independent circuit breakers, saved checkpoints and partial results.", href:"/work/wellows/" },
 ];
 
 const stacks = ["Python", "JavaScript / TypeScript", "LangChain", "LlamaIndex", "OpenAI", "Anthropic", "AWS", "GCP", "Azure", "Docker / Kubernetes", "PostgreSQL", "Redis", "Other"];

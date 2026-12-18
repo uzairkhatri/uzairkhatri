@@ -132,24 +132,24 @@ const timeline = [
 
 const outcomes = [
   {
-    value: "Multi-partner",
-    label: "Integrated brand partners",
-    note: "Supported across Daraz, Foodpanda, local retailers, and international affiliate networks through a shared ingestion workflow.",
+    value: "1M+",
+    label: "Customers served by Savyour",
+    note: "Platform scale: 5,000+ transactions a day. I led backend architecture, including settlement flows and merchant APIs for 100+ partner integrations.",
   },
   {
-    value: "Cached",
-    label: "Cache architecture efficiency",
-    note: "Multi-tier Redis caching absorbs read spikes on brand tiers and commission rates during major shopping campaigns.",
+    value: "12",
+    label: "Domain services split from the monolith",
+    note: "Average feature delivery dropped from 3 weeks to 5 days.",
   },
   {
-    value: "Indexed",
-    label: "Wallet read projections",
-    note: "In-memory caching and indexed read projections avoid dynamic balance aggregation during consumer app sessions.",
+    value: "4",
+    label: "Engineering teams using ADRs and architecture reviews",
+    note: "I introduced architecture decision records and design reviews across the teams.",
   },
   {
-    value: "Reconciled",
-    label: "Double-entry ledger balances",
-    note: "Paired credit and debit journal entries with atomic database transactions support detection and prevention of unrecorded balance mutations.",
+    value: "Double-entry",
+    label: "Ledger design control",
+    note: "Paired credit and debit journal entries in atomic database transactions, so every balance can be traced to recorded entries.",
   },
 ];
 
@@ -330,7 +330,7 @@ export default function SavyourCaseStudy() {
       </section>
 
       <section className={styles.section} aria-label="Commercial context and evidence">
-<div className={styles.sectionInner}><p className={styles.eyebrow}>Commercial context</p><h2 className={styles.sectionTitle}>Protecting cashback economics and customer trust.</h2><div className={styles.prose}><p>For a rewards business, duplicate credits can create direct financial exposure, while delayed or unexplained balances can increase support workload and undermine customer confidence. The architectural priority is to make each reward traceable from partner notification through settlement.</p><p>Business acceptance should be measured through duplicate-credit incidents, reconciliation exceptions, payout completion time and balance-read latency. These are proposed measurement criteria, not reported historical results.</p><p>This account describes architectural patterns and responsibilities documented in the existing portfolio. Detailed transaction volumes, financial savings, delivery dates and client audit results are not independently verified for publication.</p></div></div></section>
+<div className={styles.sectionInner}><p className={styles.eyebrow}>Commercial context</p><h2 className={styles.sectionTitle}>Protecting cashback economics and customer trust.</h2><div className={styles.prose}><p>For a rewards business, duplicate credits can create direct financial exposure, while delayed or unexplained balances can increase support workload and undermine customer confidence. The architectural priority is to make each reward traceable from partner notification through settlement.</p><p>Business acceptance should be measured through duplicate-credit incidents, reconciliation exceptions, payout completion time and balance-read latency. These are proposed measurement criteria, not reported historical results.</p><p>Savyour was a Disrupt.com (formerly Gaditek) product, and I worked on it as an employee from 2017 to 2024. Scale and delivery figures on this page are from my CV; financial results, partner terms and internal data are not published.</p></div></div></section>
 <section id="engineering" className={styles.sectionDark} aria-label="Operating constraints">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Operating constraints</p>
@@ -471,7 +471,7 @@ export default function SavyourCaseStudy() {
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>Business objectives and architectural controls.</h2>
           <p className={styles.sectionDesc}>
-            The architecture addresses duplicate-credit exposure, reconciliation effort and balance-read performance. Quantified improvements are not presented because supporting measurements are not available for public verification.
+            The architecture addresses duplicate-credit exposure, reconciliation effort and balance-read performance. Platform scale describes Savyour; the engineering results are from my project record as Solutions Architect (2023–2024). Revenue and partner terms are not shown.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (

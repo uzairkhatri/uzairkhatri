@@ -30,25 +30,25 @@ export const career: CareerStep[] = [
   {
     period: "2024–2026",
     role: "Solutions Architect",
-    where: "Disrupt.com · AI search visibility platform",
+    where: "Disrupt.com · Wellows, AI search visibility & Generative Engine Optimization (GEO) platform",
     summary:
-      "Designed production LLM workflows with multi-agent orchestration, retrieval, asynchronous processing and output evaluation, replacing manual research with LLM search monitoring. Drove design decisions through RFCs and architecture decision records.",
-    link: { href: "/case-studies/", label: "Selected work" },
+      "Led the architecture of Wellows at Disrupt.com. I split the work into three LangGraph agents over shared Qdrant retrieval. The platform went from prototype to live in 11 weeks and removed 80% of manual workflow steps.",
+    link: { href: "/work/wellows/", label: "Wellows case study" },
   },
   {
     period: "2017–2024",
     role: "Senior Software Engineer → Lead Engineer → Associate Architect → Solutions Architect",
-    where: "Disrupt.com (formerly Gaditek) · Savyour, Pakistan's first cashback platform",
+    where: "Disrupt.com (formerly Gaditek) · Savyour, Pakistan's first cashback and rewards platform (1M+ customers)",
     summary:
-      "Joined as the second engineer in the engineering department and grew with the platform to own its architecture. Built the backend APIs and merchant integrations in Laravel and Lumen, led a cross-functional team, mentored engineers, then designed idempotent partner-webhook ingestion, a double-entry rewards ledger, sale-day caching and a payout queue with operator escalation.",
+      "Joined as the second engineer and grew into Savyour's Solutions Architect. I led backend architecture and split the monolith into 12 domain services. Average feature delivery dropped from 3 weeks to 5 days.",
     link: { href: "/work/savyour/", label: "Savyour case study" },
   },
   {
     period: "2021–2023",
-    role: "Enterprise workflow engineering (concurrent contract)",
+    role: "Enterprise Systems Consultant (contract, concurrent)",
     where: "EFU Life & TPL Life",
     summary:
-      "Moved paper-based life-insurance approval chains into digital workflows on IBM FileNet P8 and Java: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
+      "Built Java Spring Boot services for regulated insurance document workflows. I automated 5 IBM FileNet approval workflows. Turnaround dropped from weeks to days.",
     link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
   },
   {
@@ -102,7 +102,7 @@ export const industries: { name: string; href?: string }[] = [
   { name: "Fintech, payments & cashback", href: "/work/savyour/" },
   { name: "Life insurance", href: "/work/efu-life/" },
   { name: "Education & childcare", href: "/work/classflow/" },
-  { name: "Marketing technology & AI search" },
+  { name: "AI search visibility & GEO", href: "/work/wellows/" },
   { name: "E-commerce & retail" },
   { name: "Healthcare & pharmacy" },
   { name: "Logistics & transportation" },

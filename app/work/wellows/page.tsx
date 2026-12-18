@@ -11,22 +11,22 @@ import CaseSummary from "@/components/CaseSummary";
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
 export const metadata: Metadata = {
-  title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
+  title: "Wellows — AI Search Visibility & GEO Platform: Taking a Multi-Agent AI Prototype to Production",
   description:
-    "A pre-mortem of what can break an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI.",
+    "Wellows is an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Uzair Khatri was its Solutions Architect at Disrupt.com and designed the multi-agent architecture that took it from prototype to production.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/wellows/",
   },
   openGraph: {
-    title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
-    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then supports remediation through automated drafting and technical analysis. Multi-agent architecture on LangGraph.",
+    title: "Wellows — AI Search Visibility & GEO Platform: Taking a Multi-Agent AI Prototype to Production",
+    description: "Wellows is an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Uzair Khatri was its Solutions Architect at Disrupt.com and designed the multi-agent architecture that took it from prototype to production.",
     url: "https://uzairkhatri.com/work/wellows/",
-    images: [{ url: ogImage, width: 1734, height: 907, alt: "AI Search Visibility Architecture Case Study" }],
+    images: [{ url: ogImage, width: 1734, height: 907, alt: "Wellows AI search visibility and GEO architecture case study" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production",
-    description: "An enterprise LLM search visibility platform that measures brand citations in AI answers, then supports remediation through automated drafting and technical analysis. Multi-agent architecture on LangGraph.",
+    title: "Wellows — AI Search Visibility & GEO Platform: Taking a Multi-Agent AI Prototype to Production",
+    description: "Wellows is an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Uzair Khatri was its Solutions Architect at Disrupt.com and designed the multi-agent architecture that took it from prototype to production.",
     images: [ogImage],
   },
 };
@@ -136,24 +136,29 @@ const timeline = [
 
 const outcomes = [
   {
-    value: "3",
-    label: "Production AI agents shipped",
-    note: "Content drafting, technical auditing, and citation monitoring, each with defined responsibilities and independent failure paths.",
+    value: "11 weeks",
+    label: "Prototype to live business system",
+    note: "Three production agents on LangGraph with isolated state and independent retry logic over a shared Qdrant retrieval layer.",
   },
   {
-    value: "Automated",
-    label: "Citation audit pipeline",
-    note: "Replaced manual cross-engine research spreadsheets with continuous LLM search monitoring.",
+    value: "80%",
+    label: "Manual workflow steps removed",
+    note: "Automated extraction and classification behind an LLM evaluator gate at 0.85 confidence replaced weekly spreadsheet research.",
   },
   {
-    value: "Grounded",
-    label: "Semantic vector retrieval",
-    note: "Chunked ingestion design and a shared Qdrant retrieval layer across all three agents.",
+    value: "800 → 120 ms",
+    label: "Latency on the profiled API",
+    note: "Profiled the slow paths of that API, moved blocking work to queues and simplified service calls.",
   },
   {
-    value: "Decoupled",
-    label: "Async job execution",
-    note: "SQS worker queues isolating long-running LLM generation and crawl tasks from ingress API traffic.",
+    value: "10K+",
+    label: "Articles generated a month by the remediation layer",
+    note: "Content generation and automated page fixes target gaps identified by monitoring.",
+  },
+  {
+    value: "200 ms",
+    label: "Vector retrieval design target",
+    note: "The Qdrant retrieval layer shared by monitoring, auditing and drafting was built to this target under production load.",
   },
 ];
 
@@ -197,16 +202,16 @@ export default function AiSearchVisibilityCaseStudy() {
         items={[
           { name: "Home", url: "https://uzairkhatri.com/" },
           { name: "Selected Work", url: "https://uzairkhatri.com/#work" },
-          { name: "AI Search Visibility Case Study", url: "https://uzairkhatri.com/work/wellows/" },
+          { name: "Wellows Case Study", url: "https://uzairkhatri.com/work/wellows/" },
         ]}
       />
       <TechArticleJsonLd
-        title="AI Search Visibility Platform — Taking a Multi-Agent AI Prototype to Production"
-        description="A pre-mortem of what can break an AI agent prototype in production (malformed answers, rate limits, stuck agents, poisoned context, runaway token bills) and the multi-agent architecture Uzair Khatri designed against each, for a platform measuring brand citations across ChatGPT, Gemini, Perplexity and Google AI."
+        title="Wellows — AI Search Visibility & GEO Platform: Taking a Multi-Agent AI Prototype to Production"
+        description="Wellows is an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Uzair Khatri was its Solutions Architect at Disrupt.com and designed the multi-agent architecture that took it from prototype to production."
         url="https://uzairkhatri.com/work/wellows/"
         image="https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921"
         datePublished="2026-11-29"
-        dateModified="2026-11-29"
+        dateModified="2026-12-18"
       />
       <SubPageNav />
 
@@ -219,12 +224,13 @@ export default function AiSearchVisibilityCaseStudy() {
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
-              AI Search Visibility Platform <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>What breaks when an AI prototype meets real customers</span>
+              Wellows <span style={{ display: "block", fontSize: "0.5em", color: "var(--gold-bright)", fontWeight: 700, marginTop: "0.35rem", letterSpacing: "0.02em" }}>What breaks when an AI prototype meets real customers</span>
             </h1>
-            <p className={styles.heroSub}>Enterprise LLM Citation &amp; Remediation Platform</p>
+            <p className={styles.heroSub}>AI Search Visibility &amp; Generative Engine Optimization (GEO) Platform</p>
             <p className={styles.heroDesc}>
-              The prototype had proved the idea: brands want to know whether ChatGPT, Gemini, Perplexity and Google AI
-              recommend them, and want the gaps fixed. But it was a set of disconnected scripts. The architecture addressed production failure risks through three specialized agents with separate failure paths.
+              Wellows helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT,
+              Gemini, Perplexity and Claude. I was its Solutions Architect at Disrupt.com. The prototype had proved the idea:
+              brands want to know whether AI assistants recommend them, and want the gaps fixed. But it was a set of disconnected scripts. The architecture addressed production failure risks through three specialized agents with separate failure paths.
               Prototype to live business system in eleven weeks.
             </p>
             <div className={styles.heroFacts}>
@@ -268,8 +274,8 @@ export default function AiSearchVisibilityCaseStudy() {
             </p>
             <p>
               Marketing agencies attempted to bridge this gap through manual audit spreadsheets—having junior analysts copy-paste hundreds
-              of prompts into multiple chatbots weekly. This manual approach was commercially unviable: it cost agencies dozens of billable
-              hours per client each month, provided zero historical trend tracking, and could not generate verified remediation advice.
+              of prompts into multiple chatbots weekly. The work was slow, hard to repeat consistently and could not produce
+              evidence-backed remediation advice.
             </p>
             <p>
               The venture had a clear commercial hypothesis: brands need automated visibility intelligence and automated remediation. The early
@@ -491,8 +497,7 @@ export default function AiSearchVisibilityCaseStudy() {
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>What the architecture delivered.</h2>
           <p className={styles.sectionDesc}>
-            Technical milestones delivered at handoff. Each connects to an architecture decision; commercial results
-            belong to the client and are not claimed here.
+            Engineering results from moving Wellows from prototype to production.
           </p>
           <div className={styles.outcomeGrid}>
             {outcomes.map((outcome) => (
@@ -506,7 +511,7 @@ export default function AiSearchVisibilityCaseStudy() {
 
           <div style={{ marginTop: "2.5rem", padding: "1.25rem 1.5rem", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(212, 170, 103, 0.2)", borderRadius: "8px", fontSize: "0.85rem", color: "#8e959b", lineHeight: "1.6" }}>
             <strong style={{ color: "#d4aa67", display: "block", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.75rem" }}>Evidence &amp; Boundary Disclosure</strong>
-            As an independent solutions architecture engagement, commercial business outcomes (such as specific client ARR or customer acquisition cost reductions) remain the confidential property of the venture studio and are not claimed as verified primary portfolio metrics. Achieved outcomes are documented and verified strictly by technical system milestones: multi-agent runtime stability, asynchronous queue throughput, and agent-level failure isolation.
+            Wellows is a Disrupt.com product; I was its Solutions Architect from 2024 to 2026. Figures are from my project record. Engineering scope also included service contracts, RFCs and runbooks for five microservices, and OpenAI and Claude in production with AWS Bedrock failover. Commercial results and internal data belong to Disrupt.com and are not published.
           </div>
         </div>
       </section>
