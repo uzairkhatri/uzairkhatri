@@ -1,9 +1,6 @@
-// Single source of truth for the public career section (WEB-006).
-// VERIFIED-ONLY VARIANT: every role label and summary below is already published on this
-// site (case-study headers and homepage cards) or is a neutral description of the work.
-// No dates beyond "Now", no employer names beyond published case studies, no metrics.
-// When the owner confirms dates and titles, add them here; any FILL placeholder marker
-// makes tests/about-career.test.cjs fail, so unconfirmed facts cannot ship.
+// Public career milestones use broad periods supported by the supplied career history.
+// Avoid disputed promotion dates, private employer/client identities and unverified metrics.
+// The selected projects are listed separately because their periods are not confirmed.
 
 export type CareerStep = {
   period: string;
@@ -23,22 +20,38 @@ export const career: CareerStep[] = [
     link: { href: "/work/production-rag/", label: "Production RAG reference" },
   },
   {
-    period: "AI platforms",
+    period: "2026",
+    role: "Contract Software Engineer",
+    where: "Commercial software products",
+    summary:
+      "Worked on commercial WordPress products and AI-assisted engineering workflows, applying code review standards, debugging and integration fixes to production software.",
+  },
+  {
+    period: "2024–2026",
     role: "Solutions Architect",
     where: "AI search visibility platform",
     summary:
-      // Same wording as the live homepage card (components/HomeOverview.tsx).
-      "Replaced manual research (analysts pasting prompts into chatbots by hand, every week) with LLM search monitoring.",
+      "Designed production LLM workflows using multi-agent orchestration, retrieval, asynchronous processing and output evaluation. Replaced manual research with LLM search monitoring.",
     link: { href: "/case-studies/", label: "Selected work" },
   },
   {
-    period: "Fintech",
-    role: "Solutions Architect",
+    period: "2017–2024",
+    role: "Engineer to Solutions Architect",
     where: "Savyour, fintech / cashback rewards",
     summary:
-      "Architecture for a cashback platform's busiest days: idempotent partner-webhook ingestion, a double-entry rewards ledger, caching for sale-day peaks and a payout queue with operator escalation.",
+      "Progressed from backend engineering and technical leadership to system architecture. Built and maintained APIs, mentored engineers, and designed idempotent partner-webhook ingestion, a double-entry rewards ledger, caching for sale-day peaks and a payout queue with operator escalation.",
     link: { href: "/work/savyour/", label: "Savyour case study" },
   },
+  {
+    period: "2012–2017",
+    role: "Software and commerce engineering",
+    where: "Business applications, web platforms and e-commerce",
+    summary:
+      "Started in software development in 2012 with desktop business software and client web platforms. Developed PHP applications, CMS extensions, REST APIs, Magento payment and shipping modules, and supported e-commerce workflows from order to settlement. Expanded into technical design, deployment and application reliability.",
+  },
+];
+
+export const selectedProjects: CareerStep[] = [
   {
     period: "EdTech",
     role: "Lead Architect",
@@ -54,13 +67,6 @@ export const career: CareerStep[] = [
     summary:
       "Moved paper-based insurance approval chains into digital workflows: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
     link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
-  },
-  {
-    period: "Foundations",
-    role: "Web and commerce engineering",
-    where: "Early career",
-    summary:
-      "Building and maintaining client web applications and e-commerce systems. Where the habit of owning production behaviour, not just shipping features, started.",
   },
 ];
 
