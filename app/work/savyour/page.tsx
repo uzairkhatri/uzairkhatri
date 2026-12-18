@@ -259,7 +259,7 @@ export default function SavyourCaseStudy() {
                 <a href="https://www.dawn.com/news/1656976" rel="noopener">Dawn, 2021</a>).
               </li>
               <li>
-                Savvy, reported as the first cashback app with an AI shopping assistant, launched in 2023 (
+                Savyour launched Savvy, its AI shopping assistant, in 2023 (
                 <a href="https://propakistani.pk/2023/06/02/savvy-to-the-rescue-savyour-becomes-worlds-first-ever-cashback-app-with-ai-backed-shopping-assistant/" rel="noopener">ProPakistani, 2023</a>).
               </li>
             </ul>

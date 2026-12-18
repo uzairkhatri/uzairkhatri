@@ -51,10 +51,11 @@ export default function ProductionRagCaseStudy() {
 
     <header className={styles.hero}><div className={`${styles.inner} ${styles.heroGrid}`}><div><p className={styles.eyebrow}>Engineering reference / Production RAG</p><h1 className={styles.title}>The answer sounds right. Can your system prove it?</h1><p className={styles.lead}>A convincing answer can still be wrong. I built this public, local engineering reference to show how retrieval quality, source evidence and release gates can be tested before a knowledge assistant is exposed to real customers. It is not a deployed customer system.</p><div className={styles.chips}><span className={styles.chip}>FastAPI</span><span className={styles.chip}>Lexical retrieval</span><span className={styles.chip}>Reranking</span><span className={styles.chip}>Recall@5 + MRR</span><span className={styles.chip}>CI quality gate</span></div></div><div className={styles.architecture}><picture><source media="(max-width:640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" /><img src={architecture} alt="Production RAG reference architecture" /></picture></div></div></header>
     <CaseSummary
-      risk="An AI assistant can sound right and still be wrong, and nobody notices when its answers get worse."
-      built="A public, local engineering reference: lexical retrieval and reranking, source citations, confidence abstention and Recall@5 / MRR quality gates in CI."
-      protects="It shows how a release can be blocked when retrieval quality drops. It is a reference for evaluation patterns, not a deployed customer system."
-      evidence={{ text: "On 18 answerable synthetic questions, reported Recall@5 was 0.9444 and MRR was 0.9167; 5 of 6 unsupported questions were correctly rejected, one was not. These are authored fixtures, not customer accuracy results.", href: "#rag-verification" }}
+      risk="A search result can mention the right topic without supporting the answer. Would the assistant still give a confident number?"
+      built="I built a local reference that checks whether retrieved passages support a value before returning it. I added tests that can block a release when retrieval quality drops."
+      protects="On six synthetic questions without supporting evidence, the system rejected one before the check and five after it. One unsupported answer still got through."
+      showOutcome
+      evidence={{ text: "On 18 answerable synthetic questions, reported Recall@5 was 0.9444 and MRR was 0.9167. A separate regression suite rejected 6 of 8 unsupported questions. These are authored fixtures, not customer accuracy results.", href: "#rag-verification" }}
       inquiryCue="Does your AI cite the right source but give the wrong answer?"
     />
 

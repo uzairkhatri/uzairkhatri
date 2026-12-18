@@ -19,9 +19,9 @@ export default function CaseStudies() {
     <BreadcrumbJsonLd items={[{ name: "Home", url: "https://uzairkhatri.com/" },{ name: "Case Studies", url: "https://uzairkhatri.com/case-studies/" }]} />
     <FeaturedLanding
       eyebrow="Selected work"
-      title={<>Real systems. <em>Real operating constraints.</em></>}
-      intro="A selection of architecture work where reliability, integration, speed, security, and measurable quality mattered more than a polished demo."
-      proof="My role sits at the point where product ambition meets technical reality: setting boundaries, choosing tradeoffs, and helping teams ship systems they can operate."
+      title={<>Decisions behind <em>the systems I built.</em></>}
+      intro="What happens when two students book the same tutor, a partner sends a payment event twice, or an AI assistant gives a number its sources can’t support?"
+      proof="In 14+ years of building software, I’ve worked on these questions as an engineer, team lead and Solutions Architect."
       primaryLabel="View the Production RAG case study"
       primaryHref={withBasePath("/work/production-rag/")}
       secondaryLabel="Book a free 30-minute call"
@@ -29,14 +29,14 @@ export default function CaseStudies() {
       stats={[{value:"Recall@5 + MRR",label:"Retrieval quality made measurable in the public RAG reference"},{value:"CI gate",label:"Evaluation thresholds can block retrieval regressions"},{value:"Enterprise",label:"Core-system experience in regulated insurance"}]}
       phoneSectionLabel="Jump to selected work"
       sectionEyebrow="Selected engagements"
-      sectionTitle="Different systems. The same standard of engineering judgment."
-      sectionIntro="Public engineering references sit alongside selected client work. Confidential details are kept out; the focus is architecture, responsibility, and production evidence."
+      sectionTitle="What I built and what changed"
+      sectionIntro="Four project stories and one public engineering reference. The reference includes the test results and the cases that still fail."
       cards={[
-        {eyebrow:"Engineering reference / Production RAG",title:"From RAG demo to measurable production architecture",text:"Public local reference with lexical retrieval, reranking, source citations, synthetic Recall@5 and MRR evaluation, CI gates, trace IDs and explicit limitations.",href:withBasePath("/work/production-rag/"),linkLabel:"Read engineering case study"},
-        {eyebrow:"AI platform / Venture Studio",title:"Multi-agent search visibility platform",text:"Designed a production architecture for brand citation monitoring across LLM ecosystems, with technical auditing and grounded content remediation to close the gaps it finds, coordinated with LangGraph.",href:withBasePath("/work/wellows/"),linkLabel:"Read full case study"},
-        {eyebrow:"EdTech SaaS / ClassFlow",title:"Live tutoring marketplace & distributed concurrency",text:"Architected automated tutor matching, Redis Redlock distributed locks to prevent double-booking collisions, and automated Stripe Connect payouts.",href:withBasePath("/work/classflow/"),linkLabel:"Read full case study"},
-        {eyebrow:"Fintech & Ledgers / Savyour",title:"High-concurrency rewards & transaction safety",text:"Engineered decoupled event ingestion, Redis caching, and PostgreSQL ACID transaction boundaries to process partner affiliate conversions with low-latency reliability.",href:withBasePath("/work/savyour/"),linkLabel:"Read case study"},
-        {eyebrow:"Regulated InsurTech / Core systems",title:"Enterprise architecture for regulated insurance workflows",text:"Architecture experience supporting core enterprise insurance platforms for a Tier-1 national life insurer, where data integrity, auditability, integration, and continuity were non-negotiable.",href:withBasePath("/work/efu-life/"),linkLabel:"Read full case study"},
+        {eyebrow:"Engineering reference / Production RAG",title:"When should an AI assistant decline to answer?",text:"I tested an evidence check on six synthetic questions. It raised correct rejections from one to five. The public reference documents the remaining failure.",href:withBasePath("/work/production-rag/"),linkLabel:"Read engineering case study"},
+        {eyebrow:"AI platform / Venture Studio",title:"How do you track which brands AI recommends?",text:"I designed three agents to monitor citations, audit pages and draft changes from the same evidence. Continuous monitoring replaced weekly spreadsheet research.",href:withBasePath("/work/wellows/"),linkLabel:"Read full case study"},
+        {eyebrow:"EdTech SaaS / ClassFlow",title:"Two students want the last tutoring slot",text:"I designed a short reservation hold for checkout and automated instructor payouts through Stripe Connect, replacing weekly spreadsheet calculations.",href:withBasePath("/work/classflow/"),linkLabel:"Read full case study"},
+        {eyebrow:"Fintech & Ledgers / Savyour",title:"What if a partner sends the same reward twice?",text:"I joined as the second engineer and became Solutions Architect. I designed how Savyour recorded partner events, credited rewards and queued payouts.",href:withBasePath("/work/savyour/"),linkLabel:"Read case study"},
+        {eyebrow:"Regulated InsurTech / Core systems",title:"Getting an insurance file to the right approver",text:"I connected document capture, access rules and approval queues. Reviewers could follow a case from intake through each decision with an audit history.",href:withBasePath("/work/efu-life/"),linkLabel:"Read full case study"},
       ]}
       stepsEyebrow="How I evaluate the work"
       stepsTitle="The result is more than code shipped."

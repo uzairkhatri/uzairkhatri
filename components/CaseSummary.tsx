@@ -5,13 +5,14 @@ interface CaseSummaryProps {
   risk: string;
   built: string;
   protects: string;
+  showOutcome?: boolean;
   detailHref?: string;
   inquiryCue?: string;
   evidence?: { text: string; href?: string };
 }
 
 /** 30-second summary for executives, with a jump link for engineers. */
-export default function CaseSummary({ risk, built, protects, detailHref = "#engineering", inquiryCue, evidence }: CaseSummaryProps) {
+export default function CaseSummary({ risk, built, protects, showOutcome = false, detailHref = "#engineering", inquiryCue, evidence }: CaseSummaryProps) {
   return (
     <section className={styles.wrap} aria-label="30-second summary">
       <div className={styles.inner}>
@@ -26,7 +27,7 @@ export default function CaseSummary({ risk, built, protects, detailHref = "#engi
             <p>{built}</p>
           </div>
           <div className={`${styles.cell} ${styles.protects}`}>
-            <span>What it protects</span>
+            <span>{showOutcome ? "What changed" : "What it protects"}</span>
             <p>{protects}</p>
           </div>
         </div>

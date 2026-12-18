@@ -222,9 +222,10 @@ export default function ClassFlowCaseStudy() {
       </header>
 
       <CaseSummary
-        risk="On busy booking days two students could pay for the same seat, and instructor payouts were calculated by hand in spreadsheets."
-        built="Short reservation holds with a database fallback, real-time classroom updates, and an automated, idempotent Stripe payout pipeline."
-        protects="Reservation controls address competing bookings; idempotency protects automated payouts against repeat transfers."
+        risk="Two students could reach checkout for the same tutor and time slot. At week’s end, staff worked out instructor payouts by hand."
+        built="I designed a 45-second hold on the tutor’s slot during checkout and an automated Stripe Connect payout workflow that checks for repeat requests."
+        protects="The system handled reservations and calculated instructor payouts automatically. If a student lost connection during class, they had 90 seconds to rejoin."
+        showOutcome
       />
 
       <section className={styles.section} aria-label="The business pre-mortem">
