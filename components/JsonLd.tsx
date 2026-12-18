@@ -28,9 +28,19 @@ const personSchema = {
     "Redis Distributed Mutex & Locks (Redlock)",
     "Stripe Connect & Payout Ledgers",
     "Amazon Web Services (AWS)",
-    "PostgreSQL & Database Scaling"
+    "PostgreSQL & Database Scaling",
+    "Java & Spring Boot",
+    "PHP & Laravel",
+    "IBM FileNet P8 Enterprise Content Management",
+    "Magento, OpenCart & WordPress E-commerce",
+    "ASP.NET & C#",
+    "MongoDB, Redis & Cassandra",
+    "Google Cloud Platform & Firebase",
+    "Fintech & Cashback Platforms",
+    "Life Insurance Workflow Automation",
+    "Education & Tutoring Platforms"
   ],
-  "description": "Uzair Khatri is an AI Solutions Architect & Technology Advisor who helps businesses solve valuable operational and growth problems through intelligent systems architecture, resilient automation, and production-grade AI."
+  "description": "Uzair Khatri is an AI Solutions Architect & Technology Advisor with 14+ years of production engineering since 2012, across web and e-commerce, fintech, life insurance, education and production AI. He helps businesses solve valuable operational and growth problems through intelligent systems architecture, resilient automation, and production-grade AI."
 };
 
 const serviceSchema = {
