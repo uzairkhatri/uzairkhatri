@@ -1,6 +1,7 @@
-// Career milestones follow the owner's own CVs (titles and years), reconciled with dates he
-// stated later (EFU Life + TPL Life 2021-2023, concurrent with Disrupt.com). Owner direction
-// 2026-12-18: "my CV has all the timeline and titles". No unverified metrics.
+// Career milestones follow the owner's most recent CV (Dec 2026) where CV versions differ;
+// promotion years inside Savyour differ between CV versions, so that progression is shown as
+// one 2017-2024 period with the titles in order. The early architecture role comes from the
+// historical CV, kept at the owner's request (2026-12-18). No metrics beyond verified counts.
 
 export type CareerStep = {
   period: string;
@@ -20,34 +21,35 @@ export const career: CareerStep[] = [
     link: { href: "/work/production-rag/", label: "Production RAG reference" },
   },
   {
-    period: "2022–2026",
-    role: "Solutions Architect",
-    where: "Disrupt.com (formerly Gaditek) · Savyour and an AI search visibility platform",
+    period: "2026",
+    role: "Contract Software Engineer",
+    where: "Commercial software products",
     summary:
-      "Owned architecture for Savyour's highest-risk flows: idempotent partner-webhook ingestion, a double-entry rewards ledger, caching for sale-day peaks and a payout queue with operator escalation. Later designed production LLM workflows with multi-agent orchestration, retrieval, asynchronous processing and output evaluation, replacing manual research with LLM search monitoring.",
+      "Hands-on contract engagement on commercial WordPress products and AI-assisted engineering workflows: code review standards, debugging and integration fixes in production software.",
+  },
+  {
+    period: "2024–2026",
+    role: "Solutions Architect",
+    where: "Disrupt.com · AI search visibility platform",
+    summary:
+      "Designed production LLM workflows with multi-agent orchestration, retrieval, asynchronous processing and output evaluation, replacing manual research with LLM search monitoring. Drove design decisions through RFCs and architecture decision records.",
+    link: { href: "/case-studies/", label: "Selected work" },
+  },
+  {
+    period: "2017–2024",
+    role: "Senior Software Engineer → Lead Engineer → Associate Architect → Solutions Architect",
+    where: "Disrupt.com (formerly Gaditek) · Savyour, Pakistan's first cashback platform",
+    summary:
+      "Joined as the second engineer in the engineering department and grew with the platform to own its architecture. Built the backend APIs and merchant integrations in Laravel and Lumen, led a cross-functional team, mentored engineers, then designed idempotent partner-webhook ingestion, a double-entry rewards ledger, sale-day caching and a payout queue with operator escalation.",
     link: { href: "/work/savyour/", label: "Savyour case study" },
   },
   {
     period: "2021–2023",
-    role: "Senior Java Developer, enterprise workflows",
-    where: "EFU Life & TPL Life (alongside Disrupt.com)",
+    role: "Enterprise workflow engineering (concurrent contract)",
+    where: "EFU Life & TPL Life",
     summary:
-      "Moved paper-based life-insurance approval chains into digital workflows on IBM FileNet P8: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
+      "Moved paper-based life-insurance approval chains into digital workflows on IBM FileNet P8 and Java: document capture, a central repository, case routing with multi-tier approvals, directory-based access control and audit history.",
     link: { href: "/work/efu-life/", label: "Insurance workflow case study" },
-  },
-  {
-    period: "2020–2021",
-    role: "Associate Architect",
-    where: "Gaditek · Savyour, fintech / cashback rewards",
-    summary:
-      "Moved from leading delivery to designing the platform: reusable service packages, deployment across projects and architecture decisions made with product and engineering managers.",
-  },
-  {
-    period: "2017–2019",
-    role: "Lead Engineer",
-    where: "Gaditek · Savyour, Pakistan's first cashback platform",
-    summary:
-      "Joined as the second engineer in the engineering department. Built the platform's backend APIs and merchant integrations in Laravel and Lumen, led a cross-functional team and mentored junior engineers.",
   },
   {
     period: "2016–2017",
@@ -63,19 +65,19 @@ export const career: CareerStep[] = [
     summary: "First architecture-track role: application structure, reusable components and technical design for the development team.",
   },
   {
-    period: "2012–2015",
+    period: "2012–2016",
     role: "Web Developer to Senior Web Apps Developer",
     where: "Social Hubris and Karachi software companies",
     summary:
-      "Started in 2012 with desktop business software and client web platforms, then RESTful services and data-heavy web applications. Delivered 40+ client websites and stores for businesses in the UK, US and Australia.",
+      "Started in 2012 with desktop business software and client web platforms, then RESTful services and data-heavy web applications. Delivered 40+ client websites and stores for businesses in the UK, US, Australia and New Zealand.",
   },
 ];
 
 export const highlights: { value: string; label: string }[] = [
   { value: "14+", label: "years shipping production software, since 2012" },
   { value: "#2", label: "engineer at Pakistan's first cashback platform, later its Solutions Architect" },
-  { value: "12", label: "industries, from fintech and life insurance to healthcare and logistics" },
-  { value: "40+", label: "client websites and stores for businesses in the UK, US and Australia" },
+  { value: "10+", label: "industries, from fintech and life insurance to healthcare and logistics" },
+  { value: "40+", label: "client websites and stores for businesses in the UK, US, Australia and New Zealand" },
 ];
 
 export const selectedProjects: CareerStep[] = [
@@ -98,17 +100,16 @@ export const selectedProjects: CareerStep[] = [
 
 export const industries: { name: string; href?: string }[] = [
   { name: "Fintech, payments & cashback", href: "/work/savyour/" },
-  { name: "Life insurance & enterprise workflows", href: "/work/efu-life/" },
-  { name: "Education & tutoring", href: "/work/classflow/" },
-  { name: "Production AI & RAG", href: "/work/production-rag/" },
+  { name: "Life insurance", href: "/work/efu-life/" },
+  { name: "Education & childcare", href: "/work/classflow/" },
+  { name: "Marketing technology & AI search" },
   { name: "E-commerce & retail" },
-  { name: "Healthcare & clinics" },
+  { name: "Healthcare & pharmacy" },
   { name: "Logistics & transportation" },
-  { name: "Childcare & schools" },
   { name: "Trading & business operations" },
-  { name: "Pharmacy operations" },
   { name: "Travel services" },
   { name: "Professional services" },
+  { name: "Sports & community organisations" },
 ];
 
 
@@ -124,7 +125,7 @@ export type TechnicalCapability = {
 export const technicalBreadth: TechnicalCapability[] = [
   {
     title: "Production AI & agent architecture",
-    tools: "Python · FastAPI · LangGraph · Qdrant · RAG",
+    tools: "Python · FastAPI · LangGraph · CrewAI · MCP · Qdrant · RAG · OpenAI, Claude and Gemini APIs",
     summary: "Designed agent orchestration, grounded retrieval, typed outputs, queues, evaluation and cost controls. Built engineering references that demonstrate measurable retrieval quality and release gates.",
     proof: { href: "/work/production-rag/", label: "Explore the RAG reference" },
   },
@@ -147,13 +148,13 @@ export const technicalBreadth: TechnicalCapability[] = [
   },
   {
     title: "Cloud infrastructure & data platforms",
-    tools: "AWS · SQS · GCP · Firebase · Docker · MySQL · MongoDB · Cassandra · Redis",
+    tools: "AWS (ECS, Lambda, SQS, ElastiCache, API Gateway, CloudWatch) · Docker · Kubernetes · GCP · Firebase · MySQL · MongoDB · Cassandra · Redis",
     summary: "Designed around asynchronous processing, scalable service boundaries, durable data stores, caching, observability and recovery. Considered how infrastructure choices affect latency, reliability and operating cost.",
     proof: { href: "/work/classflow/", label: "Explore a distributed SaaS case study" },
   },
   {
     title: "Engineering leadership & delivery",
-    tools: "Team leadership · mentoring · design and code reviews · CI/CD · automated testing",
+    tools: "Team leadership · mentoring · ADRs · RFCs · design and code reviews · CI/CD · automated testing",
     summary: "Progressed from shipping features to mentoring engineers, setting architecture standards and reviewing designs. I use technical documentation, code reviews and release checks to make systems maintainable beyond the initial build.",
     proof: { href: "/library/evaluating-ai-prototype-production-readiness/", label: "Explore my production-readiness approach" },
   },

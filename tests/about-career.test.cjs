@@ -23,13 +23,14 @@ test("About/career page renders server-side content, canonical, breadcrumb and l
     assert.ok(html.includes(`href="${href}"`), "links to " + href);
   }
   assert.ok((html.match(/<li class="[^"]*step/g) || []).length >= 8, "career milestones and selected projects rendered in HTML");
-  for (const period of ["2012–2015", "2015–2016", "2016–2017", "2017–2019", "2020–2021", "2021–2023", "2022–2026"]) {
+  for (const period of ["2012–2016", "2015–2016", "2016–2017", "2017–2024", "2021–2023", "2024–2026"]) {
     assert.ok(html.includes(period), "career period visible: " + period);
   }
   assert.match(html, /I started building software in 2012/);
   assert.match(html, /aria-label="Experience at a glance"/);
   assert.match(html, /second engineer in the engineering department/);
-  assert.doesNotMatch(html, /Kubernetes|Wellows/, "no unsupported stack claim or unapproved product name on About");
+  assert.doesNotMatch(html, /Wellows/, "no unapproved product name on About");
+  assert.match(html, /Senior Software Engineer → Lead Engineer → Associate Architect → Solutions Architect/);
   assert.match(html, /Selected projects across other industries/);
   for (const example of ["school administration software", "trading software", "pharmacy medicine inventory", "travel-agency ticketing"]) {
     assert.ok(html.includes(example), "historical business-system example visible: " + example);
@@ -39,7 +40,7 @@ test("About/career page renders server-side content, canonical, breadcrumb and l
     assert.ok(html.includes(title), "technical capability: " + title);
   }
   assert.ok((html.match(/<li class="[^"]*capability/g) || []).length === 6, "six technical capabilities rendered");
-  for (const stack of ["Python", "Laravel", "Spring Boot", "IBM FileNet", "React/Next.js", "Magento", "Cassandra"]) {
+  for (const stack of ["Python", "Laravel", "Spring Boot", "IBM FileNet", "React/Next.js", "Magento", "Kubernetes", "Cassandra"]) {
     assert.ok(html.includes(stack), "technology examples visible: " + stack);
   }
   // Privacy: nothing from historical resumes beyond public-safe text.

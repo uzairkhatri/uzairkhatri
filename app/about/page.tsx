@@ -120,7 +120,7 @@ export default function AboutPage() {
       <section className={styles.section} aria-labelledby="industries-heading">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Industries</p>
-          <h2 id="industries-heading" className={styles.sectionTitle}>Twelve industries, one habit: own how the system behaves.</h2>
+          <h2 id="industries-heading" className={styles.sectionTitle}>More than ten industries, one habit: own how the system behaves.</h2>
           <ul className={own.industries}>
             {industries.map((i) => (
               <li key={i.name}>{i.href ? <a href={withBasePath(i.href)}>{i.name}</a> : i.name}</li>
