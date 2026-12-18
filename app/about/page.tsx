@@ -9,13 +9,18 @@ import { career, highlights, industries, selectedProjects, technicalBreadth, typ
 
 const title = "About Uzair Khatri — AI Solutions Architect";
 const description =
-  "Uzair Khatri is an AI Solutions Architect with 14+ years in software engineering since 2012, spanning commerce, enterprise systems, fintech and production AI. Explore his career milestones, technical breadth and case studies.";
+  "Follow Uzair Khatri’s 14+ years in software engineering, from early business applications to leading architecture at Savyour and designing production AI systems.";
+const portrait = "https://uzairkhatri.com/img/profile/hero-portrait.png";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "https://uzairkhatri.com/about/" },
-  openGraph: { title, description, url: "https://uzairkhatri.com/about/" },
+  openGraph: {
+    type: "profile", title, description, url: "https://uzairkhatri.com/about/",
+    images: [{ url: portrait, width: 1200, height: 1500, alt: "Uzair Khatri" }],
+  },
+  twitter: { card: "summary", title, description, images: [portrait] },
 };
 
 function CareerTimeline({ steps }: { steps: CareerStep[] }) {

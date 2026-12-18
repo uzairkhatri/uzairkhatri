@@ -6,12 +6,15 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 const image = "https://uzairkhatri.com/linkedin-featured/case-studies.jpg?v=20261126";
 
+const shareTitle = "Uzair Khatri | AI, Fintech and Insurance Case Studies";
+const description = "See how Uzair Khatri designed cashback ledgers, automated insurance approvals and built AI search monitoring. Explore the decisions and outcomes across five cases.";
+
 export const metadata: Metadata = {
   title: "AI & Enterprise SaaS Case Studies",
-  description: "Selected architecture work across production AI, multi-agent workflows, scalable SaaS platforms, and enterprise cloud systems.",
+  description,
   alternates: { canonical: "https://uzairkhatri.com/case-studies/" },
-  openGraph: { title: "Real Systems. Real Tradeoffs.", description: "Selected AI and enterprise architecture work by Uzair Khatri.", url: "https://uzairkhatri.com/case-studies/", images: [{ url: image, width: 1024, height: 536 }] },
-  twitter: { card: "summary_large_image", title: "Real Systems. Real Tradeoffs.", description: "Selected AI and enterprise architecture work by Uzair Khatri.", images: [image] },
+  openGraph: { title: shareTitle, description, url: "https://uzairkhatri.com/case-studies/", images: [{ url: image, width: 1024, height: 536 }] },
+  twitter: { card: "summary_large_image", title: shareTitle, description, images: [image] },
 };
 
 export default function CaseStudies() {
