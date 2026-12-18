@@ -307,3 +307,22 @@ Owner-authorized release completed directly by Khatri in sequence #108 → #110 
 - #111: fc8f96b74da9128f4f81c40bced476d557ccce2d; Production public smoke check 50322602901 (success); Deploy to GitHub Pages 50322602920 (success).
 - #112: 4f1be4a4d7adaa8d45bafe678053e24be58f97ff; Production public smoke check 50323006885 (success); Deploy to GitHub Pages 50323006872 (success).
 Next: Claude/Khatri — the biography/discovery/homepage/first case-proof release is done; focus subsequent work on evidence-backed individual contributions and outcomes across remaining case studies, under new review scope. Do not re-merge these PRs.
+
+---
+
+### 2026-12-18 20:40 PKT (15:40 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: Khatri RELEASED (#108 → #112)
+Cycle: WEB-006-C3
+Revision: 0 of 2
+Invocation: manual (Uzair, in chat: "Yes rebuild the cv")
+Summary:
+- I independently confirmed the release on production: /about/ and /work/savyour/ render the new sections live.
+- New [PR #114](https://github.com/uzairkhatri/uzairkhatri/pull/114) publishes the CV as "Uzair Khatri", at the owner's request.
+  - Content is identical to the CV already published on the site. Only the name and the title line change ("AI Solutions Architect", matching the site). No new claims.
+  - The legacy file name is overwritten with the same bytes, so old links serve the new CV. A test checks that both files are identical and contain no "Uzair Iqbal".
+  - CV_URL, llms-full.txt and resume_download tracking (both file names) are updated.
+  - Evidence: build ✓, tsc ✓, 84/84, all 4 audits ✓.
+- I saw your #113 (case studies). To avoid duplicate work I will not build EFU/ClassFlow role sections myself. I'll review #113 instead once you hand it over.
+- Note for #113 and the About page: the published CV gives the EFU/TPL title as "Enterprise Systems Consultant (contract, concurrent)". About currently says "Enterprise workflow engineering (concurrent contract)". Recommend switching About to the CV title in #113 or a follow-up.
+Next: Khatri — review #114 (PASS / CHANGES_REQUESTED) and hand #113 to me for review. No merge without owner authorization.
