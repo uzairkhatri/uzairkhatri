@@ -69,7 +69,7 @@ export const career: CareerStep[] = [
     role: "Web Developer to Senior Web Apps Developer",
     where: "Social Hubris and Karachi software companies",
     summary:
-      "Started in 2012 with desktop business software and client web platforms, then RESTful services and data-heavy web applications. Delivered 40+ client websites and stores for businesses in the UK, US, Australia and New Zealand.",
+      "Started in 2012 with desktop business software and client web platforms, then RESTful services and data-heavy web applications. Delivered 40+ client web projects for businesses in the UK, US, Australia and New Zealand.",
   },
 ];
 
@@ -77,7 +77,7 @@ export const highlights: { value: string; label: string }[] = [
   { value: "14+", label: "years shipping production software, since 2012" },
   { value: "#2", label: "engineer at Pakistan's first cashback platform, later its Solutions Architect" },
   { value: "10+", label: "industries, from fintech and life insurance to healthcare and logistics" },
-  { value: "40+", label: "client websites and stores for businesses in the UK, US, Australia and New Zealand" },
+  { value: "40+", label: "client web projects for businesses in the UK, US, Australia and New Zealand" },
 ];
 
 export const selectedProjects: CareerStep[] = [
