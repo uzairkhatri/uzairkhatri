@@ -74,6 +74,55 @@ export const industries: { name: string; href?: string }[] = [
   { name: "Fintech & payments", href: "/work/savyour/" },
   { name: "Insurance & enterprise workflows", href: "/work/efu-life/" },
   { name: "Marketplaces & e-commerce" },
+  { name: "Business applications & operations" },
   { name: "Education platforms", href: "/work/classflow/" },
   { name: "Production AI & RAG", href: "/work/production-rag/" },
+];
+
+
+// Each entry explains a capability in context. The linked cases are examples, not
+// a claim that every tool listed was used in that particular engagement.
+export type TechnicalCapability = {
+  title: string;
+  tools: string;
+  summary: string;
+  proof?: { href: string; label: string };
+};
+
+export const technicalBreadth: TechnicalCapability[] = [
+  {
+    title: "Production AI & agent architecture",
+    tools: "Python · FastAPI · LangGraph · Qdrant · RAG",
+    summary: "Designed agent orchestration, grounded retrieval, typed outputs, queues, evaluation and cost controls. Built engineering references that demonstrate measurable retrieval quality and release gates.",
+    proof: { href: "/work/production-rag/", label: "Explore the RAG reference" },
+  },
+  {
+    title: "Distributed backends & financial systems",
+    tools: "PHP · Laravel · Lumen · Redis · PostgreSQL · Celery",
+    summary: "Built backend APIs and merchant integrations, then designed transaction boundaries, idempotent event ingestion, rewards ledgers, asynchronous processing and caching for high-traffic financial workflows.",
+    proof: { href: "/work/savyour/", label: "Explore the fintech case study" },
+  },
+  {
+    title: "Enterprise applications & integration",
+    tools: "Java · Spring Boot · IBM FileNet · LDAP · REST APIs",
+    summary: "Worked on regulated document workflows: secure service integrations, records capture, case routing, approvals, permissions and audit history. Earlier experience included desktop .NET development; database experience includes SQL Server.",
+    proof: { href: "/work/efu-life/", label: "Explore the insurance case study" },
+  },
+  {
+    title: "Full-stack web & commerce platforms",
+    tools: "JavaScript · React/Next.js · PHP · WordPress · Magento · OpenCart",
+    summary: "Worked across client-facing web applications, CMS modules and API integrations, including commerce workflows for payments, orders and shipping. This broader product experience informs how I design interfaces and integrations.",
+  },
+  {
+    title: "Cloud infrastructure & data platforms",
+    tools: "AWS · SQS · Docker · Kubernetes · MySQL · MongoDB · Redis",
+    summary: "Designed around asynchronous processing, scalable service boundaries, durable data stores, caching, observability and recovery. Considered how infrastructure choices affect latency, reliability and operating cost.",
+    proof: { href: "/work/classflow/", label: "Explore a distributed SaaS case study" },
+  },
+  {
+    title: "Engineering leadership & delivery",
+    tools: "Design reviews · ADRs · RFCs · CI/CD · automated testing",
+    summary: "Progressed from shipping features to mentoring engineers, setting architecture standards and reviewing designs. I use technical documentation, code reviews and release checks to make systems maintainable beyond the initial build.",
+    proof: { href: "/library/evaluating-ai-prototype-production-readiness/", label: "Explore my production-readiness approach" },
+  },
 ];
