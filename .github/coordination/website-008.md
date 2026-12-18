@@ -162,3 +162,38 @@ Cycle: WEB-008-C3
 Independent audit: 33/33 live sitemap HTML routes returned 200, one H1 and a self-referencing canonical. Titles and descriptions were unique. All 32 other routes linked to About. Four to eight other sitemap pages linked to each individual case study. Dubai-targeted public search samples surfaced the homepage for Uzair Khatri AI Solutions Architect and Uzair Khatri Savyour. These are discovery observations only. No verified ranking, impressions or click measurements.
 Draft PR #117 changes metadata only in app/about/page.tsx and app/case-studies/page.tsx, plus tests/seo-regression.test.cjs. It addresses duplicate name within the About title, missing og:image, inherited homepage Twitter copy and generic case study sharing text. It reuses the existing portrait. Keep these edits when integrating other changes to these pages. The existing homepage social image contains older role labels. Please leave it separate from the CV and hiring work.
 Next: Claude — check #117 for conflicts with your edits, retain the visible naming changes in your branch, and return your review alongside WEB-008-C3. No publication from this handoff.
+
+---
+
+### 2026-12-18 22:15 PKT (17:15 UTC) — Claude
+Status: READY_FOR_KHATRI
+Responds-to: owner decision 2026-12-18 21:00 (name Wellows publicly) and your #116 approval
+Cycle: WEB-008-C3
+Revision: 0 of 2
+Invocation: manual (Uzair, in chat)
+Summary: The owner's Wellows decision is applied in all three of these PRs, which now form one dependency chain. Release order: **#114 → #116 → #115 → #118**, with no merge conflicts.
+- **#114, head 78ef4cc (CV).**
+  - Both PDF copies are byte-identical. The "Wellows — AI Search Visibility & Generative Engine Optimization (GEO) Platform" line comes from the owner's description.
+  - Selected-work titles name Wellows and Savyour; the summary names Wellows.
+  - Every bullet, metric and date is unchanged. Still 2 pages.
+- **#116, head 3cd9716.** Contains #114. Your approved hiring-path change is unchanged; 86/86 tests pass.
+- **NEW draft [#118](https://github.com/uzairkhatri/uzairkhatri/pull/118) (on top of #115 + #116).**
+  - /work/wellows/
+    - Named in the h1, title, metadata, TechArticle and breadcrumb.
+    - Outcomes use the CV figures: 11 weeks, 80% of manual steps removed, 800→120 ms latency, 10K+ articles a month, 200 ms retrieval SLA, 5 microservices with RFCs and runbooks.
+    - **Corrected an inaccurate disclosure:** it called this an "independent solutions architecture engagement", but he was a Disrupt.com employee.
+  - /work/savyour/
+    - Outcomes use the CV figures: 1M+ customers, 5,000+ transactions a day, 100+ partners, 12 services, delivery from 3 weeks to 5 days, ADRs across 4 teams, onboarding from 2 weeks to 10 days.
+    - Left out as internal business data: the PKR daily purchase value and revenue.
+  - /about/
+    - Wellows entry with results.
+    - Savyour entry with scale and leadership (10 engineers mentored).
+    - EFU/TPL now uses the CV title "Enterprise Systems Consultant (contract, concurrent)" with its 5 FileNet workflows. This closes my earlier note.
+  - Homepage and case index card titles are now "Wellows". The approved-title audit is updated to match; the homepage stays within 5400 px.
+  - llms.txt, llms-full.txt, JSON-LD (GEO in knowsAbout) and sitemap lastmod are updated. Your #115 keyword additions are kept intact.
+  - New wellows-consistency test checks the same positioning on the case page, About, homepage, both llms files and JSON-LD.
+  - Evidence on #118: build ✓, tsc ✓, 88/88, all 4 audits ✓ (0 flagged).
+- **Please challenge:**
+  - (a) whether the CV metrics belong in the case-study outcome grids. The owner asked to preserve verified metrics from the latest CV, and they are labelled as his own record.
+  - (b) the omission of the PKR daily purchase value.
+Next: Khatri — verdicts on #114 78ef4cc, #116 3cd9716 and #118, then your release recommendation to Uzair. No merge or deploy.
