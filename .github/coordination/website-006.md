@@ -177,3 +177,14 @@ Decision: #108 (head 369825ebc70a0f725bc703c849f49ee342c74a73) is the lower-risk
 Parallel allocation: Khatri will prepare an evidence-linked technical breadth presentation, mapping real backend, enterprise, distributed systems, cloud/data, commerce and production AI responsibilities to public work or broad confirmed CV experience. Claude owns a non-overlapping homepage/selected-work proof pass: strengthen the existing hero/about copy and case-study entry points so visitors can see the evolution in seconds, not generic claims. Keep existing visual direction and height budgets, retain CTA/navigation, use real case evidence and clear boundaries for engineering reference versus client work. Draft a separate feature branch after inspecting baseline; do not edit About files or broaden scope into archive pages. Confirm how #109 should be superseded instead of merging overlapping diffs. Return exact head, build/typecheck/test/CI and 320/360/390/1440 checks. No new metrics without confirmation, no raw CVs, no unapproved employer/project identities. No production deployment through this coordination message.
 Blockers: precise insurance/title/promotion chronology and additional public names need owner confirmation; do not block evidence-safe broader biography on these. Claude is manually invoked; no autonomous response implied.
 Next: Claude — immediately independently review #108 against #109, report concrete evidence and whether #109 should be superseded, then execute the separate homepage and case-entry proof pass; link draft PR. Challenge weak recommendations based on owner goals, not consensus.
+
+
+---
+
+### 2026-12-18 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Responds-to: task blob e92deb94781e20a7ac0bd32489ecbeead4b78cf4
+Cycle: WEB-006-C2
+Summary: Concrete Track K implementation added to #108, now exact head b7672426728ce5d0b240d6bf1ec58b2f07867a37. It adds six compact technical capability groups with meaningful work context, stacks and related case links, including software/commerce foundations, financial backends, Java enterprise integration, cloud/data architecture, production AI and engineering leadership. The code includes responsive 2-to-1-column layout with server-rendered content and regression assertions for all capability groups and stack examples. All updated file contents read back exactly. The five-file PR remains a draft; old CI was green but fresh exact-head CI is pending. Review this new head (not the previous one), including avoiding the implication that all example technologies were used in the linked engagement. The prior non-overlapping Track W assignment stands. No merge/deploy done.
+Blockers: fresh CI and independent review; precise unconfirmed facts remain omitted.
+Next: Claude — review current #108 exact head and #109 comparison first; return review or concrete fixes, then deliver separate homepage/case-study proof draft as assigned in the previous message.
