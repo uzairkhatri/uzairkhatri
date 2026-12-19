@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
 import CaseSummary from "@/components/CaseSummary";
+import CaseSectionNav from "@/components/CaseSectionNav";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -221,14 +222,16 @@ export default function SavyourCaseStudy() {
               I designed to reduce each failure risk before it reached a customer&apos;s wallet.
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>Duplicate-credit risk</strong> addressed at ingestion</span>
-              <span><strong>Double-entry</strong> ledger for reconciliation</span>
-              <span><strong>Queued payouts</strong> with bounded retries</span>
+              <span><strong>1M+</strong> customers served by Savyour</span>
+              <span><strong>12</strong> domain services split from the monolith</span>
+              <span><strong>5&nbsp;days</strong> average feature delivery, down from 3&nbsp;weeks</span>
             </div>
           </div>
           <ProjectVisual type="savyour" variant="hero" />
         </div>
       </header>
+
+      <CaseSectionNav sections={[{ id: "risks", label: "Risks" }, { id: "decisions", label: "Decisions" }, { id: "architecture", label: "Architecture" }, { id: "results", label: "Results" }]} />
 
       <CaseSummary
         risk="On mega-sale days like 11.11, retried webhooks, racing balance updates and slow bank gateways could pay customers twice or leave balances nobody can explain."
@@ -241,7 +244,7 @@ export default function SavyourCaseStudy() {
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>My role, 2017 to 2024</p>
           <h2 id="savyour-role-heading" className={styles.sectionTitle}>From the second engineer to the platform’s Solutions Architect.</h2>
-          <div className={styles.prose}>
+          <div className={styles.roleProse}>
             <p>
               I joined Savyour in 2017 as the second engineer in its engineering department, when it was a deals platform, and
               stayed through its growth into Pakistan’s first cashback app. I moved from Senior Software Engineer to Lead Engineer,
@@ -263,12 +266,12 @@ export default function SavyourCaseStudy() {
                 <a href="https://propakistani.pk/2023/06/02/savvy-to-the-rescue-savyour-becomes-worlds-first-ever-cashback-app-with-ai-backed-shopping-assistant/" rel="noopener">ProPakistani, 2023</a>).
               </li>
             </ul>
-            <p>These are the company’s published milestones, not personal performance figures. The architecture below is the part I owned.</p>
+            <p className={styles.roleNote}>These are the company’s published milestones, not personal performance figures. The architecture below is the part I owned.</p>
           </div>
         </div>
       </section>
 
-      <section className={styles.section} aria-label="The pre-mortem">
+      <section id="risks" data-chip-target="" className={styles.section} aria-label="The pre-mortem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>The pre-mortem</p>
           <h2 className={styles.sectionTitle}>
@@ -353,7 +356,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="Architecture decisions">
+      <section id="decisions" data-chip-target="" className={styles.section} aria-label="Architecture decisions">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Architecture decisions</p>
           <h2 className={styles.sectionTitleLight}>
@@ -385,7 +388,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="System architecture">
+      <section id="architecture" data-chip-target="" className={styles.section} aria-label="System architecture">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>System architecture</p>
           <h2 className={styles.sectionTitle}>How the financial pipeline flows.</h2>
@@ -466,7 +469,7 @@ export default function SavyourCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="Outcomes">
+      <section id="results" data-chip-target="" className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>Business objectives and architectural controls.</h2>

@@ -64,6 +64,7 @@ export default function Landing(){
           <div className={styles.contentColumn}>
             <p className={styles.eyebrow}>BRING ME A BUSINESS PROBLEM.</p>
             <h1 className={styles.h1}>AI that holds up <em>with real customers.</em></h1>
+            <p className={styles.roleLine} data-role-line="">14+ years <span aria-hidden="true">·</span> Wellows <span aria-hidden="true">·</span> Savyour</p>
             <p className={styles.mainDesc}>I’m Uzair Khatri, an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. I help CTOs and founders decide what’s worth building, whether that’s AI, simpler automation or a fix to the system they already have, then build the version that survives production.</p>
             <div className={styles.ctaGroup}>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
@@ -106,7 +107,7 @@ export default function Landing(){
             <a href={withBasePath("/work/savyour/")}>Read the Savyour case study <span aria-hidden="true">→</span></a>
           </article>
         </div>
-        <div className={styles.heroMetaLine}><span>Based in Karachi · working remotely</span><span><strong>14+</strong> years of production engineering</span></div>
+        <div className={styles.heroMetaLine}><span>Based in Karachi · working remotely</span></div>
       </section>
       <section id="about" className={styles.identity} aria-labelledby="about-heading">
         <div className={styles.aboutInner}>

@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/components/JsonLd";
 import CaseStudyAuditCTA from "@/components/CaseStudyAuditCTA";
 import Footer from "@/components/Footer";
 import CaseSummary from "@/components/CaseSummary";
+import CaseSectionNav from "@/components/CaseSectionNav";
 
 const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20260921";
 
@@ -220,7 +221,6 @@ export default function AiSearchVisibilityCaseStudy() {
           <div className={styles.heroCopy}>
             <div className={styles.heroMeta}>
               <span className={styles.tag}>AI Agents / SaaS</span>
-              <span className={styles.tag}>11-week delivery</span>
               <span className={styles.tag}>Solutions Architect</span>
             </div>
             <h1 className={styles.heroTitle}>
@@ -231,22 +231,19 @@ export default function AiSearchVisibilityCaseStudy() {
               Wellows helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT,
               Gemini, Perplexity and Claude. I was its Solutions Architect at Disrupt.com. The prototype had proved the idea:
               brands want to know whether AI assistants recommend them, and want the gaps fixed. But it was a set of disconnected scripts. The architecture addressed production failure risks through three specialized agents with separate failure paths.
-              Prototype to live business system in eleven weeks.
+
             </p>
             <div className={styles.heroFacts}>
-              <span><strong>Agent-level</strong> failure isolation</span>
-              <span><strong>Schema-checked</strong> agent outputs</span>
-              <span><strong>Token quotas</strong> and cycle limits</span>
+              <span><strong>11 weeks</strong> prototype to live system</span>
+              <span><strong>80%</strong> of manual workflow steps removed</span>
+              <span><strong>800 → 120 ms</strong> latency on the profiled API</span>
             </div>
-            <p className={styles.heroLive}>
-              <span className={styles.tag} style={{ borderColor: "rgba(212, 170, 103, 0.4)", color: "#d4aa67" }}>
-                Production Venture Deployment
-              </span>
-            </p>
           </div>
           <ProjectVisual type="wellows" variant="hero" />
         </div>
       </header>
+
+      <CaseSectionNav sections={[{ id: "problem", label: "Problem" }, { id: "decisions", label: "Decisions" }, { id: "architecture", label: "Architecture" }, { id: "results", label: "Results" }]} />
 
       <CaseSummary
         risk="Analysts repeated the same prompts across AI search engines each week and logged brand mentions in spreadsheets. A stalled request could hold up an entire audit."
@@ -255,7 +252,7 @@ export default function AiSearchVisibilityCaseStudy() {
         showOutcome
       />
 
-      <section className={styles.section} aria-label="The problem">
+      <section id="problem" data-chip-target="" className={styles.section} aria-label="The problem">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>01 / Commercial Context &amp; The Problem</p>
           <h2 className={styles.sectionTitle}>
@@ -349,7 +346,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.sectionDark} aria-label="Architecture decisions">
+      <section id="decisions" data-chip-target="" className={styles.sectionDark} aria-label="Architecture decisions">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrowLight}>Architecture decisions</p>
           <h2 className={styles.sectionTitleLight}>
@@ -381,7 +378,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="System architecture">
+      <section id="architecture" data-chip-target="" className={styles.section} aria-label="System architecture">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>System architecture</p>
           <h2 className={styles.sectionTitle}>How the agents connect.</h2>
@@ -492,7 +489,7 @@ export default function AiSearchVisibilityCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} aria-label="Outcomes">
+      <section id="results" data-chip-target="" className={styles.section} aria-label="Outcomes">
         <div className={styles.sectionInner}>
           <p className={styles.eyebrow}>Outcomes</p>
           <h2 className={styles.sectionTitle}>What the architecture delivered.</h2>
