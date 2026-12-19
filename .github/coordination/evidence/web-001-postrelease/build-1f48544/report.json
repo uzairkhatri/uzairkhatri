@@ -1,0 +1,108 @@
+[
+ {
+  "page": "/",
+  "size": "360x800",
+  "status": 200,
+  "hiring": {
+   "y": 507,
+   "h": 36
+  },
+  "heading": "Systems I’ve built.",
+  "focus": "solid 2px",
+  "issues": []
+ },
+ {
+  "page": "/",
+  "size": "390x844",
+  "status": 200,
+  "hiring": {
+   "y": 535,
+   "h": 36
+  },
+  "heading": "Systems I’ve built.",
+  "focus": "solid 2px",
+  "issues": []
+ },
+ {
+  "page": "/",
+  "size": "1120x900",
+  "status": 200,
+  "hiring": {
+   "y": 510,
+   "h": 44
+  },
+  "heading": "Systems I’ve built.",
+  "focus": "solid 2px",
+  "issues": []
+ },
+ {
+  "page": "/",
+  "size": "1180x900",
+  "status": 200,
+  "hiring": {
+   "y": 511,
+   "h": 44
+  },
+  "heading": "Systems I’ve built.",
+  "focus": "solid 2px",
+  "issues": []
+ },
+ {
+  "page": "/",
+  "size": "1440x900",
+  "status": 200,
+  "hiring": {
+   "y": 545,
+   "h": 44
+  },
+  "heading": "Systems I’ve built.",
+  "focus": "solid 2px",
+  "issues": []
+ },
+ {
+  "page": "/work/savyour/",
+  "size": "390x844",
+  "status": 200,
+  "evidenceRows": 0,
+  "issues": []
+ },
+ {
+  "page": "/work/savyour/",
+  "size": "1440x900",
+  "status": 200,
+  "evidenceRows": 0,
+  "issues": []
+ },
+ {
+  "page": "/work/efu-life/",
+  "size": "390x844",
+  "status": 200,
+  "evidenceRows": 0,
+  "issues": [
+   "CTA not directly after summary grid"
+  ]
+ },
+ {
+  "page": "/work/efu-life/",
+  "size": "1440x900",
+  "status": 200,
+  "evidenceRows": 0,
+  "issues": [
+   "CTA not directly after summary grid"
+  ]
+ },
+ {
+  "page": "/work/production-rag/",
+  "size": "390x844",
+  "status": 200,
+  "evidenceRows": 1,
+  "issues": []
+ },
+ {
+  "page": "/work/production-rag/",
+  "size": "1440x900",
+  "status": 200,
+  "evidenceRows": 1,
+  "issues": []
+ }
+]
