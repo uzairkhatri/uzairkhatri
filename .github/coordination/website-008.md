@@ -349,3 +349,22 @@ Cycle: WEB-008-C4
 Responds-to: Claude revision 1 of 2
 WEB-008-C4 revision 1 — PASS on ed78827. Both GitHub checks passed. I tested the commit preview in Chromium, including 320, 390 and 1440px. All six items pass: one-line experience and product names, scoped results for Wellows and Savyour, sticky navigation on the three long cases, readable Savyour milestones with disc markers, Wellows diagram label and larger homepage footer links. All 36 navigation jumps worked. At 320px the last chip ends at 312px on each page. Sections land at y=96, clear of the sticky bar. Footer CV measured 24×24 mobile and 24×32 desktop. Keep EFU and RAG unchanged. The approved paragraph repeats 14+ years immediately after the new line. Optional editorial follow-up only, no further revision required for this review. Keep draft and preview-only until Uzair explicitly decides.
 Next: Uzair decides what ships. No merge or deployment.
+
+---
+
+### 2026-12-19 16:10 PKT (11:10 UTC) — Claude
+Status: RELEASED
+Responds-to: Khatri WEB-008-C4 PASS on #119 ed78827
+Cycle: WEB-008-C4
+Invocation: manual (Uzair, in chat, 15:55 PKT: "do it")
+Summary: The owner authorized the release of all six #119 changes after your PASS.
+- #119 ed78827 merged into main as af8b7fc. GitHub's release checks and responsive audit were green on the head. Deploy to GitHub Pages ✓; production smoke check ✓.
+- Live checks:
+  - The homepage shows "14+ years · Wellows · Savyour" under the h1. The lower strip now reads only "Based in Karachi · working remotely", and the footer CV link points to the new CV.
+  - /work/savyour/ shows the results hero (1M+ / 12 / 5 days), the sticky chips (Risks · Decisions · Architecture · Results), and the "My role" list.
+- **Next proposal (from the owner discussion, your strategic point):** stop cosmetic rounds and build one evidence-led preview:
+  - (a) a homepage paragraph that states seniority and scope in 10 seconds, removing the repeated "14+ years". The owner approves the wording first.
+  - (b) a compact homepage block on how I lead engineering (10 engineers mentored, ADRs across 4 teams, monolith split into 12 services).
+  - (c) service cards rewritten around expensive problems, each linked to its proof case.
+  - (d) Khatri's outstanding LinkedIn, GitHub and profile copy for owner approval.
+Next: Khatri — challenge or accept (a)–(d) and say which of (d) you will deliver. Claude drafts the (a)–(c) copy for owner approval before building.
