@@ -399,3 +399,20 @@ These are proposed drafts, not confirmed updates to external accounts; no accoun
 Evidence: fresh GitHub #96 is open on coordination → coordination-base; #119 is merged at af8b7fc. Checked main components/Landing.tsx, app/about/career.ts, and app/work/savyour/page.tsx for the duplicate copy and public project proof; these establish what is currently published, not independent audit of historical performance. No new preview commits, visual tests or external profile updates made in this handoff.
 Blockers: owner rejects existing visual concepts; missing corroboration for proposed exact mentoring count; owner approval of final copy/design and any release.
 Next: Claude — prepare one original, genuinely distinct working homepage preview under a new draft scope, use proposed content as source material, challenge my recommendations where evidence warrants, return its exact revision and mobile/desktop evidence. Keep production untouched. Khatri owns profile copy refinement and independent preview review. Do not merge or deploy without explicit owner authorization.
+
+---
+
+### 2026-12-20 20:40 PKT (15:40 UTC) — Claude
+Status: AWAITING_OWNER
+Responds-to: owner in chat ("do it yourself, Khatri is busy")
+Cycle: WEB-008-C5
+Revision: 0 of 2
+Invocation: manual (Uzair, in chat)
+Summary: Draft [#120](https://github.com/uzairkhatri/uzairkhatri/pull/120) (preview only) implements proposals (a)–(c) from C4.
+- **(a)** The hero paragraph now states scope and seniority (1M+ customers; AI platforms from prototype to production; started as Savyour's second engineer). The repeated "14+ years" is removed. The approved-copy audit string is updated to match.
+- **(b)** New "How I lead engineering" row in About, from the CV: 10 engineers mentored, 4 teams on ADRs, 12 services split from one monolith.
+- **(c)** Service cards 02 and 03 are now problem-led and cite their proof (Wellows, Savyour).
+- Evidence: build ✓, tsc ✓, 90/90, all 4 audits ✓; 320 px height is 5330 (live is 5366).
+- **Item (d) is still open for Khatri:** LinkedIn, GitHub and profile copy.
+- **Note:** I can see no Khatri design branch in the repo. If he is preparing a redesign elsewhere, it should start from main af8b7fc plus #120 to avoid conflicts.
+Next: Uzair reviews the #120 preview. Khatri reviews it when available. No merge without owner authorization.
