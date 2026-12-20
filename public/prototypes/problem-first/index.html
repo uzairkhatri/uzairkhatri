@@ -25,7 +25,7 @@ header a{text-decoration:none;opacity:.86}
 header a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:end;min-height:calc(100svh - 70px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:end;padding-top:clamp(2rem,6vh,5rem)}
 .who{padding-bottom:3.2rem}
 h1{font-weight:800;font-stretch:118%;font-size:clamp(3.6rem,9.2vw,8.6rem);line-height:.86;letter-spacing:-.025em}
 h1 span{display:block}
@@ -38,6 +38,10 @@ h1 span{display:block}
 .blank{font:inherit;color:var(--cobalt);background:#fff;border:0;cursor:pointer;padding:0 .18em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:font-stretch .45s ease, background-color .2s}
 .blank:hover{background:var(--mist)}
 .blank.swap{font-stretch:62%}
+.quick{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;font-size:1.1rem;transition:opacity .25s}
+.quick.out{opacity:0}
+.quick b{font-weight:800;font-stretch:112%;font-size:1.6rem}
+.quick a{color:#fff;font-weight:600;text-underline-offset:4px}
 .hint{margin-top:.9rem;font-size:.92rem;color:var(--mist)}
 .hint kbd{font:inherit;border-bottom:1px solid var(--mist)}
 
@@ -133,7 +137,8 @@ h1 span{display:block}
         <div class="ask">
           <p class="ask-label" id="ask-label">Tell me what is breaking.</p>
           <p class="sentence">My <button class="blank" id="blank" type="button" aria-describedby="ask-label" aria-controls="answer">AI demo</button> <span id="tail">can’t go live.</span></p>
-          <p class="hint">Tap the highlighted words to change the problem. The answer is below.</p>
+          <p class="quick" id="quick"></p>
+          <p class="hint">Tap the highlighted words to try another problem.</p>
         </div>
       </div>
       <figure class="portrait">
@@ -198,42 +203,42 @@ h1 span{display:block}
 
 <script>
 const P=[
- {k:"AI demo",tail:"can’t go live.",chip:"AI demo won’t go live",
+ {k:"AI demo",short:"at Wellows",tail:"can’t go live.",chip:"AI demo won’t go live",
   big:"11 weeks",cap:"from prototype to a live business system",
   where:"<strong>Wellows</strong>AI search visibility and GEO platform, Disrupt.com",
   ctx:"The prototype is a chain of scripts. One stalled model call holds up everything behind it, and nobody can say which answer came from which evidence.",
   did:"Split it into three LangGraph agents for monitoring, auditing and drafting, each with its own retries and failure path, sharing one Qdrant retrieval layer so every fix matches the finding behind it.",
   proof:["<b>80%</b> of manual workflow steps removed","<b>800 to 120 ms</b> on the profiled API"],
   href:"/work/wellows/"},
- {k:"payments",tail:"break on our busiest day.",chip:"Payments break at peak",
+ {k:"payments",short:"at Savyour",tail:"break on our busiest day.",chip:"Payments break at peak",
   big:"1M+",cap:"customers served by the platform",
   where:"<strong>Savyour</strong>Pakistan’s first cashback and rewards platform",
   ctx:"On sale days partners retry the same confirmation. Without protection, each retry can credit a customer’s wallet again with real money.",
   did:"Verified every partner signature, checked an idempotency key before processing, and moved money into a double-entry ledger where nothing is overwritten and every balance traces back to recorded entries.",
   proof:["<b>100+</b> partner integrations","Repeated messages recognised <b>before</b> any balance changes"],
   href:"/work/savyour/"},
- {k:"releases",tail:"wait on one codebase.",chip:"Every release waits on everyone",
+ {k:"releases",short:"at Savyour",tail:"wait on one codebase.",chip:"Every release waits on everyone",
   big:"5 days",cap:"average feature delivery, down from 3 weeks",
   where:"<strong>Savyour</strong>as Solutions Architect",
   ctx:"Every feature touches the same monolith, so teams queue behind each other and a small change needs a full release.",
   did:"Divided the platform along business lines into domain services with clear owners, settlement flows and merchant APIs.",
   proof:["<b>12</b> domain services split from the monolith","<b>3 weeks to 5 days</b> delivery"],
   href:"/work/savyour/"},
- {k:"approvals",tail:"get lost between departments.",chip:"Approvals get lost",
+ {k:"approvals",short:"at EFU Life and TPL Life",tail:"get lost between departments.",chip:"Approvals get lost",
   big:"5",cap:"insurance approval workflows automated",
   where:"<strong>EFU Life and TPL Life</strong>Enterprise Systems Consultant",
   ctx:"Files move on paper between departments. Nobody can say where a case is, who signed it, or why it is waiting.",
   did:"Built Java Spring Boot services and IBM FileNet workflows that capture documents, route each case to the right approver, and keep its full history.",
   proof:["Turnaround from <b>weeks to days</b>"],
   href:"/work/efu-life/"},
- {k:"engineers",tail:"keep re-arguing the same design.",chip:"The team re-argues decisions",
+ {k:"engineers",short:"at Savyour",tail:"keep re-arguing the same design.",chip:"The team re-argues decisions",
   big:"4 teams",cap:"working from architecture decision records",
   where:"<strong>Engineering leadership</strong>Savyour",
   ctx:"Design choices live in a few people’s heads. New engineers can’t tell why the system is built the way it is, so old debates come back.",
   did:"Introduced decision records and architecture reviews, and mentored engineers through code reviews and delivery planning.",
   proof:["<b>10</b> engineers mentored","<b>4</b> teams on decision records"],
   href:"/about/"},
- {k:"company",tail:"needs a senior architect.",chip:"I’m hiring an architect",
+ {k:"company",short:"most recently at Wellows",tail:"needs a senior architect.",chip:"I’m hiring an architect",
   big:"14 years",cap:"from first client projects to production AI",
   where:"<strong>Second engineer to Solutions Architect</strong>Savyour, then Wellows at Disrupt.com",
   ctx:"You need someone who can own architecture, talk to the business, and still read the code: Java and Spring Boot, Python and FastAPI, AWS, LangGraph and RAG.",
@@ -249,6 +254,7 @@ P.forEach((p,n)=>{const b=document.createElement("button");b.type="button";b.tex
 function fill(p){
   $("big").textContent=p.big;$("bigcap").textContent=p.cap;$("where").innerHTML=p.where;
   $("ctx").textContent=p.ctx;$("did").textContent=p.did;
+  $("quick").innerHTML="<b>"+p.big+"</b><span>"+p.cap+", "+p.short+".</span><a href=\"#answer\">How I did it</a>";
   $("proof").innerHTML=p.proof.map(x=>"<span>"+x+"</span>").join("");
   const c=$("case");c.href=p.href;c.textContent=p.caseLabel||"Read the case study";
 }
@@ -257,8 +263,8 @@ function show(n,fromChip){
   [...chips.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===n));
   const blank=$("blank"),res=$("result");
   if(reduce){blank.textContent=p.k;$("tail").textContent=p.tail;fill(p);return}
-  blank.classList.add("swap");res.classList.add("out");
-  setTimeout(()=>{blank.textContent=p.k;$("tail").textContent=p.tail;fill(p);blank.classList.remove("swap");res.classList.remove("out")},220);
+  blank.classList.add("swap");res.classList.add("out");$("quick").classList.add("out");
+  setTimeout(()=>{blank.textContent=p.k;$("tail").textContent=p.tail;fill(p);blank.classList.remove("swap");res.classList.remove("out");$("quick").classList.remove("out")},220);
 }
 $("blank").addEventListener("click",()=>show((i+1)%P.length));
 show(0);
