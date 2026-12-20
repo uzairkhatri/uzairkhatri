@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Uzair Khatri: AI Solutions Architect and Technology Advisor (Prototype B: Decision Record)</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url("../fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("../fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("../fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("../fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
+
+:root{
+  --graphite:#1D2125;  /* page */
+  --panel:#252A2F;     /* identity panel */
+  --chalk:#ECEAE4;     /* primary text */
+  --slate:#9AA3AA;     /* secondary text */
+  --line:#3A4148;      /* rules */
+  --blue:#7FB0E0;      /* single accent: record numbers, links, the active marker */
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--graphite);color:var(--chalk);font-family:var(--sans);font-size:1.02rem;line-height:1.55}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%}
+
+.layout{display:grid;grid-template-columns:minmax(20rem,40%) 1fr;min-height:100vh}
+
+/* Identity panel stays put while the records scroll */
+.identity{position:sticky;top:0;height:100vh;background:var(--panel);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--line)}
+.id-top{padding:clamp(1.5rem,3vw,2.6rem) clamp(1.5rem,3vw,2.6rem) 0;position:relative;z-index:2}
+.id-top nav{display:flex;gap:1.2rem;font-size:.92rem;margin-bottom:clamp(1.6rem,5vh,3rem)}
+.id-top nav a{color:var(--slate);text-decoration:none;padding:.3rem 0}
+.id-top nav a:hover{color:var(--chalk)}
+.id-top h1{font-size:clamp(2.6rem,1.6rem + 3vw,4.6rem);line-height:.95;letter-spacing:-.03em;font-weight:700;margin:0}
+.id-top .role{font-size:clamp(1.05rem,.95rem + .4vw,1.3rem);font-weight:500;margin:.8rem 0 0;color:var(--chalk)}
+.id-top .pos{font-family:var(--serif);font-size:1.05rem;color:var(--slate);margin:.9rem 0 0;max-width:30ch;line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 1.1rem;border:1px solid var(--line);color:var(--chalk);text-decoration:none;font-weight:600;font-size:.95rem;border-radius:3px}
+.cta a.primary{background:var(--chalk);color:var(--graphite);border-color:var(--chalk)}
+.cta a:hover{border-color:var(--blue)}
+.cta a.primary:hover{background:#fff}
+
+/* Live index: which record you are reading. The only motion on the page. */
+.index{list-style:none;margin:clamp(1.2rem,3vh,2rem) 0 0;padding:0;font-size:.9rem;border-top:1px solid var(--line)}
+.index li a{display:grid;grid-template-columns:3.2rem 1fr;gap:.5rem;padding:.42rem 0;color:var(--slate);text-decoration:none;border-bottom:1px solid var(--line);transition:color .25s}
+.index li a .n{font-variant-numeric:tabular-nums}
+.index li a[aria-current="true"]{color:var(--chalk)}
+.index li a[aria-current="true"] .n{color:var(--blue)}
+.portrait{margin-top:auto;position:relative;z-index:1;align-self:flex-end;width:min(78%,24rem);margin-right:-1.5rem}
+.portrait img{width:100%;height:auto}
+
+/* Records */
+.records{padding:clamp(1.5rem,4vw,4rem) clamp(1.25rem,4vw,4.5rem) 4rem}
+.intro{max-width:38rem;padding:clamp(1rem,6vh,4rem) 0 clamp(2rem,6vh,4rem)}
+.intro p{font-family:var(--serif);font-size:clamp(1.35rem,1.1rem + 1vw,1.9rem);line-height:1.35;margin:0}
+.intro p + p{font-family:var(--sans);font-size:1rem;color:var(--slate);margin-top:1rem;line-height:1.55}
+.record{border-top:1px solid var(--line);padding:clamp(2rem,5vh,3.2rem) 0;max-width:46rem}
+.record .meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.92rem;color:var(--slate);margin:0 0 .7rem}
+.record .meta .n{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+.record h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.3rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1.3rem;font-weight:600;max-width:24ch}
+.record dl{margin:0;display:grid;grid-template-columns:8.5rem 1fr;gap:.85rem 1.5rem}
+.record dt{font-size:.95rem;color:var(--slate);font-weight:500;padding-top:.15rem}
+.record dd{margin:0;font-family:var(--serif);font-size:1.08rem;line-height:1.58;max-width:58ch}
+.record dd.result{font-family:var(--sans);font-size:1.05rem}
+.record dd.result strong{font-size:clamp(1.6rem,1.3rem + 1vw,2.2rem);font-weight:700;letter-spacing:-.02em;display:block;line-height:1.05;color:var(--chalk)}
+.record .read{display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;font-weight:600;font-size:.98rem}
+.closing{border-top:1px solid var(--line);padding:clamp(2.5rem,6vh,4rem) 0 0;max-width:40rem}
+.closing h2{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.4rem);letter-spacing:-.02em;margin:0 0 1rem;font-weight:600}
+.closing p{font-family:var(--serif);font-size:1.1rem;color:var(--slate);margin:0 0 1.4rem}
+.closing ul{list-style:none;margin:0;padding:0}
+.closing li{border-top:1px solid var(--line)}
+.closing li a{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--chalk);text-decoration:none;font-weight:500}
+.closing li a span{color:var(--slate);font-weight:400;font-size:.92rem}
+.closing li a:hover{color:var(--blue)}
+.note{font-size:.82rem;color:var(--slate);margin-top:3rem}
+
+/* Mobile: identity becomes the opening screen; a slim bar tracks the record */
+@media (max-width:900px){
+  .layout{display:block}
+  .identity{position:relative;height:auto;min-height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .id-top{padding-bottom:0}
+  .index{display:none}
+  .portrait{width:54%;margin:-1.5rem -1rem 0 auto}
+  .record dl{grid-template-columns:1fr;gap:.2rem}
+  .record dt{margin-top:.8rem}
+  .tracker{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:1rem;background:rgba(29,33,37,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:.7rem clamp(1.25rem,4vw,4.5rem);font-size:.88rem;color:var(--slate)}
+  .tracker b{color:var(--chalk);font-weight:600}
+}
+@media (min-width:901px){.tracker{display:none}}
+@media (prefers-reduced-motion:reduce){.index li a{transition:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="identity" aria-label="About Uzair Khatri">
+    <div class="id-top">
+      <nav aria-label="Primary">
+        <a href="/case-studies/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/library/">Writing</a>
+        <a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV</a>
+      </nav>
+      <h1>Uzair Khatri</h1>
+      <p class="role">AI Solutions Architect and Technology Advisor</p>
+      <p class="pos">Fourteen years of systems that had to work on their busiest day. I make the decisions that decide whether they do.</p>
+      <div class="cta">
+        <a class="primary" href="https://calendly.com/uz-khatri/30min">Book a 30-minute call</a>
+        <a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV</a>
+      </div>
+      <ol class="index" aria-label="Decision records on this page">
+        <li><a href="#r1"><span class="n">01</span><span>Recognise repeated payments</span></a></li>
+        <li><a href="#r2"><span class="n">02</span><span>Split the monolith</span></a></li>
+        <li><a href="#r3"><span class="n">03</span><span>Write decisions down</span></a></li>
+        <li><a href="#r4"><span class="n">04</span><span>Three agents, one memory</span></a></li>
+        <li><a href="#r5"><span class="n">05</span><span>Approvals with a history</span></a></li>
+      </ol>
+    </div>
+    <figure class="portrait"><img src="/img/profile/hero-portrait-960.webp" srcset="/img/profile/hero-portrait-640.webp 640w, /img/profile/hero-portrait-960.webp 960w" sizes="(max-width:900px) 62vw, 24rem" width="1200" height="1500" alt="Uzair Khatri"></figure>
+  </aside>
+
+  <main class="records">
+    <div class="tracker" aria-hidden="true"><span>Reading</span><b id="trackerLabel">Decision records</b></div>
+    <div class="intro">
+      <p>Architecture is a handful of decisions that are expensive to undo. These are five of mine, written the way I write them for teams: the context, the call, and what happened.</p>
+      <p>Started as Savyour’s second engineer in 2017. Today I advise CTOs and founders on what to build and design the version that survives production.</p>
+    </div>
+
+    <article class="record" id="r1" data-label="01 Recognise repeated payments">
+      <p class="meta"><span class="n">Record 01</span><span>Savyour, Pakistan’s first cashback platform</span></p>
+      <h2>Recognise a repeated partner message before the wallet changes</h2>
+      <dl>
+        <dt>Context</dt><dd>On sale days, merchant partners retry the same purchase confirmation. Each retry could credit a customer’s wallet again with real money.</dd>
+        <dt>Decision</dt><dd>Verify every partner signature, check an idempotency key before processing, and record money in a double-entry ledger where nothing is overwritten.</dd>
+        <dt>Result</dt><dd class="result"><strong>1M+ customers</strong>served by Savyour, with every balance traceable to recorded entries.</dd>
+      </dl>
+      <a class="read" href="/work/savyour/">Read the Savyour case study</a>
+    </article>
+
+    <article class="record" id="r2" data-label="02 Split the monolith">
+      <p class="meta"><span class="n">Record 02</span><span>Savyour, as Solutions Architect</span></p>
+      <h2>Split the monolith along the business, not the code</h2>
+      <dl>
+        <dt>Context</dt><dd>Every feature touched the same codebase, so teams waited on each other and releases slowed.</dd>
+        <dt>Decision</dt><dd>Divide the platform into domain services with clear ownership, settlement flows and merchant APIs for 100+ partner integrations.</dd>
+        <dt>Result</dt><dd class="result"><strong>3 weeks to 5 days</strong>average feature delivery, across 12 domain services.</dd>
+      </dl>
+    </article>
+
+    <article class="record" id="r3" data-label="03 Write decisions down">
+      <p class="meta"><span class="n">Record 03</span><span>Engineering leadership</span></p>
+      <h2>Make architecture a written, reviewable practice</h2>
+      <dl>
+        <dt>Context</dt><dd>Design choices lived in people’s heads. New engineers could not tell why the system was built the way it was.</dd>
+        <dt>Decision</dt><dd>Introduce architecture decision records and design reviews, and mentor engineers through code reviews and delivery planning.</dd>
+        <dt>Result</dt><dd class="result"><strong>4 teams</strong>working from decision records, and 10 engineers mentored.</dd>
+      </dl>
+    </article>
+
+    <article class="record" id="r4" data-label="04 Three agents, one memory">
+      <p class="meta"><span class="n">Record 04</span><span>Wellows, AI search visibility and GEO platform, Disrupt.com</span></p>
+      <h2>Give each AI agent its own failure path, and all of them the same evidence</h2>
+      <dl>
+        <dt>Context</dt><dd>Wellows helps brands see and improve how they appear in answers from ChatGPT, Gemini, Perplexity and Claude. The prototype was a set of scripts; one stalled request could hold up a whole audit.</dd>
+        <dt>Decision</dt><dd>Three LangGraph agents for monitoring, auditing and drafting, each with its own retries, sharing one Qdrant retrieval layer so fixes match the findings.</dd>
+        <dt>Result</dt><dd class="result"><strong>11 weeks</strong>from prototype to a live system, with 80% of manual workflow steps removed.</dd>
+      </dl>
+      <a class="read" href="/work/wellows/">Read the Wellows case study</a>
+    </article>
+
+    <article class="record" id="r5" data-label="05 Approvals with a history">
+      <p class="meta"><span class="n">Record 05</span><span>EFU Life and TPL Life, Enterprise Systems Consultant</span></p>
+      <h2>Turn paper approval chains into routed, auditable workflows</h2>
+      <dl>
+        <dt>Context</dt><dd>Insurance files moved between departments on paper, and nobody could say where a case was or who had signed it.</dd>
+        <dt>Decision</dt><dd>Java Spring Boot services and IBM FileNet workflows that capture documents, route each case to the right approver and keep its history.</dd>
+        <dt>Result</dt><dd class="result"><strong>Weeks to days</strong>turnaround, across 5 automated approval workflows.</dd>
+      </dl>
+      <a class="read" href="/work/efu-life/">Read the insurance case study</a>
+    </article>
+
+    <section class="closing" aria-labelledby="c-h">
+      <h2 id="c-h">Bring me the decision you are stuck on</h2>
+      <p>AI, a simpler fix, or a review before you commit budget. Thirty minutes is usually enough to know.</p>
+      <ul>
+        <li><a href="https://calendly.com/uz-khatri/30min">Book a 30-minute call <span>Calendly</span></a></li>
+        <li><a href="mailto:hello@uzairkhatri.com">hello@uzairkhatri.com <span>Email</span></a></li>
+        <li><a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV <span>PDF, 2 pages</span></a></li>
+        <li><a href="https://www.linkedin.com/in/uzair-khatri">LinkedIn <span>Profile</span></a></li>
+        <li><a href="https://github.com/uzairkhatri">GitHub <span>Code</span></a></li>
+      </ul>
+      <p class="note">Prototype B, Decision Record. A design preview only; the live site is unchanged.</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  var recs=[].slice.call(document.querySelectorAll('.record'));
+  var links={};[].forEach.call(document.querySelectorAll('.index a'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  var label=document.getElementById('trackerLabel');
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    Object.keys(links).forEach(function(k){links[k].setAttribute('aria-current',k===e.target.id?'true':'false')});
+    if(label)label.textContent=e.target.getAttribute('data-label');}})},{rootMargin:'-40% 0px -55% 0px'});
+  recs.forEach(function(r){io.observe(r)});
+})();
+</script>
+</body>
+</html>

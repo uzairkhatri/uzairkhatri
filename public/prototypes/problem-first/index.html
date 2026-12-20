@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Uzair Khatri: AI Solutions Architect and Technology Advisor (Prototype D: What's breaking?)</title>
+<link rel="preload" href="/prototypes/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(/prototypes/fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --cobalt:#1F3FA8; --cobalt-deep:#162F80; --paper:#F7F7F5; --ink:#141A2E; --mist:#C9D3F2; --line:rgba(255,255,255,.28); --rule:#D5D8E0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;background:var(--cobalt);color:#fff;line-height:1.5;font-size:1.0625rem}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{width:min(100% - 2.5rem, 1240px);margin-inline:auto}
+
+/* ---------- top ---------- */
+header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;font-size:.95rem}
+header nav{display:flex;gap:1.4rem}
+header a{text-decoration:none;opacity:.86}
+header a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:end;padding-top:clamp(2rem,6vh,5rem)}
+.who{padding-bottom:3.2rem}
+h1{font-weight:800;font-stretch:118%;font-size:clamp(3.6rem,9.2vw,8.6rem);line-height:.86;letter-spacing:-.025em}
+h1 span{display:block}
+.role{margin-top:1.3rem;font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:500;font-stretch:100%;max-width:34ch;color:var(--mist)}
+.role strong{color:#fff;font-weight:600}
+
+.ask{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.ask-label{font-size:1rem;color:var(--mist)}
+.sentence{margin-top:.35rem;font-weight:700;font-stretch:80%;font-size:clamp(2rem,4.6vw,3.9rem);line-height:1.04;letter-spacing:-.01em;max-width:24ch}
+.blank{font:inherit;color:var(--cobalt);background:#fff;border:0;cursor:pointer;padding:0 .18em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:font-stretch .45s ease, background-color .2s}
+.blank:hover{background:var(--mist)}
+.blank.swap{font-stretch:62%}
+.quick{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;font-size:1.1rem;transition:opacity .25s}
+.quick.out{opacity:0}
+.quick b{font-weight:800;font-stretch:112%;font-size:1.6rem}
+.quick a{color:#fff;font-weight:600;text-underline-offset:4px}
+.hint{margin-top:.9rem;font-size:.92rem;color:var(--mist)}
+.hint kbd{font:inherit;border-bottom:1px solid var(--mist)}
+
+.portrait{align-self:end;justify-self:end;width:100%;max-width:470px}
+.portrait img{display:block;width:100%;height:auto;filter:saturate(.92) contrast(1.03)}
+
+/* ---------- answer ---------- */
+.answer{background:var(--paper);color:var(--ink)}
+.answer .wrap{padding:4.5rem 0 4rem}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:3rem}
+.choices button{font:inherit;font-size:.95rem;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.5rem .95rem;cursor:pointer}
+.choices button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.choices button:focus-visible{outline-color:var(--cobalt)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3.5rem;transition:opacity .25s ease, transform .25s ease}
+.result.out{opacity:0;transform:translateY(8px)}
+.big{font-weight:800;font-stretch:116%;font-size:clamp(4rem,11vw,9.5rem);line-height:.88;letter-spacing:-.03em;color:var(--cobalt)}
+.bigcap{margin-top:.8rem;font-size:1.1rem;max-width:26ch}
+.where{margin-top:1.8rem;font-size:.95rem;color:#4B5368}
+.where strong{display:block;font-size:1.15rem;color:var(--ink)}
+.steps{display:grid;gap:1.6rem}
+.steps h3{font-size:.95rem;font-weight:600;color:var(--cobalt);margin-bottom:.25rem}
+.steps p{font-size:1.15rem;line-height:1.55;max-width:56ch}
+.proof{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:1rem}
+.proof b{font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:.4rem}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;padding:.85rem 1.3rem;border-radius:3px}
+.btn:hover{background:var(--cobalt-deep)}
+.go a:not(.btn){font-weight:600;text-underline-offset:4px}
+
+/* ---------- span ---------- */
+.span{background:var(--paper);color:var(--ink);border-top:1px solid var(--rule)}
+.span .wrap{padding:3.5rem 0 4.5rem}
+.span h2{font-weight:700;font-stretch:90%;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;max-width:24ch}
+.span ol{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:2.2rem;border-top:2px solid var(--ink)}
+.span li{padding:1rem 1.1rem 0 0}
+.span .yr{font-weight:700;font-stretch:112%;font-size:1.35rem}
+.span li p{font-size:.95rem;color:#4B5368;margin-top:.3rem}
+.span li strong{display:block;color:var(--ink);font-weight:600}
+
+/* ---------- close ---------- */
+.close .wrap{padding:5rem 0 3rem;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3rem;align-items:end}
+.close h2{font-weight:800;font-stretch:112%;font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:.95;letter-spacing:-.02em}
+.close p{margin-top:1.2rem;color:var(--mist);max-width:44ch;font-size:1.1rem}
+.close ul{list-style:none;border-top:1px solid var(--line)}
+.close li{border-bottom:1px solid var(--line)}
+.close li a{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;text-decoration:none;font-weight:600}
+.close li a span{font-weight:400;color:var(--mist)}
+.close li a:hover{text-decoration:underline;text-underline-offset:4px}
+.note{width:min(100% - 2.5rem, 1240px);margin:0 auto;padding:0 0 2rem;font-size:.85rem;color:var(--mist)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;gap:0}
+  .who{padding-bottom:0;order:1}
+  .portrait{order:2;justify-self:center;max-width:300px;margin-top:1.6rem}
+  .result{grid-template-columns:1fr;gap:2.2rem}
+  .span ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.4rem}
+  .close .wrap{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  header nav{gap:1rem}
+  .brand{display:none}
+  header{justify-content:flex-end;padding:1rem 0}
+  h1{font-size:clamp(3.1rem,17vw,4.6rem)}
+  .role{margin-top:.9rem}
+  .ask{margin-top:1.6rem;padding-top:1.1rem}
+  .sentence{font-size:clamp(1.85rem,9.4vw,2.6rem)}
+  .answer .wrap{padding:3rem 0}
+  .choices{margin-bottom:2.2rem}
+  .steps p{font-size:1.05rem}
+  .choices{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1.25rem;padding:0 1.25rem .4rem;scrollbar-width:none}
+  .choices::-webkit-scrollbar{display:none}
+  .choices button{flex:0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .blank,.result{transition:none}
+}
+</style>
+</head>
+<body>
+<section aria-label="Introduction">
+  <div class="wrap">
+    <header>
+      <span class="brand">Karachi, working with teams worldwide</span>
+      <nav aria-label="Primary">
+        <a href="/case-studies/">Work</a><a href="/about/">About</a><a href="/library/">Writing</a><a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV</a>
+      </nav>
+    </header>
+    <div class="hero">
+      <div class="who">
+        <h1><span>Uzair</span><span>Khatri</span></h1>
+        <p class="role"><strong>AI Solutions Architect and Technology Advisor.</strong> Fourteen years making systems hold up once real customers depend on them.</p>
+        <div class="ask">
+          <p class="ask-label" id="ask-label">Tell me what is breaking.</p>
+          <p class="sentence">My <button class="blank" id="blank" type="button" aria-describedby="ask-label" aria-controls="answer">AI demo</button> <span id="tail">can’t go live.</span></p>
+          <p class="quick" id="quick"></p>
+          <p class="hint">Tap the highlighted words to try another problem.</p>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="/img/profile/hero-portrait-960.webp" srcset="/img/profile/hero-portrait-640.webp 640w, /img/profile/hero-portrait-960.webp 960w" sizes="(max-width:900px) 300px, 470px" width="1200" height="1500" alt="Uzair Khatri">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="answer" id="answer" aria-label="How I would approach it">
+  <div class="wrap">
+    <div class="choices" role="group" aria-label="Choose a problem" id="choices"></div>
+    <div class="result" id="result" aria-live="polite">
+      <div>
+        <p class="big" id="big"></p>
+        <p class="bigcap" id="bigcap"></p>
+        <p class="where" id="where"></p>
+      </div>
+      <div class="steps">
+        <div><h3>What usually goes wrong</h3><p id="ctx"></p></div>
+        <div><h3>What I did</h3><p id="did"></p></div>
+        <div class="proof" id="proof"></div>
+        <div class="go">
+          <a class="btn" href="https://calendly.com/uz-khatri/30min">Talk this through, 30 minutes</a>
+          <a id="case" href="/case-studies/">Read the case study</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="span" aria-labelledby="span-h">
+  <div class="wrap">
+    <h2 id="span-h">The same problems, across fourteen years and many stacks</h2>
+    <ol>
+      <li><span class="yr">2012</span><p><strong>First clients</strong>40+ web projects for the UK, US, Australia and New Zealand</p></li>
+      <li><span class="yr">2015</span><p><strong>Assistant Architect</strong>Snac Global</p></li>
+      <li><span class="yr">2017</span><p><strong>Second engineer</strong>Savyour, then Lead Engineer, mentoring ten engineers</p></li>
+      <li><span class="yr">2021</span><p><strong>Enterprise Systems Consultant</strong>EFU Life and TPL Life, in parallel</p></li>
+      <li><span class="yr">2023</span><p><strong>Solutions Architect</strong>Savyour, 12 domain services</p></li>
+      <li><span class="yr">2024</span><p><strong>Solutions Architect</strong>Wellows at Disrupt.com, production AI</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div>
+      <h2 id="close-h">Bring the problem you just picked.</h2>
+      <p>In thirty minutes we can tell whether it needs AI, a simpler fix, or a review before you commit budget. Hiring for an architect? The CV has the full record.</p>
+    </div>
+    <ul>
+      <li><a href="https://calendly.com/uz-khatri/30min">Book a 30-minute call <span>Calendly</span></a></li>
+      <li><a href="mailto:hello@uzairkhatri.com">hello@uzairkhatri.com <span>Email</span></a></li>
+      <li><a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV <span>PDF, 2 pages</span></a></li>
+      <li><a href="https://www.linkedin.com/in/uzair-khatri">LinkedIn <span>Profile</span></a></li>
+      <li><a href="https://github.com/uzairkhatri">GitHub <span>Code</span></a></li>
+    </ul>
+  </div>
+  <p class="note">Prototype D, What’s breaking? A design preview only; the live site is unchanged.</p>
+</section>
+
+<script>
+const P=[
+ {k:"AI demo",short:"at Wellows",tail:"can’t go live.",chip:"AI demo won’t go live",
+  big:"11 weeks",cap:"from prototype to a live business system",
+  where:"<strong>Wellows</strong>AI search visibility and GEO platform, Disrupt.com",
+  ctx:"The prototype is a chain of scripts. One stalled model call holds up everything behind it, and nobody can say which answer came from which evidence.",
+  did:"Split it into three LangGraph agents for monitoring, auditing and drafting, each with its own retries and failure path, sharing one Qdrant retrieval layer so every fix matches the finding behind it.",
+  proof:["<b>80%</b> of manual workflow steps removed","<b>800 to 120 ms</b> on the profiled API"],
+  href:"/work/wellows/"},
+ {k:"payments",short:"at Savyour",tail:"break on our busiest day.",chip:"Payments break at peak",
+  big:"1M+",cap:"customers served by the platform",
+  where:"<strong>Savyour</strong>Pakistan’s first cashback and rewards platform",
+  ctx:"On sale days partners retry the same confirmation. Without protection, each retry can credit a customer’s wallet again with real money.",
+  did:"Verified every partner signature, checked an idempotency key before processing, and moved money into a double-entry ledger where nothing is overwritten and every balance traces back to recorded entries.",
+  proof:["<b>100+</b> partner integrations","Repeated messages recognised <b>before</b> any balance changes"],
+  href:"/work/savyour/"},
+ {k:"releases",short:"at Savyour",tail:"wait on one codebase.",chip:"Every release waits on everyone",
+  big:"5 days",cap:"average feature delivery, down from 3 weeks",
+  where:"<strong>Savyour</strong>as Solutions Architect",
+  ctx:"Every feature touches the same monolith, so teams queue behind each other and a small change needs a full release.",
+  did:"Divided the platform along business lines into domain services with clear owners, settlement flows and merchant APIs.",
+  proof:["<b>12</b> domain services split from the monolith","<b>3 weeks to 5 days</b> delivery"],
+  href:"/work/savyour/"},
+ {k:"approvals",short:"at EFU Life and TPL Life",tail:"get lost between departments.",chip:"Approvals get lost",
+  big:"5",cap:"insurance approval workflows automated",
+  where:"<strong>EFU Life and TPL Life</strong>Enterprise Systems Consultant",
+  ctx:"Files move on paper between departments. Nobody can say where a case is, who signed it, or why it is waiting.",
+  did:"Built Java Spring Boot services and IBM FileNet workflows that capture documents, route each case to the right approver, and keep its full history.",
+  proof:["Turnaround from <b>weeks to days</b>"],
+  href:"/work/efu-life/"},
+ {k:"engineers",short:"at Savyour",tail:"keep re-arguing the same design.",chip:"The team re-argues decisions",
+  big:"4 teams",cap:"working from architecture decision records",
+  where:"<strong>Engineering leadership</strong>Savyour",
+  ctx:"Design choices live in a few people’s heads. New engineers can’t tell why the system is built the way it is, so old debates come back.",
+  did:"Introduced decision records and architecture reviews, and mentored engineers through code reviews and delivery planning.",
+  proof:["<b>10</b> engineers mentored","<b>4</b> teams on decision records"],
+  href:"/about/"},
+ {k:"company",short:"most recently at Wellows",tail:"needs a senior architect.",chip:"I’m hiring an architect",
+  big:"14 years",cap:"from first client projects to production AI",
+  where:"<strong>Second engineer to Solutions Architect</strong>Savyour, then Wellows at Disrupt.com",
+  ctx:"You need someone who can own architecture, talk to the business, and still read the code: Java and Spring Boot, Python and FastAPI, AWS, LangGraph and RAG.",
+  did:"Owned the architecture of a fintech serving 1M+ customers, took a multi-agent AI platform to production in eleven weeks, and led and mentored the engineers who run them.",
+  proof:["<b>1M+</b> customers on systems I architected","<b>11 weeks</b> from AI prototype to production"],
+  href:"/Uzair-Khatri-AI-Solutions-Architect-CV.pdf",caseLabel:"Read the CV"}
+];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let i=0;
+const chips=$("choices");
+P.forEach((p,n)=>{const b=document.createElement("button");b.type="button";b.textContent=p.chip;b.onclick=()=>show(n,true);chips.appendChild(b)});
+function fill(p){
+  $("big").textContent=p.big;$("bigcap").textContent=p.cap;$("where").innerHTML=p.where;
+  $("ctx").textContent=p.ctx;$("did").textContent=p.did;
+  $("quick").innerHTML="<b>"+p.big+"</b><span>"+p.cap+", "+p.short+".</span><a href=\"#answer\">How I did it</a>";
+  $("proof").innerHTML=p.proof.map(x=>"<span>"+x+"</span>").join("");
+  const c=$("case");c.href=p.href;c.textContent=p.caseLabel||"Read the case study";
+}
+function show(n,fromChip){
+  i=n;const p=P[n];
+  [...chips.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===n));
+  const blank=$("blank"),res=$("result");
+  if(reduce){blank.textContent=p.k;$("tail").textContent=p.tail;fill(p);return}
+  blank.classList.add("swap");res.classList.add("out");$("quick").classList.add("out");
+  setTimeout(()=>{blank.textContent=p.k;$("tail").textContent=p.tail;fill(p);blank.classList.remove("swap");res.classList.remove("out");$("quick").classList.remove("out")},220);
+}
+$("blank").addEventListener("click",()=>show((i+1)%P.length));
+show(0);
+</script>
+</body>
+</html>
