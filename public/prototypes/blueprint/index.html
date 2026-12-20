@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E2A4A">
+<title>Uzair Khatri: AI Solutions Architect and Technology Advisor (Prototype F: Blueprint)</title>
+<link rel="preload" href="/prototypes/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url(/prototypes/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/prototypes/fonts/newsreader-latin-opsz-italic.woff2) format("woff2");font-style:italic;font-weight:200 800;font-display:swap}
+:root{
+  --bp:#0E2A4A; --bp-deep:#0A2038; --bp-light:#16385F; --chalk:#F2F5F8; --line:rgba(226,236,248,.62); --faint:rgba(226,236,248,.14); --muted:#A9BBD0; --gold:#E2B85C; --gold-soft:#F1D79C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Geist,system-ui,sans-serif;background:var(--bp);color:var(--chalk);line-height:1.55;font-size:1.0625rem;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(100% - 2.5rem,1240px);margin-inline:auto}
+.grid-bg{background-color:var(--bp);background-image:
+  linear-gradient(rgba(226,236,248,.09) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(226,236,248,.09) 1px,transparent 1px),
+  linear-gradient(rgba(226,236,248,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(226,236,248,.035) 1px,transparent 1px);
+  background-size:160px 160px,160px 160px,32px 32px,32px 32px;background-position:-1px -1px}
+.note{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;color:var(--gold-soft)}
+.btn{display:inline-flex;align-items:center;font-weight:600;text-decoration:none;padding:.9rem 1.35rem;border-radius:2px;transition:background-color .2s,color .2s,border-color .2s}
+.btn-gold{background:var(--gold);color:#1B1405}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-line{border:1px solid var(--line);color:var(--chalk)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
+
+/* ---------- header ---------- */
+header.top{position:absolute;inset:0 0 auto 0;z-index:5}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;font-size:.95rem}
+header.top nav{display:flex;gap:1.6rem;align-items:center}
+header.top a{text-decoration:none;color:var(--muted)}
+header.top a:hover{color:var(--chalk)}
+header.top .book{color:var(--chalk);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.sig{font-weight:600;color:var(--chalk)!important}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;border-bottom:1px solid var(--faint)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:100svh;align-items:end}
+.copy{padding:7rem 0 4.5rem;align-self:center}
+.copy .note{font-size:1.25rem}
+h1{margin-top:.6rem;font-size:clamp(3.4rem,8vw,7.4rem);font-weight:650;line-height:.92;letter-spacing:-.045em}
+.role{margin-top:1.3rem;font-size:clamp(1.2rem,1.9vw,1.55rem);font-weight:500;color:var(--gold-soft)}
+.lede{margin-top:.7rem;color:var(--muted);max-width:38ch;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.actions{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.figure{position:relative;align-self:end;justify-self:center;width:min(100%,520px)}
+.figure img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.dim{position:absolute;color:var(--line);font-size:.8rem}
+.dim.h{left:-2.2rem;top:12%;bottom:10%;width:1px;background:var(--line)}
+.dim.h::before,.dim.h::after{content:"";position:absolute;left:-5px;width:11px;height:1px;background:var(--line)}
+.dim.h::before{top:0}.dim.h::after{bottom:0}
+.dim.h span{position:absolute;left:-1.6rem;top:50%;transform:translateY(-50%) rotate(-90deg);white-space:nowrap;transform-origin:center}
+.callout{position:absolute;right:-1rem;top:24%;display:flex;align-items:center;gap:.6rem;font-size:.9rem}
+.callout i{width:70px;height:1px;background:var(--gold)}
+.callout i::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--gold);transform:translate(-3px,-3px)}
+.callout span{color:var(--gold-soft)}
+.titleblock{position:absolute;right:0;bottom:1.6rem;display:grid;grid-template-columns:auto auto;border:1px solid var(--line);background:rgba(10,32,56,.82);font-size:.8rem;min-width:280px;z-index:2}
+.titleblock div{padding:.45rem .7rem;border-right:1px solid var(--faint);border-bottom:1px solid var(--faint)}
+.titleblock div:nth-child(2n){border-right:0}
+.titleblock div:nth-last-child(-n+2){border-bottom:0}
+.titleblock b{display:block;font-weight:600;color:var(--chalk);font-size:.92rem}
+.titleblock span{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .draw{animation:draw 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.6s}
+  @keyframes draw{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .figure img{animation:reveal 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
+
+/* ---------- build ---------- */
+.build{position:relative;border-bottom:1px solid var(--faint)}
+.build-head{padding:6rem 0 2rem}
+.build-head h2,.work h2{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:600;letter-spacing:-.04em;line-height:1.02;max-width:17ch}
+.build-head p{margin-top:.8rem;color:var(--muted);max-width:44ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem}
+.tower{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.tower svg{width:100%;height:auto;max-height:88svh;overflow:visible}
+.tower .lbl{font:500 15px Geist,sans-serif;fill:var(--muted);transition:fill .4s}
+.tower .yr{font:600 15px Geist,sans-serif;fill:var(--chalk)}
+.tower .lead{stroke:var(--faint);stroke-width:1;transition:stroke .4s}
+.tower .face{stroke:var(--line);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,stroke .5s}
+.tower .t,#plot .t{fill:#244A74}.tower .l,#plot .l{fill:#123158}.tower .r,#plot .r{fill:#1A3D66}
+.win{stroke:rgba(226,236,248,.28);stroke-width:1}
+.floor.now .win{stroke:rgba(241,215,156,.7)}
+.floor{opacity:0;transform:translateY(-46px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.floor.built{opacity:1;transform:none}
+.floor.now .face{stroke:var(--gold)}
+.floor.now .t{fill:#3A5A6E}.floor.now{filter:drop-shadow(0 0 14px rgba(226,184,92,.45))}
+.floor.now .lbl{fill:var(--gold-soft)}.floor.now .lead{stroke:var(--gold)}
+.floor.future .face{stroke:var(--gold);stroke-dasharray:6 6;fill:rgba(226,184,92,.06)!important}
+.floor.future .win{display:none}
+.ground{stroke:var(--faint);fill:none;stroke-dasharray:4 6}
+.steps{padding-bottom:20vh}
+.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;max-width:30rem}
+.step .note{font-size:1.15rem}
+.step h3{margin-top:.3rem;font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.step .at{margin-top:.35rem;color:var(--muted)}
+.step .big{margin-top:1.6rem;font-size:clamp(3.4rem,6vw,5.2rem);font-weight:600;letter-spacing:-.05em;line-height:.95;color:var(--gold)}
+.step .cap{margin-top:.4rem;font-size:1.05rem;max-width:30ch}
+.step a{margin-top:1.2rem;font-weight:600;color:var(--gold-soft);text-underline-offset:4px;align-self:flex-start}
+
+/* ---------- work ---------- */
+.work{padding:6rem 0 5rem}
+.rows{margin-top:3rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;padding:2rem 0;border-bottom:1px solid var(--faint);text-decoration:none;transition:padding .3s ease}
+.row:hover{padding-left:1rem}
+.row h3{font-size:clamp(2rem,4.6vw,3.8rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.row p{margin-top:.5rem;color:var(--muted)}
+.row b{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:600;color:var(--gold);letter-spacing:-.03em;text-align:right;display:block}
+.row small{display:block;text-align:right;color:var(--muted);font-size:.9rem}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--faint)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:3rem;align-items:center;padding:6rem 0 4rem}
+.contact h2{font-size:clamp(2.6rem,6vw,5rem);font-weight:650;letter-spacing:-.045em;line-height:.98}
+.contact p{margin-top:1rem;color:var(--muted);max-width:40ch;font-size:1.1rem}
+.contact svg{width:100%;max-width:380px;justify-self:center}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;justify-content:space-between;padding:2rem 0 3rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--faint)}
+.foot nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--chalk)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  header.top nav a:not(.book){display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .copy{padding:6rem 0 1rem}
+  .figure{width:min(84%,400px)}
+  .callout{right:-.5rem}
+  .titleblock{position:relative;right:auto;bottom:auto;margin:0 0 2rem;min-width:0;width:100%}
+  .dim.h{left:-1rem}
+  .stage{grid-template-columns:1fr;gap:0}
+  .tower{height:46svh;top:0;z-index:2;background:linear-gradient(180deg,var(--bp) 82%,transparent);padding-top:.5rem}
+  .tower svg{max-height:44svh}
+  .step{min-height:72svh;max-width:none;justify-content:flex-end;padding-bottom:8svh}
+  .contact .wrap{grid-template-columns:1fr}
+  .contact svg{max-width:240px}
+  .row{grid-template-columns:1fr}
+  .row b,.row small{text-align:left}
+}
+@media (max-width:520px){
+  h1{font-size:clamp(3rem,16vw,4.2rem)}
+  .callout{display:none}
+  .dim.h span{display:none}
+  .actions .btn{padding:.85rem 1.1rem}
+  .build-head{padding-top:4.5rem}
+  .tower .lbl,.tower .yr{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.floor{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="sig" href="#top">Uzair Khatri</a>
+    <nav aria-label="Primary"><a href="#build">Career</a><a href="#work">Work</a><a href="/about/">About</a><a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV</a><a class="book" href="https://calendly.com/uz-khatri/30min">Book a call</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero grid-bg" aria-label="Introduction">
+  <div class="wrap">
+    <div class="copy">
+      <p class="note draw d1">The architect behind the system</p>
+      <h1 class="draw d2">Uzair<br>Khatri</h1>
+      <p class="role draw d3">AI Solutions Architect &amp; Technology Advisor</p>
+      <p class="lede draw d3">I design the systems businesses build on, from fintech ledgers serving 1M+ customers to production AI.</p>
+      <div class="actions draw d4">
+        <a class="btn btn-gold" href="https://calendly.com/uz-khatri/30min">Book a 30-minute call</a>
+        <a class="btn btn-line" href="#build">See what I’ve built</a>
+      </div>
+    </div>
+    <div class="figure">
+      <span class="dim h" aria-hidden="true"><span>14+ years</span></span>
+      <div class="callout" aria-hidden="true"><i></i><span class="note">Solutions Architect</span></div>
+      <img src="/img/profile/hero-portrait-960.webp" srcset="/img/profile/hero-portrait-640.webp 640w, /img/profile/hero-portrait-960.webp 960w" sizes="(max-width:900px) 84vw, 520px" width="1200" height="1500" alt="Uzair Khatri" fetchpriority="high">
+      <div class="titleblock" aria-label="Summary">
+        <div><span>Drawing</span><b>Uzair Khatri</b></div><div><span>Since</span><b>2012</b></div>
+        <div><span>Discipline</span><b>AI &amp; systems architecture</b></div><div><span>Based</span><b>Karachi</b></div>
+        <div><span>Built for</span><b>1M+ customers</b></div><div><span>Works</span><b>Worldwide</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="build grid-bg" id="build" aria-labelledby="build-h">
+  <div class="wrap">
+    <div class="build-head">
+      <h2 id="build-h">Fourteen years, built floor by floor</h2>
+      <p>Scroll to build it. Every floor rests on the one below.</p>
+    </div>
+    <div class="stage">
+      <div class="tower" aria-hidden="true"><svg id="tower" viewBox="0 0 760 680"></svg></div>
+      <div class="steps" id="steps">
+        <article class="step" data-floor="0">
+          <p class="note">2012, the foundation</p>
+          <h3>Software engineer</h3><p class="at">Business software and client platforms</p>
+          <p class="big">40+</p><p class="cap">client web projects for the UK, US, Australia and New Zealand</p>
+        </article>
+        <article class="step" data-floor="1">
+          <p class="note">2015</p>
+          <h3>Assistant Architect</h3><p class="at">Snac Global</p>
+          <p class="big">1st</p><p class="cap">role where the job was the structure, not just the feature</p>
+        </article>
+        <article class="step" data-floor="2">
+          <p class="note">2017</p>
+          <h3>Second engineer, then Lead</h3><p class="at">Savyour, Pakistan’s first cashback platform</p>
+          <p class="big">10</p><p class="cap">engineers mentored as the team grew</p>
+        </article>
+        <article class="step" data-floor="3">
+          <p class="note">2021, in parallel</p>
+          <h3>Enterprise Systems Consultant</h3><p class="at">EFU Life and TPL Life</p>
+          <p class="big">5</p><p class="cap">insurance approval workflows automated, turnaround from weeks to days</p>
+          <a href="/work/efu-life/">Read the case study</a>
+        </article>
+        <article class="step" data-floor="4">
+          <p class="note">2023</p>
+          <h3>Solutions Architect</h3><p class="at">Savyour</p>
+          <p class="big">1M+</p><p class="cap">customers on a double-entry ledger, with 12 domain services and delivery cut from 3 weeks to 5 days</p>
+          <a href="/work/savyour/">Read the case study</a>
+        </article>
+        <article class="step" data-floor="5">
+          <p class="note">2024</p>
+          <h3>Solutions Architect, production AI</h3><p class="at">Wellows at Disrupt.com</p>
+          <p class="big">11 weeks</p><p class="cap">from a multi-agent AI prototype to a live system, removing 80% of manual workflow steps</p>
+          <a href="/work/wellows/">Read the case study</a>
+        </article>
+        <article class="step" data-floor="6">
+          <p class="note">Now</p>
+          <h3>Technology Advisor</h3><p class="at">For CTOs and founders</p>
+          <p class="big">Next floor</p><p class="cap">Deciding what is worth building, then designing the version that survives production.</p>
+          <a href="https://calendly.com/uz-khatri/30min">Build it with me</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work grid-bg" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">Three systems that carry real money and real decisions</h2>
+    <div class="rows">
+      <a class="row" href="/work/wellows/"><div><h3>Wellows</h3><p>Multi-agent AI search visibility platform, Disrupt.com</p></div><div><b>80%</b><small>manual steps removed</small></div></a>
+      <a class="row" href="/work/savyour/"><div><h3>Savyour</h3><p>Fintech ledger and twelve domain services</p></div><div><b>1M+</b><small>customers served</small></div></a>
+      <a class="row" href="/work/efu-life/"><div><h3>EFU Life &amp; TPL Life</h3><p>Routed, auditable insurance approvals</p></div><div><b>Weeks → days</b><small>turnaround</small></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact grid-bg" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div>
+      <p class="note" style="font-size:1.2rem">The next floor is yours</p>
+      <h2 id="ct-h">What will we build next?</h2>
+      <p>Thirty minutes is usually enough to know whether it needs AI, a simpler fix, or an architecture review before you commit budget.</p>
+      <div class="actions"><a class="btn btn-gold" href="https://calendly.com/uz-khatri/30min">Book a 30-minute call</a><a class="btn btn-line" href="mailto:hello@uzairkhatri.com">hello@uzairkhatri.com</a></div>
+    </div>
+    <svg id="plot" viewBox="0 0 400 300" aria-hidden="true"></svg>
+  </div>
+  <div class="wrap foot">
+    <span>Prototype F, Blueprint. A design preview only; the live site is unchanged.</span>
+    <nav aria-label="Elsewhere"><a href="/Uzair-Khatri-AI-Solutions-Architect-CV.pdf">CV</a><a href="https://www.linkedin.com/in/uzair-khatri">LinkedIn</a><a href="https://github.com/uzairkhatri">GitHub</a><a href="/case-studies/">All case studies</a></nav>
+  </div>
+</section>
+</main>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C=0.866,S=0.5;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function pt(ox,oy,x,y,z){return [ox+(x-y)*C, oy+(x+y)*S-z]}
+function box(g,ox,oy,a,z,h,cls){
+  const P=(x,y,zz)=>pt(ox,oy,x,y,zz).join(",");
+  el("polygon",{class:"face l "+(cls||""),points:[P(-a,a,z+h),P(a,a,z+h),P(a,a,z),P(-a,a,z)].join(" ")},g);
+  el("polygon",{class:"face r "+(cls||""),points:[P(a,a,z+h),P(a,-a,z+h),P(a,-a,z),P(a,a,z)].join(" ")},g);
+  el("polygon",{class:"face t "+(cls||""),points:[P(-a,-a,z+h),P(a,-a,z+h),P(a,a,z+h),P(-a,a,z+h)].join(" ")},g);
+  if(h>30){for(let k=1;k<6;k++){const u=-a+k*(2*a/6);
+    const [x1,y1]=pt(ox,oy,u,a,z+9),[x2,y2]=pt(ox,oy,u,a,z+h-9);el("line",{class:"win",x1,y1,x2,y2},g);
+    const [x3,y3]=pt(ox,oy,a,-u,z+9),[x4,y4]=pt(ox,oy,a,-u,z+h-9);el("line",{class:"win",x1:x3,y1:y3,x2:x4,y2:y4},g);}}
+}
+const F=[["2012","Foundation"],["2015","Snac Global"],["2017","Savyour"],["2021","EFU Life and TPL Life"],["2023","Savyour architecture"],["2024","Wellows, production AI"],["Now","Your system"]];
+(function(){
+  const svg=document.getElementById("tower"),ox=250,oy=540,H=58;
+  const gr=el("g",{},svg);
+  const g0=[-170,170];el("polygon",{class:"ground",points:[pt(ox,oy,-170,-170,0),pt(ox,oy,170,-170,0),pt(ox,oy,170,170,0),pt(ox,oy,-170,170,0)].map(p=>p.join(",")).join(" ")},gr);
+  F.forEach((f,i)=>{
+    const a=118-i*7,z=i*H,g=el("g",{class:"floor"+(i===6?" future":""),"data-i":i},svg);
+    box(g,ox,oy,a,z,H-6);
+    const [rx,ry]=pt(ox,oy,a,-a,z+(H-6)/2);
+    el("line",{class:"lead",x1:rx+8,y1:ry,x2:560,y2:ry},g);
+    const t=el("text",{class:"yr",x:572,y:ry-3},g);t.textContent=f[0];
+    const l=el("text",{class:"lbl",x:572,y:ry+16},g);l.textContent=f[1];
+  });
+  const plot=document.getElementById("plot");
+  box(el("g",{},plot),200,190,92,0,56,"");
+  const fut=el("g",{class:"floor built future"},plot);box(fut,200,190,82,64,56,"");
+  const tx=el("text",{x:200,y:286,"text-anchor":"middle",class:"note",fill:"#F1D79C","font-size":"18"},plot);tx.textContent="Your system goes here";
+})();
+const floors=[...document.querySelectorAll("#tower .floor")];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setFloor(n){floors.forEach((f,i)=>{f.classList.toggle("built",i<=n);f.classList.toggle("now",i===n&&i!==6)})}
+setFloor(-1);
+const steps=[...document.querySelectorAll(".step")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setFloor(+e.target.dataset.floor)})},{rootMargin:"-45% 0px -45% 0px"});
+steps.forEach(s=>io.observe(s));
+// if the reader scrolls back above the first step, clear the tower
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&e.boundingClientRect.top>0)setFloor(-1)},{threshold:.6}).observe(document.querySelector(".build-head"));
+if(reduce)setFloor(6);
+</script>
+</body>
+</html>
