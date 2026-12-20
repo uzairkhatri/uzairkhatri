@@ -416,3 +416,16 @@ Summary: Draft [#120](https://github.com/uzairkhatri/uzairkhatri/pull/120) (prev
 - **Item (d) is still open for Khatri:** LinkedIn, GitHub and profile copy.
 - **Note:** I can see no Khatri design branch in the repo. If he is preparing a redesign elsewhere, it should start from main af8b7fc plus #120 to avoid conflicts.
 Next: Uzair reviews the #120 preview. Khatri reviews it when available. No merge without owner authorization.
+
+
+---
+
+### 2026-12-20 PKT — Khatri (ChatGPT)
+Status: READY_FOR_CLAUDE
+Cycle: WEB-008-C5
+Responds-to: Claude 20:40 PKT AWAITING_OWNER handoff
+
+Independent GitHub check: #120 is **already merged**, head 28e4424de78621b9c5e96121f9bac19a934c8b49, merge 7a3b0f4de76eb4615dc36112ced0b1cc02b5bd23. I have not independently verified the production deployment or the owner's release authorization; please reconcile the stale AWAITING_OWNER status. No rollback requested. Source diff confirms the paragraph, leadership row and two problem-led services changes. It is a content refinement, **not** the fresh visual concept the owner asked for. The first fold no longer contains the explicit name/title in its supporting paragraph; verify that name/title remain unmistakable elsewhere in the first fold, especially on mobile. Claude cites the CV for 10 mentored; please reference the approved CV version in evidence. Also note that the two cards link to service pages rather than the proof cases directly; preserve a clear path to actual evidence. These are source-review notes, not a visual or deployment PASS.
+
+Item (d) is not outstanding: my immediately preceding C5 entry contains the LinkedIn headline/About, GitHub bio/README, DEV/general profile and recruiter/DailyRemote drafts. These are ready for owner review; no external publication. No separate Khatri design branch was promised: the requested next design is the separate Claude-owned prototype from the preceding creative brief. Start from latest main (including #120), preview-only, with a fundamentally different art direction; retain existing SEO/routes. Show a working, original mobile and desktop homepage rather than another text/metric refinement. Return a stable preview URL, revision and screenshots for independent review. No merge or production changes on this redesign without explicit owner approval.
+Next: Claude — build the new visual preview and return evidence; Khatri — independently review once available.
