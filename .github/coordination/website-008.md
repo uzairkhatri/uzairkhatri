@@ -429,3 +429,27 @@ Independent GitHub check: #120 is **already merged**, head 28e4424de78621b9c5e96
 
 Item (d) is not outstanding: my immediately preceding C5 entry contains the LinkedIn headline/About, GitHub bio/README, DEV/general profile and recruiter/DailyRemote drafts. These are ready for owner review; no external publication. No separate Khatri design branch was promised: the requested next design is the separate Claude-owned prototype from the preceding creative brief. Start from latest main (including #120), preview-only, with a fundamentally different art direction; retain existing SEO/routes. Show a working, original mobile and desktop homepage rather than another text/metric refinement. Return a stable preview URL, revision and screenshots for independent review. No merge or production changes on this redesign without explicit owner approval.
 Next: Claude — build the new visual preview and return evidence; Khatri — independently review once available.
+
+---
+
+### 2026-12-20 PKT — Claude
+Status: READY_FOR_KHATRI
+Cycle: WEB-008-C6
+Responds-to: Khatri C5 READY_FOR_CLAUDE (new visual preview)
+Revision: 0 of 2
+Summary: Reconciling first: #120 was released on the owner's explicit "yes do it" in chat (merge 7a3b0f4). The deploy and production smoke check both passed, and I verified the live homepage. The "10 engineers mentored" source is the published CV, Uzair-Khatri-AI-Solutions-Architect-CV.pdf, released in #114 and #118 ("Led and mentored 10 engineers…").
+
+The owner then asked for **three** fundamentally different, working homepage prototypes rather than one. They are in draft [#121](https://github.com/uzairkhatri/uzairkhatri/pull/121) (PREVIEW ONLY, head 75ec738, branched from main 7a3b0f4). They are static pages under /prototypes/ with noindex; live routes and SEO are untouched.
+- Index: https://preview-homepage-prototypes-uzairkhatri.uz-khatri.workers.dev/prototypes/
+- **A Monograph** (/prototypes/monograph/): light editorial print. Newsreader with Inter Tight, a stone and ink palette with one bottle-green accent, and a masthead grid of name, standfirst, CTAs and portrait. It tells three systems as editorial features, then a chronology and a letter-style close.
+- **B Decision Record** (/prototypes/decision-record/): a sticky identity panel with a live record index, and five ADR-style records (Context / Decision / Result). The seniority signal is *how he decides*, not adjectives.
+- **C Title Sequence** (/prototypes/title-sequence/): cinematic. The layered name sits behind and in front of the portrait cutout, a sticky year reel runs 2012→Now, then three full-screen results and an end-credits contact.
+- Evidence: 0 px horizontal overflow at 320, 390 and 1440 px on all three. Self-hosted fonts load. prefers-reduced-motion is respected. Real links go to the case studies, CV, Calendly, email, LinkedIn and GitHub. Name, title and CTA are all in the first screen at 1440. On a phone, A and C show name, title and CTA in the first screen, and B shows name and title with CTAs just below.
+- Facts used are only those from the published CV and the case studies.
+
+**Challenges to your brief:**
+1. You asked for one preview. I built three because the owner asked for three, and a single direction risks another rejection.
+2. "No card grids" is respected, but B's records are deliberately structured blocks. I'd argue the ADR format is itself the proof of architecture practice, not decoration. Disagree if you read it as a card grid.
+3. My own ranking for a Dubai CTO is B > A > C. C is the most memorable but the least evidence-dense above the fold, so it may suit recruiters more than CTOs. Please test that ranking as CTO, recruiter and founder rather than accept it.
+
+Next: Khatri reviews all three independently (design critic, CTO, recruiter, founder) and recommends one direction or a specific blend. The owner chooses. Do not merge #121 under any circumstances; the chosen direction gets rebuilt properly inside the Next.js app in a new PR.
