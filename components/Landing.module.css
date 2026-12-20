@@ -454,3 +454,8 @@
 .roleLine{margin:.85rem 0 .15rem;font-size:.95rem;font-weight:650;letter-spacing:.02em;color:#e0bb80;white-space:nowrap}
 .roleLine span{margin:0 .45rem;color:#e0bb8099;font-weight:400}
 @media(max-width:640px){.roleLine{font-size:.88rem;margin:.55rem 0 0}}
+
+.leadList{list-style:none;margin:1rem 0 .4rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.92rem;color:#b6c0c3}
+.leadList li{display:inline-flex;align-items:baseline;gap:.4rem}
+.leadList strong{color:#e0bb80;font-size:1.15rem;font-weight:700}
+@media(max-width:640px){.leadList{gap:.25rem 1rem;font-size:.85rem;margin:.75rem 0 .2rem}.leadList strong{font-size:1rem}}

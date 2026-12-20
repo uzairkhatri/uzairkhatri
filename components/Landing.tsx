@@ -65,7 +65,7 @@ export default function Landing(){
             <p className={styles.eyebrow}>BRING ME A BUSINESS PROBLEM.</p>
             <h1 className={styles.h1}>AI that holds up <em>with real customers.</em></h1>
             <p className={styles.roleLine} data-role-line="">14+ years <span aria-hidden="true">·</span> Wellows <span aria-hidden="true">·</span> Savyour</p>
-            <p className={styles.mainDesc}>I’m Uzair Khatri, an AI Solutions Architect with 14+ years shipping fintech, insurance and marketplace systems. I help CTOs and founders decide what’s worth building, whether that’s AI, simpler automation or a fix to the system they already have, then build the version that survives production.</p>
+            <p className={styles.mainDesc}>I’ve owned the architecture of systems serving 1M+ customers and taken AI platforms from prototype to production, starting as Savyour’s second engineer. I help CTOs and founders decide what’s worth building, then build the version that survives production.</p>
             <div className={styles.ctaGroup}>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary} data-booking-direct data-source="homepage_hero">Book a free 30-minute call <span aria-hidden="true">↗</span></a>
               <a href={withBasePath("/case-studies/")} className={styles.btnSecondary} data-source="hero_selected_work">See how I’ve solved similar problems</a>
@@ -114,7 +114,12 @@ export default function Landing(){
           <div className={styles.aboutContent}>
             <p className={styles.aboutKicker}>ABOUT ME</p>
             <h2 id="about-heading">Architecture you can’t build <em>is just a diagram.</em></h2>
-            <p className={styles.aboutLead}>I started as an engineer and never stopped building. For <a href={withBasePath("/about/")} data-source="about_career">14+ years</a> I’ve shipped PHP, .NET, Java and Python systems across ten-plus industries, and now production AI. When I review your plan, I review it as the person who would have to make it work.</p>
+            <p className={styles.aboutLead}>I started as an engineer and never stopped building. Over <a href={withBasePath("/about/")} data-source="about_career">14+ years</a> I’ve shipped PHP, .NET, Java and Python systems across ten-plus industries, and now production AI.</p>
+            <ul className={styles.leadList} aria-label="How I lead engineering" data-leadership="">
+              <li><strong>10</strong> engineers mentored</li>
+              <li><strong>4</strong> teams on architecture decision records</li>
+              <li><strong>12</strong> services split from one monolith</li>
+            </ul>
             <div className={styles.journey} aria-label="How I work">
               {journey.map(j=><article key={j.title}><LineIcon name={j.icon}/><div><h3>{j.title}</h3><p>{j.detail}</p></div></article>)}
             </div>
