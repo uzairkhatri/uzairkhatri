@@ -3,8 +3,8 @@ import styles from "./HomeOverview.module.css";
 
 const services = [
   {title:"Know what will break.",desc:"Independent architecture review before you commit budget. Start with a fixed-price $250 Pre-Mortem for one agreed technical problem.",href:"/audit/",n:"01"},
-  {title:"Make AI useful.",desc:"Agents, RAG and automation that work on your real data, taken from pilot to production.",href:"/services/ai-systems/",n:"02"},
-  {title:"Scale without rebuilding.",desc:"Fix the bottlenecks, race conditions and cost leaks in the systems you already run.",href:"/services/saas-architecture/",n:"03"},
+  {title:"AI demo that can’t go live?",desc:"Agents, RAG and evaluation taken from pilot to production, as I did for Wellows in 11 weeks.",href:"/services/ai-systems/",n:"02"},
+  {title:"Payments failing at peak?",desc:"Fix duplicate payments, race conditions and cost leaks in what you already run, as I did at Savyour.",href:"/services/saas-architecture/",n:"03"},
 ];
 const work = [
   {title:"Savyour",risk:"Retried webhooks could pay the same wallet twice on sale day",detail:"Cashback ledger designed to protect against duplicate credits",href:"/work/savyour/"},
