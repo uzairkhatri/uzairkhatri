@@ -67,7 +67,7 @@ async function assertBookingActivation(page, calls) {
    const visual=page.locator('[data-studio-renderer="agentic-system"]');
    const proofCard=visual.getByRole('figure');
    const portrait=visual.locator('img');
-   const intro=page.locator('header section[aria-label="Introduction"]');
+   const intro=page.locator('section[aria-label="Introduction"]');
    const lead=intro.getByText("I’ve owned the architecture of systems serving 1M+ customers and taken AI platforms from prototype to production, starting as Savyour’s second engineer. I help CTOs and founders decide what’s worth building, then build the version that survives production.",{exact:true});
    assert.equal((await page.locator('h1').textContent()).replace(/\s+/g,' ').trim(),'AI that holds up with real customers.');
    assert.ok(await lead.isVisible(),'Approved supporting copy is visible');
@@ -77,8 +77,7 @@ async function assertBookingActivation(page, calls) {
    assert.match(await proofCard.innerText(),/Automation & Orchestration/);
    assert.match(await proofCard.innerText(),/Business Impact/i);
    assert.ok((await portrait.getAttribute('src')).endsWith('/img/profile/hero-portrait.webp'),'Original existing portrait only');
-   assert.equal(await page.locator('[aria-label="Experience and areas of expertise"] > div').count(),4);
-   assert.match(await page.locator('header section[aria-label="Introduction"]').innerText(),/Based in Karachi · working remotely/);
+   assert.match(await intro.innerText(),/Based in Karachi · working remotely/);
    assert.equal(await page.locator('#about article').count(),3);
    assert.match(await page.locator('#about h2').innerText(),/Architecture you can’t build is just a diagram/);
    assert.equal(await page.locator('#about img').count(),0,'Approved text-only About');
@@ -172,10 +171,10 @@ async function assertBookingActivation(page, calls) {
      await page.waitForURL(url=>url.pathname===homePath,{waitUntil:'load',timeout:8000});
      await page.evaluate(()=>window.scrollTo(0,0));
    } else {
-     assert.equal(await fieldNote.isVisible(),false,'Existing desktop has no added proof panel');
-     const stripBox=await strip.boundingBox();
-     assert.ok(stripBox.y>=cardBox.y+cardBox.height-2,'Desktop credibility strip follows proof');
-     assert.ok(about.y>=stripBox.y+stripBox.height-2,'About follows desktop credibility strip');
+     assert.ok(await fieldNote.isVisible(),'Unified Savyour proof appears on desktop');
+     const fieldBox=await fieldNote.boundingBox();
+     assert.ok(fieldBox.y>=cardBox.y+cardBox.height-2,'Desktop field note follows proof');
+     assert.ok(about.y>=fieldBox.y+fieldBox.height-2,'About follows desktop field note');
    }
    if(width===1440||width<=640){
      const nav=page.getByRole('navigation',{name:'Primary navigation'});
