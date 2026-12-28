@@ -503,3 +503,23 @@ test("new Uzair Khatri CV file emits one resume_download with its own file name"
   assert.equal(events()[0][2].file_name, "Uzair-Khatri-AI-Solutions-Architect-CV.pdf");
   assert.equal(events()[0][2].source, "about_page_cv");
 });
+
+test("resume_download and recruiter_cta_click preserve first-touch attribution and deduplicate rapid clicks", () => {
+  const { api, win, Element, events } = setup("https://uzairkhatri.com/?utm_source=linkedin&utm_medium=social&utm_campaign=payment_lab");
+  api.initializeAnalytics();
+  win.location = new URL("https://uzairkhatri.com/about/");
+  const cvEl = new Element("/Uzair-Khatri-AI-Solutions-Architect-CV.pdf", "about_page_cv");
+  api.trackLinkClick({ type: "click", button: 0, target: cvEl });
+  api.trackLinkClick({ type: "click", button: 0, target: cvEl });
+  api.trackRecruiterCta("hiring_inquiry", "hero_button");
+  api.trackRecruiterCta("hiring_inquiry", "hero_button");
+  assert.equal(events().length, 2);
+  for (const [, name, params] of events()) {
+    assert.ok(["resume_download", "recruiter_cta_click"].includes(name));
+    assert.equal(params.event_category, "Intent");
+    assert.equal(params.landing_path, "/");
+    assert.equal(params.utm_source, "linkedin");
+    assert.equal(params.utm_medium, "social");
+    assert.equal(params.utm_campaign, "payment_lab");
+  }
+});
