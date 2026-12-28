@@ -85,3 +85,27 @@
 .footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-inline-size:24px}
 @media(max-width:640px){.footer nav{gap:.25rem 1rem}.footer nav a{min-height:24px}}
 @media(max-width:480px){.services,.work{padding-block:1rem}.workGrid a{padding-block:.5rem}.step{padding:.7rem .85rem}.service{padding:.6rem 1.4rem .65rem 0}}
+
+/* High-contrast Warm Bone editorial band to break the dark scroll monotony */
+.boneBand{background:#f2efe9;color:#111214;border-top:1px solid #d4cbb8;border-bottom:1px solid #d4cbb8}
+.boneBand .services h2,.boneBand .work h2,.boneBand .ladderHeading,.boneBand .stepName,.boneBand .workGrid strong{color:#111214}
+.boneBand .index,.boneBand .arrow,.boneBand .workHeader a,.boneBand .workGrid i,.boneBand .ladderHeading em,.boneBand .stepPrice{color:#9a6b1c}
+.boneBand .servicesGrid,.boneBand .service+.service,.boneBand .workGrid a,.boneBand .ladder,.boneBand .ladder li+li{border-color:#d4cbb8}
+.boneBand .service p,.boneBand .stepDesc,.boneBand .workGrid span{color:#44423d}
+.boneBand .stepNo{color:#6e6b64}
+.boneBand .step:hover,.boneBand .service:hover,.boneBand .workGrid a:hover{background:#e7e1d5}
+.boneBand .ladder li:nth-child(2) .step{background:#eae3d3}
+.boneBand .ladder li:not(:last-child) .step::after{background:#f2efe9;border-color:#c4b89e;color:#9a6b1c}
+.boneBand .work{border-top-color:#d4cbb8}
+.boneBand .workGrid .risk{color:#7f1d1d}
+.boneBand .workGrid .risk b{color:#b91c1c}
+.boneBand .workGrid .fixLine{color:#14532d}
+.boneBand .workGrid .fixLine b{color:#15803d}
+.workControls{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.filterGroup{display:inline-flex;background:#e5dfd2;padding:3px;border-radius:6px;gap:2px}
+.filterBtn{border:0;background:transparent;padding:.35rem .75rem;border-radius:4px;font:600 .75rem/1.2 var(--font-inter),sans-serif;color:#44423d;cursor:pointer;transition:all .15s ease}
+.filterBtn:hover{color:#111214}
+.filterActive{background:#111214;color:#f5f3f0}
+.filterActive:hover{color:#f5f3f0}
+.workNum{font:700 .7rem/1 var(--font-space-mono),monospace;color:#9a6b1c;letter-spacing:.08em}
+@media(max-width:640px){.boneBand .ladder li:nth-child(n+3){border-top-color:#d4cbb8}.boneBand .ladder li+li{border-top-color:#d4cbb8}}

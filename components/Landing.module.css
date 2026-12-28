@@ -460,3 +460,4 @@
 .leadList strong{color:#e0bb80;font-size:1.15rem;font-weight:700}
 @media(max-width:640px){.leadList{gap:.25rem 1rem;font-size:.85rem;margin:.75rem 0 .2rem}.leadList strong{font-size:1rem}}
 @media(max-width:480px){.aboutContent{padding-block:1.1rem}.journey article{padding-block:.5rem}.aboutActions a{min-height:36px}}
+@media(min-width:1120px){.heroVisual::before{content:"";position:absolute;inset:8% 12% 24%;background:radial-gradient(circle at 52% 40%,rgba(232,185,96,.22),transparent 68%);pointer-events:none;z-index:0}}
