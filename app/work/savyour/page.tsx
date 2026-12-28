@@ -14,7 +14,7 @@ const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20
 export const metadata: Metadata = {
   title: "Savyour Case Study — Keeping a Fintech Cashback Ledger Correct on Sale Day",
   description:
-    "A pre-mortem of what could break a cashback platform on an 11.11-style sale day: duplicate credits, drifting balances, cache stampedes, payout timeouts and cancelled orders. And the fintech ledger architecture Uzair Khatri designed against each one.",
+    "Five ways sale day breaks a cashback ledger, and the idempotent ingestion, double-entry ledger, and caching architecture Uzair Khatri designed for Savyour.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/savyour/",
   },

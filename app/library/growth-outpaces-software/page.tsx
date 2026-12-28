@@ -12,7 +12,7 @@ const canonicalUrl = "https://uzairkhatri.com/library/growth-outpaces-software/"
 export const metadata: Metadata = {
   title: "What to Do When Business Growth Outpaces Existing Software",
   description:
-    "The software architecture that enabled initial traction often encounters friction under high-concurrency traffic. How to triage database locks, queueing failures, and scaling bottlenecks before embarking on expensive replatforming.",
+    "How to triage database locks, queue failures, and scaling bottlenecks when traffic outpaces existing software—before paying for a risky replatform.",
   alternates: {
     canonical: canonicalUrl,
   },

@@ -12,7 +12,7 @@ const canonicalUrl = "https://uzairkhatri.com/library/double-booking-race-condit
 export const metadata: Metadata = {
   title: "Why Two Customers Can Book the Same Slot (and Both Get Charged)",
   description:
-    "Double bookings don't show up in testing. They show up at launch, when two customers click within milliseconds. How race conditions happen in booking and checkout flows, and how to stop them.",
+    "Two clicks 50ms apart, one seat, two charges. Why double bookings appear at launch and the locks, holds, and idempotency checks that stop them.",
   alternates: {
     canonical: canonicalUrl,
   },

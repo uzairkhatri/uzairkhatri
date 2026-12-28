@@ -14,7 +14,7 @@ const ogImage = "https://uzairkhatri.com/linkedin-featured/case-studies.png?v=20
 export const metadata: Metadata = {
   title: "Wellows — AI Search Visibility & GEO Platform: Taking a Multi-Agent AI Prototype to Production",
   description:
-    "Wellows is an AI search visibility and Generative Engine Optimization (GEO) platform that helps brands understand, monitor and improve their visibility in AI-generated answers across ChatGPT, Gemini, Perplexity and Claude. Uzair Khatri was its Solutions Architect at Disrupt.com and designed the multi-agent architecture that took it from prototype to production.",
+    "Wellows GEO & AI search visibility case study: multi-agent architecture across ChatGPT, Gemini, Perplexity and Claude by Uzair Khatri at Disrupt.com.",
   alternates: {
     canonical: "https://uzairkhatri.com/work/wellows/",
   },
