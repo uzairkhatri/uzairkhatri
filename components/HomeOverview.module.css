@@ -94,6 +94,7 @@
 .boneBand .service p,.boneBand .stepDesc,.boneBand .workGrid span{color:#44423d}
 .boneBand .stepNo{color:#6e6b64}
 .boneBand .step:hover,.boneBand .service:hover,.boneBand .workGrid a:hover{background:#e7e1d5}
+.boneBand .service:hover h3,.boneBand .workGrid a:hover strong{color:#7a5210}
 .boneBand .ladder li:nth-child(2) .step{background:#eae3d3}
 .boneBand .ladder li:not(:last-child) .step::after{background:#f2efe9;border-color:#c4b89e;color:#9a6b1c}
 .boneBand .work{border-top-color:#d4cbb8}
