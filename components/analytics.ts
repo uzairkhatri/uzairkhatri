@@ -234,10 +234,13 @@ export function trackBookingScheduled(source: string = "calendly_modal_embed") {
 
 export function trackRecruiterCta(ctaAction: string, source: string = "page_link") {
   if (!isAnalyticsAllowed()) return;
+  if (shouldDeduplicateConversion(`recruiter:${ctaAction}:${source}`, 10 * 1000)) return;
   trackEvent("recruiter_cta_click", {
+    event_category: "Intent",
     cta_action: ctaAction,
     source,
     page_path: window.location.pathname,
+    ...buildAttributionEventFields(),
   });
 }
 
@@ -298,10 +301,13 @@ export function trackLinkClick(event: MouseEvent) {
   const cvFiles = ["Uzair-Khatri-AI-Solutions-Architect-CV.pdf", "Uzair-Iqbal-AI-Architect-CV.pdf"];
   const cvFile = cvFiles.find((f) => destination.pathname === `${BASE_PATH}/${f}`);
   if (destination.origin === window.location.origin && cvFile) {
+    if (shouldDeduplicateConversion(`resume:${cvFile}:${source}`, 10 * 1000)) return;
     trackEvent("resume_download", {
+      event_category: "Intent",
       file_name: cvFile,
       source,
       page_path: window.location.pathname,
+      ...buildAttributionEventFields(),
     });
     return;
   }
