@@ -84,3 +84,4 @@
 }
 .footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-inline-size:24px}
 @media(max-width:640px){.footer nav{gap:.25rem 1rem}.footer nav a{min-height:24px}}
+@media(max-width:480px){.services,.work{padding-block:1rem}.workGrid a{padding-block:.5rem}.step{padding:.7rem .85rem}.service{padding:.6rem 1.4rem .65rem 0}}
