@@ -431,7 +431,9 @@
 .mobileFieldNote a span{font:1.05rem/1 sans-serif}
 .mobileFieldNote a:focus-visible{outline:2px solid #ffdb9a;outline-offset:2px}
 .menuBackdrop{position:fixed;inset:0;background:rgba(8,10,12,.72);backdrop-filter:blur(3px);z-index:9}
-.menuPanel{z-index:10}
+.mobileMenu:not([open]) .menuBackdrop{display:none}
+.mobileMenu summary{position:relative;z-index:11}
+.menuPanel{z-index:11}
 @media(max-width:900px){
  .mobileFieldNote{grid-template-columns:1fr;gap:.35rem;padding:.9rem max(5.5%,env(safe-area-inset-right)) .55rem max(5.5%,env(safe-area-inset-left))}
  .mobileFieldNote a{justify-content:space-between;margin-top:.35rem;border-top:1px solid #bc9b624f}
