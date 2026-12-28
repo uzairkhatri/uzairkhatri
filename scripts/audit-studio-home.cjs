@@ -171,10 +171,10 @@ async function assertBookingActivation(page, calls) {
      await page.waitForURL(url=>url.pathname===homePath,{waitUntil:'load',timeout:8000});
      await page.evaluate(()=>window.scrollTo(0,0));
    } else {
-     assert.equal(await fieldNote.isVisible(),false,'Existing desktop has no added proof panel');
-     const stripBox=await strip.boundingBox();
-     assert.ok(stripBox.y>=cardBox.y+cardBox.height-2,'Desktop credibility strip follows proof');
-     assert.ok(about.y>=stripBox.y+stripBox.height-2,'About follows desktop credibility strip');
+     assert.ok(await fieldNote.isVisible(),'Unified Savyour proof appears on desktop');
+     const fieldBox=await fieldNote.boundingBox();
+     assert.ok(fieldBox.y>=cardBox.y+cardBox.height-2,'Desktop field note follows proof');
+     assert.ok(about.y>=fieldBox.y+fieldBox.height-2,'About follows desktop field note');
    }
    if(width===1440||width<=640){
      const nav=page.getByRole('navigation',{name:'Primary navigation'});
