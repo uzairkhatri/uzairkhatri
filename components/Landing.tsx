@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
 
-const links = [["Home","/"],["About","/about/"],["Work","/case-studies/"],["Services","/#services"],["Insights","/insights/"]] as const;
+const links = [["About","/about/"],["Work","/case-studies/"],["Services","/#services"],["Insights","/insights/"]] as const;
 
 const icons = {
   calendar:"M5 3v4m14-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
@@ -36,8 +36,8 @@ export default function Landing(){
   const menu=useRef<HTMLDetailsElement>(null);
   const closeMenu=()=>{if(menu.current)menu.current.open=false;};
   return (
-    <header className={styles.heroHeaderWrap} role="banner">
-      <div className={styles.navOuter}>
+    <div className={styles.heroHeaderWrap}>
+      <header className={styles.navOuter} role="banner">
         <nav className={styles.nav} aria-label="Primary navigation">
           <a href={withBasePath("/")} className={styles.navBrand} aria-label="Uzair Khatri home">
             <span className={styles.mark} aria-hidden="true">UK</span>
@@ -45,7 +45,7 @@ export default function Landing(){
             <span className={styles.brandName}>Uzair Khatri<small>AI SOLUTIONS ARCHITECT &amp; TECHNOLOGY ADVISOR</small></span>
           </a>
           <div className={styles.desktopLinks}>
-            {links.map(([label,href])=><a key={href} href={withBasePath(href)} aria-current={href === "/" ? "page" : undefined}>{label}</a>)}
+            {links.map(([label,href])=><a key={href} href={withBasePath(href)}>{label}</a>)}
             
             <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Book a free call ↗</a>
           </div>
@@ -58,7 +58,7 @@ export default function Landing(){
             </div>
           </details>
         </nav>
-      </div>
+      </header>
       <section className={styles.heroSection} aria-label="Introduction">
         <div className={styles.heroGrid}>
           <div className={styles.contentColumn}>
@@ -132,6 +132,6 @@ export default function Landing(){
           </div>
         </div>
       </section>
-    </header>
+    </div>
   );
 }
