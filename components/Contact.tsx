@@ -157,7 +157,7 @@ export default function Contact() {
             <div className={styles.leftCol}>
               <h2 className={styles.heading} id="contact-title">Let's solve it.</h2>
               <p className={styles.subtitle}>Tell me what's holding your business back. I'll help you identify the risks and decide whether AI is the right answer.</p>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="contact_section" className={styles.goldBtn}>Book a free 30-minute call &rarr;</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" data-booking-direct data-source="contact_section" className={styles.goldBtn}>Book a free 30-minute call &#8599;</a>
               <a href={EMAIL_URL} data-source="contact_section">{EMAIL_ADDRESS}</a>
             </div>
             <div className={styles.rightCol} id="contact-card">
@@ -219,36 +219,42 @@ export default function Contact() {
                     />
 
                     <div className={styles.formRow}>
-                      <input
-                        type="text"
-                        placeholder="Name"
-                        aria-label="Name"
-                        name="name"
-                        autoComplete="name"
-                        disabled={status === "submitting"}
-                        required
-                        maxLength={100}
-                        value={formState.name}
-                        onChange={(e) =>
-                          setFormState({ ...formState, name: e.target.value })
-                        }
-                        className={styles.input}
-                      />
-                      <input
-                        type="email"
-                        placeholder="Work Email"
-                        aria-label="Work Email"
-                        name="email"
-                        autoComplete="email"
-                        disabled={status === "submitting"}
-                        required
-                        maxLength={100}
-                        value={formState.email}
-                        onChange={(e) =>
-                          setFormState({ ...formState, email: e.target.value })
-                        }
-                        className={styles.input}
-                      />
+                      <label className={styles.fieldGroup}>
+                        <span className={styles.fieldLabel}>Name</span>
+                        <input
+                          type="text"
+                          placeholder="Jane Doe"
+                          aria-label="Name"
+                          name="name"
+                          autoComplete="name"
+                          disabled={status === "submitting"}
+                          required
+                          maxLength={100}
+                          value={formState.name}
+                          onChange={(e) =>
+                            setFormState({ ...formState, name: e.target.value })
+                          }
+                          className={styles.input}
+                        />
+                      </label>
+                      <label className={styles.fieldGroup}>
+                        <span className={styles.fieldLabel}>Work Email</span>
+                        <input
+                          type="email"
+                          placeholder="jane@company.com"
+                          aria-label="Work Email"
+                          name="email"
+                          autoComplete="email"
+                          disabled={status === "submitting"}
+                          required
+                          maxLength={100}
+                          value={formState.email}
+                          onChange={(e) =>
+                            setFormState({ ...formState, email: e.target.value })
+                          }
+                          className={styles.input}
+                        />
+                      </label>
                     </div>
 
                     <div
@@ -309,20 +315,23 @@ export default function Contact() {
                       </div>
                     )}
 
-                    <textarea
-                      placeholder={messagePlaceholder}
-                      aria-label="Inquiry details"
-                      name="message"
-                      disabled={status === "submitting"}
-                      required
-                      maxLength={3000}
-                      rows={4}
-                      value={formState.message}
-                      onChange={(e) =>
-                        setFormState({ ...formState, message: e.target.value })
-                      }
-                      className={styles.textarea}
-                    />
+                    <label className={styles.fieldGroup}>
+                      <span className={styles.fieldLabel}>Inquiry details</span>
+                      <textarea
+                        placeholder={messagePlaceholder}
+                        aria-label="Inquiry details"
+                        name="message"
+                        disabled={status === "submitting"}
+                        required
+                        maxLength={3000}
+                        rows={4}
+                        value={formState.message}
+                        onChange={(e) =>
+                          setFormState({ ...formState, message: e.target.value })
+                        }
+                        className={styles.textarea}
+                      />
+                    </label>
 
                     {status === "error" && (
                       <div className={styles.formError}>

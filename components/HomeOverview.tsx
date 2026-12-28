@@ -2,7 +2,7 @@ import { BOOKING_URL, withBasePath } from "./siteLinks";
 import styles from "./HomeOverview.module.css";
 
 const services = [
-  {title:"Know what will break.",desc:"Independent architecture review before you commit budget. Start with a fixed-price $250 Pre-Mortem for one agreed technical problem.",href:"/audit/",n:"01"},
+  {title:"Know what will break.",desc:"Independent architecture review before you commit budget—spot data boundaries, cost leaks, and failure modes early.",href:"/audit/",n:"01"},
   {title:"AI demo that can’t go live?",desc:"Agents, RAG and evaluation taken from pilot to production, as I did for Wellows in 11 weeks.",href:"/services/ai-systems/",n:"02"},
   {title:"Payments failing at peak?",desc:"Fix duplicate payments, race conditions and cost leaks in what you already run, as I did at Savyour.",href:"/services/saas-architecture/",n:"03"},
 ];
@@ -12,7 +12,7 @@ const work = [
   {title:"Wellows",risk:"Analysts pasting prompts into chatbots by hand, every week",detail:"Tracks brand citations in AI answers",href:"/work/wellows/"},
   {title:"ClassFlow",risk:"Hours of manual tutor dispatch and spreadsheet payouts",detail:"Scheduling & payout pipeline automated",href:"/work/classflow/"},
   {title:"Production RAG",risk:"No reliable way to tell when answers get worse",detail:"Public RAG reference with evaluation gates in CI",href:"/work/production-rag/"},
-  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Public CLI reference: static checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
+  {title:"Production AI Readiness",risk:"AI shipped without evals, cost limits or guardrails",detail:"Public CLI reference on GitHub: static checks for evals, cost controls & guardrails",href:"https://github.com/uzairkhatri/production-ai-readiness"},
 ];
 const ladder = [
   {price:"Free",name:"30-minute call",desc:"Talk through the problem and leave with a clear next step.",href:BOOKING_URL,external:true},
@@ -49,7 +49,10 @@ export default function HomeOverview(){
     <section id="work" className={styles.work} aria-labelledby="selected-work-heading">
       <span id="experience" aria-hidden="true"/>
       <div className={styles.workHeader}><h2 id="selected-work-heading">Systems I’ve built.</h2><a href={withBasePath("/case-studies/")}>All case studies &rarr;</a></div>
-      <div className={styles.workGrid}>{work.map(w=><a key={w.href} href={w.href.startsWith("http")?w.href:withBasePath(w.href)} data-source="selected-work"><strong>{w.title}</strong><em className={styles.risk}><b>Risk</b>{w.risk}</em><span className={styles.fixLine}><b>Fix</b>{w.detail}</span><i aria-hidden="true">↗</i></a>)}</div>
+      <div className={styles.workGrid}>{work.map(w=>{
+        const isExt = w.href.startsWith("http");
+        return <a key={w.href} href={isExt?w.href:withBasePath(w.href)} {...(isExt?{target:"_blank",rel:"noreferrer"}:{})} data-source="selected-work"><strong>{w.title}</strong><em className={styles.risk}><b>Risk</b>{w.risk}</em><span className={styles.fixLine}><b>Fix</b>{w.detail}</span><i aria-hidden="true">↗</i></a>;
+      })}</div>
     </section>
   </div>;
 }

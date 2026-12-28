@@ -787,3 +787,7 @@
 /* Homepage: align contact section with the other sections (width + serif heading). */
 :global([data-home="minimal"]) .container{max-width:1440px;padding-inline:clamp(1rem,4.4vw,5rem)}
 :global([data-home="minimal"]) .leftCol .heading{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.035em}
+
+.fieldGroup{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.fieldLabel{font-family:var(--font-inter),sans-serif;font-size:.75rem;font-weight:600;color:#c9c4bb;letter-spacing:.02em}
+@media(max-width:640px){.stageTrack{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:.4rem}}

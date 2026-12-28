@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { BOOKING_URL, CV_URL, withBasePath } from "./siteLinks";
 import styles from "./Landing.module.css";
@@ -20,12 +20,6 @@ type IconName = keyof typeof icons;
 function LineIcon({name}:{name:IconName}){
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
 }
-const proof:{title:string;detail:string;icon:IconName}[] = [
-  {title:"Strategy & Architecture",detail:"From problem to scalable solution",icon:"layers"},
-  {title:"AI & Automation",detail:"Agentic workflows that deliver",icon:"bolt"},
-  {title:"Systems & Integration",detail:"Fit for your business, not generic",icon:"layers"},
-  {title:"Measurable Outcomes",detail:"Clarity, control, and business impact",icon:"chart"},
-];
 const journey:{title:string;detail:string;icon:IconName}[]=[
   {title:"1. Diagnose",detail:"You bring the business problem. I check whether AI is even the right answer.",icon:"spark"},
   {title:"2. Pre-Mortem",detail:"I assess one agreed risk and prioritize practical fixes.",icon:"layers"},
@@ -34,7 +28,8 @@ const journey:{title:string;detail:string;icon:IconName}[]=[
 
 export default function Landing(){
   const menu=useRef<HTMLDetailsElement>(null);
-  const closeMenu=()=>{if(menu.current)menu.current.open=false;};
+  const [menuOpen,setMenuOpen]=useState(false);
+  const closeMenu=()=>{if(menu.current)menu.current.open=false;setMenuOpen(false);};
   return (
     <div className={styles.heroHeaderWrap}>
       <header className={styles.navOuter} role="banner">
@@ -49,8 +44,14 @@ export default function Landing(){
             
             <a href={BOOKING_URL} target="_blank" rel="noreferrer" className={styles.navCta} data-booking-direct data-source="hero_nav">Book a free call ↗</a>
           </div>
-          <details ref={menu} className={styles.mobileMenu} onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}>
-            <summary aria-label="Navigation menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+          <details
+            ref={menu}
+            className={styles.mobileMenu}
+            onToggle={e=>setMenuOpen(e.currentTarget.open)}
+            onKeyDown={e=>{if(e.key==="Escape"){closeMenu();menu.current?.querySelector("summary")?.focus();}}}
+          >
+            <summary aria-label="Navigation menu" aria-expanded={menuOpen}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+            <div className={styles.menuBackdrop} onClick={closeMenu} aria-hidden="true" />
             <div className={styles.menuPanel}>
               {links.map(([label,href])=><a key={href} href={withBasePath(href)} onClick={closeMenu}>{label}</a>)}
               <a href={CV_URL} data-source="hero_mobile_menu" onClick={closeMenu}>CV</a>
@@ -97,9 +98,6 @@ export default function Landing(){
           </div>
         </div>
         <div className={styles.proofOuter}>
-          <div className={styles.proofStrip} aria-label="Experience and areas of expertise">
-            {proof.map(p=><div key={p.title}><LineIcon name={p.icon}/><div><strong>{p.title}</strong><span>{p.detail}</span></div></div>)}
-          </div>
           <article className={styles.mobileFieldNote} aria-labelledby="mobile-field-note-heading">
             <p className={styles.fieldNoteLabel}>Field note <span aria-hidden="true">/</span> Savyour</p>
             <h2 id="mobile-field-note-heading">One sale could pay twice.</h2>
