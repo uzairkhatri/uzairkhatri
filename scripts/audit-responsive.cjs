@@ -59,7 +59,7 @@ const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3000';
             const nav=page.getByRole('navigation',{name:'Primary navigation',exact:true});
             const menu=nav.locator('details');
             if(await menu.isVisible()) await menu.locator('summary').click();
-            const expected=['Home','About','Work','Services','Insights',...(await menu.isVisible()?['CV']:[]),'Book a free call'];
+            const expected=['About','Work','Services','Insights',...(await menu.isVisible()?['CV']:[]),'Book a free call'];
             const actual=await nav.locator('a:visible').evaluateAll(els=>els.slice(1).map(el=>el.textContent.trim().replace(/\s*[↗→]\s*$/,'')));
             if(JSON.stringify(actual)!==JSON.stringify(expected)) issues.push('Homepage menu order: '+JSON.stringify(actual));
             if(await menu.isVisible()) await menu.locator('summary').click();
